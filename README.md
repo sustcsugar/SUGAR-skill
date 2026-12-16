@@ -1,17 +1,24 @@
-# SUGAR 方法论套件
+# SUGAR
 
-项目只维护 [skills](skills/) 这一套实现。当前版本以 [VERSION](VERSION) 为准。查看[交互手册](SUGAR-site/index.html)或[技能导航对照](docs/skill-navigation.html)。
+从一个真实例子开始，用 `$sugar-decide` 追问关键取舍，按需用 `$sugar-sharpen` 改写请求、用 `$sugar-reframe` 学习专业词汇。讨论成熟后形成 spec，接着用 TDD 实现、审查改动、复盘过程。
 
-## 在原目录迭代
+```text
+$sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会改变方案的问题。
+```
 
-- 在 [skills](skills/) 修改三个技能。示例、测试和安装工具分别在 [examples](examples/)、[tests](tests/) 和 [tools](tools/)。项目构建不会覆盖用户已安装的技能。
-- 在 [docs/guide](docs/guide/) 修改手册章节。路线、恢复、个人适配和评测题从技能引用生成。排期和实验章节分别取自 [排期指南](docs/schedule/plan-guide.md) 和 [实验指南](docs/lab/lab-guide.md)。
-- 在 [tools/art](tools/art/) 和 [tools/ui.js](tools/ui.js) 修改页面。构建会同步生成 outputs 下的 SUGAR.md、SUGAR.html 和校验清单，并同步网站首页。
-- 发布时只改 VERSION 中的主版本.次版本.修订号，再运行打包脚本。目录名保持不变。套件 README 标题、手册和网站显示同一版本。实验原始记录中的版本号保留当时的取证信息。
+[使用手册](SUGAR-site/index.html) · [十个技能及其用法](docs/guide/04.md) · [版本](VERSION)
 
-## 验证与打包
+尚未安装时，直接在仓库里请代理读取 `skills/sugar-decide/SKILL.md`，再告诉它你的想法。需要在其他项目中调用时，参见[安装说明](docs/package-readme.md#安装)。
 
-在项目根目录运行。Windows 可将 python3 换为 py -3。仅构建手册需要 Markdown 和 Beautiful Soup，使用套件只需要 Python 标准库。
+## 项目记录
+
+[术语表](GLOSSARY.md) 约定项目里一个词指什么。[专业词汇表](VOCABULARY.md) 记录从资料里学到的词、来源和适用范围。本项目的词表、规格和三类记录作为公开示例随发布包分发。讨论产生的取舍、待解决的问题和具体行动分别记入[决策索引](docs/adr/index.md)、[问题索引](docs/issues/index.md)和[待办索引](docs/todos/index.md)。沿索引可以读到每条详情以及它影响的 [spec](docs/specs/workflow.md)。
+
+## 开发与验证
+
+技能源码在 [skills/](skills/)，可复用的留档说明在 [records.md](skills/sugar-decide/references/records.md)。手册由[上手示例](docs/guide/01.md)与留档说明生成。页面模板在 [tools/art/page.html](tools/art/page.html)，版本号取自根目录 VERSION。
+
+在项目根目录运行下列命令。Windows 可将 `python3` 换为 `py -3`。
 
 ```sh
 python3 -m pip install -r tools/requirements.txt
@@ -20,4 +27,4 @@ python3 -B -m unittest discover -s tests
 python3 -B tools/pack.py
 ```
 
-打包会自动重建，在临时目录解压并校验文件、运行测试和安装预览。通过后替换本地的 `outputs/SUGAR.zip`，outputs 内只放可再生文件，不提交到 Git。
+构建会同步更新网站首页与离线手册。打包会校验每个文件，运行解压后套件的测试和安装预览，再生成 `outputs/SUGAR.zip`。

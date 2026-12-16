@@ -3,4 +3,10 @@ examples/** text=auto eol=lf
 tests/** text=auto eol=lf
 tools/** text=auto eol=lf
 VERSION text eol=lf
+GLOSSARY.md text eol=lf
+VOCABULARY.md text eol=lf
+docs/adr/*.md text eol=lf
+docs/issues/*.md text eol=lf
+docs/todos/*.md text eol=lf
+docs/specs/*.md text eol=lf
 SUGAR-site/index.html text eol=lf

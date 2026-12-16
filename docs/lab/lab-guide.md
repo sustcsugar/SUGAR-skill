@@ -9,7 +9,7 @@
 在套件根目录发出下面的指令。也可直接执行后面的命令。
 
 ```text
-$sugar debug 在 examples/sync-lab 里复现同名误合并和丢回执后重复创建。
+$sugar-implement 在 examples/sync-lab 里复现同名误合并和丢回执后重复创建。
 先给出两个可区分的假设，再跑 baseline、local、fixed 三组对照。
 只运行合成实验，保留失败证据，不改真实库，不访问外部服务。
 用每条验收的观测结果说明什么时候可以重试。
@@ -82,7 +82,7 @@ python3 -B sync_lab.py fixed --trace
 若会话在 T-2 结束，可以直接交接下面这段话。
 
 ```text
-$sugar debug 续做 T-3。AC-1 已过，AC-2 和 AC-3 仍有失败。
+$sugar-implement 续做 T-3。AC-1 已过，AC-2 和 AC-3 仍有失败。
 先读 examples/sync-lab/observed.txt 第 18–31 行，再核对 sync_lab.py。
 D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较。
 仅用内存模型，禁止真实同步。若第二次创建了 R2，回 U 查接收端索引。

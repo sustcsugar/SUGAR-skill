@@ -58,7 +58,7 @@ function render(){
 const st=stages[step],rt=routes[route];
 all('#routes button').forEach((b,i)=>on(b,i==route));all('#stages button').forEach((b,i)=>on(b,i==step));
 put('point','0'+(step+1)+' / 05　'+st[1].toUpperCase()+'　·　'+st[2]);put('question',st[4]);put('do',st[5]);put('output',st[6]);put('gate',st[7]);
-put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
+put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar-decide '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
 put('prev',step?'← '+stages[step-1][2]:'查看主线说明　↗');put('next',step==4?'新一轮　↺':stages[step+1][0]+'　'+stages[step+1][2]+'　→');
 put('related','第 '+rt[3]+' 章　↗');$('related').onclick=()=>go('c'+String(rt[3]).padStart(2,'0'))
 }
@@ -73,7 +73,7 @@ $('copy').onclick=()=>copy($('copy'),$('prompt').textContent);
 render();
 const archData=[
 ['$sugar-decide','关键决策','选择会改变路线时','U → G','先做哪项决定？','拆开能查清的事实与需要选择的偏好，按依赖关系分轮澄清。先检查硬约束，再比较现状和备选。','候选、必须满足的条件、能推翻首选的反例','D、状态、适用边界、何时重开。未经授权不实施。','两个项目各有一条同名同序号任务。项目名也能改。本周要不要合并？只给决策。','c06','调研与决策'],
-['$sugar','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
+['$sugar-decide','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
 ['$sugar-evolve','方法改进','有可重放的失败时','R → 评估 → 新版本','这条经验值得变成规则吗？','先找最小失败和不应该触发的反例。在隔离副本上比较基线和候选，先约定判据与成本上限。','失败证据、旧版、候选变化、未见过的题','保留、补证、试用、推广或撤回的判决与依据。','评估“每次同步都要查远端”是否过宽。列反例和受控试用计划，不改正式版。','c14','升级与评估']];
 function arch(i){let a=archData[i];all('#archButtons button').forEach((b,j)=>on(b,i==j));['archId','archHead','archBody','archIn','archOut'].forEach((k,j)=>put(k,a[j+3]));put('archPrompt',a[0]+' '+a[8]);put('archDoc',a[10]+'　↗');$('archDoc').onclick=()=>go(a[9])}
 buttons('archButtons',archData,x=>'<div class="serial">'+x[0]+'</div><b>'+x[1]+'</b><small>'+x[2]+'</small>',arch);
@@ -107,7 +107,7 @@ const x=z[7].filter(y=>y[1]===j).sort((a,b)=>a[2]-b[2]);
 return '<h4>'+n+'</h4>'+(x.length?x.map(([k,_,a,b])=>'<button class="timeButton" data-ticket="'+k+'"><b>'+at(a)+'–'+at(b)+'</b><span>T-'+k+'　'+jobs[k][0]+'</span></button>').join(''):'<p class="small muted">未排入</p>')}).join('')+'<p class="small muted">12:00–13:30 午休　15:15–15:45 缓冲</p>';
 all('[data-ticket]').forEach(b=>b.onclick=()=>chooseTicket(+b.dataset.ticket));put('missing',z[9]);$('explain').innerHTML='<div class="cap">G　/　排期判断</div><h3>'+z[4]+'</h3><p>'+z[5]+'</p>';chooseTicket(z[8])}
 buttons('situations',situations,x=>x[0],schedule);schedule(0);
-$('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar/scripts/plan.py examples/'+situations[sit][6]+'.json');
+$('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar-implement/scripts/plan.py examples/'+situations[sit][6]+'.json');
 const chapters=all('.chapter');
 chapters.forEach(c=>{let a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<span class="num">'+c.id.slice(1)+'</span>'+c.querySelector('h2').textContent.split(' · ')[0];a.onclick=e=>{e.preventDefault();go(c.id,true)};$('index').appendChild(a)});
 all('.codeWrap').forEach(w=>{const btn=document.createElement('button');btn.textContent='复制';btn.onclick=()=>copy(btn,w.querySelector('code').textContent);w.appendChild(btn)});

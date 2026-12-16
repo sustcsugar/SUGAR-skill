@@ -1,136 +1,44 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 个人工作方法论。交互浏览五个阶段、六条工作路线、三个技能与十六章完整手册。">
-<title>SUGAR — 个人工作方法论</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
+<title>SUGAR · 工作手册</title>
 <style>
-<!--CSS-->
+:root{color-scheme:light;--paper:#f7f6f1;--ink:#191916;--line:#cecdc5;--red:#ba3119;--mute:#64645c;--sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;--serif:Baskerville,"Songti SC","Noto Serif CJK SC",serif;color:var(--ink);background:var(--paper);font:16px/1.8 var(--sans)}
+*{box-sizing:border-box}body{margin:0}main,header,footer{max-width:1100px;margin:auto;padding:0 clamp(20px,5vw,58px)}a{color:var(--red);text-underline-offset:4px}a:hover,button:hover{color:var(--ink)}button,summary{cursor:pointer}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}header{display:flex;align-items:center;gap:24px;justify-content:space-between;min-height:74px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:.5em;font-weight:800;font-size:1.45rem;letter-spacing:-.05em;color:var(--ink);text-decoration:none}.brand svg{width:26px;fill:var(--red)}nav{display:flex;gap:1.4em}nav a{color:var(--ink);font-size:.93rem}.version{font-family:monospace;color:var(--mute)}.hero{padding:44px 0 29px;border-bottom:1px solid var(--line)}h1{font:600 clamp(32px,5vw,60px)/1.22 var(--serif);letter-spacing:-.04em;margin:0 0 .35em}.hero p{color:var(--mute);margin:0}.phases{font-size:1rem}.phases b{color:var(--red)}article,section{scroll-margin-top:1rem}article{padding:1.5rem 0}article h2{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:.3em 0}h3{font-size:1.36rem;margin:1.7em 0 .35em}p,li{max-width:86ch}p{margin:.65em 0}li{margin:.5em 0}code{font: .91em/1.6 Consolas,monospace;overflow-wrap:anywhere;background:#eae9e1;padding:.08em .26em;border-radius:3px}pre{background:#edece5;border-left:3px solid var(--red);padding:.85rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:transparent;padding:0}.copy{font:inherit;font-size:.85rem;background:transparent;border:1px solid var(--line);padding:.3rem .8rem;margin-top:-.3rem}.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem;min-width:min(100%,550px)}td,th{padding:.55em .75em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edece5}summary{font-weight:650;padding:.85em 0}details{border-top:1px solid var(--line)}details>article{padding-top:0}details#samples>div{padding-left:1rem;border-left:2px solid var(--line)}footer{margin:2rem auto;padding-block:1rem;border-top:1px solid var(--line)}:target{scroll-margin:1em}:target:is(h3,h4,article)>:first-child{border-left:3px solid var(--red);padding-left:.45rem}@media(max-width:560px){header{gap:12px;flex-wrap:wrap;padding-block:10px}nav{gap:.7em}nav a{font-size:.84rem}.version{font-size:.78rem}td,th{min-width:7rem}article{padding:.9rem 0}}@media print{button,nav,footer{display:none}body{background:white}main,header{max-width:none;padding:0}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-<defs>
-<symbol id="identity" viewBox="0 0 40 38"><path fill="currentColor" d="M10 1H40L31 10H1ZM1 14H30L39 23H10ZM10 27H39L30 36H1Z"/></symbol>
-<symbol id="loupe" viewBox="0 0 24 24"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m15.6 15.6 6 6"/></symbol>
-<symbol id="arr" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
-<symbol id="hold" viewBox="0 0 20 20"><path d="M7 3v14M13 3v14" stroke-width="2.5"/></symbol>
-<symbol id="resume" viewBox="0 0 20 20"><path d="M5 3 16 10 5 17Z" fill="currentColor" stroke="none"/></symbol>
-<symbol id="rotate" viewBox="0 0 24 24"><path d="M9 7C2 8 1 10 1 12c0 3 4 5 10 5h4m-3-3 3 3-3 3m6-4c4-1 5-2 5-4 0-3-5-5-11-5l3-3m-3 3 3 3"/></symbol>
-</defs></svg>
-<a class="skip" href="#main">跳至正文</a>
-<header><div class="frame mast">
-<button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
-<nav aria-label="主导航">
-<button data-tab="home" aria-pressed="true"><span class="long">工作主线</span><span class="short">主线</span></button>
-<button data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></button>
-<button data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></button>
-<button data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></button>
-</nav>
-<button id="search" aria-label="检索手册" aria-keyshortcuts="Meta+K Control+K"><svg class="ico"><use href="#loupe"/></svg><span>检索</span><kbd>⌘ K</kbd></button>
-</div></header>
-<main id="main" tabindex="-1">
-<div id="home" class="frame">
-<div class="cover">
-<div class="hero">
-<section class="title">
-<div class="edition cap"><i></i> FIELD MANUAL <span> / </span> V.{{VERSION}}</div>
-<h1>SU<span>GA</span>R</h1>
-<h2>个人工作方法论</h2>
-<p id="subtitle">从界定问题到核验结果，把复杂工作拆成可验证的五步。</p>
-<button id="enter" class="action"><span>展开工作主线</span><svg class="ico"><use href="#arr"/></svg></button>
-</section>
-<figure>
-<div class="folioHead"><div class="brand"><svg><use href="#identity"/></svg><strong>SUGAR</strong></div><span class="cap">FORM STUDIES　/　112 SHEETS</span><button id="leave" aria-label="退出画廊"><span>ESC</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
-<div class="artName"><span id="plateNo">01</span><div><b id="formName"></b><p id="artNote"></p></div></div>
-<div class="paging"><button id="beforeArt" aria-label="上一件"><svg class="ico" viewBox="0 0 24 24"><path d="M22 12H2m8 8-8-8 8-8"/></svg></button><span id="pageNo">01 / 05</span><button id="afterArt" aria-label="下一件"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12h20m-8 8 8-8-8-8"/></svg></button></div>
-
-<div class="object">
-<canvas id="sculpture" role="img" tabindex="0" aria-label="纸雕，拖动或按方向键旋转，按回车复位"></canvas>
-</div>
-<figcaption>
-<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">SCOPE</b></span>
-<div class="handling"><button id="reset" title="重置视角" aria-label="重置纸雕视角"><svg class="ico"><use href="#rotate"/></svg><span id="hint">拖动旋转</span></button>
-<button id="motion" aria-label="暂停动画"><svg class="ico"><use href="#hold"/></svg></button><button id="expand" aria-label="打开纸雕画廊" title="打开纸雕画廊"><svg class="ico" viewBox="0 0 20 20"><path d="M8 2H2v6m10-6h6v6M8 18H2v-6m10 6h6v-6"/></svg></button></div>
-</figcaption>
-</figure>
-</div>
-<div id="stages" aria-label="工作阶段"></div>
-</div>
-<section id="work" tabindex="-1">
-<div class="kicker"><span class="cap">01　/　WORKFLOW</span><button class="link" data-go="c01">快速上手　↗</button></div>
-<div class="workTitle"><h2>这次要交付什么？</h2><div id="steps" aria-label="选择阶段"></div></div>
-<div class="editorial">
-<aside><div class="label">工作路线</div><div id="routes"></div></aside>
-<div class="practice" aria-live="polite">
-<div class="cap" id="point"></div>
-<h2 id="question"></h2><p id="do"></p>
-<dl><dt>留下什么</dt><dd id="output"></dd><dt>何时继续</dt><dd id="gate"></dd></dl>
-<div class="spread"><button class="link" id="prev">上一步</button><button class="action" id="next">下一步</button></div>
-</div>
-<div class="case">
-<div class="label">实例</div><h3 id="exampleTitle"></h3><p id="example"></p>
-<div class="spread ruled"><h4>发给代理</h4><button class="link" id="copy">复制指令</button></div>
-<p class="command" id="prompt"></p>
-<div class="actions"><button class="link" id="related"></button><button class="link" data-go="c07">路线说明　↗</button></div>
-</div>
-</div>
-<button class="fold" aria-controls="recovery" aria-expanded="false" id="backLink">遇到问题，退回哪一步？<span aria-hidden="true"></span></button>
-<div id="recovery" hidden>
-<div><label for="error" class="label">现在的情况</label><select id="error"><option>证据推翻了假设</option><option>目标或验收变了</option><option>资源或方案不可行</option><option>实现明确有误</option><option>漏采最终证据</option><option>不确定外部写入是否成功</option></select></div>
-<div><p id="backHint" aria-live="polite"></p><div class="actions"><button class="action" id="returnBtn"></button><button class="link" data-go="c10">恢复指南　↗</button><button class="link" id="hideBack">收起 ↑</button></div></div>
-</div>
-</section></div>
-<div id="schedule" class="frame inner" hidden>
-<div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
-<div class="pageTitle"><h1>排期推演</h1><p>今天能承诺到哪一步？<br>切换后仿许可情境，观察延误如何传递。</p></div>
-<div id="situations"></div>
-<div class="timePanel">
-<div id="metrics" aria-live="polite"></div>
-<div class="chart">
-<div class="spread"><h3>资源占用</h3><span class="small">选择任务查看依赖</span></div>
-<div id="mobileChart"></div><div id="plot"></div>
-<div class="legend"><span>12:00 – 13:30 午休</span><span>15:15 – 15:45 缓冲</span></div>
-<p id="missing"></p>
-</div>
-</div>
-<div class="result"><div id="explain" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
-<div class="actions"><button class="action" id="planCmd">复制复算命令</button><button class="link" data-go="c13">交接与复算说明　↗</button></div>
-</div>
-<div id="architecture" class="frame inner" hidden>
-<div class="kicker"><span class="cap">03　/　SKILLS</span><button class="link" data-go="c04">分层与旧版映射　↗</button></div>
-<div class="pageTitle"><h1>技能架构</h1><p>日常交付用 $sugar，关键取舍交给决策技能。<br>需要改变工作方法时，再启动评估。</p></div>
-<div id="archButtons" aria-label="选择技能"></div>
-<section class="archPanel">
-<div><div class="cap" id="archId"></div><h2 id="archHead"></h2><p id="archBody"></p><dl><dt>输入</dt><dd id="archIn"></dd><dt>交回主线</dt><dd id="archOut"></dd></dl></div>
-<div><div class="spread"><h3>调用示范</h3><button class="link" id="copyArch">复制指令</button></div><p id="archPrompt" class="command"></p><button class="link" id="archDoc"></button></div>
-</section>
-<section class="catalog">
-<div class="kicker"><span class="cap">INDEX　/　03 SKILLS　+　06 ROUTES</span></div><h2>已实现的技能</h2>
-<!--CAT-->
-</section>
-<section class="trace"><div class="kicker"><span class="cap">CASE　/　EVIDENCE</span><button class="link" data-go="c12">重放同步实验　↗</button></div>
-<h2>从验收条件追到证据</h2>
-<p>模拟一次同步故障。回执丢失后，怎样才能避免重复创建？</p>
-<div id="traceGrid"></div><div id="traceText" aria-live="polite"></div></section>
-</div>
-<div id="book" class="frame" hidden>
-<div class="manual">
-<aside class="rail">
-<div class="kicker"><span class="cap">04　/　MANUAL</span><button class="link" id="print">打印手册</button></div>
-<label class="searchField"><svg class="ico"><use href="#loupe"/></svg><input type="search" placeholder="检索全文" id="query" aria-label="检索手册全文"><span id="found" aria-live="polite">16 章</span></label>
-<div id="index"></div>
-</aside>
-<article id="chapters"><!--BOOK--></article>
-</div><button id="toc" aria-label="返回目录">目录</button>
-</div>
-<noscript>需要交互时请启用 JavaScript。<style>#home,header,.rail,#toc,footer{display:none!important}#book[hidden],.manual{display:block!important}</style></noscript>
+<header id="top"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 40 38"><path d="M10 1H40L31 10H1ZM1 14H30L39 23H10ZM10 27H39L30 36H0Z"/></svg>SUGAR</a><nav aria-label="手册目录"><a href="#guide">工作流</a><a href="#records">留档</a><a href="#samples">实例</a></nav><div class="version">V.{{VERSION}}</div></header>
+<main>
+<div class="hero"><h1>从讨论到交付</h1><p class="phases"><b>讨论取舍 ↔ 改写提示词 ↔ 学习术语</b> → 写 spec → 测试先行实现 → 审查 → 复盘</p></div>
+<article id="guide"><!--GUIDE--></article>
+<article id="records"><!--RECORDS--></article>
+<details id="samples"><summary>查看 SUGAR 项目的记录实例与规格模板</summary><div><!--EXAMPLES--></div></details>
+<details id="schedule"><summary>排期练习 · 许可变动会影响哪张票？</summary><p>展开情境，对照依赖、资源占用和可承诺的完成时间。每份结果来自同一排期工具。</p><!--SCHEDULE--></details>
 </main>
-<footer class="frame"><div><svg><use href="#identity"/></svg><span>SUGAR      /      {{VERSION}}</span></div><div class="actions"><button class="link" data-go="c02">修订依据　↗</button><button class="link" data-go="c15">术语表　↗</button></div><button class="link" id="top">回到顶部　↑</button></footer>
+<footer><a href="#top">回到目录 ↑</a></footer>
 <script>
-<!--JS-->
+function revealTarget(){
+ const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if(!target)return;
+ let opened=false;
+ for(let el=target;el;el=el.parentElement){
+   if(el.tagName==='DETAILS'&&!el.open){el.open=true;opened=true}
+ }
+ if(opened)target.scrollIntoView();
+}
+window.addEventListener('hashchange',revealTarget);
+revealTarget();
+for(const pre of document.querySelectorAll('pre')){
+ const button=document.createElement('button');
+ button.type='button';button.className='copy';button.textContent='复制';
+ button.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(pre.innerText);button.textContent='已复制'}
+   catch{const range=document.createRange();range.selectNodeContents(pre);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='已选中，可手动复制'}
+ });
+ pre.after(button);
+}
 </script>
 </body></html>

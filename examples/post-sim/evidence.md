@@ -6,7 +6,7 @@ Python 3.15.2 · SUGAR 1.0.0 · Asia/Shanghai · 2026-12-15
 
 # 现状，原任务及依赖保持不变
 
-在本目录运行 `python3 -B ../../skills/sugar/scripts/plan.py blocked.json`，预期与实测退出码均为 1。
+在本目录运行 `python3 -B ../../skills/sugar-implement/scripts/plan.py blocked.json`，预期与实测退出码均为 1。
 
 ## 2026-12-16 单日排期（当地时间）
 
@@ -27,7 +27,7 @@ Python 3.15.2 · SUGAR 1.0.0 · Asia/Shanghai · 2026-12-15
 
 # 假设 11:00 取得许可，T-0 仅模拟此前不可用
 
-在本目录运行 `python3 -B ../../skills/sugar/scripts/plan.py at-1100.json`，预期与实测退出码均为 1。
+在本目录运行 `python3 -B ../../skills/sugar-implement/scripts/plan.py at-1100.json`，预期与实测退出码均为 1。
 
 ## 2026-12-16 单日排期（当地时间）
 
@@ -49,7 +49,7 @@ Python 3.15.2 · SUGAR 1.0.0 · Asia/Shanghai · 2026-12-15
 
 # 建议采用的离线分支，未替代原验收
 
-在本目录运行 `python3 -B ../../skills/sugar/scripts/plan.py offline.json`，预期与实测退出码均为 0。
+在本目录运行 `python3 -B ../../skills/sugar-implement/scripts/plan.py offline.json`，预期与实测退出码均为 0。
 
 ## 2026-12-16 单日排期（当地时间）
 

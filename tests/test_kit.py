@@ -10,7 +10,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
 SKILLS = BASE / 'skills'
-CASE = SKILLS / 'sugar/scripts/case.py'
+CASE = SKILLS / 'sugar-implement/scripts/case.py'
 LAB = BASE / 'examples/sync-lab'
 
 
@@ -37,12 +37,20 @@ class Kit(unittest.TestCase):
 
     def test_links(self):
         for p in SKILLS.rglob('*.md'):
-            for rel in re.findall(r'\]\(([^)]+)\)', p.read_text(encoding='utf8')):
+            prose = re.sub(r'^```[^\n]*\n.*?^```[ \t]*$', '', p.read_text(encoding='utf8'),
+                          flags=re.MULTILINE | re.DOTALL)
+            for rel in re.findall(r'\]\(([^)]+)\)', prose):
                 q = (p.parent / rel).resolve()
                 self.assertTrue(q.is_file() and SKILLS in q.parents, (p, q))
 
     def test_skills(self):
-        for name in ('sugar', 'sugar-decide', 'sugar-evolve'):
+        names = {p.parent.name for p in SKILLS.glob('*/SKILL.md')}
+        self.assertEqual(names, {
+            'sugar-decide', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
+            'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
+            'sugar-review', 'sugar-architecture', 'sugar-evolve',
+        })
+        for name in names:
             folder = SKILLS / name
             self.assertIn('name: '+name+'\n', (folder/'SKILL.md').read_text(encoding='utf8'))
             header = (folder/'SKILL.md').read_text(encoding='utf8').split('---',2)[1]
@@ -57,8 +65,10 @@ class Kit(unittest.TestCase):
             run(*cmd)
             self.assertFalse(dest.exists())
             run(*cmd, '--apply')
+            self.assertEqual({p.name for p in dest.iterdir()},
+                             {p.parent.name for p in SKILLS.glob('*/SKILL.md')})
             run(*cmd, '--apply')
-            file = dest/'sugar/SKILL.md'
+            file = dest/'sugar-decide/SKILL.md'
             file.write_text('private', encoding='utf8')
             run(*cmd, '--apply', expected=2)
             self.assertEqual(file.read_text(encoding='utf8'), 'private')
@@ -97,17 +107,16 @@ class Kit(unittest.TestCase):
         directory = BASE / 'examples/post-sim'
         report = (directory / 'evidence.md').read_text(encoding='utf8')
         for name,code in [('blocked',1), ('at-1100',1), ('offline',0)]:
-            out = run(SKILLS / 'sugar/scripts/plan.py', directory / (name+'.json'), expected=code)
+            out = run(SKILLS / 'sugar-implement/scripts/plan.py', directory / (name+'.json'), expected=code)
             self.assertIn(out.strip(),report)
         result = run(CASE,'check',directory,expected=1)
         self.assertEqual(result.count('未验证'),8)
 
     def test_assets(self):
         for a, path in [('plan.json','examples/schedule/plan.json'),
-                        ('decision.md','skills/sugar-decide/assets/decision.md'),
                         ('glossary.md','skills/sugar-decide/assets/glossary.md'),
                         ('lesson.md','skills/sugar-evolve/assets/lesson.md')]:
-            self.assertEqual((SKILLS/'sugar/assets'/a).read_bytes(), (BASE/path).read_bytes())
+            self.assertEqual((SKILLS/'sugar-implement/assets'/a).read_bytes(), (BASE/path).read_bytes())
 
 
 if __name__ == '__main__':

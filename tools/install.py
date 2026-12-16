@@ -1,4 +1,4 @@
-"""离线复制三个技能。默认仅预览，明确 --apply 才写，已有路径绝不合并。"""
+"""离线复制 SUGAR 技能。默认仅预览，明确 --apply 才写，已有路径绝不合并。"""
 import argparse
 import hashlib
 import os
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ['sugar', 'sugar-decide', 'sugar-evolve']
+
 
 
 def fingerprints(base):
@@ -34,8 +34,11 @@ def main():
     source = ROOT / 'skills'
     if dest == source or source in dest.parents:
         raise ValueError('目标不得位于来源目录内')
+    names = sorted(path.parent.name for path in source.glob('sugar-*/SKILL.md'))
+    if not names:
+        raise ValueError(f'没有可安装的 SUGAR 技能 {source}')
     pending = []
-    for n in NAMES:
+    for n in names:
         hashes = fingerprints(source / n)
         target = dest / n
         if target.is_symlink() or target.exists():

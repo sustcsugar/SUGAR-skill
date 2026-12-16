@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPT = HERE.parent / "skills" / "sugar" / "scripts" / "plan.py"
+SCRIPT = HERE.parent / "skills" / "sugar-implement" / "scripts" / "plan.py"
 INPUT = HERE.parent / "examples" / "schedule" / "plan.json"
 
 spec = importlib.util.spec_from_file_location("sugar_plan", SCRIPT)

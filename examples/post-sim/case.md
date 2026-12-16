@@ -39,7 +39,7 @@ D-3 建议离线分支另立 T-7、T-8，沿用 T-5、T-6 的资源与估时上�
 从本单所在目录执行，预期哈希与 [排期记录](evidence.md) 一致，排期返回 1 且只列 T-2、T-5、T-6 未排入。工作单检查预期返回 1，列出 AC-3 到 AC-10 尚未闭合。返回 2 表示输入或文件结构错误。若版本、许可或进度已变，先和原件对账，保留旧证据，回 G 依据剩余时间重排。
 
 ```sh
-skill=../../skills/sugar
+skill=../../skills/sugar-implement
 shasum -a 256 "$skill/assets/plan.json"
 python3 -B "$skill/scripts/plan.py" blocked.json
 python3 -B "$skill/scripts/case.py" check .

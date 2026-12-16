@@ -7,7 +7,7 @@
 在解压后的套件根目录执行。使用 Python 3.9 或更高版本的标准库。Windows 可将 `python3` 换成 `py -3`。
 
 ```bash
-python3 skills/sugar/scripts/plan.py examples/schedule/plan.json
+python3 skills/sugar-implement/scripts/plan.py examples/schedule/plan.json
 python3 tests/test_plan.py
 ```
 
