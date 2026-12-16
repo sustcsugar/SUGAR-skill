@@ -1,0 +1,34 @@
+# Local workspace and credentials
+.DS_Store
+.workbuddy/
+.wbapp_*.genie
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+
+# Local build and browser test output
+/work/cache/
+/work/tmp/*
+!/work/tmp/.gitkeep
+/work/*.png
+/work/art/*.png
+/work/art/qa/
+/work/art/handbook.pdf
+/work/v1-backup/
+*.log

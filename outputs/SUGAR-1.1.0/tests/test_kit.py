@@ -1,0 +1,103 @@
+"""从交付根目录执行 python3 -B tests/test_kit.py。只使用标准库和临时目录。"""
+import hashlib
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[1]
+SKILLS = BASE / 'skills'
+CASE = SKILLS / 'sugar/scripts/case.py'
+LAB = BASE / 'examples/sync-lab'
+
+
+def run(script, *args, expected=0):
+    result = subprocess.run([sys.executable, '-B', str(script), *map(str, args)],
+                            capture_output=True, text=True, encoding='utf8',
+                            env=dict(os.environ, PYTHONUTF8='1'))
+    if result.returncode != expected:
+        raise AssertionError(f'退出 {result.returncode}，预期 {expected}\n{result.stdout}\n{result.stderr}')
+    return result.stdout
+
+
+class Kit(unittest.TestCase):
+    def test_links(self):
+        for p in SKILLS.rglob('*.md'):
+            for rel in re.findall(r'\]\(([^)]+)\)', p.read_text(encoding='utf8')):
+                q = (p.parent / rel).resolve()
+                self.assertTrue(q.is_file() and SKILLS in q.parents, (p, q))
+
+    def test_skills(self):
+        for name in ('sugar', 'sugar-decide', 'sugar-evolve'):
+            folder = SKILLS / name
+            self.assertIn('name: '+name+'\n', (folder/'SKILL.md').read_text(encoding='utf8'))
+            header = (folder/'SKILL.md').read_text(encoding='utf8').split('---',2)[1]
+            self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description','disable-model-invocation'])
+            self.assertIn('disable-model-invocation: true',header)
+            self.assertFalse((folder/'agents').exists())
+
+    def test_install(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d)/'skills'
+            cmd = [BASE/'tools/install.py', '--dest', dest]
+            run(*cmd)
+            self.assertFalse(dest.exists())
+            run(*cmd, '--apply')
+            run(*cmd, '--apply')
+            file = dest/'sugar/SKILL.md'
+            file.write_text('private', encoding='utf8')
+            run(*cmd, '--apply', expected=2)
+            self.assertEqual(file.read_text(encoding='utf8'), 'private')
+
+    def test_case(self):
+        run(CASE, 'check', LAB)
+        with tempfile.TemporaryDirectory() as d:
+            work = Path(d)/'demo'
+            run(CASE, 'init', work)
+            run(CASE, 'init', work, expected=2)
+            run(CASE, 'check', work, expected=2)
+            old = (LAB/'case.md').read_text(encoding='utf8')
+            md = work/'case.md'
+            md.write_text(old, encoding='utf8')
+            run(CASE, 'check', work, expected=2)
+            (work/'observed.txt').write_text('fixture', encoding='utf8')
+            run(CASE, 'check', work)
+            for a, b, code in [('通过', '失败', 1), ('通过', '未验证', 1),
+                              ('AC-2', 'AC-1', 2), ('| D-1 |', '| D-3 |', 2),
+                              ('observed.txt', '../external', 2), ('observed.txt','-',2)]:
+                (Path(d)/'external').write_text('fixture', encoding='utf8')
+                md.write_text(old.replace(a, b), encoding='utf8')
+                run(CASE, 'check', work, expected=code)
+
+    def test_lab(self):
+        script = LAB/'sync_lab.py'
+        record = (LAB/'observed.txt').read_text(encoding='utf8')
+        self.assertIn(hashlib.sha256(script.read_bytes()).hexdigest(), record)
+        for option, failed in [('baseline',7),('local',4),('fixed',0)]:
+            out = run(script, option, '--trace', expected=int(bool(failed)))
+            self.assertIn(out.strip(), record)
+            self.assertEqual(out.count('PASS AC-'), 10-failed)
+            self.assertEqual(out.count('FAIL AC-'), failed)
+
+    def test_post_sim_handoff(self):
+        directory = BASE / 'examples/post-sim'
+        report = (directory / 'evidence.md').read_text(encoding='utf8')
+        for name,code in [('blocked',1), ('at-1100',1), ('offline',0)]:
+            out = run(SKILLS / 'sugar/scripts/plan.py', directory / (name+'.json'), expected=code)
+            self.assertIn(out.strip(),report)
+        result = run(CASE,'check',directory,expected=1)
+        self.assertEqual(result.count('未验证'),8)
+
+    def test_assets(self):
+        for a, path in [('plan.json','examples/schedule/plan.json'),
+                        ('decision.md','skills/sugar-decide/assets/decision.md'),
+                        ('glossary.md','skills/sugar-decide/assets/glossary.md'),
+                        ('lesson.md','skills/sugar-evolve/assets/lesson.md')]:
+            self.assertEqual((SKILLS/'sugar/assets'/a).read_bytes(), (BASE/path).read_bytes())
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

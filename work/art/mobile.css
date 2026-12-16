@@ -1,0 +1,205 @@
+.title h1 span{letter-spacing:-.029em}
+#toc{display:none}
+@media(min-width:1750px){.title{padding-left:45px}.cover{min-height:min(calc(100svh - var(--head)),1300px)}}
+@media(max-width:1100px){
+ :root{--edge:4.05vw}
+ .title{padding-left:1.5vw}
+ .title p{max-width:95%}
+ #reset span{display:none}
+ #reset{width:38px;justify-content:center}
+ .handling{gap:0}
+ .editorial{gap:3.5vw}
+ #steps{gap:13px}
+ .manual{gap:5%}
+ #metrics>div:first-child b{font-size:9.5vw}
+ .lane{grid-template-columns:66px 1fr}
+}
+@media(min-width:721px) and (max-width:950px){
+ :root{--bar:126px;--head:72px}
+ .cover{min-height:min(calc(100svh - var(--head)),790px)}
+ .title{padding-left:0}
+ .title h1{margin:.22em 0 .26em -.04em}
+ .title p{min-height:3.56em;max-width:21em;text-wrap:balance}
+ .hero{grid-template-columns:48% 52%}
+ .object{inset:8% 0 14% 2%}
+ figcaption{bottom:4%}
+ .object:before{bottom:calc(50% - 24vw)}
+ .stage{gap:10px}
+ .stageText span{font-size:11px;gap:5px}
+ .stageText em{font-size:10px}
+ .folio{width:40px}
+ .edition{font-size:11px}
+ .brand{font-size:18px;gap:6px}
+ .brand svg{width:27px}
+ #search kbd{display:none}
+ .workTitle h2{font-size:34px}
+ #steps span{font-size:13px}
+ #steps em{font-size:18px}
+ .editorial{grid-template-columns:1.12fr 1fr;gap:32px 6vw}
+ .editorial aside{grid-column:span 2}
+ #routes{display:grid;grid-template-columns:repeat(6,1fr)}
+ #routes button{display:grid;gap:6px}
+ #routes span{font-size:11px}
+ #archButtons button{gap:10px}
+ #archButtons small{font-size:12px}
+ .timePanel{grid-template-columns:1fr;gap:32px;margin:28px 0 40px}
+ #metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+ #metrics>div{display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding-top:0}
+ #metrics b{font-size:35px}
+ .manual{grid-template-columns:192px minmax(0,1fr);gap:4%}
+ .rail{padding-right:4px}
+ .rail .cap,.rail #print{font-size:11px}
+ #index a{gap:10px;font-size:13px}
+ #found{font-size:11px}
+ #situations button{font-size:15px;gap:6px}
+ .trace strong{font-size:15px}
+}
+@media(max-width:720px){
+ :root{--edge:5.25vw;--head:62px;--bar:clamp(100px,13svh,130px);font-size:15px}
+ .mast{grid-template-columns:42px 1fr 42px}
+ .brand{height:44px}
+ .brand svg{width:27px;height:29px}
+ .brand strong,#search kbd,#search span{display:none}
+ #search{width:42px;justify-content:flex-end}
+ nav{width:100%;justify-content:space-evenly;gap:0}
+ nav button{font-size:14px;min-width:44px}
+ nav button:before{left:calc(50% - 2px);width:4px;height:4px;bottom:1px}
+ .cover{min-height:calc(100svh - var(--head));grid-template-rows:minmax(505px,1fr) var(--bar)}
+ .hero{display:grid;grid-template-rows:auto minmax(296px,1fr);grid-template-columns:100%;align-items:stretch}
+ .title{padding:clamp(22px,4svh,46px) 0 0;display:grid;grid-template-columns:1fr auto;place-self:stretch;align-items:center}
+ .title h1,.title p,.edition{grid-column:span 2}
+ .edition{font-size:10.5px;gap:10px}
+ .edition i{width:25px}
+ .title h1{font-size:min(26vw,15.4svh);margin:.15em 0 .115em -.042em;line-height:.91}
+ .title h2{font-size:clamp(19px,5.25vw,28px);letter-spacing:.04em;white-space:nowrap}
+ .title p{display:none}
+ #enter{gap:12px;margin:0;font-size:13px;min-height:40px;padding:6px 0;border-bottom:1px solid}
+ #enter .ico{width:17px;height:17px}
+ .object{inset:5% 0 13%}
+ .object:before{filter:blur(6px)}
+ figcaption{bottom:1%;justify-content:space-between}
+ .plate{gap:9px}
+ .plate b{font-size:10px}
+ .plate i{font-size:15px}
+ #reset span{display:inline;font-size:11px}
+ #reset{width:auto;min-width:78px}
+ .handling{gap:6px}
+ .stage{display:grid;align-content:center;justify-items:center;text-align:center;gap:7px;padding:0 0 4px}
+ .stageText{gap:0;display:block}
+ .stageText span{display:none}
+ .stageText b{font-size:14px}
+ .folio{width:clamp(36px,10.5vw,52px)}
+ #work,.inner,.manual{padding:24px 0 60px}
+ .cap{font-size:11px}
+ .link{font-size:13px;min-height:44px}
+ .action{font-size:14px;gap:20px}
+ .workTitle,.pageTitle{display:block;margin:22px 0 28px}
+ .workTitle h2,.pageTitle h1{font-size:clamp(30px,8.8vw,54px)}
+ .pageTitle p{margin-top:16px;text-wrap:pretty;font-size:14px}
+ .pageTitle br{display:none}
+ #steps{gap:0;justify-content:space-between;margin-top:26px}
+ #steps button{gap:4px;min-height:44px}
+ #steps span{font-size:13px}
+ #steps em{font-size:18px}
+ .editorial,.archPanel,.timePanel,.result,#recovery,.manual{display:block}
+ .editorial{padding:18px 0 22px}
+ .editorial aside .label{display:none}
+ #routes{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -2.5vw}
+ #routes button{justify-content:center;border:0;font-size:14px;min-height:44px;padding:5px 0}
+ #routes span{display:none}
+ .practice{margin:23px 0 36px}
+ .practice h2,.archPanel h2{font-size:clamp(23px,5.7vw,32px);margin:16px 0 12px}
+ .case{border-top:1px solid var(--line);padding-top:25px}
+ .case h3{margin:14px 0}
+ dl{font-size:14px;gap:14px 18px}
+ .fold{font-size:19px;line-height:1.6;padding:22px 0}
+ #backHint{font-size:16px;margin-top:25px}
+ #error{font-size:16px}
+ .actions{gap:10px 18px}
+ #situations{grid-template-columns:1fr 1fr}
+ #situations button{font-size:14px;gap:8px;padding:15px 0}
+ #situations button:after{font-size:11px}
+ #situations button:nth-child(n+3){border-top:1px solid var(--line)}
+ .timePanel{margin:28px 0}
+ #metrics{display:grid;grid-template-columns:1fr 1fr;margin-bottom:32px}
+ #metrics>div:first-child{grid-column:span 2}
+ #metrics>div:first-child b{font-size:min(25vw,118px)}
+ #metrics>div{display:block}
+ #metrics b{display:block;margin-top:6px}
+ #plot,.legend{display:none}
+ #mobileChart{display:block}
+ #mobileChart h4{font-size:14px;margin-top:24px;padding-bottom:12px;border-bottom:1px solid}
+ #mobileChart p{margin:14px 0;font-size:13px}
+ .timeButton{display:grid;grid-template-columns:40% 1fr;width:100%;font-size:14px;min-height:46px;border-bottom:1px solid var(--line);align-items:center;text-align:left}
+ .timeButton b{font:12px var(--mono)}
+ .timeButton[aria-pressed=true]{color:var(--red);font-weight:550}
+ #missing{text-align:left;color:var(--red)}
+ .result{padding:26px 0}
+ .result h3{font-size:21px;margin:14px 0}
+ #ticket{margin-top:32px}
+ #archButtons,#traceGrid{display:block}
+ #archButtons button,#traceGrid button{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--line);gap:6px;padding:14px 0}
+ #archButtons small,#traceGrid small{display:none}
+ #archButtons b{font-size:13px}
+ #archButtons .serial{font-size:23px}
+ .archPanel,.catalog,.trace{padding:32px 0}
+ .archPanel>div+div{margin-top:30px}
+ #traceGrid strong{font-size:15px}
+ #traceText{font-size:16px}
+ .rail{position:static;overflow:visible;max-height:none;padding:0;margin-bottom:3rem}
+ #index a{min-height:44px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
+ #toc.visible{position:fixed;display:flex;align-items:center;justify-content:center;top:calc(var(--head)/2 - 22px);left:calc(var(--edge) - 6px);padding:0;height:44px;width:44px;z-index:11;right:auto;bottom:auto;background:var(--paper);color:var(--red);font-size:13px;font-weight:550}
+ body:has(#book:not([hidden]) #toc.visible) header .brand{visibility:hidden}
+ .chapter{padding-bottom:3rem;margin-bottom:3rem}
+ .chapter h2{font-size:32px}
+ .chapter blockquote{padding-left:1.08em}
+ .chapter blockquote p{font-size:1em}
+ .chapter ul,.chapter ol{padding-left:1.2em}
+ pre{padding:44px 14px 18px}
+ .codeWrap button{top:0}
+ .tableWrap{background:linear-gradient(to right,var(--paper) 45%,transparent),linear-gradient(to left,var(--paper) 45%,transparent),linear-gradient(to right,#211b1114,transparent),linear-gradient(to left,#211b1114,transparent);background-position:left,right,left,right;background-repeat:no-repeat;background-size:32px 100%,32px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+ td,th{font-size:14px}
+ footer{flex-wrap:wrap;padding:25px 0 32px;gap:12px}
+ footer .actions{order:3;width:100%}
+}
+@media(max-width:375px){
+ :root{--head:55px}
+ .title h2{font-size:18px}
+ #enter{font-size:12px;gap:6px}
+ .mast{grid-template-columns:36px 1fr 36px}
+ #search{width:36px}
+ .cap{letter-spacing:.02em}
+ #steps button{gap:2px}
+ #steps em{font-size:15px}
+ #steps span{font-size:12px}
+ .actions{gap:8px 12px}
+}
+@media(max-height:720px) and (max-width:720px){
+ :root{--head:53px;--bar:90px}
+ .hero{grid-template-rows:auto minmax(248px,1fr)}
+ .cover{grid-template-rows:minmax(423px,1fr) var(--bar)}
+ .title{padding-top:18px}
+ .object{inset:4% 0 16%}
+ .folio{width:34px}
+ .stage{gap:3px}
+}
+@media(max-width:720px) and (min-width:525px){
+ .hero{grid-template-rows:auto minmax(390px,1fr)}
+ .title h1{font-size:21vw}
+}
+@media(max-width:720px) and (orientation:landscape){
+ .hero{grid-template-columns:50% 50%;grid-template-rows:auto}
+ .title{align-self:center;display:block;padding:0}
+ .title h1{font-size:12vw;margin:.38em 0}
+ .title h2{font-size:16px}
+ #enter{margin-top:22px}
+ #reset span{display:none}
+ #reset{min-width:32px}
+}
+@media(min-width:721px) and (max-height:700px){
+ :root{--head:64px;--bar:100px}
+ .cover{grid-template-rows:minmax(430px,1fr) var(--bar)}
+ .title{padding-block:28px}
+ .title h1{font-size:min(12.1vw,24svh)}
+}
+.short{display:none}@media(max-width:550px){.long{display:none}.short{display:inline}}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUGAR · 方法复盘"
+  short_description: "用基线、留出样本和反例检验规则变化，决定试用或回退技能"
+  default_prompt: "请用 $sugar-evolve 复盘这次失败，给出一项可验证的改进提案。"

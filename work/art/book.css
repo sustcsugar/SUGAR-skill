@@ -1,0 +1,60 @@
+.manual{display:grid;grid-template-columns:clamp(228px,21vw,320px) minmax(0,1fr);gap:8%;align-items:start}
+.rail{position:sticky;top:calc(var(--head) + 18px);max-height:calc(100svh - var(--head) - 42px);overflow:auto;scrollbar-width:thin;padding:0 10px 0 4px}
+.rail .kicker{align-items:center}
+.searchField{display:flex;align-items:center;width:100%;gap:10px;border-bottom:1px solid var(--ink);height:48px;margin:10px 0 18px}
+.searchField input{min-width:0;flex:1;line-height:2;font-size:16px;outline:none}
+.searchField:focus-within{border-color:var(--red);box-shadow:0 1px var(--red)}
+#found{font:12px var(--mono);color:var(--mute)}
+#index a{display:flex;align-items:baseline;gap:16px;text-decoration:none;font-size:14px;padding:6px 0;line-height:1.55}
+#index .num{font:11px var(--mono);color:var(--mute)}
+#index .sel,#index .sel .num{color:var(--red);font-weight:600}
+#toc{position:fixed;bottom:25px;right:var(--edge);background:var(--ink);color:var(--paper);font-size:14px;min-height:44px;padding:12px 18px;z-index:5}
+#toc:hover{background:var(--red)}
+#chapters{max-width:960px;width:100%;min-width:0}
+.chapter{font-size:clamp(16px,1.15vw,19px);line-height:1.92;border-bottom:1px solid var(--ink);padding-bottom:5rem;margin-bottom:5rem}
+.chapter:last-child{margin-bottom:0;border:none}
+.chapter>.cap{font:italic clamp(54px,6vw,100px)/1 var(--serif);letter-spacing:-.045em;color:var(--red);margin-bottom:16px}
+.chapter h2{font-size:clamp(36px,3.2vw,62px);letter-spacing:-.035em;margin:0 0 .9em;text-wrap:pretty}
+.chapter h2 small{display:block;color:var(--mute);font-size:clamp(18px,1.5vw,26px);font-weight:400;margin-top:.52em;letter-spacing:.012em;line-height:1.5}
+.chapter h3{font-size:clamp(22px,1.7vw,32px);margin:2.1em 0 .85em;letter-spacing:-.012em}
+.chapter h4{font-size:1.08em;margin:2em 0 .8em}
+.chapter p,.catalog p{margin:1em 0}
+.chapter ul,.chapter ol{padding-left:1.5em}
+.chapter li{padding-left:.35em;margin:.55em 0}
+.chapter li::marker{color:var(--red)}
+.chapter blockquote{margin:1.8em 0;position:relative;padding-left:1.5em}
+.chapter blockquote:before{content:'“';position:absolute;top:-.13em;left:-.08em;font:2.6em/1 var(--serif);color:var(--red)}
+.chapter blockquote p{font-size:1.1em}
+.chapter a{overflow-wrap:anywhere}
+mark{background:#ffc59d;color:#221500}
+.codeWrap{position:relative;margin:1.5em 0;background:#eae9e2;border-top:1px solid #cccac0}
+code{font: .9em/1.7 var(--mono);overflow-wrap:anywhere;word-break:break-word}
+p code,li code,td code{color:#9d260e}
+pre{padding:24px 66px 24px 24px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.55}
+.codeWrap button{position:absolute;right:15px;top:10px;color:var(--red);min-height:40px;font-size:13px}
+.tableWrap{overflow-x:auto;margin:1.75em 0 2em;scrollbar-width:thin;overscroll-behavior-inline:contain}
+table{border-spacing:0;text-align:left;min-width:100%;font-size:15px;line-height:1.65;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);vertical-align:top;padding:14px 14px 14px 0;min-width:7.8em;overflow-wrap:break-word}
+td:last-child,th:last-child{padding-right:0}
+th{white-space:nowrap;border-block:1px solid var(--ink);font-weight:600}
+td:first-child,th:first-child{min-width:6em}
+.catalog tr td:nth-child(2){min-width:9em}
+.catalog tr td code{white-space:nowrap}
+#none{padding:3em 0}
+@media print{
+ :root{background:white;color:black}
+ body:after,header,.rail,#toc,footer,.codeWrap button,#none,#home,#architecture,#schedule{display:none!important}
+ #book[hidden],.manual,.chapter[hidden],.chapter{display:block!important}
+ .manual{padding:0}
+ .frame{width:100%}
+ .chapter{break-before:page;font-size:10pt;margin:0;padding:0;border:0}
+ .chapter>.cap{font-size:38pt}
+ .chapter h2{font-size:26pt}
+ .chapter h3,.chapter h4,.chapter h2,.chapter .cap{break-after:avoid}
+ tr,pre{break-inside:avoid}
+ pre{padding:10pt}
+ .tableWrap{overflow:visible}
+ table{font-size:8pt;table-layout:fixed;width:100%}
+ th,td{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:6pt 3pt}
+ mark{background:none;color:inherit}
+}

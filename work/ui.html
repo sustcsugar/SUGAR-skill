@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SUGAR　/　个人工作方法与技能手册</title>
+<style>
+:root{--paper:#f7f7f1;--ink:#102f30;--sub:#526968;--line:#cfd9d2;--green:#00665b;--ice:#dfefe9;--amber:#aa451e;--sun:#fce7d7;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:94px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}a{color:var(--green);text-underline-offset:4px}button{cursor:pointer;border:0;background:none;padding:0}button:hover{color:var(--green)}:focus-visible{outline:3px solid #ce6c25;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(1196px,92%);margin:auto}header{background:rgba(247,247,241,.97);position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}
+.top,.brand,nav,.row,.actions,.heading,.modes,.tabs,.shelf{display:flex;align-items:center;gap:12px}.top{height:72px;justify-content:space-between}.brand{font-size:22px;letter-spacing:2px;font-weight:770}.brand svg{width:35px;height:35px}
+nav{height:100%;gap:30px}nav button{height:100%;color:var(--sub);font-size:15px;position:relative;font-weight:550}nav button[aria-pressed=true]{color:var(--green)}nav button[aria-pressed=true]:after{content:"";height:3px;background:var(--green);position:absolute;bottom:0;left:0;right:0}.cap,.serial,.num{font:600 12px/1.5 var(--mono);letter-spacing:.1em;color:var(--green)}.serial{letter-spacing:.06em}.version{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+main{padding:34px 0 60px}.heading{align-items:end;justify-content:space-between;gap:30px;margin-bottom:26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.5vw,48px);letter-spacing:-.04em;line-height:1.23;font-weight:700;margin:9px 0 10px}h2{font-size:26px;line-height:1.42;letter-spacing:-.02em}h3{font-size:18px;line-height:1.5}.muted,.heading p{color:var(--sub)}.small{font-size:14px}.link{font-weight:600;color:var(--green);font-size:14px;white-space:nowrap}.btn{border-radius:7px;border:1px solid var(--line);padding:8px 14px;font-size:14px;font-weight:580;background:#fff}.solid,.solid:hover{background:var(--green);border-color:var(--green);color:white}.solid:hover{background:#005349}.btn:hover{border-color:var(--green)}
+.modes,.tabs{gap:7px;flex-wrap:wrap}.modes button,.tabs button{font-size:15px;line-height:1.6;padding:7px 15px;border-radius:6px;border:1px solid var(--line);background:#fff}.modes button span{font:12px var(--mono);margin-left:9px;color:var(--sub)}.modes button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.modes button[aria-pressed=true] span{color:#aae3cd}
+.map{position:relative;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:23px;background-image:radial-gradient(#c9d7d1 .85px,transparent .85px);background-size:15px 15px;background-position:0 0;background-color:#eef2ec;border-radius:13px;padding:24px 25px 54px;border:1px solid var(--line)}
+.stage{background:#fff;position:relative;text-align:left;border:1px solid #bfcec7;box-shadow:0 3px 2px #183b3706;border-radius:9px;padding:13px 16px 14px;min-width:0;transition:background-color .15s}
+.stage b{font:550 33px/1 var(--mono);color:var(--green)}.stage span{display:block;font-size:18px;font-weight:650;line-height:1.45;margin:8px 0 2px}.stage small{font-size:13px;color:var(--sub);display:block}.stage .en{font:11px/1.4 var(--mono);color:var(--sub);position:absolute;top:18px;right:12px}
+.stage[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.stage[aria-pressed=true] b{color:#ddf3af}.stage[aria-pressed=true] small,.stage[aria-pressed=true] .en{color:#ddf6ef}.stage:not(:last-child):after{content:'→';font:17px sans-serif;position:absolute;right:-21px;top:43%;color:#61847c}.stage.back{box-shadow:0 0 0 3px #c45e2c}
+#loop{position:absolute;bottom:0;left:0;height:54px;width:100%;pointer-events:none}.looplabel{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);font-size:13px;color:var(--amber);font-weight:600;background:#eef2ec;padding:0 12px;white-space:nowrap}
+.detail{display:grid;grid-template-columns:1.37fr 1fr;margin-top:20px;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.inside{padding:25px 29px;min-width:0}.inside h2{font-size:24px;margin:7px 0 9px}.inside>p{font-size:16px;line-height:1.78}.tag{color:var(--sub);font-size:14px}.desc{display:grid;grid-template-columns:72px 1fr;gap:7px 10px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line);font-size:15px}.desc strong{font-size:14px;color:var(--green);padding-top:1px}.aside{background:#f0f5f1;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:16px}.aside h3{font-size:15px}.aside p{margin-top:8px;font-size:15px}.actions,.shelf{justify-content:space-between;flex-wrap:wrap}.actions{margin-top:19px}.aside .actions{margin-top:12px}.aside p.prompt{font-size:15px}.warm{color:var(--amber)}.rollback{background:#fff9f4;border:1px solid #f0ceb6;padding:21px 24px;margin-top:16px;border-radius:10px}.rollback .shelf{justify-content:flex-start}.rollback select{max-width:100%;border:1px solid #e5be9f;border-radius:6px;background:white;padding:5px 12px}.rollback p{margin-top:12px}.end{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding:19px 0 34px;color:var(--sub);font-size:13px}.end .link{font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 20px;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}.metrics>div{padding:19px 24px;background:#fff}.metrics b{display:block;font:550 32px/1.4 var(--mono);letter-spacing:-.05em}.chart{background:white;border:1px solid var(--line);border-radius:12px;padding:22px 25px;overflow:hidden}.scroll{overflow:auto;padding:10px 0}.plot{min-width:710px;padding:0 26px 0 0;margin-top:15px}.lane{display:grid;grid-template-columns:105px 1fr;min-height:48px;align-items:center;font-size:14px;gap:7px}.lane:first-child{min-height:23px}.track{height:48px;position:relative;background:#f8faf8;border-bottom:1px solid #dee8e0}.track:before,.track:after{content:"";height:100%;top:0;position:absolute;background:repeating-linear-gradient(-45deg,#ebeeeb,#ebeeeb 3px,#f6f7f4 3px,#f6f7f4 7px);left:40%;width:24%}.track:after{left:92%;width:8%;background:#fcf0de}.axis{position:relative;height:23px}.axis span{position:absolute;transform:translateX(-50%);font:12px var(--mono);color:var(--sub)}.bar{position:absolute;height:30px;top:9px;font:600 12px/30px var(--mono);text-align:center;border-radius:4px;background:#0c685e;color:white;z-index:1;border:1px solid white;white-space:nowrap}.bar[data-row="1"]{background:#365b8c}.bar[data-row="2"]{background:#9c5124}.bar:hover,.bar[aria-pressed=true]{color:white;outline:2px solid var(--ink);z-index:2;outline-offset:1px}.legend{display:flex;gap:22px;font-size:13px;color:var(--sub);flex-wrap:wrap}.result{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.result h3{margin:4px 0 7px}.result>div{padding:20px 24px;background:var(--ice);border-radius:10px}.result>div:last-child{background:#fff;border:1px solid var(--line)}
+.manual{display:grid;grid-template-columns:238px minmax(0,1fr);gap:45px;align-items:start}.rail{position:sticky;top:93px;max-height:calc(100vh - 105px);overflow:auto;padding:3px 8px 20px 2px}.rail input{width:100%;border-radius:6px;background:white;border:1px solid var(--line);font-size:15px;padding:8px 12px;outline-offset:-2px}.rail .shelf{margin:12px 0}.rail a{color:var(--sub);display:flex;padding:6px 9px;gap:10px;border-radius:5px;text-decoration:none;font-size:14px;line-height:1.55}.rail a:hover,.rail a.sel{color:var(--green);background:#e0eee7;font-weight:600}.rail span.num{margin-top:2px;font-size:12px;letter-spacing:0}.rail .link{font-size:13px}.chapter{font-size:16px;line-height:1.9;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:28px 0 32px}.chapter:first-child{border:0;padding-top:5px}.chapter>h2{margin:6px 0 22px;font-size:30px}.chapter h3{margin:28px 0 10px;font-size:21px}.chapter h4{margin:19px 0 4px}.chapter p,.chapter ul,.chapter ol{margin:12px 0}.chapter ul,.chapter ol{padding-left:1.55em}.chapter li+li{margin-top:6px}.chapter blockquote{border-left:3px solid var(--green);padding:5px 19px;background:var(--ice);margin:20px 0}.chapter code{font: .91em/1.65 var(--mono);background:#e8ece6;padding:2px 4px;border-radius:4px}.chapter pre{background:var(--ink);color:#effbf4;border-radius:8px;padding:18px;overflow:auto;line-height:1.6;font-size:15px}.chapter pre code{background:none;padding:0}.codeWrap{position:relative}.codeWrap button{position:absolute;right:7px;top:7px;color:#fff;background:#295250;font-size:12px;border-radius:5px;padding:2px 8px}.codeWrap pre{padding-top:36px}.tableWrap{overflow:auto;margin:15px 0}.chapter table{border-spacing:0;border-collapse:collapse;width:100%;line-height:1.65;font-size:14px;background:white}.chapter th,.chapter td{border:1px solid var(--line);padding:10px 11px;text-align:left;min-width:88px;vertical-align:top}.chapter th{background:#e4eee7;color:var(--green)}.chapter td:first-child{font-weight:570}.chapter tr:nth-child(2n){background:#f9fbf8}mark{color:#331900;background:#ffda82;border-radius:3px}#found{font-size:13px}.empty{padding:15px;background:white}.goto{position:fixed;right:20px;bottom:20px;box-shadow:0 3px 12px #00362316;z-index:4}
+@media(max-width:940px){.wrap{width:93%}.stage .en{display:none}.stage{padding:12px}.stage small{font-size:12px}.stage span{font-size:16px}.map{padding:20px 16px 53px;gap:18px}.stage:not(:last-child):after{right:-18px}.manual{gap:23px;grid-template-columns:194px minmax(0,1fr)}.rail a{padding:6px 3px}.inside{padding:21px}.heading{gap:14px}.modes button{padding:7px 11px}.detail{grid-template-columns:1.2fr 1fr}}
+@media(max-width:700px){.top{height:60px}.brand{font-size:17px;gap:6px;letter-spacing:1px}.brand svg{width:26px}.version{display:none}nav{gap:15px}nav button{font-size:13px}main{padding-top:23px}.heading{align-items:start;flex-direction:column;margin-bottom:18px}.heading p{font-size:14px}.heading .link{display:none}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.modes button{font-size:14px;padding:7px 0}.modes button span{margin-left:5px;font-size:10px}.map{padding:12px 7px 43px;gap:5px;margin-top:12px}.stage{padding:10px 0;text-align:center;border-radius:7px}.stage b{font-size:24px}.stage span{font-size:14px;margin:3px 0 0}.stage small,.stage:after{display:none}.looplabel{font-size:11px;bottom:10px}#loop{height:43px}.detail,.result,.manual{display:block;margin-top:13px}.inside,.chart{padding:17px}.inside h2{font-size:21px}.inside>p{font-size:15px}.desc{grid-template-columns:62px 1fr;font-size:14px}.aside{border:0;border-top:1px solid var(--line)}.result>div{margin-bottom:12px}.metrics{margin:14px 0}.metrics>div{padding:12px 8px}.metrics b{font-size:21px}.metrics .small{font-size:12px}.tabs button{font-size:13px;padding:6px 9px}.rollback{padding:15px}.rail{position:static;max-height:none;padding:3px 1px 14px}.rail a{font-size:13px}.rail #index{display:grid;grid-template-columns:1fr 1fr;gap:1px}.chapter>h2{font-size:24px}.chapter table{min-width:580px}.chapter{font-size:15px}.chapter h3{font-size:18px}.chapter pre{font-size:13px}.goto{right:11px}.chapter:first-child{padding-top:18px}.actions{gap:8px}.actions .btn{padding:7px 10px}html{scroll-padding-top:73px}}
+@media(max-width:380px){.brand svg,.modes button span{display:none}nav{gap:10px}.stage span{font-size:13px}.metrics b{font-size:17px}}
+@media print{body{background:white;color:#111}header,.rail,.goto,.end,.codeWrap button,#home,#schedule,#none{display:none!important}#book,#book[hidden],.manual,.chapter[hidden]{display:block!important}.chapter{break-before:page;font-size:10.5pt;border:0;padding:0}.chapter:first-child{break-before:auto}.wrap{width:100%}main{padding:0}.tableWrap,.chapter pre{overflow:visible}.chapter pre{white-space:pre-wrap;word-break:break-word;background:#eee;color:black}.chapter table{min-width:0;font-size:9pt}.chapter th,.chapter td{padding:5px;min-width:0}.chapter tr,.chapter h3{break-inside:avoid}.chapter h3,.chapter h2{break-after:avoid}mark{background:none}a{color:black}}
+.archGrid,#traceGrid{display:grid;gap:26px;grid-template-columns:repeat(3,1fr)}.archGrid button,#traceGrid button{position:relative;text-align:left;padding:18px 22px;border:1px solid var(--line);background:white;border-radius:10px}.archGrid button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.archGrid button[aria-pressed=true] .serial{color:#d5f79e}.archGrid button[aria-pressed=true] small{color:#d9eeea}.archGrid button b{display:block;font-size:21px;margin:5px 0 0}.archGrid .serial{letter-spacing:.01em;font-size:15px}.archGrid button small,#traceGrid small{color:var(--sub);font-size:14px}.archGrid button:not(:last-child):after,#traceGrid button:not(:last-child):after{content:'⇄';position:absolute;right:-22px;color:#52776b;top:39%;font-size:18px}.archPanel{display:grid;grid-template-columns:1.45fr 1fr;margin:18px 0 30px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}.archPanel>div{padding:22px 25px}.archPanel p{margin-top:10px}.archPanel h2{margin-top:5px;font-size:22px}.archSide{background:var(--ice)}.archSide>.link{margin-top:24px}.trace h2{font-size:22px}.trace .muted{margin:6px 0 15px}#traceGrid{grid-template-columns:repeat(5,1fr);gap:22px}#traceGrid button{padding:12px 16px}#traceGrid button[aria-pressed=true]{border-color:var(--green);background:var(--ice)}#traceGrid button:nth-child(4)[aria-pressed=true]{background:var(--sun);border-color:var(--amber)}#traceGrid button:not(:last-child):after{content:'→';right:-21px}#traceGrid b{font:600 13px var(--mono);color:var(--green)}#traceGrid button:nth-child(4) b{color:var(--amber)}#traceGrid strong{display:block;margin:3px 0}#traceText{padding:13px 0;line-height:1.8}#traceGrid small{font-size:13px}.chapter pre:has(.language-text){white-space:pre-wrap;overflow-wrap:anywhere}.chapter pre:has(.language-text):has(code){tab-size:4}
+@media(max-width:800px){.archGrid button,#traceGrid button{padding:12px}.archGrid .serial{font-size:13px}.archGrid button b{font-size:18px}.archGrid button small{font-size:12px}.archPanel{grid-template-columns:1fr}.archPanel>div{padding:16px}#traceGrid{grid-template-columns:1fr 1fr;gap:8px}#traceGrid button:after{display:none}}
+@media(max-width:700px){.archGrid{grid-template-columns:1fr;gap:7px}.archGrid button{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:9px 13px}.archGrid button b{margin:0;font-size:16px;text-align:right}.archGrid button small,.archGrid button:after{display:none}nav{gap:11px}.brand{font-size:15px}.brand svg{width:23px}.archPanel h2{font-size:20px}.trace h2{font-size:20px}.archPanel p{font-size:15px}.archSide>.link{margin-top:15px}.archGrid .serial{font-size:14px}.top{gap:6px}.archGrid button:nth-child(2){order:-1}.archGrid button:first-child{order:0}}
+@media(max-width:380px){nav{gap:9px}nav button{font-size:12px}.brand{letter-spacing:0;font-size:14px}}
+@media print{#architecture{display:none!important}}
+#mobileChart{display:none}
+@media(max-width:700px){
+.chart .scroll,.chart .legend span:nth-child(-n+2){display:none}
+#mobileChart{display:block;margin-top:14px}#mobileChart h4{font-size:14px;margin:12px 0 6px;color:var(--sub)}.timeButton{border-radius:6px;display:flex;gap:10px;width:100%;align-items:center;margin:4px 0;background:#f2f5f0;padding:7px 9px;text-align:left;font-size:13px}.timeButton b{font:600 12px var(--mono);min-width:87px}.timeButton[aria-pressed=true]{background:var(--green);color:white}.chart .legend{margin-top:14px}#metrics b{font-size:clamp(14px,4.2vw,19px);letter-spacing:-.03em;white-space:nowrap;margin-top:5px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:7px 4px}.chart>.shelf{gap:3px}.chart .tag{font-size:13px}}
+.catalog{margin:0 0 26px}.catalog h2{font-size:21px}.catalog p{font-size:14px;color:var(--sub);margin:8px 0}.catalog table{width:100%;border-collapse:collapse;background:white;font-size:14px}.catalog th,.catalog td{padding:10px 13px;text-align:left;border:1px solid var(--line)}.catalog th{background:#e1eee6;color:var(--green)}.catalog td:first-child,.catalog code,.catalog td:last-child{white-space:nowrap}.catalog code{color:var(--green);font-weight:600}.catalog td:first-child{font-weight:600}.catalog .tableWrap{border-radius:7px}
+@media(max-width:850px){.catalog thead{display:none}.catalog table,.catalog tbody,.catalog tr,.catalog td{display:block}.catalog tr{padding:8px;border-bottom:1px solid var(--line)}.catalog td{border:0;padding:3px 7px}.catalog td:first-child{color:var(--green)}.catalog td:last-child{white-space:normal}.catalog .tableWrap:first-of-type td:nth-child(4):before{content:'输入　';color:var(--sub)}.catalog .tableWrap:first-of-type td:nth-child(5):before{content:'交付　';color:var(--sub)}}
+@media screen{
+:root{--paper:#0b0c10;--ink:#f4f3f6;--sub:#a5a6b3;--line:#2a2b34;--green:#c4b1ff;--ice:#1b1929;--sun:#30211c;--amber:#ffb48c;--mono:"SF Mono","Menlo",Consolas,monospace;--sheet:#121318;--lift:#18191f;color-scheme:dark}
+body{background:var(--paper);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.037;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.89' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' opacity='1' d='M0 0H180V180H0z'/%3E%3C/svg%3E");z-index:20}
+.wrap{width:min(1230px,89%)}header{background:#0b0c10dd;backdrop-filter:blur(22px) saturate(130%);border-bottom:1px solid #ffffff15}
+.top{height:76px}.brand{font-weight:650;letter-spacing:.15em;font-size:20px;gap:13px}.brand svg{width:32px;color:var(--green)}
+nav{gap:38px}nav button{font-weight:500;font-size:14px;letter-spacing:.04em}nav button[aria-pressed=true]{color:#fff}nav button[aria-pressed=true]:after{height:2px;box-shadow:0 0 14px #c7b4fd80}
+#find{display:flex;align-items:center;gap:10px;font:14px system-ui;color:var(--sub)}kbd{font:12px var(--mono);border:1px solid #ffffff20;border-radius:5px;background:#ffffff08;padding:3px 6px}button{transition:color .2s,background .22s,border-color .22s,transform .22s}button:active{transform:scale(.98)}button:focus-visible{outline-color:#ffe0b7}
+main{padding-top:0}.hero{display:grid;grid-template-columns:43% 57%;position:relative;align-items:center;min-height:410px;padding:24px 0 26px;border-bottom:1px solid var(--line);isolation:isolate}
+.intro{z-index:1}.folio,.sectionLabel small,.sectionLabel b,figcaption,.controls{font:500 11px/1.5 var(--mono);letter-spacing:.11em;color:var(--sub)}.folio{display:flex;align-items:center;color:var(--green);font-weight:550;letter-spacing:.13em}.folio i{display:inline-block;width:24px;height:1px;background:var(--green);margin-right:12px}
+h1{font-size:clamp(54px,5.7vw,86px);letter-spacing:-.045em;margin:19px 0 15px;font-weight:660;line-height:1.12}h1 em{font-style:normal;font-family:Georgia,serif;font-size:1em;line-height:.7;color:var(--green);padding-left:5px}
+.intro h2{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:.015em}.intro p{font-size:15px;line-height:1.85;color:var(--sub);margin:9px 0 24px;max-width:27em}
+.heroLink{font-size:14px;display:inline-flex;align-items:center;gap:13px;font-weight:550}.heroLink span{background:#ffffff0c;border:1px solid #ffffff26;border-radius:50%;width:29px;line-height:27px;color:#dfd6ff;transition:.25s}.heroLink:hover span{color:#101017;background:var(--green);transform:rotate(45deg)}
+.sculpture{position:relative;width:100%;margin:0;height:clamp(360px,29vw,438px);background:radial-gradient(ellipse at 52% 49%,#4c3c8242,transparent 64%)}
+.sculpture:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#bbb6dd45 .7px,transparent .85px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent,black 16%,black 90%,transparent)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}.orbit{position:absolute;top:50%;left:50%;width:55%;aspect-ratio:1;border-radius:50%;border:1px dashed #aba2e22e;transform:translate(-50%,-50%);max-width:370px}
+.orbit:after,.orbit:before{content:'';position:absolute;border-radius:50%;inset:9%;border:1px solid #d2c3ff12}.orbit:before{inset:24%}
+.cross{position:absolute;color:#6a697c;font:17px var(--mono)}.tl,.tr{top:5px}.bl,.br{bottom:5px}.tr,.br{right:0}
+figcaption,.controls{position:absolute;bottom:5px;line-height:20px;font-size:10px}figcaption{left:25px;color:#9999ab}.controls{right:25px;display:flex;align-items:center;gap:7px;letter-spacing:.03em}.controls button{width:27px;height:27px;border-radius:50%;background:#16161d;border:1px solid #ffffff20;font-size:14px;line-height:1}.controls .motion{font-size:11px}.controls span{margin-right:5px}
+.sectionLabel{display:flex;align-items:center;justify-content:space-between;margin:26px 0 17px}.sectionLabel strong{display:flex;gap:13px;align-items:center;font-size:19px;font-weight:560}.sectionLabel b{color:var(--green);font-weight:600;letter-spacing:.02em}.sectionLabel small{letter-spacing:.06em;font-size:12px}
+.archGrid{gap:15px}.archGrid button,#traceGrid button,.modes button,.tabs button,.btn,.stage,.metrics>div,.chart,.result>div:last-child,.rail input,.catalog table,.chapter table,.rollback select,.timeButton{background:var(--sheet);border-color:var(--line)}
+.archGrid button{padding:23px 20px 23px 94px;border-radius:13px;position:relative;isolation:isolate;--accent:#85dfeb}.archGrid button:nth-child(2){--accent:#c8afff}.archGrid button:nth-child(3){--accent:#ffb48c}
+.archGrid button svg{position:absolute;left:22px;width:52px;top:50%;transform:translateY(-50%);color:var(--accent);transition:transform .7s}.archGrid button:hover svg{transform:translateY(-50%) rotate(50deg)}
+.archGrid button:not(:last-child):after,.archGrid button:after{content:'↗';position:absolute;top:16px;right:17px;color:#848490;font-size:16px}
+.archGrid button[aria-pressed=true]:after{content:'●';font-size:12px;color:var(--accent);text-shadow:0 0 16px var(--accent)}.archGrid button[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 65%,transparent);background:radial-gradient(ellipse at 10% 70%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 90%),var(--sheet)}
+.archGrid button .serial,.archGrid button[aria-pressed=true] .serial{color:var(--accent);font-size:14px;font-weight:500}.archGrid button b{font-size:20px;font-weight:600;margin-top:4px}.archGrid button[aria-pressed=true] small{color:#c5c3ce}
+.archPanel,.detail{background:var(--sheet);border-radius:14px;border-color:var(--line);margin-top:16px}.archPanel>div,.inside{padding:28px 31px}.archSide,.aside{background:linear-gradient(130deg,#1a1924,#15151c);border-color:var(--line)}.archSide p,.prompt{padding:15px 18px;border:1px solid #ffffff12;background:#0d0e14;border-radius:8px;color:#d5c9fa;font:14px/1.85 var(--mono)}.archPanel p,.inside>p,.aside p,.result p,#traceText,.rollback p{font-size:15px;line-height:1.85;color:#c1c1cc}.archPanel h2,.inside h2{font-size:24px;font-weight:580;margin:10px 0}.desc{color:#c4c4ce;font-size:14px}.cap{font-weight:500;font-size:11px}.link{font-weight:500}.link:hover{color:white}
+.catalog{margin-top:36px;border-top:1px solid var(--line)}.trace{margin-top:38px}.catalog th,.chapter th{background:#20202b}.catalog td,.catalog th,.chapter td,.chapter th{border-color:#303039;padding:13px}.catalog td{color:#d8d8df}.catalog p{line-height:1.9}.catalog tr:nth-child(even),.chapter tr:nth-child(even){background:#17171f}#traceGrid button:not(:last-child):after{color:#858197}
+.modes,.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.tabs{grid-template-columns:repeat(4,1fr)}.modes button,.tabs button{padding:10px 6px;border-radius:8px}.modes button[aria-pressed=true],.tabs button[aria-pressed=true],.solid,.solid:hover,.timeButton[aria-pressed=true]{background:#d1c0ff;color:#160f24;border-color:#d1c0ff}.modes button[aria-pressed=true] span{color:#4d386e}.modes button span{font-size:11px}.modes button:hover,.tabs button:hover,.archGrid button:hover,.stage:hover{border-color:#8274a1}
+.map{background-color:#101016;background-image:radial-gradient(#32323c .8px,transparent .85px);border-color:#262631;padding:22px 22px 52px;gap:27px}
+.stage{border-radius:10px;padding:14px 18px;background:linear-gradient(140deg,#1b1c25,#14151c);overflow:visible}.stage b{font:italic 43px/.95 Georgia,serif;color:#e7e2f7}.stage .en{top:17px;right:15px}.stage span{font-weight:550}.stage i{font:10px var(--mono);position:absolute;right:15px;top:36px;color:var(--sub)}
+.stage:not(:last-child):after{color:#92889f;right:-23px}.stage[aria-pressed=true]{background:linear-gradient(125deg,#372c53,#211c32);border-color:#b499fe;box-shadow:0 0 36px #7953c020,inset 0 0 32px #a088ed17}.stage[aria-pressed=true] b{color:#ddcdff}.stage[aria-pressed=true] small,.stage[aria-pressed=true] .en{color:#d1c3ed}.looplabel{background:#101016;font-weight:500;color:#ffbd99}#loop path{stroke:#996d5c}.rollback{background:#221918;border-color:#5c3b2b}.metrics{background:var(--line)}.metrics b{color:#e7dfff}.track{background:#191922;border-color:#2d2d35}.track:before{filter:brightness(.19)}.track:after{background:#462e20}.bar,.bar[data-row="1"],.bar[data-row="2"]{background:#c6b1fc;border-color:#16161b;color:#14131a}.bar[data-row="1"]{background:#8fdcea}.bar[data-row="2"]{background:#ffc19a}.bar:hover,.bar[aria-pressed=true]{outline-color:white;color:#15131a}.result>div:first-child{background:#221e31}.result p{margin-top:10px}
+.manual{padding-top:28px}.rail>.folio{margin-bottom:15px}.rail a.sel,.rail a:hover{background:#282238;color:#e1d7ff}.rail input{font-size:14px}.chapter{color:#d1d0da;line-height:1.95}.chapter h2,.chapter h3,.chapter strong{color:#faf9fc}.chapter>h2{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.025em}.chapter h3{margin-top:37px}.chapter code{background:#282536;color:#ddcfff}.chapter pre{background:#15151c;border:1px solid #34323d}.chapter pre code{background:transparent;color:#dbd6ec}.chapter blockquote{background:#1c1927}.codeWrap button{background:#332c4c}.empty{background:#211e2b}.goto{background:#22202c}.end{padding-bottom:45px}.chapter:first-of-type{border:0;padding-top:4px}
+@media(prefers-reduced-motion:no-preference){main>div:not([hidden]){animation:arrive .48s cubic-bezier(.2,.68,.3,1)}@keyframes arrive{from{opacity:.25;transform:translateY(8px)}}}
+@media(max-width:1040px){.wrap{width:93%}.hero{grid-template-columns:45% 55%}.archGrid button{padding:17px 14px 17px 68px}.archGrid button svg{width:40px;left:13px}.archGrid button .serial,.archGrid button[aria-pressed=true] .serial{font-size:12px}.archGrid button small{font-size:12px}.map{gap:18px;padding:16px 14px 46px}.stage:not(:last-child):after{right:-17px}.stage{padding:12px}.stage i{display:none}.modes button span{display:block;margin:1px 0 0}nav{gap:20px}.intro p{font-size:14px}.sculpture{height:330px}.hero{min-height:360px}}
+@media(max-width:800px){.archGrid button{padding:17px 10px}.archGrid button svg{position:static;transform:none;display:block;margin-bottom:9px}.archGrid button:hover svg{transform:rotate(40deg)}.archGrid button b{font-size:17px}.archGrid{gap:8px}.archGrid button small{display:none}.archPanel>div,.inside{padding:19px}.sectionLabel{margin:21px 0 12px}.version{display:none}.top{height:62px}.intro h1{font-size:48px}.hero{padding:18px 0}.sculpture{height:300px}.intro h2{font-size:17px}}
+@media(max-width:700px){.wrap{width:91%}.brand{font-size:15px;gap:6px;letter-spacing:.08em}.brand svg{width:23px}nav{gap:13px}nav button{font-size:12px;letter-spacing:0}.top{gap:8px}.hero{display:block;padding:30px 0 12px}.intro h1{font-size:48px;margin:13px 0 10px}.intro p{font-size:14px;margin:7px 0 0;max-width:100%}.intro h2{font-size:17px}.heroLink{position:absolute;right:0;top:23px;font-size:12px;gap:6px}.heroLink span{width:23px;line-height:21px}.folio{font-size:10px;letter-spacing:.045em}.folio i{width:14px;margin-right:6px}.sculpture{height:clamp(206px,59vw,290px);margin:10px 0 0}.orbit{width:51%}figcaption{font-size:9px}.controls span{display:none}.sectionLabel strong{font-size:17px;gap:8px}.sectionLabel small{font-size:10px}.modes{grid-template-columns:repeat(3,1fr);gap:6px}.modes button span{display:inline-block;margin-left:6px;font-size:10px}.modes button,.tabs button{padding:6px 0;font-size:13px}.map{gap:5px;padding:10px 6px 43px}.stage{padding:9px 0}.stage b{font-size:28px}.stage span{margin:5px 0 0;font-size:13px}.archGrid{grid-template-columns:1fr}.archGrid button{display:flex;align-items:center;padding:12px 15px;gap:13px}.archGrid button svg{width:35px;margin:0}.archGrid button b{font-size:15px;margin:0 0 0 auto;padding-right:16px}.archGrid button .serial,.archGrid button[aria-pressed=true] .serial{font-size:13px}.archGrid button[aria-pressed=true]:after{display:block;top:21px;right:12px}.archPanel h2,.inside h2{font-size:21px}.tabs{grid-template-columns:1fr 1fr}.catalog td{padding:3px 5px}.metrics b{font-size:17px}.manual{padding-top:10px}.chapter{font-size:15px}.rail{padding:4px 0 17px}.rail a{font-size:12px}.rail span.num{font-size:10px}.end{font-size:11px}}
+@media(max-width:390px){.brand svg{display:none}nav{gap:10px}nav button{font-size:11px}.sectionLabel small{letter-spacing:0}.intro h1{font-size:43px}.heroLink{font-size:11px}.folio{font-size:9px}.intro h2{font-size:16px}}
+}
+
+@media screen{
+#find:hover{color:white}
+.archGrid button:hover{color:var(--accent);border-color:var(--accent)}
+.rail input::placeholder{color:#9492a4}
+#traceGrid button[aria-pressed=true]{border-color:#aa91e5}
+#traceGrid button:nth-child(4)[aria-pressed=true]{border-color:var(--amber)}
+.chapter a{color:#c5b3ff}
+@media(max-width:700px){.sculpture{height:clamp(225px,64vw,300px)}}
+}
+@media print{html{color-scheme:light}}
+</style>
+<body>
+<header><div class="wrap top">
+<button class="brand" data-tab="home" aria-label="SUGAR 返回主线"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path transform="translate(0 0)" d="M37 3 H13 C1 3 1 16 13 16 H27 C39 16 39 29 27 29 H3" stroke="currentColor" stroke-width="1.85"/><path transform="translate(0 3)" d="M37 3 H13 C1 3 1 16 13 16 H27 C39 16 39 29 27 29 H3" stroke="currentColor" stroke-width="1.85"/><path transform="translate(0 6)" d="M37 3 H13 C1 3 1 16 13 16 H27 C39 16 39 29 27 29 H3" stroke="currentColor" stroke-width="1.85"/><path transform="translate(0 9)" d="M37 3 H13 C1 3 1 16 13 16 H27 C39 16 39 29 27 29 H3" stroke="currentColor" stroke-width="1.85"/></svg>SUGAR</button>
+<nav aria-label="主导航"><button data-tab="home" aria-pressed="true">主线流程</button><button data-tab="schedule">排期推演</button><button data-tab="architecture">技能架构</button><button data-tab="book">完整手册</button></nav>
+<div class="version serial"><button id="find" aria-label="检索手册"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>检索 <kbd>⌘ K</kbd></button></div></div></header>
+<main class="wrap">
+<div id="home">
+<div class="hero"><div class="intro"><div class="folio"><i></i>SUGAR　/　01　　WORKFLOW</div>
+ <h1>工作主线<em>.</em></h1><h2>从目标出发，走到可验证的结果。</h2><p>选择工作路线，逐步推演从界定到验收的五个阶段。</p>
+ <button class="heroLink" data-go="c01">快速开始 <span>↗</span></button></div>
+ <figure class="sculpture"><div class="orbit"></div><canvas aria-label="可拖动的三维线稿"></canvas>
+ <i class="cross tl">+</i><i class="cross tr">+</i><i class="cross bl">+</i><i class="cross br">+</i>
+ <figcaption>FIG. 01　/　LOOP</figcaption><div class="controls"><span>拖动旋转</span><button class="reset" aria-label="重置视角">↺</button><button class="motion"></button></div></figure></div>
+<div class="sectionLabel"><strong><b>01</b>工作路线</strong><small>选择路线与阶段</small></div><div class="modes" id="routes" aria-label="工作路线"></div>
+<div class="map"><div id="stages" style="display:contents"></div><svg id="loop" aria-hidden="true" viewBox="0 0 1000 56" preserveAspectRatio="none"><path d="M888 0V16Q888 29 874 29H126Q112 29 112 16V4" stroke="#b5603b" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><path d="M106 10L112 2L118 10" stroke="#b5603b" stroke-width="2" fill="none"/></svg><button class="looplabel" id="backLink">遇到反例，怎么回退？</button></div>
+<div id="recovery" hidden class="rollback"><div class="shelf"><strong class="warm">出了什么问题？</strong><select id="error" aria-label="选择故障"><option>证据推翻了假设</option><option>目标或验收变了</option><option>资源或方案不可行</option><option>实现明确有误</option><option>漏采最终证据</option><option>不确定外部写入是否成功</option></select><button class="link" id="hideBack">收起 ×</button></div><p id="backHint"></p><div class="actions"><button class="btn" id="returnBtn"></button><button class="link" data-go="c10">恢复指南　↗</button></div></div>
+<div class="detail">
+<div class="inside" aria-live="polite"><div class="cap" id="point"></div><h2 id="question"></h2><p id="do"></p><div class="desc"><strong>留下什么</strong><div id="output"></div><strong>何时继续</strong><div id="gate"></div></div><div class="actions"><button class="link" id="prev">上一步</button><button class="btn solid" id="next">下一步 →</button></div></div>
+<div class="inside aside"><div><h3 id="exampleTitle"></h3><p id="example"></p></div><div><div class="shelf"><h3>发给代理</h3><button class="link" id="copy">复制指令</button></div><p class="prompt" id="prompt"></p><div class="actions"><button class="link" data-go="c07">六条操作卡　↗</button><button class="link" id="related">读配套章节　↗</button></div></div></div>
+</div>
+</div>
+<div id="schedule" hidden>
+<div class="hero"><div class="intro"><div class="folio"><i></i>SUGAR　/　02　　SCHEDULE</div>
+ <h1>排期推演<em>.</em></h1><h2>当资源延迟，哪些承诺还能兑现？</h2><p>切换后仿许可情境，观察任务依赖、资源占用与时间余量。</p>
+ <button class="heroLink" data-go="c09">排期工具实操 <span>↗</span></button></div>
+ <figure class="sculpture"><div class="orbit"></div><canvas aria-label="可拖动的三维线稿"></canvas>
+ <i class="cross tl">+</i><i class="cross tr">+</i><i class="cross bl">+</i><i class="cross br">+</i>
+ <figcaption>FIG. 02　/　SIGNAL</figcaption><div class="controls"><span>拖动旋转</span><button class="reset" aria-label="重置视角">↺</button><button class="motion"></button></div></figure></div>
+<div class="sectionLabel"><strong><b>01</b>资源情境</strong><small>09:30 — 15:45　/　后仿演练</small></div><div class="tabs" id="situations"></div><div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="chart"><div class="shelf"><h3>资源占用</h3><span class="tag">点任务条看依赖与完成条件</span></div><div id="mobileChart"></div><div class="scroll" tabindex="0"><div class="plot" id="plot"></div></div><div class="legend"><span>斜纹　12:00–13:30 午休</span><span>浅橙　15:15–15:45 缓冲</span><span id="missing"></span></div></div>
+<div class="result"><div id="explain" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
+<div class="actions"><button class="link" data-go="c13">打开交接与复算说明　↗</button><button class="btn" id="planCmd">复制本情境复算命令</button></div>
+</div>
+<div id="architecture" hidden>
+<div class="hero"><div class="intro"><div class="folio"><i></i>SUGAR　/　03　　ARCHITECTURE</div>
+ <h1>技能架构<em>.</em></h1><h2>三个入口，一条贯穿始终的主线。</h2><p>从交付到决策，再到方法迭代。沿着同一条证据链，查看每次交接留下了什么。</p>
+ <button class="heroLink" data-go="c04">分层与设计依据 <span>↗</span></button></div>
+ <figure class="sculpture"><div class="orbit"></div><canvas aria-label="可拖动的三维线稿"></canvas>
+ <i class="cross tl">+</i><i class="cross tr">+</i><i class="cross bl">+</i><i class="cross br">+</i>
+ <figcaption>FIG. 03　/　KNOT</figcaption><div class="controls"><span>拖动旋转</span><button class="reset" aria-label="重置视角">↺</button><button class="motion"></button></div></figure></div>
+<div class="sectionLabel"><strong><b>01</b>技能选择</strong><small>选择入口，查看调用示范</small></div><div class="archGrid" id="archButtons"></div>
+<section class="archPanel"><div><div class="cap" id="archId"></div><h2 id="archHead"></h2><p id="archBody"></p><div class="desc"><strong>输入</strong><div id="archIn"></div><strong>交回主线</strong><div id="archOut"></div></div></div>
+<div class="archSide"><div class="shelf"><h3>调用示范</h3><button class="link" id="copyArch">复制</button></div><p id="archPrompt"></p><button class="link" id="archDoc"></button></div></section>
+<section class="catalog"><div class="sectionLabel"><strong><b>02</b>技能索引</strong><small>03 SKILLS　/　06 ROUTES</small></div><p>本套件有 3 个独立技能。表中使用 ask-matt 风格的 <code>/名称</code>，在 Codex 中用 <code>$名称</code>。三个入口均按参考格式声明 <code>disable-model-invocation: true</code>，表示希望显式调用。该字段是宿主扩展，实际行为由宿主决定。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>Skill</th>
+<th>何时调用</th>
+<th>输入</th>
+<th>交付</th>
+<th>阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常交付</td>
+<td><code>/sugar</code></td>
+<td>按交付目标选择 SUGAR 路线，推进任务并核对验收证据。</td>
+<td>目标、限制、验收条件</td>
+<td>可验证的结果或阻塞交接</td>
+<td>S → R</td>
+</tr>
+<tr>
+<td>专项判断</td>
+<td><code>/sugar-decide</code></td>
+<td>澄清关键取舍，比较方案并记录决策与重开条件。</td>
+<td>备选、硬约束、未知项</td>
+<td>决定 D、适用范围和翻转条件</td>
+<td>U → G</td>
+</tr>
+<tr>
+<td>方法维护</td>
+<td><code>/sugar-evolve</code></td>
+<td>复盘技能失效，评估候选规则并决定试用、升级或回退。</td>
+<td>失败记录、旧版和候选差异</td>
+<td>评测判决、迁移与撤回条件</td>
+<td>R 之后</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>内部路线分组</th>
+<th>路线</th>
+<th>调用示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程交付</td>
+<td>构建、调试、审查</td>
+<td><code>$sugar build</code>、<code>$sugar debug</code>、<code>$sugar review</code></td>
+</tr>
+<tr>
+<td>知识工作</td>
+<td>调研、学习</td>
+<td><code>$sugar research</code>、<code>$sugar learn</code></td>
+</tr>
+<tr>
+<td>事务管理</td>
+<td>安排与同步</td>
+<td><code>$sugar operate</code></td>
+</tr>
+</tbody>
+</table></div></section><section class="trace"><div class="shelf"><h2>03　从验收条件追到证据</h2><button class="link" data-go="c12">重放同步实验　↗</button></div><p class="muted small">合成案例 · 同一条“回执丢失后不能重复创建”的要求，为什么经历了三组实验？</p>
+<div id="traceGrid"></div><div id="traceText" aria-live="polite"></div></section>
+</div>
+
+<div id="book" hidden>
+<div class="manual">
+<aside class="rail"><div class="folio"><i></i>04　/　HANDBOOK</div><input type="search" placeholder="检索全文，如 许可、ADR" id="query" aria-label="检索手册全文"><div class="shelf"><span id="found" class="muted" aria-live="polite">16 章</span><button class="link" id="print">打印手册</button></div><div id="index"></div></aside>
+<article id="chapters"><div id="none" hidden class="empty">没有匹配章节。可缩短关键词，或试试英文缩写。</div><!--DOCUMENT--></article>
+</div><button class="goto btn" id="toc">↑ 目录</button>
+</div>
+<noscript>如浏览器禁用了脚本，请打开随包的 SUGAR.md 查阅完整手册。<style>#home,header,.rail,.goto{display:none!important}#book[hidden],.manual{display:block!important}</style></noscript>
+</main>
+<footer class="wrap end"><span>SUGAR　/　1.1.0　　PERSONAL FIELD GUIDE</span><button class="link" data-go="c02">原对话与修订依据　↗</button><button class="link" data-go="c15">查术语　↗</button></footer>
+<script>
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],put=(k,v)=>$(k).textContent=v;
+const stages=[
+['S','Scope','界定','定义可交付结果','要交给谁，怎样才算完成？','先把完成条件、不能触碰的范围和时间写清楚。自己能查到的事实先查，只把会改变目标或风险承担的取舍留给用户。','目标、非目标、验收条件 AC','能说出一个可观察的结果和操作边界。'],
+['U','Understand','求证','查事实与反例','哪个事实会改变判断？','固定当前版本，对照原始材料，拆开已知、推测与未知。给最可能的解释找一个竞争解释，优先做能区分两者的检查。','基线、原件定位、两个预测','能选择下一动作，或能描述一个有判别力的实验。'],
+['G','Gate','决策','做、试、等或停','现在值得承诺哪一步？','先排除不满足硬条件的选项，把待证项单列。比较现状和最小替代，核对时间、资源、权限与恢复成本，决定做、试、等或停。','决定 D、任务 T、前置与排期','有一项能开始的任务，或写明等待对象、复查时点和停止理由。'],
+['A','Act','执行','做最小验证单元','最小动作能检验哪个预期？','限定一张票的写入范围，先留下基线，再做一次可观察的变更或实验。只并行安排输入明确、互不覆盖的工作，保留失败证据。','当前产物、观察结果、异常记录','实际结果能和预期比较。失败也应留下可复查的位置。'],
+['R','Review','验收','逐项核对与学习','哪些结论经得起复核？','先按验收条件核对集成结果，再检查质量与反例。分别报告通过、失败和未验证。交代适用边界，值得复用的经验留作改进候选。','AC 与证据 E 的对照、剩余风险','必要验收已通过才称完成。否则转回最早失效的阶段，或交接阻塞。']
+];
+const routes=[
+['调试','debug','后仿换种子就通过了',13,'对照后仿日志找首处分歧，只读定位，15:45 前给出证据与未决项。',[
+'先把交付定为定位报告。原始失败必须保留，禁止改工程。只知道更换随机种子后通过，还不能确认根因。',
+'对齐网表、时延标注、工况、种子和采样时标。要区分接口先偏离，还是检查器在不合适的时刻取值。',
+'如果仿真许可 11:00 才确认，连续 95 分钟的作业午前放不下。重放保持待办，另排离线资料核对。',
+'固定原失败输入，在获准环境重放。若暂时不能跑，先比较历史日志与约束，留下最小重放请求。',
+'把首次异常时间、信号与预测逐条对照。若只有换种子后通过，结论停在相关线索，不能报告已修复。']],
+['构建','build','插件的同步预览',12,'给插件设计并实现只读同步预览。用隔离数据验证同名、改名和取消，不访问真实库。',[
+'目标是用户能在同步前看到差异。取消后外部写请求数必须为零。同名不同源的任务应分列。',
+'先查真实导出是否包含稳定身份。项目和标题都能改名时，不能仅按显示名称连接记录。',
+'先做只读差异列表，无法定位身份的行标待核。计算和界面分开，先定数据合同，再并行推进。',
+'用两条同名记录、一次改名和一次取消检查状态转换，给写入入口加计数器，在隔离环境运行。',
+'在集成版本核对可见列表和外部写计数。合成模型通过，只能支持对应机制，真实插件单独验收。']],
+['调研','research','两种计算平台怎么选',6,'比较两个候选平台和现状。先统一模型、精度与延迟口径，给出一手证据和翻转条件。',[
+'交付一个受工作负载约束的选型建议。先问清 20 毫秒指平均延迟还是第 99 百分位。',
+'回到手册与原始报告。厂商峰值和实测延迟分列，记录版本、输入、批量与测量边界。',
+'若乙的延迟未知却可能显著降低迁移成本，优先试乙。预算不够就写条件建议，不能把未知当达标。',
+'按同一输入、预热方式和测量区间做对照。无硬件时，交付可执行的测量设计和资料局限。',
+'给建议和最有力的反对理由。若成本权重或尾部延迟改变会导致翻案，把这个条件写入决定。']],
+['审查','review','一次同步改动能合入吗',7,'只审查同步变更是否会丢任务或重复创建，给触发路径、严重度、证据和复验方法。',[
+'锁定改动版本和比较基线。终点为合并意见，不直接改动代码。',
+'追踪远端写入、本地缓存和回执的顺序。若回执丢失，局部成功是否会使下一次同步重复创建？',
+'先验同名、改名和丢回执，再查并发、历史兼容与恢复路径。让只读调查者独立找反例。',
+'隔离重放超时场景，同时检查两端记录数。将原有问题和当前改动引入的问题分开。',
+'列阻塞、建议和待核项。审查已完成仍可建议暂缓合并，标明未覆盖的并发条件。']],
+['学习','learn','读懂四拍握手时序',7,'用四拍时序解释反压，演示一次，给一道变式和答案，不保存笔记。',[
+'目标是从一张新时序图读出发生传输的拍数。讲解完成与读者掌握分开判断。',
+'先固定本例的采样约定。双方在上升沿同时为 1 才成交，单看有效信号不能确定传输。',
+'选一个等待拍、两个连续成交拍和一个空闲拍。再变动一拍就绪信号，检验能否迁移。',
+'有效信号 1110，就绪信号 0111。第 2、3 拍成交。若第 3 拍就绪变为 0，会怎样？',
+'变式仅第 2 拍成交。解释为何等待拍不能计入。未观察到用户作答时，不宣称其已经掌握。']],
+['事务','operate','任务创建后加入清单超时',11,'请只拟飞书部分成功后的恢复步骤，说明如何确认成员关系，不执行真实写入。',[
+'先区分拟定恢复方案和授权实际操作。本例只要方案，不发起任何写入。',
+'保留创建返回的任务标识。核对目标清单成员关系与身份，必要时检查分页和可见性延迟。',
+'任务存在且不在目标清单才需补加。若无法判断，保留待核状态并指定下一次检查。',
+'若另有执行授权，仅补加原任务到指定清单。不得因加清单超时重新创建任务。',
+'同时回读任务和清单成员关系。分开报告创建、入单和实际工作是否办妥。']]
+];
+const back=[
+[1,'冻结依赖旧解释的工作。固定输入，找一个能让两种解释产生不同预测的最小检查。'],
+[0,'重写目标、非目标和验收版本，核对新范围的权限。保留不受影响的工作。'],
+[2,'保留事实，重排依赖和资源。不能按时交付时给出缩小范围或改期的代价。'],
+[3,'保留失败输入，在隔离范围修正当前单元，再跑原例和相邻路径。'],
+[4,'在集成版本补采证据。若真实结果失败，再按原因退回，不能复用旧版通过记录。'],
+[1,'先暂停写入。查回执与目标系统，确认哪些步骤已完成。未能判断时禁止盲目重放。']
+];
+let route=0,step=0,sit=0;
+const on=(el,v)=>el.setAttribute('aria-pressed',String(v));
+function render(){
+const st=stages[step],rt=routes[route];
+all('#routes button').forEach((b,i)=>on(b,i==route));all('#stages button').forEach((b,i)=>on(b,i==step));
+put('point','0'+(step+1)+' / 05　'+st[1].toUpperCase()+'　·　'+st[2]);put('question',st[4]);put('do',st[5]);put('output',st[6]);put('gate',st[7]);
+put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
+put('prev',step?'← '+stages[step-1][2]:'查看主线说明　↗');put('next',step==4?'新一轮　↺':stages[step+1][0]+'　'+stages[step+1][2]+'　→');
+put('related','第 '+rt[3]+' 章　↗');$('related').onclick=()=>go('c'+String(rt[3]).padStart(2,'0'))
+}
+function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
+buttons('routes',routes,x=>x[0]+'<span>'+x[1]+'</span>',i=>{route=i;render()});
+buttons('stages',stages,x=>'<b>'+x[0]+'</b><div class="en">'+x[1]+'</div><span>'+x[2]+'</span><small>'+x[3]+'</small>',i=>{step=i;render()},'stage');
+$('next').onclick=()=>{step=(step+1)%5;render()};$('prev').onclick=()=>{if(step){step--;render()}else go('c05')};
+function showBack(v){$('recovery').hidden=!v;let [n,t]=back[$('error').selectedIndex];all('.stage').forEach((b,i)=>b.classList.toggle('back',v&&n==i));put('backHint',t);put('returnBtn','返回 '+stages[n][0]+' · '+stages[n][2]+' →');$('returnBtn').onclick=()=>{step=n;showBack(false);render()}}
+$('backLink').onclick=()=>showBack($('recovery').hidden);$('hideBack').onclick=()=>showBack(false);$('error').onchange=()=>showBack(true);
+async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
+$('copy').onclick=()=>copy($('copy'),$('prompt').textContent);
+render();
+const archData=[
+['$sugar-decide','关键决策','选择会改变路线时','U → G','先做哪项决定？','拆开能查清的事实与需要选择的偏好，按依赖关系分轮澄清。先检查硬约束，再比较现状和备选。','候选、必须满足的条件、能推翻首选的反例','D、状态、适用边界、何时重开。未经授权不实施。','两个项目各有一条同名同序号任务。项目名也能改。本周要不要合并？只给决策。','c06','调研与决策'],
+['$sugar','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
+['$sugar-evolve','方法改进','有可重放的失败时','R → 评估 → 新版本','这条经验值得变成规则吗？','先找最小失败和不应该触发的反例。在隔离副本上比较基线和候选，先约定判据与成本上限。','失败证据、旧版、候选变化、未见过的题','保留、补证、试用、推广或撤回的判决与依据。','评估“每次同步都要查远端”是否过宽。列反例和受控试用计划，不改正式版。','c14','升级与评估']];
+function arch(i){let a=archData[i];all('#archButtons button').forEach((b,j)=>on(b,i==j));['archId','archHead','archBody','archIn','archOut'].forEach((k,j)=>put(k,a[j+3]));put('archPrompt',a[0]+' '+a[8]);put('archDoc',a[10]+'　↗');$('archDoc').onclick=()=>go(a[9])}
+buttons('archButtons',archData,x=>'<div class="serial">'+x[0]+'</div><b>'+x[1]+'</b><small>'+x[2]+'</small>',arch);
+arch(1);$('copyArch').onclick=()=>copy($('copyArch'),$('archPrompt').textContent);
+const trail=[['AC-2','重放不重复','可观察条件','同一来源已经写入，第一次回执丢失。第二次请求后，接收端仍应只有一条，客户端拿到原来的编号。'],['D-1','稳定身份','取舍与边界','使用来源库与任务编号共同标识对象。只有接收端能按键复用记录时，才认为自动重放可以安全进行。'],['T-2','只换本地索引','先隔离一个变量','保留接收端逻辑。局部修改能消除同名碰撞，却可能仍有重复写入。去看接收端实际行数。'],['E-2','仍创建两条','反例 · 退回 U','本地只缓存了 R2，接收端却同时有 R1 和 R2。证据见 observed.txt 第 24–25 行。回 U 查写入和回执的顺序，再回 G 核对接收端能力。'],['T-3 → E-3','接收端复用','回到 R 核验','重试返回 R1。最终组十个用例通过，接收端只留一条。本例未验证真实接口、并发和去重键过期。']];
+function trace(i){all('#traceGrid button').forEach((b,j)=>on(b,i===j));put('traceText',trail[i][3])}
+buttons('traceGrid',trail,x=>'<b>'+x[0]+'</b><strong>'+x[1]+'</strong><small>'+x[2]+'</small>',trace);trace(3);
+
+const jobs=[
+['许可占位','仅用于模拟 09:30 至 11:00 仿真器不可用。复查时刻不能保证获得许可。'],
+['固定复现条件','工程师先锁定版本、角点、种子、检查器和命令。缺少输入就标记依赖受阻。'],
+['原种子重放','依赖 T-1 与可用许可。仿真器独占连续 95 分钟，留下运行标识、日志与波形。'],
+['核对时延标注','依赖 T-1。分析代理检查约束、标注报告和未覆盖的实例，记录定位符。'],
+['比对历史日志','依赖 T-1。与 T-3 共享分析代理，需串行。记录两次运行差异和比较边界。'],
+['对齐首处分歧','依赖 T-2、T-3、T-4。工程师与分析代理共同核验，午休前后各 25 分钟。'],
+['复核并交接','依赖 T-5。复核原始证据，区分已知、待证和下一次实验。'],
+['离线比对','依赖 T-3、T-4。工程师和分析代理一起定位现有资料能支持到哪一步。原重放仍未完成。'],
+['离线简报','依赖 T-7。核对缺口与重放请求，交一份阶段性简报。资料不全就只交缺口。']];
+const fixed=[[1,0,0,20],[3,2,20,75],[4,2,75,125]],finals=n=>[[n,0,125,150],[n,2,125,150],[n,0,240,265],[n,2,240,265],[n+1,0,265,305]];
+const situations=[
+['正常可用','14:35','0 项','40 分钟','计划可排','上午仿真和资料核对并行。分析代理先后占用 105 分钟，比重放多 10 分钟。整轮经过 215 个工作分钟，结果仍需实际验证。','schedule/plan',[...fixed,[2,1,20,115],...finals(5)],5,'原计划六项均排入'],
+['许可待查','11:35','3 项','待定','保留阻塞','T-2 无法启动，T-5 和 T-6 随之等待。11:35 只是当前已排入部分的结束时刻。可查约束和旧日志，不能承诺定位。','post-sim/blocked',fixed,4,'未排入　T-2、T-5、T-6'],
+['假设 11:00 获证','15:05','2 项','缺 80 分钟','午前放不下连续重放','11:00 到午休只有 60 分钟，95 分钟重放最早下午 15:05 结束。后续复核还要 90 分钟，距硬截止仍缺 50 分钟。','post-sim/at-1100',[...fixed,[0,1,0,90],[2,1,240,335]],2,'未排入　T-5、T-6'],
+['改交离线简报','14:35','0 项','40 分钟','切换交付范围','离线分支新增 T-7 和 T-8。资料齐全才交离线比对，资料不足则交缺口。原重放、技术验收没有被关闭，变更承诺需由负责人确认。','post-sim/offline',[...fixed,...finals(7)],7,'仅统计离线分支']];
+function chooseTicket(id){all('[data-ticket]').forEach(b=>on(b,+b.dataset.ticket===id));$('ticket').innerHTML='<div class="cap">T-'+id+'　/　任务</div><h3>'+jobs[id][0]+'</h3><p>'+jobs[id][1]+'</p>'}
+function schedule(i){sit=i;const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
+$('plot').innerHTML='<div class="lane"><div></div><div class="axis">'+['09:30','12:00','13:30','15:15','15:45'].map((a,n)=>'<span style="left:'+ [0,40,64,92,100][n]+'%">'+a+'</span>').join('')+'</div></div>'+['工程师','仿真器','分析代理'].map((n,j)=>'<div class="lane"><b>'+n+'</b><div class="track">'+z[7].filter(y=>y[1]===j).map(([k,_,a,b])=>'<button class="bar" title="'+jobs[k][0]+'" data-row="'+j+'" data-ticket="'+k+'" style="left:'+a/3.75+'%;width:'+(b-a)/3.75+'%">T-'+k+'</button>').join('')+'</div></div>').join('');
+const at=t=>String(Math.floor((570+t)/60)).padStart(2,'0')+':'+String((570+t)%60).padStart(2,'0');
+$('mobileChart').innerHTML=['工程师','仿真器','分析代理'].map((n,j)=>{
+const x=z[7].filter(y=>y[1]===j).sort((a,b)=>a[2]-b[2]);
+return '<h4>'+n+'</h4>'+(x.length?x.map(([k,_,a,b])=>'<button class="timeButton" data-ticket="'+k+'"><b>'+at(a)+'–'+at(b)+'</b><span>T-'+k+'　'+jobs[k][0]+'</span></button>').join(''):'<p class="small muted">未排入</p>')}).join('')+'<p class="small muted">12:00–13:30 午休　15:15–15:45 缓冲</p>';
+all('[data-ticket]').forEach(b=>b.onclick=()=>chooseTicket(+b.dataset.ticket));put('missing',z[9]);$('explain').innerHTML='<div class="cap">G　/　排期判断</div><h3>'+z[4]+'</h3><p>'+z[5]+'</p>';chooseTicket(z[8])}
+buttons('situations',situations,x=>x[0],schedule);schedule(0);
+$('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar/scripts/plan.py examples/'+situations[sit][6]+'.json');
+const chapters=all('.chapter');
+chapters.forEach(c=>{let a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<span class="num">'+c.id.slice(1)+'</span>'+c.querySelector('h2').textContent.split(' · ')[0];a.onclick=e=>{e.preventDefault();go(c.id,true)};$('index').appendChild(a)});
+all('.codeWrap').forEach(w=>{const btn=document.createElement('button');btn.textContent='复制';btn.onclick=()=>copy(btn,w.querySelector('code').textContent);w.appendChild(btn)});
+function filter(){
+ let q=$('query').value.trim().toLowerCase(),count=0;
+ chapters.forEach((c,i)=>{
+ c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));c.normalize();
+ let ok=!q||c.textContent.toLowerCase().includes(q);c.hidden=!ok;all('#index a')[i].hidden=!ok;
+ if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON')nodes.push(it.currentNode);
+ for(let t of nodes){let p=t.nodeValue.toLowerCase().indexOf(q);if(p<0)continue;let f=document.createDocumentFragment(),s=t.nodeValue;
+ while(p>=0){f.appendChild(document.createTextNode(s.slice(0,p)));let m=document.createElement('mark');m.textContent=s.slice(p,p+q.length);f.appendChild(m);s=s.slice(p+q.length);p=s.toLowerCase().indexOf(q)}f.appendChild(document.createTextNode(s));t.replaceWith(f)}}}
+ });put('found',count+' / 16 章');$('none').hidden=count>0;
+}
+$('query').oninput=()=>{filter();window.scrollTo(0,0)};
+function go(key,keep=false,push=true){
+ let target=$(key),section=target?.classList.contains('chapter')?target:null;
+ requestAnimationFrame(()=>refresh());let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
+ for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
+ all('nav button').forEach(b=>on(b,b.dataset.tab===id));
+ if(!keep&&$('query').value){$('query').value='';filter()}
+ if(push&&location.hash!=='#'+key)history.pushState(null,'','#'+key);
+ if(section)(section.querySelector('mark')||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
+}
+function highlight(){if($('book').hidden)return;const vis=chapters.filter(c=>!c.hidden),c=vis.filter(n=>n.getBoundingClientRect().top<145).pop()||vis[0];all('#index a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+c?.id))}
+all('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('toc').onclick=()=>go('book',true);$('print').onclick=()=>window.print();
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true,false));
+window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();go('book');$('query').focus()}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduce.matches,phi=0,rot=0,tilt=0,drag=null,activeScene=0,stamp=0,frame;
+const scenes=all('.sculpture').map((box,k)=>{
+ const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),btn=box.querySelector('.motion');
+ const sync=()=>all('.motion').forEach(b=>{b.innerHTML=paused?'▶':'Ⅱ';b.title=paused?'播放':'暂停';b.setAttribute('aria-label',b.title+'动态线稿')});
+ btn.onclick=()=>{paused=!paused;sync();refresh()};sync();
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,rot,tilt]};
+ cv.onpointermove=e=>{if(drag){rot=drag[2]+(e.clientX-drag[0])*.009;tilt=drag[3]+(e.clientY-drag[1])*.01;refresh()}};
+ cv.onlostpointercapture=()=>drag=null;
+ cv.ondblclick=()=>{rot=tilt=0;refresh()};
+ box.querySelector('.reset').onclick=cv.ondblclick;
+ return {box,cv,ctx,k}
+});
+const {sin,cos,PI}=Math,tau=2*PI;
+function point(k,u,t){
+ if(k===0)return [2.39*cos(u),1.23*sin(2*u+.35*sin(t*.6)),1.04*sin(u)];
+ if(k===1)return [2.95*u/PI, .78*sin(2.5*u+t*.2)+.42*sin(3.6*u-t*.27), .51*cos(2*u)];
+ return [(sin(u)+2*sin(2*u))*.87,(cos(u)-2*cos(2*u))*.87,-1.3*sin(3*u)]
+}
+const tones=[[128,240,255],[126,149,255],[188,148,255],[255,170,150],[255,224,177],[172,209,255]];
+function draw(s){
+ const {box,cv,ctx:c,k}=s,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+ let ratio=Math.min(devicePixelRatio||1,2);
+ if(cv.width!==Math.round(w*ratio)||cv.height!==Math.round(h*ratio)){cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio)}
+ c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+ const t=phi,az=rot+.26*sin(t*.32)+.18,el=tilt+.22*cos(t*.38),roll=k===2?-.28+.12*sin(t*.4):-.25+.08*sin(t*.51);
+ let sc=Math.min(w/6.8,h/(k===2?5.7:4.35)),N=w<450?290:430,M=w<450?68:96;
+ let left=w,right=0,top=h,bot=0;const points=[],alpha=az,ct=cos(el),st=sin(el),ca=cos(alpha),sa=sin(alpha),cr=cos(roll),sr=sin(roll);
+ for(let i=0;i<=N;i++){
+  let u=tau*i/N-PI,[x,y,z]=point(k,u,t),[x2,y2,z2]=point(k,u+.001,t);
+  let dx=x2-x,dy=y2-y,dz=z2-z,l=Math.hypot(dx,dy,dz),r=Math.hypot(dx,dy);
+  let a=-dy/r,b=dx/r,f=dz/l,g=r/l;
+  let twist=(k===1?1.55:2)*u+t*.35+.47*sin(3*u-t*.23);
+  let width=(k===2?.59:k===0?.69:.88)*(1+.18*cos(3*u+t*.48));
+  let ps=[];
+  for(let j=0;j<M;j++){
+   let v=tau*j/M,aa=width*cos(v),bb=width*(.40+.14*cos(3*u-t*.3))*sin(v);
+   let p=aa*cos(twist)-bb*sin(twist),q=aa*sin(twist)+bb*cos(twist);
+   let X=x+a*p-b*f*q,Y=y+b*p+a*f*q,Z=z+g*q;
+   let A=ca*X+sa*Z,B=ca*Z-sa*X,C=ct*Y-st*B,D=st*Y+ct*B,scale=sc*(1+D*.048);
+   let xx=w*.5+scale*(cr*A-sr*C),yy=h*.5+scale*(sr*A+cr*C);
+   left=Math.min(xx,left);right=Math.max(xx,right);top=Math.min(yy,top);bot=Math.max(yy,bot);ps.push([xx,yy,D]);
+  }
+  points.push(ps)
+ }
+ const fit=Math.min(1.04,(w-26)/(right-left),(h-(w<480?39:25))/(bot-top));
+ c.translate(w/2,h/2-(w<480?12:1));c.scale(fit,fit);c.translate(-(right+left)/2,-(bot+top)/2);
+ c.globalCompositeOperation='lighter';
+ for(let n=0;n<30;n++){
+  let i=Math.floor(N*n/30),end=Math.floor(N*(n+1)/30);
+  let tone=(n/30*6+(.5+.4*sin(t*.23))+k)%6,m=Math.floor(tone),a=tones[m],b=tones[(m+1)%6],rgb=a.map((v,j)=>Math.round(v+(b[j]-v)*(tone-m))).join(',');
+  for(let j=0;j<M;j++){
+   let z=points[i][j][2],glint=Math.pow(.5+.5*cos(t*1.18-n*tau/30*3+j*.027),6);
+   c.lineWidth=(j%12===0?1.05:.56);c.strokeStyle='rgba('+rgb+','+Math.min(.92,(.22+.09*cos(tau*j/M)+glint*.22+(j%12===0?.26:0))*(1+.27*z))+')';
+   c.beginPath();for(let ii=i;ii<=end;ii++){const p=points[ii][j];if(ii===i)c.moveTo(p[0],p[1]);else c.lineTo(p[0],p[1])}c.stroke()
+  }
+  c.fillStyle='rgba('+rgb+',.68)';
+  for(let ii=i;ii<end;ii+=4)for(let j=0;j<M;j+=6){let p=points[ii][j];c.fillRect(p[0],p[1],1.1,1.1)}
+ }
+ c.globalCompositeOperation='source-over'
+}
+function refresh(){cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)}
+function tick(now){const s=scenes.find(x=>x.box.offsetWidth);if(!s||s.box.getBoundingClientRect().bottom<0||document.hidden)return;
+ if(now-stamp>47||paused||drag){if(!paused&&!drag)phi+=Math.min(.09,(now-stamp)/1000);stamp=now;draw(s)}
+ if(!paused)refresh()
+}
+window.addEventListener('resize',refresh);window.addEventListener('scroll',refresh,{passive:true});document.addEventListener('visibilitychange',refresh);
+reduce.onchange=()=>{if(paused!==reduce.matches)scenes[0].box.querySelector('.motion').click()};
+refresh();
+
+$('find').onclick=()=>{go('book');$('query').focus()};
+function sigil(k){
+ let paths='';
+ for(let n=0;n<10;n++)paths+=k===0?'<ellipse cx="30" cy="30" rx="25" ry="10" transform="rotate('+n*18+' 30 30)"/>':k===1?'<rect x="11" y="11" width="38" height="38" rx="9" transform="rotate('+n*10+' 30 30)"/>':'<ellipse cx="30" cy="30" rx="'+(6+n*2.1)+'" ry="24" transform="rotate('+(n*6-44)+' 30 30)"/>';
+ return '<svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width=".98">'+paths+'</svg>'
+}
+all('#archButtons button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',sigil(i)));
+all('.stage').forEach((b,i)=>b.insertAdjacentHTML('beforeend','<i>0'+(i+1)+'</i>'));
+go(location.hash.slice(1),false,false);
+
+</script></body></html>

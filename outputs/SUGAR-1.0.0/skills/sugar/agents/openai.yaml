@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUGAR · 工作入口"
+  short_description: "从目标和验收出发，安排调研、构建、诊断、审查、学习和事务"
+  default_prompt: "请用 $sugar 按我的目标选择路线，执行并给出可核验的证据。"

@@ -1,0 +1,59 @@
+.artName,.folioHead,.paging{display:none}
+#expand{width:38px;justify-content:center;margin-right:-9px}
+#expand .ico{width:16px;height:16px}
+#motion{margin-right:0;width:30px}
+body.exhibit{overflow:hidden}
+.exhibit figure{width:100%;height:100%;position:fixed;inset:0;background:var(--paper);z-index:15}
+.exhibit .object{inset:10% 5% 14%;width:auto;max-width:110svh;margin:auto}
+.exhibit .object:before{width:58%;left:21%;opacity:.65}
+.exhibit figcaption{bottom:4%;left:auto;right:var(--edge)}
+.exhibit .plate,.exhibit #expand{display:none}
+.exhibit .handling{gap:20px}
+.exhibit #motion{margin-right:-8px}
+.exhibit #reset span{display:inline}
+.exhibit #reset{white-space:nowrap;width:auto}
+.exhibit .folioHead,.exhibit .artName,.exhibit .paging{display:flex;align-items:center;position:absolute}
+.folioHead{inset:0 var(--edge) auto;justify-content:space-between;height:10%}
+.folioHead .cap{font-size:11px;color:var(--mute)}
+.folioHead .brand strong{display:block}
+#leave,.paging button{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;gap:15px}
+#leave span,.paging span{font:12px var(--mono)}
+.artName{bottom:3%;left:var(--edge);gap:20px}
+#plateNo{font:italic clamp(52px,5.7vw,110px)/1 var(--serif);color:var(--red);letter-spacing:-.055em}
+#formName{font-size:20px;font-weight:550}
+#artNote{font-size:14px;line-height:1.7;color:var(--mute)}
+.paging{left:50%;transform:translateX(-50%);bottom:4%;gap:16px}
+.paging .ico{width:28px;height:28px;stroke-width:1.25}
+@media(max-width:1099px){
+ .plate{margin-right:86px}
+ .exhibit .object{inset:11% 5% 18%}
+ .artName{gap:12px}
+ #formName{font-size:16px}
+ #artNote{font-size:13px}
+ .paging{gap:9px}
+}
+@media(max-width:880px) and (orientation:portrait){
+ .exhibit .object{inset:10% 5% 26%;max-height:100vw;margin:auto}
+ .artName{bottom:13%;align-self:start}
+ .paging{left:calc(var(--edge) - 6px);transform:none;gap:12px}
+}
+@media(max-width:720px){
+ #expand{width:34px}
+ .plate{margin:0}
+ .folioHead .brand{gap:6px;font-size:17px}
+ .folioHead .brand svg{width:24px}
+ .folioHead .cap,#leave span{display:none}
+ #leave{margin-right:-10px}
+ #plateNo{font-size:52px}
+ .exhibit .object{inset:11% 4% 27%;max-height:100vw;margin:auto}
+ .exhibit .handling{gap:4px}
+ .paging{gap:4px}
+ .exhibit #reset{min-width:0}
+}
+@media(max-width:880px) and (orientation:landscape){
+ .exhibit .object{inset:10% 10% 12%;max-width:100svh}
+ .exhibit .folioHead{height:16%;z-index:1}
+ #artNote,#plateNo,.exhibit #reset span{display:none}
+ .exhibit .artName{height:44px;bottom:2%}
+ .exhibit .paging,.exhibit figcaption{bottom:2%}
+}
