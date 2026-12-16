@@ -1,1 +1,0 @@
-cat base.css inside.css book.css mobile.css exhibit.css > style.css; python3 build.py

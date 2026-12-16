@@ -1,0 +1,6 @@
+skills/** text=auto eol=lf
+examples/** text=auto eol=lf
+tests/** text=auto eol=lf
+tools/** text=auto eol=lf
+VERSION text eol=lf
+SUGAR-site/index.html text eol=lf

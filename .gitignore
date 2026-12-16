@@ -23,12 +23,13 @@ htmlcov/
 node_modules/
 
 # Local build and browser test output
-/work/cache/
-/work/tmp/*
-!/work/tmp/.gitkeep
-/work/*.png
-/work/art/*.png
-/work/art/qa/
-/work/art/handbook.pdf
-/work/v1-backup/
+/tools/cache/
+/tools/tmp/*
+!/tools/tmp/.gitkeep
+/tools/*.png
+/tools/art/*.png
+/tools/art/qa/
+/tools/art/handbook.pdf
+/outputs/
+/assets/references/
 *.log
