@@ -18,10 +18,19 @@ function measure(s){
     const [u,v]=p.points[i]
     return {x:Math.min(x,u)-.7,y:Math.min(y,v)-.7,w:Math.abs(x-u)+1.4,h:Math.abs(y-v)+1.4,id:p.id}
   }))
-  for(const [i,el] of [...root.querySelectorAll('text')].entries()){
-    const t=s.texts[i],{x,y,width:w,height:h}=el.getBBox(),r={x,y,w,h}
+  let i=0
+  for(const el of root.querySelectorAll('text')){
+    const owner=el.closest('[data-symbol]')
+    const t=owner?{str:el.textContent,owner:owner.dataset.id,limit:Number(el.dataset.limit)}:s.texts[i++]
+    const box=el.getBBox()
+    // Project symbol-local coordinates back into the publication viewBox.
+    const m=root.getScreenCTM().inverse().multiply(el.getScreenCTM())
+    const a=new DOMPoint(box.x,box.y).matrixTransform(m)
+    const b=new DOMPoint(box.x+box.width,box.y+box.height).matrixTransform(m)
+    const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(a.x-b.x),h=Math.abs(a.y-b.y)
+    const r={x,y,w,h}
     const fail=(code,other='')=>errors.push({code,subject:t.str+' '+other})
-    if(w>t.limit+.02||x<0||y<0||x+w>s.width||y+h>s.height)fail('T_FIT',Math.round(w)+' / '+t.limit)
+    if(box.width>t.limit+.02||x<0||y<0||x+w>s.width||y+h>s.height)fail('T_FIT',Math.round(w)+' / '+t.limit)
     for(const a of labels)if(over(a,r))fail('T_COLLISION',a.str)
     for(const n of s.blocks){
       if(t.owner===n.id){

@@ -42,6 +42,12 @@ python3 tools/install.py --apply
 
 转交套件前请查看 [个人适配](skills/sugar-implement/references/personal.md) 和示范记录，按接收者的环境替换清单标识及笔记库约定。
 
+## 硬件架构绘图
+
+[`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。V1 输出可编辑的离线工程图，V2 输出矢量 PDF、SVG 和只读 HTML。两种模式共用组件图形、引脚定位和方向变换。对照 [V1 工程图](skills/sugar-architecture-ic/examples/cells/storage.json)与 [V2 论文图](skills/sugar-architecture-ic/examples/cells/storage-paper.json)可查看同一组存储与移位单元的写法。
+
+需要逐路编辑时选 V1。需要把多路实例画成一叠时选 V2 的 `representation.mode=stack`。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+
 ## 带文档的设计访谈
 
 使用 `$sugar-grill-with-docs` 按依赖顺序确认设计选择，澄清术语并按需记录 ADR。分轮访谈和领域建模规则已随套件提供。

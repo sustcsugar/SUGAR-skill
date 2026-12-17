@@ -1,6 +1,10 @@
 # 重复实例与局部展开
 
-适用于 publication v2 的块。新设计先完成清单和视图选择。将视图的 repeat 按模块类型填写，在对应块上增加 representation。members 顺序来自清单及设计语义。布局算法在指定外框内分配单元，外部连线终止在组边界。不要把聚合端口解读为内部各路短接。
+先区分器件与视图。`symbol: "stack"` 是 LIFO 器件，两种模式都支持。`representation: {"mode":"stack"}` 将 members 中的多个真实实例画成一组错层轮廓，仅 V2 支持。
+
+拓扑视图选了 stack 而 V1 的 repeat 展开为逐个节点时，checkView 会报 R006。将 members 和 representation 直接写入 V1 模块会报 S_FIELD。请保留真实实例与连接。同时需要两种产物时，分别建立逐路展开的工程视图和堆叠的论文视图，记录各自的展示选择。
+
+以下配置适用于 publication v2 的块。新设计先完成清单和视图选择。将视图的 repeat 按模块类型填写，在对应块上增加 representation。members 顺序来自清单及设计语义。布局算法在指定外框内分配单元，外部连线终止在组边界。不要把聚合端口解读为内部各路短接。
 
 ```json
 {

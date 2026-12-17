@@ -24,3 +24,11 @@ node tests/representation.test.mjs
 
 逐张查看实际版宽的 PDF 和灰度图，确认标签、箭头、位宽和层次，记录人工结论。报告中的 pending 表示机器检查不替代人工验收。更换版宽或字体后重新检查。投稿使用独立 PDF，合订本用于审阅。HTML 仅供浏览，编辑 JSON 后重新生成。此流程不执行 RTL 等价验证或时序签核。
 
+
+## 共享组件库
+
+在 panels[].blocks 或流水线单元中填写 [组件库](components.md)的 symbol，使用 V1 paper 主题的图形、字体与端口。type 可省略，填写时须与组件一致。以旋转前的尺寸计算，宽度至少 120，固定引脚器件高度至少 104，有一行说明时至少 132。存储组件建议高 86，有说明时高 104。设置 rotation 和 mirror 后，90° 和 270° 需交换外框宽高。AMBA 箭头上下各预留 8 单位。
+
+V2 以 lines 的单项作为说明，detail 留给局部放大。一个块不能同时指定 symbol 与 representation。建议在概览使用重复实例表达，在独立详图展示符号。参考[十种存储和移位组件](../examples/cells/storage-paper.json)。
+
+固定引脚的连线写作 `{"id":"data","from":"u_sr","fromPin":"Q","to":"u_mux","toPin":"B"}`。引脚名决定旋转后的接入边，不再指定偏移。未填引脚名时，按 ports 指定边（默认右出、左入）匹配唯一方向正确的引脚。无固定引脚的宏沿用 ports 和偏移。广播到多个同型引脚时共用 toPin。浏览器按变换后的外接框检查标签边界与碰撞。

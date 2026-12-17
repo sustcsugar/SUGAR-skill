@@ -1,3 +1,4 @@
+import {component,componentSVG,endpoint} from './components.mjs'
 import {textLayer} from '../render/layers.mjs'
 import {project} from '../representation/layouts.mjs'
 import {calloutLayout,detailPlan} from '../representation/detail.mjs'
@@ -38,12 +39,18 @@ export function publication(ir,contract=null){
     const layer=split?(role==='note'?'module':role):textLayer(str,role)
     texts.push({x,y,layer,...(split?{suffix:split[2]}:{}),str:String(str),size,color,bold,align,limit,owner})
   }
+  const componentTexts=[]
   function block(n){
+    if(n.symbol!=null)n=component(n,fail)
     if(!n.id||index.has(n.id)||owners.has(n.id)||!n.label||!(n.w>0&&n.h>0))throw Error('Invalid or duplicate block '+n.id)
     index.set(n.id,n);blocks.push(n)
     for(const id of n.members||[]){
       if(owners.has(id)||index.has(id))throw Error('Duplicate hierarchy member '+id)
       owners.set(id,n.id)
+    }
+    if(n.symbol){
+      componentSVG(n,t=>componentTexts.push({...t,owner:n.id}))
+      return
     }
     if(n.representation){
       const v=project(n,graph.nodes.find(x=>x.id===n.id))
@@ -69,7 +76,7 @@ export function publication(ir,contract=null){
   const resolve=id=>{
     const n=placed.get(owners.get(id)||id)
     if(!n)throw Error('Unknown endpoint '+id)
-    return n
+    return index.get(n.id)?.symbol?index.get(n.id):n
   }
   for(const e of ir.nets||[]){
     if(!e.id||nets.some(n=>n.id===e.id))throw Error('Duplicate or missing net '+e.id)
@@ -94,15 +101,21 @@ export function publication(ir,contract=null){
       net.folded=true;continue
     }
     if(kind==='named'){
-      if(!e.tag||!texts.some(t=>t.str.includes(e.tag)))fail('N_REFERENCE',e.id)
+      if(!e.tag||![...texts,...componentTexts].some(t=>t.str.includes(e.tag)))fail('N_REFERENCE',e.id)
       net.tag=e.tag;continue
     }
-    const [a='R',b='L',u=0,v=0]=e.ports||[]
+    const [sideA='R',sideB='L',u=0,v=0]=e.ports||[]
+    const driver=endpoint(src[0],sideA,u,e.fromPin,'out')
+    const sinks=dst.map(n=>endpoint(n,sideB,v,e.toPin,'in'))
+    const a=driver?.side||sideA,b=sinks[0]?.side||sideB
+    if(driver)net.fromPin=driver.id
+    if(sinks[0])net.toPin=sinks[0].id
+    const target=(n,i)=>sinks[i]?.at||port(n,sideB,v)
     const opts={control:kind==='control'||e.control,both:kind==='interface',main:!!e.main,wide:kind==='bundle'||kind==='interface'}
-    const start=port(src[0],a,u),end=port(dst[0],b,v)
+    const start=driver?.at||port(src[0],a,u),end=target(dst[0],0)
     if(src.length>1||dst.length>1){
-      if(kind!=='broadcast'||a!=='R'||b!=='L')throw Error('Unfolded fanout requires R→L broadcast '+e.id)
-      const taps=dst.map(n=>port(n,b,v)),x=e.trunk??(start[0]+Math.min(...taps.map(t=>t[0])))/2
+      if(kind!=='broadcast'||a!=='R'||dst.some((_,i)=>(sinks[i]?.side||sideB)!=='L'))throw Error('Unfolded fanout requires R→L broadcast '+e.id)
+      const taps=dst.map(target),x=e.trunk??(start[0]+Math.min(...taps.map(t=>t[0])))/2
       if(x<=start[0]||taps.some(t=>t[0]<=x))throw Error('Invalid trunk '+e.id)
       const ys=[start[1],...taps.map(t=>t[1])]
       path(e.id,[start,[x,start[1]]],{...opts,plain:true})
@@ -170,7 +183,7 @@ export function publication(ir,contract=null){
       if(JSON.stringify(index.get(id)?.members)!==JSON.stringify(members))fail('C_GROUP',id)
     }
     for(const id of contract.paths||[])if(!paths.some(p=>p.id===id))fail('C_PATH',id)
-    for(const text of contract.labels||[])if(!texts.some(t=>t.str.includes(text)))fail('C_LABEL',text)
+    for(const text of contract.labels||[])if(![...texts,...componentTexts].some(t=>t.str.includes(text)))fail('C_LABEL',text)
   }
   for(const b of [...decor,...blocks]){
     if(![b.x,b.y,b.w,b.h,b.r??2].every(Number.isFinite)||b.w<=0||b.h<=0)throw Error('Invalid rectangle')
@@ -203,13 +216,13 @@ export function publication(ir,contract=null){
   }
   if(crossings>3)fail('R_CROSSINGS',crossings)
   else if(crossings)warnings.push('Review '+crossings+' crossings')
-  const font=Math.min(...texts.map(t=>t.size))*print/width
+  const font=Math.min(...texts.map(t=>t.size),...componentTexts.map(t=>t.size))*print/width
   if(.85*print/width<.5)fail('T_STROKE','< 0.5 pt')
   if(font<8||!Number.isFinite(font))fail('T_PRINT',font)
   if(print*height/width>650)fail('G_PAGE_HEIGHT',height)
   for(const t of texts)if(!inside(t.x,t.y)||t.size/2>Math.min(t.y,height-t.y))fail('T_BOUNDS',t.str)
   for(const v of visuals)validateRepresentation(index.get(v.id),v)
-  const scene={width,height,print,title:ir.title,visuals,guides,details,blocks,paths,texts,decor,dots,nets}
+  const scene={width,height,print,title:ir.title,...(componentTexts.length?{componentTexts}:{}),visuals,guides,details,blocks,paths,texts,decor,dots,nets}
   checkNetworks(ir.nets||[],nets)
   for(const edge of graph.edges)if((edge.ordered||edge.detail)&&!paths.some(p=>p.id===edge.id)&&!details.some(d=>d.references?.includes(edge.id)))fail('R010',edge.id)
   const report={review:review(scene),ok:!errors.length,errors,warnings,crossings,minFontPt:+font.toFixed(2),printWidthPt:print,
@@ -226,7 +239,7 @@ export function render(s){
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${s.print}pt" height="${s.print*h/w}pt" viewBox="0 0 ${w} ${h}" font-family="Arial, Helvetica, sans-serif"><title>${escapeText(s.title)}</title>
 <rect width="100%" height="100%" fill="white"/>
 ${s.decor.map(d=>rect(d,d.fill,d.stroke,d.r)).join('\n')}
-${s.blocks.filter(n=>n.representation?.mode!=='stack').map(n=>rect(n,n.type||'base',styles[n.type]||'line',2)).join('\n')}
+${s.blocks.filter(n=>n.representation?.mode!=='stack').map(n=>n.symbol?'<g font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">'+componentSVG(n)+'</g>':rect(n,n.type||'base',styles[n.type]||'line',2)).join('\n')}
 ${(s.visuals||[]).map(v=>[...v.layers,...v.cells].map(c=>c.hidden?'':rect(c,c.selected?'memory':c.sources?'compute':'base',c.selected?'accent':'line')).join('')).join('')}
 ${(s.guides||[]).map(g=>`<polyline data-layer="guide" points="${g.join(' ')}" fill="none" stroke="#435770" stroke-width="0.85" stroke-dasharray="2 2"/>`).join('')}
 ${s.paths.map(({id,points:p,control,both,wide,plain})=>`<g data-layer="wire" data-net="${escapeText(id)}"><polyline points="${p.join(' ')}" stroke="${colors.line}" fill="none" stroke-width="${wide?1.65:1}" ${control?'stroke-dasharray="3 2"':''}/>${plain?'':arrow(p.at(-2),p.at(-1))}${both?arrow(p[1],p[0]):''}</g>`).join('\n')}

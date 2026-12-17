@@ -18,6 +18,28 @@ export function drawSymbol(n,p,text,rect){
         text(cx,head,16,n.label,p.ink,650,'middle',w-60)+
         (n.detail?text(cx,cy+14,12,n.detail,p.muted,500,'middle',w-60,'description'):'')
     }
+    // Macro slots illustrate access policy, never a declared capacity or occupancy.
+    const storage={
+      line_buffer: 'M4 2H100V10H4Z M4 14H100V22H4Z M4 26H100V34H4Z M100 6H105V18H100 M4 18H0V30H4 M83 3L88 6L83 9 M21 15L16 18L21 21 M83 27L88 30L83 33',
+      window_buffer: 'M17 2H89V34H17Z M29 2V34 M41 2V34 M53 2V34 M65 2V34 M77 2V34 M17 10H89 M17 18H89 M17 26H89 M93 18H105L100 13 M105 18L100 23',
+      ping_pong_buffer: 'M9 1H97V14H9Z M9 22H97V35H9Z M9 7H2V28H9 M97 7H104V28H97 M30 7H76L71 3 M76 7L71 11 M76 28H30L35 24 M30 28L35 32',
+      circular_buffer: 'M30 2H76A16 16 0 0 1 76 34H30A16 16 0 0 1 30 2Z M30 10H76A8 8 0 0 1 76 26H30A8 8 0 0 1 30 10Z M30 2V10 M30 26V34 M76 2V10 M76 26V34 M53 2V10 M53 26V34 M14 18H22 M84 18H92 M38 18H68L63 13 M68 18L63 23',
+      multi_bank_sram: 'M7 1h20v27h-20Z m0 9h20 m-20 9h20 M17 28V35 M31 1h20v27h-20Z m0 9h20 m-20 9h20 M41 28V35 M55 1h20v27h-20Z m0 9h20 m-20 9h20 M65 28V35 M79 1h20v27h-20Z m0 9h20 m-20 9h20 M89 28V35 M17 35H89',
+
+      fifo:'M14 6H92V30H14Z M27 6V30 M40 6V30 M53 6V30 M66 6V30 M79 6V30 M0 18H14L9 13 M14 18L9 23 M92 18H106L101 13 M106 18L101 23',
+      buffer:'M18 3H88V33H18Z M23 8H83V28H23Z M0 12H18 M0 24H18 M88 12H106 M88 24H106',
+      stack:'M28 4V34H78V4 M28 14H78 M28 24H78 M40 0V12L35 7 M40 12L45 7 M66 12V0L61 5 M66 0L71 5 M86 9H102 M86 9L91 4 M86 9L91 14'
+    }[k]
+    if(storage){
+      const compact=h<(n.detail?88:66)
+      const scale=compact?Math.min(.4,(h-6)/36):1
+      const tx=compact?x+7:cx-53,ty=compact?cy-18*scale:y+(h-(n.detail?40:22)-36)/2
+      const labelX=compact?cx+24:cx,labelY=compact?head:y+h-(n.detail?31:14)
+      const limit=w-(compact?58:12)
+      return art+'<g data-access="'+k+'" transform="translate('+tx+' '+ty+') scale('+scale+')">'+line(storage)+(k==='window_buffer'?'<rect x="29" y="2" width="36" height="24" stroke="'+stroke+'" stroke-width="3" fill="'+stroke+'" fill-opacity=".23"/>':'')+'</g>'+
+        text(labelX,labelY,16,n.label,p.ink,650,'middle',limit)+
+        (n.detail?text(labelX,labelY+19,12,n.detail,p.muted,500,'middle',limit,'description'):'')
+    }
     const icon={
       mem:'M1 4H23V20H1Z M1 10H23 M1 15H23',
       rom:'M5 10H19V22H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 14V18',
@@ -25,7 +47,6 @@ export function drawSymbol(n,p,text,rect){
       sram:'M2 2H22V22H2Z M2 9H22 M2 15H22 M9 2V22 M15 2V22',
       dram:'M12 1V9 M3 9H21 M3 15H21 M12 15V23',
       rf:'M2 3H22V8H2Z M2 10H22V15H2Z M2 17H22V22H2Z',
-      fifo:'M1 6H23 M1 18H23 M2 12H22L18 8 M22 12L18 16',
       cache:'M7 2H22V16H7Z M4 6V19H19 M1 10V22H16',
       sm:'M1 2H23V22H1Z M1 15H23 M7 5V12 M12 5V12 M17 5V12',
       pe:'M2 2H22V22H2Z M7 7L17 17 M17 7L7 17',
@@ -50,7 +71,24 @@ export function drawSymbol(n,p,text,rect){
   let shape='',extra='',start=26,end=94,top=6
   const square=()=>body('M26 6H94V66H26Z')
   const pulse=(x,y)=>line(`M${x} ${y}h7v-10h10v10h7`)
-  if(def.group==='复合门'){
+  if(k==='shift_register'){
+    // All three stage symbols share one clock. No assumption about actual chain length.
+    start=12;end=108
+    shape=body('M12 19H36V57H12Z M48 19H72V57H48Z M84 19H108V57H84Z')
+    extra=line('M24 19V8H96V19 M60 0V19 M19 19L24 26L29 19 M55 19L60 26L65 19 M91 19L96 26L101 19 M36 36H48L43 31 M48 36L43 41 M72 36H84L79 31 M84 36L79 41')
+    top=0
+  }else if(k==='barrel_shifter'){
+    start=10;end=100;top=4
+    const y0=36,step=34
+    for(let i=0;i<3;i++){
+      const x0=14+i*step
+      shape+=body('M'+x0+' '+(y0-12)+'l18 5v14l-18 5Z')
+      extra+=mark(x0+8,y0,String(1<<i),10)
+      extra+=line('M'+(x0+9)+' 4V'+(y0-9.5))
+      if(i<2)extra+=line('M'+(x0+18)+' '+y0+'h'+(step-18))
+    }
+    extra+=line('M10 '+y0+'H14 M23 4H'+(23+2*step))
+  }else if(def.group==='复合门'){
     // Two grouped inputs feed the final inverting gate.
     const aoi=k.startsWith('aoi'),four=left.length===4
     start=16;end=100

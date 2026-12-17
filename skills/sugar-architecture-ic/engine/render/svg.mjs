@@ -4,10 +4,11 @@ import {textLayer} from './layers.mjs'
 export function escapeText(s){
   return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 }
-export function svg(scene,p,icon=false){
-  const {width,height,title,blocks,wires}=scene
-  const text=(x,y,size,s,color=p.ink,weight=600,align='middle',limit=width-48,role='module')=>
-    `<text data-layer="${textLayer(s,role)}" x="${x}" y="${y}" data-limit="${limit}" text-anchor="${align}" dominant-baseline="central" fill="${color}" font-size="${size}" font-weight="${weight}">${escapeText(s)}</text>`
+export function blockRenderer(p,width,observe=()=>{}){
+  const text=(x,y,size,s,color=p.ink,weight=600,align='middle',limit=width-48,role='module')=>{
+    observe({str:String(s),size,limit,role})
+    return `<text data-layer="${textLayer(s,role)}" x="${x}" y="${y}" data-limit="${limit}" text-anchor="${align}" dominant-baseline="central" fill="${color}" font-size="${size}" font-weight="${weight}">${escapeText(s)}</text>`
+  }
   const rect=(r,fill,stroke='none',radius=5)=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
   function block(b){
     const matrix=b.matrix||identity
@@ -25,13 +26,18 @@ export function svg(scene,p,icon=false){
     return `<g transform="matrix(${matrix.join(' ')} ${cx} ${cy})">${rawBlock(n,readable)}</g>`
   }
   function rawBlock(n,text){
-    if(n.symbol)return `<g data-id="${n.id}" data-symbol="${n.symbol}"><title>${escapeText(n.id+' · '+n.symbol)}</title>${drawSymbol(n,p,text,rect)}</g>`
+    if(n.symbol)return `<g data-id="${escapeText(n.id)}" data-symbol="${n.symbol}"><title>${escapeText(n.id+' · '+n.symbol)}</title>${drawSymbol(n,p,text,rect)}</g>`
     const [fill,border]=p[n.tint],cx=n.x+n.w/2,cy=n.y+n.h/2
     const group=n.type==='group'
-    return `<g data-id="${n.id}"><title>${escapeText(n.id+' · '+n.type)}</title>${rect(n,fill,border,n.type==='bus'?2:6)}
+    return `<g data-id="${escapeText(n.id)}"><title>${escapeText(n.id+' · '+n.type)}</title>${rect(n,fill,border,n.type==='bus'?2:6)}
     ${text(group?n.x+20:cx,group?n.y+24:cy-(n.detail?10:0),16,n.label,p.ink,650,group?'start':'middle',n.w-24)}
     ${n.detail?text(cx,group?n.y+42:cy+14,12,n.detail,p.muted,500,'middle',n.w-16,'description'):''}</g>`
   }
+  return {block,text,rect}
+}
+export function svg(scene,p,icon=false){
+  const {width,height,title,blocks,wires}=scene
+  const {block,text,rect}=blockRenderer(p,width)
   const branch=e=>{
     const [[x,y],[a,b]]=e.points,len=Math.hypot(a-x,b-y)
     return `<path transform="translate(${x} ${y}) rotate(${Math.atan2(b-y,a-x)*180/Math.PI})" d="M0 0L9 -8V-4H${len-9}V-8L${len} 0L${len-9} 8V4H9V8Z" fill="${p.group[1]}" stroke="${p.line}" stroke-width="1.2"/>`

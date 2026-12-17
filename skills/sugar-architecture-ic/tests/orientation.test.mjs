@@ -8,7 +8,7 @@ const read=f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url),'utf8'))
 const schema=read('schemas/architecture.schema.json'),theme=read('themes/paper.json')
 const build=(modules,connections=[])=>compile({version:1,title:'Test',modules,connections},schema)
 const mux={id:'m',label:'MUX',type:'compute',symbol:'mux'}
-test('all 67 symbols × 15 orientations have correct pin coordinates and bounds',()=>{
+test('all registered symbols × 15 orientations have correct pin coordinates and bounds',()=>{
   for(const [symbol,{type}] of Object.entries(library)){
     const m={id:'u',label:symbol,symbol,type}
     const base=build([m]).scene

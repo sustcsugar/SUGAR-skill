@@ -19,7 +19,7 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 ## 论文图模式
 
-用户要求论文、印刷、多视图分解或有序归约时，先读 [出版流程](references/publication.md)，采用 version 2 和 publication 配置。按目标版宽验证，保留原图，分别交付矢量图、源数据、检查报告和灰度预览。论文 HTML 只供查看，修改 IR 后重新编译。下文为默认交互编辑模式。
+用户要求论文、印刷、多视图分解或有序归约时，先读 [出版流程](references/publication.md)，采用 version 2 和 publication 配置。V2 单块可直接使用[共享组件库](references/components.md)的 symbol。固定引脚用 fromPin 和 toPin 指定，旋转和镜像保留逻辑引脚名。按目标版宽验证，保留原图，分别交付矢量图、源数据、检查报告和灰度预览。论文 HTML 只供查看，修改 IR 后重新编译。下文为默认交互编辑模式。
 
 ## 默认模式
 
@@ -27,7 +27,7 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 组件可用 rotation（顺时针 0、90、180、270、360）和 mirror（none、horizontal、vertical）指定方向。先旋转后镜像，保持逻辑端口名称和声明顺序。
 
-绘制具体单元时先查 [组件与引脚](references/components.md)，明确器件种类后设置 symbol。用 `node bin/catalog.mjs 输出目录` 生成可搜索的离线图鉴和全部单件 SVG。参考 [数据通路](examples/cells/datapath.json) 与 [时钟通路](examples/cells/clock.json)。
+绘制具体单元时先查 [组件与引脚](references/components.md)，明确器件种类后设置 symbol。绘制 FIFO、数据 Buffer、Stack、移位寄存器或桶形移位器时，按[存储与移位图例](references/components.md)区分访问顺序和时钟边界。用 `node bin/catalog.mjs 输出目录` 生成可搜索的离线图鉴和全部单件 SVG。参考 [数据通路](examples/cells/datapath.json) 与 [时钟通路](examples/cells/clock.json)。
 
 要求从零编辑时编译 [空白画布](examples/cells/blank.json)。多级 AMBA 互联参考 [协议桥示例](examples/soc/amba.json)，使用 bus 类型和对应 symbol，聚合双向接口用 interface。处理浏览器保存的 IR 时保留 canvas、box、via 和展开后的实例 ID，详见 [编辑与保存](references/authoring.md)。
 

@@ -24,6 +24,11 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await count('[data-wire] path',18)
   await page.screenshot({path:resolve(root,'amba-preview.png')})
   await open('blank.html')
+  for(const k of ['fifo','buffer','stack','shift_register','barrel_shifter','line_buffer','window_buffer','ping_pong_buffer','circular_buffer','multi_bank_sram']){
+    await click('[data-component="'+k+'"]')
+  }
+  await count('[data-symbol]',10)
+  await open('blank.html')
   await click('[data-component="axi"]')
   await page.fill('#span','480')
   await click('#apply')

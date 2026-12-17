@@ -14,7 +14,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await open('library/index.html')
   for(const mode of ['night','mono','paper']){
     await page.selectOption('select',mode)
-    assert.equal(await page.locator('article svg').count(),67)
+    assert.equal(await page.locator('article svg').count(),Object.keys((await import('../engine/model/library.mjs')).library).length)
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('svg text')].filter(t=>t.getBBox().width>Number(t.dataset.limit)).map(t=>t.textContent)),[])
   }
   await page.screenshot({path:resolve(root,'library-preview.png')})
@@ -33,7 +33,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await page.getByText('全部',{exact:true}).click()
   await page.addStyleTag({content:'header,section,nav,footer,small,b{display:none}main{grid-template-columns:repeat(6,1fr);padding:4px;gap:4px}article{padding:0}'})
   await page.screenshot({path:resolve(root,'symbol-sheet.png'),fullPage:true})
-  for(const name of ['clock','datapath']){
+  for(const name of ['clock','datapath','storage']){
     await open(name+'.html')
     await page.waitForSelector('#stage [data-symbol]')
     await page.click('#edit')
@@ -45,8 +45,22 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
     await save.saveAs(resolve(root,name+'-edited.html'))
     await open(name+'-edited.html')
     assert.equal(await page.inputValue('#theme'),'night')
-    assert.equal(await page.locator('#stage [data-symbol]').count(),name==='clock'?5:4)
+    assert.equal(await page.locator('#stage [data-symbol]').count(),{clock:5,datapath:4,storage:10}[name])
   }
+  // Compare only the ten symbol cells. Page headings and physical units differ by profile.
+  const images=[]
+  for(const file of ['storage.svg','storage-paper.svg']){
+    await open(file)
+    assert.equal(await page.locator('[data-symbol]').count(),10)
+    await page.evaluate(async()=>{
+      const svg=document.documentElement
+      svg.setAttribute('width',590)
+      svg.setAttribute('height',630)
+      await document.fonts.ready
+    })
+    images.push(await page.screenshot({clip:{x:0,y:68,width:590,height:562}}))
+  }
+  assert.ok(images[0].equals(images[1]),'V1 and V2 component pixels differ')
   assert.deepEqual(errors,[])
   console.log('Component browser checks passed')
  }finally{await browser.close()}

@@ -27,7 +27,7 @@ def full():
     for name,digest in baseline.items():
         if hashlib.sha256((OUT/'gallery'/(name+'.svg')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Review SVG geometry and labels before updating baseline: '+name)
-    pdf_checks([OUT/'overview.pdf'])
+    pdf_checks([OUT/'overview.pdf', OUT/'storage-paper.pdf'])
     pdf_checks(sorted((OUT/'gallery').glob('*.pdf')))
 
 def pdf_checks(paths):

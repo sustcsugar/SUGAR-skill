@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "profile": "publication",
+  "title": "Storage & shifting",
+  "width": 590,
+  "height": 630,
+  "panels": [
+    {
+      "layout": "panel",
+      "blocks": [
+        {
+          "id": "u_fifo",
+          "type": "memory",
+          "symbol": "fifo",
+          "label": "FIFO",
+          "x": 16,
+          "y": 76,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_buffer",
+          "type": "memory",
+          "symbol": "buffer",
+          "label": "Buffer",
+          "x": 306,
+          "y": 76,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_stack",
+          "type": "memory",
+          "symbol": "stack",
+          "label": "Stack",
+          "x": 16,
+          "y": 184,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_line_buffer",
+          "type": "memory",
+          "symbol": "line_buffer",
+          "label": "Line buffer",
+          "x": 306,
+          "y": 184,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_window_buffer",
+          "type": "memory",
+          "symbol": "window_buffer",
+          "label": "Window buffer",
+          "x": 16,
+          "y": 292,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_ping_pong_buffer",
+          "type": "memory",
+          "symbol": "ping_pong_buffer",
+          "label": "Ping-pong buffer",
+          "x": 306,
+          "y": 292,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_circular_buffer",
+          "type": "memory",
+          "symbol": "circular_buffer",
+          "label": "Circular buffer",
+          "x": 16,
+          "y": 400,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_multi_bank_sram",
+          "type": "memory",
+          "symbol": "multi_bank_sram",
+          "label": "Multi-bank SRAM",
+          "x": 306,
+          "y": 400,
+          "w": 268,
+          "h": 86
+        },
+        {
+          "id": "u_shift_register",
+          "type": "memory",
+          "symbol": "shift_register",
+          "label": "Shift register",
+          "x": 16,
+          "y": 508,
+          "w": 268,
+          "h": 104
+        },
+        {
+          "id": "u_barrel_shifter",
+          "type": "compute",
+          "symbol": "barrel_shifter",
+          "label": "Barrel shifter",
+          "x": 306,
+          "y": 508,
+          "w": 268,
+          "h": 104
+        }
+      ],
+      "heading": "Storage & shifting",
+      "top": 21
+    }
+  ],
+  "nets": []
+}

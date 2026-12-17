@@ -62,6 +62,15 @@
 | 存储 | `dram` | memory | 由设计声明 |
 | 存储 | `rf` | memory | 由设计声明 |
 | 存储 | `fifo` | memory | 由设计声明 |
+| 存储 | `buffer` | memory | 由设计声明 |
+| 存储 | `stack` | memory | 由设计声明 |
+| 时序与寄存器 | `shift_register` | memory | 左 D · 右 Q · 上 CLK |
+| 运算与选择 | `barrel_shifter` | compute | 左 A · 右 Y · 上 SHAMT |
+| 存储 | `line_buffer` | memory | 由设计声明 |
+| 存储 | `window_buffer` | memory | 由设计声明 |
+| 存储 | `ping_pong_buffer` | memory | 由设计声明 |
+| 存储 | `circular_buffer` | memory | 由设计声明 |
+| 存储 | `multi_bank_sram` | memory | 由设计声明 |
 | 存储 | `cache` | memory | 由设计声明 |
 | 计算层级 | `sm` | compute | 由设计声明 |
 | 计算层级 | `pe` | compute | 由设计声明 |
@@ -106,3 +115,32 @@ AOI21 输出为 ¬((A ∧ B) ∨ C)，OAI21 输出为 ¬((A ∨ B) ∧ C)。22 �
 - Analog Devices，运放极性。<https://wiki.analog.com/_media/resources/eval/user-guides/two_opamp_test_loop.pdf#page=4>
 - SkyWater SKY130，带扫描门控时钟单元接口。<https://skywater-pdk.readthedocs.io/en/main/contents/libraries/sky130_fd_sc_hs/cells/sdlclkp/README.html>
 
+
+## 存储与移位
+
+[V1 工程图](../examples/cells/storage.json)和 [V2 论文图](../examples/cells/storage-paper.json)包含相同的十种符号。符号内部的槽数、箭头和级数只是结构提示，不声明实际深度、占用率、有效周期或网表连接。实际参数写入 V1 的 detail 或 V2 的 lines 首行，端口和连接以设计为准。需要准确展示每级逻辑时，把各级作为独立实例展开。
+
+| 设计意图 | 画法与选用条件 |
+| --- | --- |
+| FIFO | `fifo` 用两端同向箭头和横向槽列表示先入先出。读写指针、满空信号按设计添加。跨域 FIFO 仍用 `async_fifo`。 |
+| Buffer | `buffer` 用双线存储窗口表示暂存，外侧短线表示数据通路，不指定访问次序。环形缓冲区需补充指针，乒乓缓冲区需展开两个 bank 与切换控制。逻辑缓冲门用 `buf`。 |
+| Stack | `stack` 以同端入栈、出栈和栈顶指示区分 LIFO。图标不规定地址增长方向或 SP 更新方式。 |
+| 移位寄存器 | `shift_register` 以共享时钟和级间箭头表示串行移位。带抽头、并行装载或使能时用详图展示。 |
+| 桶形移位器 | `barrel_shifter` 以 1、2、4 位可选移位级表示组合网络。上方总线代表移位量 SHAMT，各级取对应控制位。数字表示可选位移权重，不表示时钟周期。 |
+| 行缓冲区 | `line_buffer` 以平行长条及折返路径表示连续扫描行。 |
+| 窗口缓冲区 | `window_buffer` 以二维栅格、高亮子区和滑动方向表示邻域。 |
+| 乒乓缓冲区 | `ping_pong_buffer` 以两块存储和交替箭头表示读写角色交换。 |
+| 环形缓冲区 | `circular_buffer` 以分段闭环表示地址回绕。 |
+| 多体 SRAM | `multi_bank_sram` 以独立分列的阵列与公共接口表示多个 bank。 |
+
+“桶型寄存器”按桶形移位器处理，统一使用 `barrel_shifter`。确认存在输出寄存器时另接 `reg`。旧草稿若用过 barrel_register，需核对 CLK 和 D/Q 连接，组合器件改用 A/Y 和 SHAMT。
+
+### 图例参考
+
+符号为本库原创简图。厂商材料用于确认端口、存储策略及计算边界，论文提供结构表达参考。Synopsys 仅参考公开 IP 目录。
+
+- [AMD PG057 FIFO Generator，图 1-8](https://docs.amd.com/api/khub/documents/Ds0JjAYlvIFpRMxJMOrbRw/content) 与 [DW_fifo_s1_sf](https://www.synopsys.com/dw/ipdir.php?c=DW_fifo_s1_sf) 用于区分接口封装与基本队列。
+- [Vivado HLS UG902](https://docs.amd.com/api/khub/documents/JAV3BHv2zlKiFEvPkEX6qA/content#page=84) 讨论乒乓存储。[NSDI 2014，图 1](https://files.usenix.org/s3fs-public/cdn/nsdi14-paper-dragojevic.pdf#page=4) 展示环形缓冲区。通用 Buffer 不默认其中任何一种实现。
+- [Arm Cortex-M 栈操作，图 1](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/how-much-stack-memory-do-i-need-for-my-arm-cortex--m-applications) 与 [DW_stack](https://www.synopsys.com/dw/ipdir.php?c=DW_stack) 用于区分栈顶语义与具体实现。
+- [AMD UG474 Shift Register Data Flow](https://docs.amd.com/r/en-US/ug474_7Series_CLB/Shift-Register-Data-Flow) 说明移位与读出关系。
+- [Arm ARM7TDMI TRM，图 1-2](https://documentation-service.arm.com/static/5e8e1323fd977155116a3129?token=#page=29)、[DW01_bsh](https://www.synopsys.com/dw/ipdir.php?c=DW01_bsh) 和 [IEEE TCAS-II，Das 与 Khatri，图 1](https://people.engr.tamu.edu/sunilkhatri/projects-web/papers/sabya-td-barrel-tcas.pdf#page=2) 分别对应数据通路位置、组件类别和多级选择结构。

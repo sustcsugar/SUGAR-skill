@@ -28,6 +28,12 @@ $sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项
 
 [术语表](GLOSSARY.md) 约定项目里一个词指什么。[专业词汇表](VOCABULARY.md) 记录从资料里学到的词、来源和适用范围。本项目的词表、规格和三类记录作为公开示例随发布包分发。讨论产生的取舍、待解决的问题和具体行动分别记入[决策索引](docs/adr/index.md)、[问题索引](docs/issues/index.md)和[待办索引](docs/todos/index.md)。沿索引可以读到每条详情以及它影响的 [spec](docs/specs/workflow.md)。
 
+## 硬件架构绘图
+
+[`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。V1 输出可编辑的离线工程图，V2 输出矢量 PDF、SVG 和只读 HTML。两种模式共用组件图形、引脚定位和方向变换。对照 [V1 工程图](skills/sugar-architecture-ic/examples/cells/storage.json)与 [V2 论文图](skills/sugar-architecture-ic/examples/cells/storage-paper.json)可查看同一组存储与移位单元的写法。
+
+需要逐路编辑时选 V1。需要把多路实例画成一叠时选 V2 的 `representation.mode=stack`。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+
 ## 开发与验证
 
 技能源码在 [skills/](skills/)，可复用的留档说明在 [records.md](skills/sugar-decide/references/records.md)。手册由[上手示例](docs/guide/01.md)与留档说明生成。页面模板在 [tools/art/page.html](tools/art/page.html)，版本号取自根目录 VERSION。

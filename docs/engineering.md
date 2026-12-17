@@ -12,6 +12,16 @@
 
 CI 对提交和合并请求运行发布和项目基准。手动开发先运行 quick，必要时通过 Git 的 core.hooksPath 启用 .githooks。不要将个人机器路径写入仓库。
 
+## 硬件组件与跨模式验收
+
+从 [硬件编译器 README](../skills/sugar-architecture-ic/README.md) 进入。以下路径相对 skills/sugar-architecture-ic。
+
+1. 在 engine/model/library.mjs 注册 symbol、类型和有序引脚，同步 schemas/architecture.schema.json、[组件表](../skills/sugar-architecture-ic/references/components.md)及手册数量。当前共 76 项。
+2. 在 engine/render/symbols.mjs 绘制一次。两种模式都用 engine/render/svg.mjs 的 blockRenderer。V2 的 engine/publication/components.mjs 调用共享方向变换和 anchors，按逻辑引脚连接。V2 重复实例投影与 V1 编辑器各自维护。
+3. quick 运行 tests/publication-symbols.test.mjs。对五个旋转输入和三种镜像状态的组合，比较 Paper 主题下的 SVG 组件片段和引脚位置。0° 与 360° 分别测试。当前共 1,140 组。
+4. full 运行 tests/library.cjs，在相同画布下逐像素比较两张 storage 示例的十个组件，排除页标题。检查存储图 PDF 的最小字号、字体嵌入与位图。人工复核灰度辨识度和硬件含义。
+5. release 包含 full。核对整包、独立技能包与 hardware-design 组合包内的组件适配器、主题和示例，解压后重跑跨模式测试。项目基准仍单独运行。
+
 ## 网站与离线手册
 
 修改网站前先阅读[网站视觉与交互规范](site-design.md)，对照桌面和手机基准图。发布检查会验证实际渲染及交互。

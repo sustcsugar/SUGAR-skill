@@ -4,7 +4,7 @@ import {visualNode} from '../representation/layouts.mjs'
 export function visualGraph(ir){
   const nodes=[],edges=[]
   function add(n){
-    nodes.push(n.representation?visualNode(n):{id:n.id,label:n.label,sources:n.members||[n.id]})
+    nodes.push(n.representation?visualNode(n):{id:n.id,label:n.label,...(n.symbol?{symbol:n.symbol}:{}),sources:n.members||[n.id]})
     if(n.detail){
       for(const sub of n.detail.nodes||[])nodes.push({id:sub.id,label:sub.label,reference:n.detail.target})
       if(n.detail.links)for(const {id,from,to,kind,bits} of n.detail.links)edges.push({id,from,to,kind,bits,detail:true})
@@ -68,6 +68,6 @@ export function review(s){
     spacing.push({y,gaps,spread:Math.max(...gaps)-Math.min(...gaps)})
   }
   return {areaRatio:ratio,quadrantBlockArea:quadrants,alignedRows:spacing,length,bends,reversals,
-    detour:direct?length/direct:null,fontSizes:[...new Set(s.texts.map(t=>t.size))],
+    detour:direct?length/direct:null,fontSizes:[...new Set([...s.texts,...s.componentTexts||[]].map(t=>t.size))],
     manual:['Check reading order and emphasis','Check print-size labels and grayscale','Verify meaning against the specification']}
 }

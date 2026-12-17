@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "title": "Storage & shifting",
+  "modules": [
+    {
+      "id": "u_fifo",
+      "type": "memory",
+      "symbol": "fifo",
+      "label": "FIFO",
+      "box": {
+        "x": 16,
+        "y": 76,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_buffer",
+      "type": "memory",
+      "symbol": "buffer",
+      "label": "Buffer",
+      "box": {
+        "x": 306,
+        "y": 76,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_stack",
+      "type": "memory",
+      "symbol": "stack",
+      "label": "Stack",
+      "box": {
+        "x": 16,
+        "y": 184,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_line_buffer",
+      "type": "memory",
+      "symbol": "line_buffer",
+      "label": "Line buffer",
+      "box": {
+        "x": 306,
+        "y": 184,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_window_buffer",
+      "type": "memory",
+      "symbol": "window_buffer",
+      "label": "Window buffer",
+      "box": {
+        "x": 16,
+        "y": 292,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_ping_pong_buffer",
+      "type": "memory",
+      "symbol": "ping_pong_buffer",
+      "label": "Ping-pong buffer",
+      "box": {
+        "x": 306,
+        "y": 292,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_circular_buffer",
+      "type": "memory",
+      "symbol": "circular_buffer",
+      "label": "Circular buffer",
+      "box": {
+        "x": 16,
+        "y": 400,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_multi_bank_sram",
+      "type": "memory",
+      "symbol": "multi_bank_sram",
+      "label": "Multi-bank SRAM",
+      "box": {
+        "x": 306,
+        "y": 400,
+        "w": 268,
+        "h": 86
+      }
+    },
+    {
+      "id": "u_shift_register",
+      "type": "memory",
+      "symbol": "shift_register",
+      "label": "Shift register",
+      "box": {
+        "x": 16,
+        "y": 508,
+        "w": 268,
+        "h": 104
+      }
+    },
+    {
+      "id": "u_barrel_shifter",
+      "type": "compute",
+      "symbol": "barrel_shifter",
+      "label": "Barrel shifter",
+      "box": {
+        "x": 306,
+        "y": 508,
+        "w": 268,
+        "h": 104
+      }
+    }
+  ],
+  "connections": [],
+  "canvas": {
+    "width": 590,
+    "height": 630
+  }
+}

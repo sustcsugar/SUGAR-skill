@@ -50,3 +50,16 @@ test('clock chain reaches CLK instead of EN',()=>{
   const g=r.scene.blocks[3]
   assert.deepEqual(r.scene.wires[2].points.at(-1),[g.x,g.y+30])
 })
+
+test('storage access, clocked shifts and combinational shifts stay distinct',()=>{
+  for(const k of ['fifo','buffer','stack']){
+    const ir=input(k)
+    ir.modules[0].ports=[{id:'DIN',side:'left',direction:'in'},{id:'DOUT',side:'right',direction:'out'}]
+    const result=compile(ir,schema)
+    assert.ok(result.ok)
+    assert.equal(result.scene.ports.length,2)
+    assert.ok(svg(result.scene,read('themes/mono.json')).includes('data-access="'+k+'"'))
+  }
+  assert.deepEqual(library.shift_register.pins.map(p=>p.id),['D','Q','CLK'])
+  assert.deepEqual(library.barrel_shifter.pins.map(p=>p.id),['A','Y','SHAMT'])
+})

@@ -28,6 +28,29 @@
 
 两种 HTML 均支持 [图层筛选](references/layers.md)。套件内可显式调用 `$sugar-grill-with-docs` 开展分轮设计访谈。
 
+## V1 与 V2 共用的组件库
+
+[76 个组件与引脚](references/components.md)共用 SVG 绘制代码。相同尺寸、方向和 Paper 配色下，两种模式使用相同的轮廓、文字和引脚。V1 在 HTML 中切换主题、编辑和另存。V2 采用论文版式，修改 IR 后重新编译。
+
+| 设计意图 | 符号选择 |
+|---|---|
+| 队列、暂存、后进先出 | `fifo`、`buffer`、`stack`。逻辑缓冲门用 `buf` |
+| 扫描行与局部窗口 | `line_buffer`、`window_buffer` |
+| 交替读写、地址回绕、多体并行 | `ping_pong_buffer`、`circular_buffer`、`multi_bank_sram` |
+| 逐拍移位、组合移位 | `shift_register`、`barrel_shifter`。桶形移位器需要输出寄存时另接 `reg` |
+
+V1 在 modules 中指定 symbol，V2 在面板的 blocks 或流水线单元中指定。固定引脚可通过 V2 的 fromPin、toPin 指定，例如 Q 接 B。图标中的槽数和 bank 数仅作示意。
+
+**重复实例的画法由视图决定。** V1 的 repeat 表示展开数量。V2 才支持将多个实例按 members 顺序投影成堆叠、首尾省略或阵列。详见[实例表达](references/representation.md)。
+
+在技能目录复验[工程图](examples/cells/storage.json)和[论文图](examples/cells/storage-paper.json)。V2 导出需要 Playwright 和 Chromium。
+
+```sh
+node bin/catalog.mjs out/library
+node bin/hwdiagram.mjs finalize examples/cells/storage.json out/storage.html
+node bin/hwdiagram.mjs finalize examples/cells/storage-paper.json out/storage-paper.html
+```
+
 ## 编译和复验
 
 新绘图在独立目录维护 modules.json、topology.json、session.json。按 [决策步骤](references/planning.md) 记录每轮确认，交付时使用 author。原样重建用 --mode rebuild。未绑定确认记录的历史图稿仍可 validate。内置示例允许直接复验。
