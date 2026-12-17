@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id)
 const template='<!doctype html>\n'+document.documentElement.outerHTML
 const {ir:initial,themes,schema}=JSON.parse($('payload').textContent)
+const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),JSON.parse($('payload').textContent).visibility)
 let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1,markup
 const undoStack=[],stage=$('stage'),main=stage.parentElement
 function status(msg,bad=false){
@@ -49,6 +50,7 @@ function draw(next,record=true){
     return false
   }
   if(record){undoStack.push(ir);if(undoStack.length>100)undoStack.shift()}
+  layers.apply(stage)
   ir=next;scene=result.scene;markup=source
   document.title=scene.title
   for(const [k,v] of Object.entries({ink:p.ink,bg:p.bg,muted:p.muted,rule:p.group[1],surface:p.group[0]}))document.body.style.setProperty('--'+k,v)
@@ -169,15 +171,15 @@ function download(ext,data,type){
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-$('vector').onclick=()=>download('svg',markup,'image/svg+xml')
+$('vector').onclick=()=>download('svg',layers.exportSvg(markup),'image/svg+xml')
 $('json').onclick=()=>download('json',JSON.stringify(ir,null,2),'application/json')
 $('save').onclick=()=>{
-  const data=JSON.stringify({ir,themes,schema}).replaceAll('<','\\u003c')
+  const data=JSON.stringify({ir,themes,schema,visibility:layers.state}).replaceAll('<','\\u003c')
   download('html',template.replace($('payload').textContent,()=>data),'text/html')
 }
 $('raster').onclick=async()=>{
   const img=new Image(),canvas=document.createElement('canvas')
-  img.src=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml'}))
+  img.src=URL.createObjectURL(new Blob([layers.exportSvg(markup)],{type:'image/svg+xml'}))
   try{
     await img.decode()
     canvas.width=scene.width*2;canvas.height=scene.height*2

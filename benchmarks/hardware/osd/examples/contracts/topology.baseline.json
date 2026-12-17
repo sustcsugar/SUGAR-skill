@@ -1,0 +1,710 @@
+{
+  "revision": 1,
+  "nodes": [
+    {
+      "id": "TOP",
+      "parent": null
+    },
+    {
+      "id": "front",
+      "parent": "TOP"
+    },
+    {
+      "id": "rx",
+      "parent": "TOP"
+    },
+    {
+      "id": "tx",
+      "parent": "TOP"
+    },
+    {
+      "id": "apb",
+      "parent": "TOP"
+    },
+    {
+      "id": "csr",
+      "parent": "TOP"
+    },
+    {
+      "id": "cdc",
+      "parent": "TOP"
+    },
+    {
+      "id": "cfg",
+      "parent": "TOP"
+    },
+    {
+      "id": "mem",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe7",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe6",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe5",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe4",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe3",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe2",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe1",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe0",
+      "parent": "TOP"
+    },
+    {
+      "id": "blend0_0",
+      "parent": "front"
+    },
+    {
+      "id": "blend0_1",
+      "parent": "front"
+    },
+    {
+      "id": "blend0_2",
+      "parent": "front"
+    },
+    {
+      "id": "blend0_3",
+      "parent": "front"
+    },
+    {
+      "id": "blend1_0",
+      "parent": "front"
+    },
+    {
+      "id": "blend1_1",
+      "parent": "front"
+    },
+    {
+      "id": "blend2_0",
+      "parent": "front"
+    },
+    {
+      "id": "din",
+      "parent": "rx"
+    },
+    {
+      "id": "coord",
+      "parent": "TOP"
+    },
+    {
+      "id": "mix",
+      "parent": "TOP"
+    },
+    {
+      "id": "dout",
+      "parent": "tx"
+    },
+    {
+      "id": "bg",
+      "parent": "TOP"
+    },
+    {
+      "id": "delay",
+      "parent": "TOP"
+    },
+    {
+      "id": "sync",
+      "parent": "TOP"
+    },
+    {
+      "id": "pipe7_xy",
+      "parent": "pipe7",
+      "label": "Position"
+    },
+    {
+      "id": "pipe7_agu",
+      "parent": "pipe7",
+      "label": "Hit + AGU A"
+    },
+    {
+      "id": "pipe7_a",
+      "parent": "pipe7",
+      "label": "Read A"
+    },
+    {
+      "id": "pipe7_b",
+      "parent": "pipe7",
+      "label": "Read B"
+    },
+    {
+      "id": "pipe7_out",
+      "parent": "pipe7",
+      "label": "Scale alpha"
+    }
+  ],
+  "edges": [
+    {
+      "id": "apb3",
+      "from": "apb",
+      "to": "csr",
+      "kind": "interface"
+    },
+    {
+      "id": "commit",
+      "from": "csr",
+      "to": "cdc",
+      "kind": "control"
+    },
+    {
+      "id": "status",
+      "from": "cdc",
+      "to": "csr",
+      "kind": "control"
+    },
+    {
+      "id": "snapshot",
+      "from": "cdc",
+      "to": "cfg",
+      "kind": "control"
+    },
+    {
+      "id": "ack",
+      "from": "cfg",
+      "to": "cdc",
+      "kind": "control"
+    },
+    {
+      "id": "write",
+      "from": "csr",
+      "to": "mem",
+      "kind": "data"
+    },
+    {
+      "id": "read",
+      "from": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "to": "mem",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "A+B request",
+          "bits": 42
+        },
+        {
+          "name": "A+B return",
+          "bits": 64
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "from": "cfg",
+      "to": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "kind": "bundle",
+      "fields": [
+        {
+          "name": "win_cfg",
+          "bits": 256
+        },
+        {
+          "name": "page",
+          "bits": 1
+        },
+        {
+          "name": "en",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "from": "rx",
+      "to": "coord",
+      "kind": "data",
+      "bits": 27
+    },
+    {
+      "id": "xy",
+      "from": "coord",
+      "to": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "bg"
+      ],
+      "kind": "broadcast",
+      "bits": 22
+    },
+    {
+      "id": "layers",
+      "from": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "to": "front",
+      "kind": "bundle",
+      "fields": [
+        {
+          "name": "RGBA",
+          "bits": 32
+        },
+        {
+          "name": "valid",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "fg",
+      "from": "front",
+      "to": "mix",
+      "kind": "data",
+      "bits": 64
+    },
+    {
+      "id": "rgb",
+      "from": "mix",
+      "to": "tx",
+      "kind": "data",
+      "bits": 24
+    },
+    {
+      "id": "base",
+      "from": "coord",
+      "to": "bg",
+      "kind": "data",
+      "bits": 24
+    },
+    {
+      "id": "delay",
+      "from": "bg",
+      "to": "delay",
+      "kind": "data"
+    },
+    {
+      "id": "bgMix",
+      "from": "delay",
+      "to": "mix",
+      "kind": "data"
+    },
+    {
+      "id": "timing",
+      "from": "coord",
+      "to": "sync",
+      "kind": "data",
+      "bits": 3
+    },
+    {
+      "id": "outTiming",
+      "from": "sync",
+      "to": "tx",
+      "kind": "data",
+      "bits": 3
+    },
+    {
+      "id": "asset_err",
+      "from": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "to": "cdc",
+      "kind": "named",
+      "bits": 1
+    },
+    {
+      "id": "G_CFG",
+      "from": "cfg",
+      "to": "bg",
+      "kind": "named",
+      "bits": 128
+    },
+    {
+      "id": "frame_start",
+      "from": "coord",
+      "to": "cfg",
+      "kind": "named",
+      "bits": 1
+    },
+    {
+      "id": "timing_err",
+      "from": "coord",
+      "to": "cdc",
+      "kind": "named",
+      "bits": 1
+    },
+    {
+      "id": "forward0",
+      "from": "pipe7_xy",
+      "to": "pipe7_agu",
+      "kind": "data"
+    },
+    {
+      "id": "forward1",
+      "from": "pipe7_agu",
+      "to": "pipe7_a",
+      "kind": "data"
+    },
+    {
+      "id": "forward2",
+      "from": "pipe7_a",
+      "to": "pipe7_b",
+      "kind": "data"
+    },
+    {
+      "id": "forward3",
+      "from": "pipe7_b",
+      "to": "pipe7_out",
+      "kind": "data"
+    }
+  ],
+  "views": {
+    "expanded": {
+      "drawing": "OSD_TOP",
+      "layout": "panel",
+      "nodes": [
+        "apb",
+        "csr",
+        "cdc",
+        "cfg",
+        "mem",
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "blend0_0",
+        "blend0_1",
+        "blend0_2",
+        "blend0_3",
+        "blend1_0",
+        "blend1_1",
+        "blend2_0",
+        "din",
+        "coord",
+        "mix",
+        "dout",
+        "bg",
+        "delay",
+        "sync"
+      ],
+      "edges": [
+        "apb3",
+        "commit",
+        "status",
+        "snapshot",
+        "ack",
+        "write",
+        "read",
+        "config",
+        "video",
+        "xy",
+        "layers",
+        "fg",
+        "rgb",
+        "base",
+        "delay",
+        "bgMix",
+        "timing",
+        "outTiming",
+        "asset_err",
+        "G_CFG",
+        "frame_start",
+        "timing_err"
+      ],
+      "repeat": {
+        "pipe": "expanded",
+        "front": "collapsed"
+      }
+    },
+    "collapsed": {
+      "drawing": "OSD_TOP",
+      "layout": "panel",
+      "nodes": [
+        "apb",
+        "csr",
+        "cdc",
+        "cfg",
+        "mem",
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "blend0_0",
+        "blend0_1",
+        "blend0_2",
+        "blend0_3",
+        "blend1_0",
+        "blend1_1",
+        "blend2_0",
+        "din",
+        "coord",
+        "mix",
+        "dout",
+        "bg",
+        "delay",
+        "sync"
+      ],
+      "edges": [
+        "apb3",
+        "commit",
+        "status",
+        "snapshot",
+        "ack",
+        "write",
+        "read",
+        "config",
+        "video",
+        "xy",
+        "layers",
+        "fg",
+        "rgb",
+        "base",
+        "delay",
+        "bgMix",
+        "timing",
+        "outTiming",
+        "asset_err",
+        "G_CFG",
+        "frame_start",
+        "timing_err"
+      ],
+      "repeat": {
+        "pipe": "collapsed",
+        "front": "collapsed"
+      }
+    },
+    "stack": {
+      "drawing": "OSD_TOP",
+      "layout": "panel",
+      "nodes": [
+        "apb",
+        "csr",
+        "cdc",
+        "cfg",
+        "mem",
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "blend0_0",
+        "blend0_1",
+        "blend0_2",
+        "blend0_3",
+        "blend1_0",
+        "blend1_1",
+        "blend2_0",
+        "din",
+        "coord",
+        "mix",
+        "dout",
+        "bg",
+        "delay",
+        "sync"
+      ],
+      "edges": [
+        "apb3",
+        "commit",
+        "status",
+        "snapshot",
+        "ack",
+        "write",
+        "read",
+        "config",
+        "video",
+        "xy",
+        "layers",
+        "fg",
+        "rgb",
+        "base",
+        "delay",
+        "bgMix",
+        "timing",
+        "outTiming",
+        "asset_err",
+        "G_CFG",
+        "frame_start",
+        "timing_err"
+      ],
+      "repeat": {
+        "pipe": "stack",
+        "front": "collapsed"
+      }
+    },
+    "ellipsis": {
+      "drawing": "OSD_TOP",
+      "layout": "panel",
+      "nodes": [
+        "apb",
+        "csr",
+        "cdc",
+        "cfg",
+        "mem",
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "blend0_0",
+        "blend0_1",
+        "blend0_2",
+        "blend0_3",
+        "blend1_0",
+        "blend1_1",
+        "blend2_0",
+        "din",
+        "coord",
+        "mix",
+        "dout",
+        "bg",
+        "delay",
+        "sync"
+      ],
+      "edges": [
+        "apb3",
+        "commit",
+        "status",
+        "snapshot",
+        "ack",
+        "write",
+        "read",
+        "config",
+        "video",
+        "xy",
+        "layers",
+        "fg",
+        "rgb",
+        "base",
+        "delay",
+        "bgMix",
+        "timing",
+        "outTiming",
+        "asset_err",
+        "G_CFG",
+        "frame_start",
+        "timing_err"
+      ],
+      "repeat": {
+        "pipe": "ellipsis",
+        "front": "collapsed"
+      }
+    },
+    "array": {
+      "drawing": "OSD_TOP",
+      "layout": "panel",
+      "nodes": [
+        "apb",
+        "csr",
+        "cdc",
+        "cfg",
+        "mem",
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "blend0_0",
+        "blend0_1",
+        "blend0_2",
+        "blend0_3",
+        "blend1_0",
+        "blend1_1",
+        "blend2_0",
+        "din",
+        "coord",
+        "mix",
+        "dout",
+        "bg",
+        "delay",
+        "sync"
+      ],
+      "edges": [
+        "apb3",
+        "commit",
+        "status",
+        "snapshot",
+        "ack",
+        "write",
+        "read",
+        "config",
+        "video",
+        "xy",
+        "layers",
+        "fg",
+        "rgb",
+        "base",
+        "delay",
+        "bgMix",
+        "timing",
+        "outTiming",
+        "asset_err",
+        "G_CFG",
+        "frame_start",
+        "timing_err"
+      ],
+      "repeat": {
+        "pipe": "array-detail",
+        "front": "collapsed"
+      }
+    }
+  }
+}

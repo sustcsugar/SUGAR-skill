@@ -1,3 +1,4 @@
+import {installLayers} from '../render/layers.mjs'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {dirname} from 'node:path'
@@ -6,8 +7,8 @@ import {escapeText} from '../render/svg.mjs'
 const require=createRequire(import.meta.url)
 function reader(ir,svg){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${escapeText(ir.title)}</title>
-<style>body{background:#edf1f6;color:#172942;margin:0;font:15px Arial}header{display:flex;gap:12px;align-items:center;padding:18px;background:white}strong{margin-right:auto}button{border:1px solid #789;background:white;padding:7px;cursor:pointer}main{margin:24px auto;width:min(96%,1050px);background:white}svg{display:block;width:100%;height:auto}g[data-net]:hover polyline{stroke:#cc5300;stroke-width:2}body.gray svg{filter:grayscale(1)}@media print{header{display:none}main{width:${ir.printWidthPt||515.52}pt;margin:0}}</style>
-<header><strong>${escapeText(ir.title)}</strong><button onclick="document.body.classList.toggle('gray')">Grayscale</button><button onclick="document.querySelector('main').style.width='${ir.printWidthPt||515.52}pt'">Print size</button><button onclick="document.querySelector('main').style.width='min(96%,1050px)'">Fit</button></header><main>${svg}</main></html>`
+<style>body{background:#edf1f6;color:#172942;margin:0;font:15px Arial}header{flex-wrap:wrap;display:flex;gap:12px;align-items:center;padding:18px;background:white}strong{margin-right:auto}button{border:1px solid #789;background:white;padding:7px;cursor:pointer}main{margin:24px auto;width:min(96%,1050px);background:white}svg{display:block;width:100%;height:auto}g[data-net]:hover polyline{stroke:#cc5300;stroke-width:2}body.gray svg{filter:grayscale(1)}@media print{header{display:none}main{width:${ir.printWidthPt||515.52}pt;margin:0}}</style>
+<header><strong>${escapeText(ir.title)}</strong><button onclick="document.body.classList.toggle('gray')">Grayscale</button><button onclick="document.querySelector('main').style.width='${ir.printWidthPt||515.52}pt'">Print size</button><button onclick="document.querySelector('main').style.width='min(96%,1050px)'">Fit</button></header><main>${svg}</main><script>(${installLayers.toString()})(document.querySelector('header'))</script></html>`
 }
 // Run in Chromium after fonts resolve. All boxes use the original viewBox coordinates.
 function measure(s){
@@ -33,7 +34,7 @@ function measure(s){
   return errors
 }
 export async function deliver(ir,out,validateOnly=false,contract=null){
-  const {scene:s,report:r}=publication(ir,contract)
+  const {scene:s,report:r,graph,layout}=publication(ir,contract)
   if(validateOnly||!r.ok)return r
   if(!out?.endsWith('.html'))throw Error('Specify output.html')
   const base=out.slice(0,-5),markup=render(s)
@@ -53,6 +54,7 @@ export async function deliver(ir,out,validateOnly=false,contract=null){
     const gray=await page.screenshot()
     mkdirSync(dirname(out),{recursive:true})
     for(const [ext,data] of Object.entries({pdf,png,'gray.png':gray,svg:markup,html:reader(ir,markup),
+      'visual.json':JSON.stringify(graph,null,2),'layout.json':JSON.stringify(layout,null,2),
       'ir.json':JSON.stringify(ir,null,2),'scene.json':JSON.stringify(s,null,2),'report.json':JSON.stringify(r,null,2)}))
       writeFileSync(base+'.'+ext,data)
     return r

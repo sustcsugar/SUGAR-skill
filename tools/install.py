@@ -1,5 +1,7 @@
 """离线复制 SUGAR 技能。默认仅预览，明确 --apply 才写，已有路径绝不合并。"""
 import argparse
+import json
+import re
 import hashlib
 import os
 import shutil
@@ -24,17 +26,59 @@ def fingerprints(base):
     return result
 
 
+def resolve_skills(graph, roots, optional=False):
+    done, active = [], set()
+    def visit(name):
+        if name not in graph or name in active:
+            raise ValueError(f'Missing or cyclic dependency: {name}')
+        if name in done:
+            return
+        active.add(name)
+        for key in (['required','optional'] if optional else ['required']):
+            for dep in graph[name].get(key, []):
+                visit(dep)
+        active.remove(name)
+        done.append(name)
+    for name in roots:
+        visit(name)
+    return done
+
+
+def registry(root):
+    data = json.loads((root/'skills.json').read_text(encoding='utf8'))
+    graph = data['skills']
+    for name in [*graph, *data['bundles']]:
+        if not re.fullmatch('[a-z0-9-]+', name):
+            raise ValueError(name)
+    for name in graph:
+        if not (root/'skills'/name/'SKILL.md').is_file():
+            raise ValueError('Missing skill '+name)
+    resolve_skills(graph, graph, True)
+    for names in data['bundles'].values():
+        resolve_skills(graph, names)
+    return data
+
+
 def main():
     home = Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex')
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument('--dest', type=Path, default=home / 'skills', help='目标技能父目录')
     a.add_argument('--apply', action='store_true', help='实际复制并校验')
+    a.add_argument('--skill', action='append', default=[])
+    a.add_argument('--bundle', action='append', default=[])
+    a.add_argument('--with-optional',action='store_true')
     args = a.parse_args()
     dest = args.dest.expanduser().resolve()
     source = ROOT / 'skills'
     if dest == source or source in dest.parents:
         raise ValueError('目标不得位于来源目录内')
-    names = sorted(path.parent.name for path in source.glob('sugar-*/SKILL.md'))
+    data = registry(ROOT)
+    roots = args.skill[:]
+    for bundle in args.bundle:
+        if bundle not in data['bundles']:
+            raise ValueError(bundle)
+        roots.extend(data['bundles'][bundle])
+    names = resolve_skills(data['skills'], roots or data['skills'], args.with_optional)
     if not names:
         raise ValueError(f'没有可安装的 SUGAR 技能 {source}')
     pending = []

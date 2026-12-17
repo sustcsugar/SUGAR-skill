@@ -8,7 +8,7 @@
 
 **SUGAR 套件 · 由 Skill 驱动的轻量级硬件架构绘图编译器**
 
-同一组八路 OSD_PIPE，在系统总览中可以压缩成一个模块，在微架构图中可以画出每一路，并展开其中一路的处理过程。无论哪种表达，八路独立数据、共享坐标和图层优先级都应可追溯。
+同一组八路计算单元，在系统总览中可以压缩成一个模块，在微架构图中可以画出每一路，并展开其中一路的处理过程。无论哪种表达，八路独立数据、共享坐标和实例顺序都应可追溯。
 
 ## 从设计到插图
 
@@ -26,18 +26,28 @@
 | 电路与接口如何表达 | 逻辑门、时钟、存储、计算、AMBA 等组件，支持旋转和镜像 |
 | 插图能否缩放到目标版宽 | 字号、线宽、文字边界、交叉、碰撞与灰度预览 |
 
+两种 HTML 均支持 [图层筛选](references/layers.md)。套件内可显式调用 `$sugar-grill-with-docs` 开展分轮设计访谈。
+
+## 编译和复验
+
+新绘图在独立目录维护 modules.json、topology.json、session.json。按 [决策步骤](references/planning.md) 记录每轮确认，交付时使用 author。原样重建用 --mode rebuild。未绑定确认记录的历史图稿仍可 validate。内置示例允许直接复验。
+
+论文模式生成无坐标的 visual.json 以及记载模块、单元和端口位置的 layout.json，同时输出 scene.json 和 report.json。报告提供几何指标和人工复核提示。分支和反馈的局部展开采用逐网关系表。
+
+用 `node bin/hwdiagram.mjs template mesh mesh.json --size 4` 生成参考输入，再用 validate 检查。支持 mesh、ring、systolic、crossbar、memory-bank、gpu 和 butterfly。前六种尺寸 2 至 8，蝶形支持 2 或 4 路。交叉开关是接口级示意，GPU 是计算簇及缓存示意。模板假设须先与实际设计核对，不能作为用户批准的拓扑。
+
 ## 快速验证
 
 从技能目录运行，使用 Node.js 18+。以下命令复验已有样例。
 
 ```sh
-node bin/hwdiagram.mjs validate examples/osd/01-overview.json --contract examples/osd/contracts/01.json
+node bin/hwdiagram.mjs validate examples/dma/architecture.json
 node bin/hwdiagram.mjs finalize examples/dma/architecture.json out/dma.html
-node tests/representations.mjs out/comparison
+node tests/representation.test.mjs
 ```
-
-第三条命令需要 Playwright 和 Chromium，可通过 CHROME_PATH 指定浏览器。打开 out/comparison/index.html 比较五种投影。基准复用冻结样例，不代表对新设计的用户确认。
 
 [绘图入口](SKILL.md) · [范围与拓扑](references/planning.md) · [实例表达](references/representation.md) · [论文验收](references/publication.md)
 
 版宽下 8 pt 字号和 0.5 pt 线宽是本项目默认阈值。实测结果还需结合投稿要求和人工阅读检查。绘图校验不承担 RTL 等价、CDC 或 STA 签核。
+
+`$sugar-grilling` 可单独用于分轮提问，`$sugar-domain-modeling` 可单独维护术语表和 ADR。使用 `$sugar-grill-with-docs` 时请同时安装这两项依赖。

@@ -16,7 +16,7 @@ export function drawSymbol(n,p,text,rect){
       const a=x+28,b=x+w-28
       return body(`M${x} ${cy} L${a} ${y-8} V${y} H${b} V${y-8} L${x+w} ${cy} L${b} ${y+h+8} V${y+h} H${a} V${y+h+8}Z`)+
         text(cx,head,16,n.label,p.ink,650,'middle',w-60)+
-        (n.detail?text(cx,cy+14,12,n.detail,p.muted,500,'middle',w-60):'')
+        (n.detail?text(cx,cy+14,12,n.detail,p.muted,500,'middle',w-60,'description'):'')
     }
     const icon={
       mem:'M1 4H23V20H1Z M1 10H23 M1 15H23',
@@ -40,7 +40,7 @@ export function drawSymbol(n,p,text,rect){
     }[k]
     art+=`<g transform="translate(${x+14} ${head-12})">${line(icon)}</g>`
     art+=text(group?x+48:cx+14,head,16,n.label,p.ink,650,group?'start':'middle',w-60)
-    if(n.detail)art+=text(cx,group?y+42:cy+14,12,n.detail,p.muted,500,'middle',w-20)
+    if(n.detail)art+=text(cx,group?y+42:cy+14,12,n.detail,p.muted,500,'middle',w-20,'description')
     return art
   }
 
@@ -134,5 +134,5 @@ export function drawSymbol(n,p,text,rect){
     <rect x="${-dx}" y="${-dy-8}" width="${w}" height="${h}" fill="transparent"/>
     ${leads+shape+extra}</g>`+
     text(cx,y+dy+92,14,n.label,p.ink,600,'middle',w-12)+
-    (n.detail?text(cx,y+dy+110,12,n.detail,p.muted,500,'middle',w-12):'')
+    (n.detail?text(cx,y+dy+110,12,n.detail,p.muted,500,'middle',w-12,'description'):'')
 }

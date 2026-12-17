@@ -32,14 +32,26 @@
 
 ## 3 分析重复并询问
 
-运行 `node bin/hwdiagram.mjs analyze modules.json topology.json`。按返回类型核实实例是否同构、顺序是否有意义。逐组列出数量、推荐及理由，询问选择，可一次批量回复。无重复则跳过。以 OSD_PIPE ×8 为例：
+运行 `node bin/hwdiagram.mjs analyze modules.json topology.json`。按返回类型核实实例是否同构、顺序是否有意义。逐组列出数量、推荐及理由，询问选择，可一次批量回复。无重复则跳过。以八路计算单元为例：
 
 - stack 堆叠实例，概览节省空间，标出 ×8。
 - ends 首尾实例与省略号，保留编号方向及中间实例范围。
-- array-detail 阵列加局部放大，适合解释并行性和单路运算，OSD 推荐。
+- array-detail 阵列加局部放大，适合解释并行性和单路运算。
 - all 全部展开，适合逐路核对。
 
 记录每个视图的 repeat。论文模式按 [实例表达](representation.md) 设置自动布局，也可选 collapsed 单块聚合或 array 阵列。工程模式保留全量展开。确认展示方式后才可生成 IR。
+
+## 确认凭据
+
+在工作目录运行 CLI，下列命令中的尖括号要替换为真实回复及其上下文来源。每次用户答复后立即记录对应步骤，不预填、不代答。view 在填写视图后记录，repeat 在填入重复实例选择后记录。没有重复实例时自动跳过最后一步。工程模式 layout 取 grid，论文模式取主面板 layout。
+
+```sh
+node bin/hwdiagram.mjs confirm . inventory --source "<来源>" --answer "<原话>"
+node bin/hwdiagram.mjs confirm . view --view main --source "<来源>" --answer "<原话>"
+node bin/hwdiagram.mjs confirm . repeat --view main --source "<来源>" --answer "<原话>"
+```
+
+session.json 留在工作目录，可能包含私人答复。摘要用于识别变更，无法鉴别答复者身份。finalize 新图默认 author，--mode rebuild 只接受此前交付的同一输入，内置 examples 自动为 fixture。validate 默认 inspect，仅供检查，不能代替审批。版本或内容变化后重开受影响的决定。命令示例中的 bin 路径应替换为安装路径。
 
 ## 编译
 

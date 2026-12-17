@@ -1,5 +1,7 @@
 # SUGAR　{{VERSION}}
 
+本版包含 16 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
+
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：
 
 ```text
@@ -38,3 +40,9 @@ python3 tools/install.py --apply
 可用 `--dest` 指定技能父目录。对于已有的不同内容，安装器会提示路径，请核对后处理。已安装旧版的用户可用新的目标目录试用本版，旧版 `sugar` 由安装者自行管理。版本号见 [VERSION](VERSION)。
 
 转交套件前请查看 [个人适配](skills/sugar-implement/references/personal.md) 和示范记录，按接收者的环境替换清单标识及笔记库约定。
+
+## 带文档的设计访谈
+
+使用 `$sugar-grill-with-docs` 按依赖顺序确认设计选择，澄清术语并按需记录 ADR。分轮访谈和领域建模规则已随套件提供。
+
+`$sugar-grilling` 可单独用于分轮提问，`$sugar-domain-modeling` 可单独维护术语表和 ADR。使用 `$sugar-grill-with-docs` 时请同时安装这两项依赖。

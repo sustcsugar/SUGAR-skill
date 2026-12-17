@@ -1,0 +1,158 @@
+{
+  "approved": true,
+  "revision": 1,
+  "source": "Frozen OSD regression fixture only",
+  "modules": [
+    {
+      "type": "TOP",
+      "instances": [
+        "TOP"
+      ]
+    },
+    {
+      "type": "apb",
+      "instances": [
+        "apb"
+      ]
+    },
+    {
+      "type": "csr",
+      "instances": [
+        "csr"
+      ]
+    },
+    {
+      "type": "cdc",
+      "instances": [
+        "cdc"
+      ]
+    },
+    {
+      "type": "cfg",
+      "instances": [
+        "cfg"
+      ]
+    },
+    {
+      "type": "mem",
+      "instances": [
+        "mem"
+      ]
+    },
+    {
+      "type": "pipe",
+      "instances": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ]
+    },
+    {
+      "type": "front",
+      "instances": [
+        "blend0_0",
+        "blend0_1",
+        "blend0_2",
+        "blend0_3",
+        "blend1_0",
+        "blend1_1",
+        "blend2_0"
+      ]
+    },
+    {
+      "type": "rx",
+      "instances": [
+        "din"
+      ]
+    },
+    {
+      "type": "coord",
+      "instances": [
+        "coord"
+      ]
+    },
+    {
+      "type": "mix",
+      "instances": [
+        "mix"
+      ]
+    },
+    {
+      "type": "tx",
+      "instances": [
+        "dout"
+      ]
+    },
+    {
+      "type": "bg",
+      "instances": [
+        "bg"
+      ]
+    },
+    {
+      "type": "delay",
+      "instances": [
+        "delay"
+      ]
+    },
+    {
+      "type": "sync",
+      "instances": [
+        "sync"
+      ]
+    },
+    {
+      "type": "wrapper_front",
+      "instances": [
+        "front"
+      ]
+    },
+    {
+      "type": "wrapper_rx",
+      "instances": [
+        "rx"
+      ]
+    },
+    {
+      "type": "wrapper_tx",
+      "instances": [
+        "tx"
+      ]
+    },
+    {
+      "type": "pipe7_xy",
+      "instances": [
+        "pipe7_xy"
+      ]
+    },
+    {
+      "type": "pipe7_agu",
+      "instances": [
+        "pipe7_agu"
+      ]
+    },
+    {
+      "type": "pipe7_a",
+      "instances": [
+        "pipe7_a"
+      ]
+    },
+    {
+      "type": "pipe7_b",
+      "instances": [
+        "pipe7_b"
+      ]
+    },
+    {
+      "type": "pipe7_out",
+      "instances": [
+        "pipe7_out"
+      ]
+    }
+  ]
+}

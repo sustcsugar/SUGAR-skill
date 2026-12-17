@@ -1,24 +1,18 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {publication,render} from '../engine/publication/compiler.mjs'
-import {deliver} from '../engine/publication/delivery.mjs'
-import {checkView} from '../engine/topology.mjs'
+import {publication,render} from '../../../../skills/sugar-architecture-ic/engine/publication/compiler.mjs'
+import {deliver} from '../../../../skills/sugar-architecture-ic/engine/publication/delivery.mjs'
+import {checkView} from '../../../../skills/sugar-architecture-ic/engine/topology.mjs'
 import assert from 'node:assert/strict'
-const read=f=>JSON.parse(readFileSync(new URL('../examples/osd/'+f+'.json',import.meta.url)))
+const read=f=>JSON.parse(readFileSync(new URL('../examples/'+f+'.json',import.meta.url)))
 const root=resolve(process.argv[2]||'out/comparison')
 mkdirSync(root,{recursive:true})
 const save=(file,data)=>writeFileSync(resolve(root,file),typeof data==='string'?data:JSON.stringify(data,null,2))
 const base=read('01-overview'),contract=read('contracts/01')
-const blocks=base.panels[0].blocks
-const groups=blocks.map(n=>({type:n.id,instances:n.members||[n.id]}))
-const ids=groups.flatMap(g=>g.instances)
-const wrappers=['front','rx','tx']
-for(const id of wrappers)groups.push({type:'wrapper_'+id,instances:[id]})
-const stages=read('02-pipe').panels[0].lanes[0].cells.map(n=>({id:'pipe7_'+n.id,parent:'pipe7',label:n.label}))
-const m={approved:true,revision:1,source:'Frozen OSD regression fixture only',modules:[{type:'TOP',instances:['TOP']},...groups,...stages.map(n=>({type:n.id,instances:[n.id]}))]}
-const edges=base.nets.map(({id,from,to,kind,bits,fields})=>({id,from,to,kind,bits,fields}))
-const t={revision:1,nodes:[{id:'TOP',parent:null},...wrappers.map(id=>({id,parent:'TOP'})),...ids.map(id=>({id,parent:id.startsWith('blend')?'front':id==='din'?'rx':id==='dout'?'tx':'TOP'})),...stages],
-  edges:[...edges,...stages.slice(1).map((n,i)=>({id:'forward'+i,from:stages[i].id,to:n.id,kind:'data'}))],views:{}}
+// Frozen baseline, deliberately not regenerated from the candidate.
+const m=read('contracts/modules.baseline'),t=read('contracts/topology.baseline')
+const groups=m.modules
+const edges=t.views.expanded.edges.map(id=>t.edges.find(e=>e.id===id))
 const rows=[]
 for(const mode of ['expanded','collapsed','stack','ellipsis','array']){
   const ir=structuredClone(base)
@@ -28,7 +22,6 @@ for(const mode of ['expanded','collapsed','stack','ellipsis','array']){
   if(mode==='array')b.detail={mode:'callout',target:'pipe7',title:'Window engine    ·    T2–T6'}
   if(mode==='expanded')Object.assign(b.representation,{columns:4,order:'column-major'})
   ir.panels[0].notes.push([231,215,'OSD_PIPE   /   T3–T6',9,'ink',true,'middle'])
-  t.views[mode]={drawing:'OSD_TOP',layout:'panel',nodes:ids,edges:edges.map(e=>e.id),repeat:{pipe:mode==='array'?'array-detail':mode,front:'collapsed'}}
   checkView(m,t,ir)
   const start=performance.now()
   const {scene:s,report:r}=publication(ir,contract)

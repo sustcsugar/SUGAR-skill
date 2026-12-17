@@ -11,7 +11,13 @@ for(const visibleLayers of [2,3,4])for(const offset of [[4,0],[0,-4],[4,-4],[6,-
   result.stacks.push({visibleLayers,offset,w,h,faceFraction:w*h/(b.w*b.h)})
 }
 for(const direction of ['horizontal','vertical'])for(const [head,tail] of [[1,1],[2,1],[2,2]]){
-  const v=project({...b,representation:{mode:'ellipsis',head,tail,direction}})
+  let v
+  try{v=project({...b,representation:{mode:'ellipsis',head,tail,direction}})}
+  catch(e){
+    if(!e.message.includes('grid capacity'))throw e
+    result.ellipsis.push({direction,head,tail,minimumHeightPass:false})
+    continue
+  }
   const {w,h}=v.cells[0]
   result.ellipsis.push({direction,head,tail,w,h,visible:head+tail,minimumHeightPass:h>=11})
 }

@@ -40,6 +40,8 @@ class Kit(unittest.TestCase):
             prose = re.sub(r'^```[^\n]*\n.*?^```[ \t]*$', '', p.read_text(encoding='utf8'),
                           flags=re.MULTILINE | re.DOTALL)
             for rel in re.findall(r'\]\(([^)]+)\)', prose):
+                if rel.startswith(('https://', 'http://')):
+                    continue
                 q = (p.parent / rel).resolve()
                 self.assertTrue(q.is_file() and SKILLS in q.parents, (p, q))
 
@@ -49,12 +51,27 @@ class Kit(unittest.TestCase):
             'sugar-decide', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
             'sugar-review', 'sugar-architecture', 'sugar-evolve',
-            'sugar-go', 'sugar-check', 'sugar-architecture-ic',
+            'sugar-go', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
         })
         for name in names:
             folder = SKILLS / name
             self.assertIn('name: '+name+'\n', (folder/'SKILL.md').read_text(encoding='utf8'))
             header = (folder/'SKILL.md').read_text(encoding='utf8').split('---',2)[1]
+            if name in {'sugar-grill-with-docs','sugar-grilling','sugar-domain-modeling'}:
+                self.assertTrue((folder/'agents/openai.yaml').is_file())
+                fields = ['name','description']
+                if name == 'sugar-grill-with-docs':
+                    fields.append('disable-model-invocation')
+                    self.assertIn('disable-model-invocation: true',header)
+                    self.assertIn('allow_implicit_invocation: false',(folder/'agents/openai.yaml').read_text(encoding='utf8'))
+                    for dep in ['sugar-grilling','sugar-domain-modeling']:
+                        self.assertIn('"'+dep+'"', (folder/'SKILL.md').read_text(encoding='utf8'))
+                        self.assertTrue((SKILLS/dep/'SKILL.md').is_file())
+                if name == 'sugar-domain-modeling':
+                    for ref in ['ADR-FORMAT.md','GLOSSARY-FORMAT.md']:
+                        self.assertTrue((folder/ref).is_file())
+                self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], fields)
+                continue
             if name == 'sugar-architecture-ic':
                 self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description'])
                 self.assertIn('$'+name, (folder/'agents/openai.yaml').read_text(encoding='utf8'))

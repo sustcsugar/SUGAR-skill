@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "profile": "publication",
+  "title": "Four-lane datapath",
+  "height": 116,
+  "panels": [
+    {
+      "layout": "panel",
+      "top": 14,
+      "heading": "Parallel datapath",
+      "blocks": [
+        {
+          "id": "rx",
+          "label": "Input",
+          "lines": [
+            "T1"
+          ],
+          "type": "base",
+          "x": 10,
+          "y": 48,
+          "w": 86,
+          "h": 40
+        },
+        {
+          "id": "lanes",
+          "label": "Lane",
+          "members": [
+            "u0",
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "representation": {
+            "mode": "array",
+            "prefix": "L",
+            "columns": 4
+          },
+          "type": "compute",
+          "x": 160,
+          "y": 48,
+          "w": 196,
+          "h": 40
+        },
+        {
+          "id": "tx",
+          "label": "Output",
+          "lines": [
+            "T3"
+          ],
+          "type": "base",
+          "x": 420,
+          "y": 48,
+          "w": 86,
+          "h": 40
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "a",
+      "from": "rx",
+      "to": [
+        "u0",
+        "u1",
+        "u2",
+        "u3"
+      ],
+      "kind": "bundle",
+      "bits": 16,
+      "caption": "4 × 16",
+      "at": [
+        128,
+        57
+      ]
+    },
+    {
+      "id": "b",
+      "from": [
+        "u0",
+        "u1",
+        "u2",
+        "u3"
+      ],
+      "to": "tx",
+      "kind": "bundle",
+      "bits": 16,
+      "caption": "4 × 16",
+      "at": [
+        388,
+        57
+      ]
+    }
+  ]
+}

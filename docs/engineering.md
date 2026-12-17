@@ -1,0 +1,31 @@
+# SUGAR 工程指南
+
+从仓库根运行 Python 3.10+ 和 Node.js 18+。Python 依赖见 tools/requirements.txt。完整检查还需要本地 npm playwright 和 Chromium。可设置 NODE_PATH 和 CHROME_PATH，或安装 Playwright 自带 Chromium。
+
+| 命令 | 用途 |
+|---|---|
+| python tools/doctor.py | 检查运行环境和模块解析 |
+| python tools/check.py --quick | 注册表、上游指纹、边界、Python 及 Node 单元测试 |
+| python tools/check.py --full | 加测组件库、HTML 编辑、图层、参考拓扑及 PDF |
+| python tools/check.py --benchmark | 仓库级硬件基准，和发布检查分开 |
+| python tools/check.py --release | 完整检查、重建手册、发布包解压测试、校验清单 |
+
+CI 对提交和合并请求运行发布和项目基准。手动开发先运行 quick，必要时通过 Git 的 core.hooksPath 启用 .githooks。不要将个人机器路径写入仓库。
+
+## 网站与离线手册
+
+红色纸雕、五阶段导航和全屏画廊来自 tools/art 下的 page.html、geometry.js、paper.js 和 motion.js。编辑源模板和 tools/ui.js，再由 tools/build.py 同步生成 SUGAR-site/index.html 与 outputs/SUGAR.html。不要手改生成页面。发布时用 tools/site-test.cjs 检查四种屏宽、导航、目录、画廊及搜索。截图输出到 outputs/site。
+
+## 发布与来源
+
+skills.json 声明必需依赖 required、可选依赖 optional 和组合 bundles。使用 python tools/install.py --skill sugar-architecture-ic --with-optional 预览闭包，或 --bundle hardware-design。增加 --apply 才执行，不自动覆盖已有不同版本。单技能包只包含自身，组合包包含必需闭包。
+
+通用样例放在技能目录内。独立基准放在 benchmarks/hardware/项目名，项目私有数据放在受 Git 忽略的 projects。仓库中已有的通用示例仅按 tools/release.py 白名单发布。禁止将客户资料置于任何发布路径，合并前人工核对来源、再分发许可、隐私和硬件语义。自动检查不能证明文件不含敏感信息。
+
+vendor/manifest.json 记录上游名称和标准化换行后的 SHA-256。上游版本与许可证未知时保留 null，发布前需自行核实授权。升级时从可信上游逐项比对，只替换技能名和必需调用名，审查后更新指纹。上游 grill-with-docs 保留 disable-model-invocation，官方 quick_validate 不接受此字段。保留原文的例外不能表述为官方校验通过。
+
+dist/CHECKSUMS.sha256 列出当前发布的版本化套件、独立包和组合包。旧 outputs 下手工归档仅用于追溯，不是发布入口。按清单选择文件，不发布整个工作目录。
+
+## 人工复核
+
+先对照模块边界、广播与独立数据、顺序和时钟域，再按目标版宽检查彩色和灰度图。核对 report.review 的行间距、象限分布、绕行和主路径。空白多或折线多是复核线索，不能取代对阅读顺序、语义和主次的判断。

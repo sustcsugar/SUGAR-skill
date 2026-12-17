@@ -95,6 +95,9 @@ def main():
     for topic in ('adr', 'issues', 'todos', 'specs'):
         for path in sorted((ROOT/'docs'/topic).glob('*.md')):
             sections[path] = f'{topic}-{path.stem.lower()}'
+    for i in range(1,17):
+        source = {9: 'schedule/plan-guide.md',12:'lab/lab-guide.md'}.get(i,f'guide/{i:02}.md')
+        sections[ROOT/'docs'/source] = f'c{i:02}'
     public_sources = {path for path in package_files().values() if not path.is_relative_to(OUTPUT)}
     bodies = {key: chapter(path, sections, public_sources) for path, key in sections.items()}
     page = render(version, bodies, schedule_examples())

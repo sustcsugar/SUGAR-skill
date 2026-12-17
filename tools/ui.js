@@ -58,7 +58,7 @@ function render(){
 const st=stages[step],rt=routes[route];
 all('#routes button').forEach((b,i)=>on(b,i==route));all('#stages button').forEach((b,i)=>on(b,i==step));
 put('point','0'+(step+1)+' / 05　'+st[1].toUpperCase()+'　·　'+st[2]);put('question',st[4]);put('do',st[5]);put('output',st[6]);put('gate',st[7]);
-put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar-decide '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
+put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar-go '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
 put('prev',step?'← '+stages[step-1][2]:'查看主线说明　↗');put('next',step==4?'新一轮　↺':stages[step+1][0]+'　'+stages[step+1][2]+'　→');
 put('related','第 '+rt[3]+' 章　↗');$('related').onclick=()=>go('c'+String(rt[3]).padStart(2,'0'))
 }
@@ -73,7 +73,7 @@ $('copy').onclick=()=>copy($('copy'),$('prompt').textContent);
 render();
 const archData=[
 ['$sugar-decide','关键决策','选择会改变路线时','U → G','先做哪项决定？','拆开能查清的事实与需要选择的偏好，按依赖关系分轮澄清。先检查硬约束，再比较现状和备选。','候选、必须满足的条件、能推翻首选的反例','D、状态、适用边界、何时重开。未经授权不实施。','两个项目各有一条同名同序号任务。项目名也能改。本周要不要合并？只给决策。','c06','调研与决策'],
-['$sugar-decide','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
+['$sugar-go','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
 ['$sugar-evolve','方法改进','有可重放的失败时','R → 评估 → 新版本','这条经验值得变成规则吗？','先找最小失败和不应该触发的反例。在隔离副本上比较基线和候选，先约定判据与成本上限。','失败证据、旧版、候选变化、未见过的题','保留、补证、试用、推广或撤回的判决与依据。','评估“每次同步都要查远端”是否过宽。列反例和受控试用计划，不改正式版。','c14','升级与评估']];
 function arch(i){let a=archData[i];all('#archButtons button').forEach((b,j)=>on(b,i==j));['archId','archHead','archBody','archIn','archOut'].forEach((k,j)=>put(k,a[j+3]));put('archPrompt',a[0]+' '+a[8]);put('archDoc',a[10]+'　↗');$('archDoc').onclick=()=>go(a[9])}
 buttons('archButtons',archData,x=>'<div class="serial">'+x[0]+'</div><b>'+x[1]+'</b><small>'+x[2]+'</small>',arch);
@@ -119,17 +119,17 @@ function filter(){
  if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON')nodes.push(it.currentNode);
  for(let t of nodes){let p=t.nodeValue.toLowerCase().indexOf(q);if(p<0)continue;let f=document.createDocumentFragment(),s=t.nodeValue;
  while(p>=0){f.appendChild(document.createTextNode(s.slice(0,p)));let m=document.createElement('mark');m.textContent=s.slice(p,p+q.length);f.appendChild(m);s=s.slice(p+q.length);p=s.toLowerCase().indexOf(q)}f.appendChild(document.createTextNode(s));t.replaceWith(f)}}}
- });put('found',count+' / 16 章');$('none').hidden=count>0;
+ });put('found',count+' / 17 章');$('none').hidden=count>0;
 }
 $('query').oninput=()=>{filter();window.scrollTo(0,0)};
 function go(key,keep=false,push=true){
- let target=$(key),section=target?.classList.contains('chapter')?target:null;
+ let target=$(key),section=target?.closest('.chapter')||null;
  let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
  for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
  all('nav button').forEach(b=>on(b,b.dataset.tab===id));
  if(!keep&&$('query').value){$('query').value='';filter()}
  if(push&&location.hash!=='#'+key)history.pushState(null,'','#'+key);
- if(section)(section.querySelector('mark')||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
+ if(section)(section.querySelector('mark')||target||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
 }
 function highlight(){if($('book').hidden)return;const vis=chapters.filter(c=>!c.hidden),c=vis.filter(n=>n.getBoundingClientRect().top<145).pop()||vis[0];all('#index a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+c?.id))}
 all('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('toc').onclick=()=>go('book',true);$('print').onclick=()=>window.print();

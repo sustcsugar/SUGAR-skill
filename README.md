@@ -1,4 +1,6 @@
-# SUGAR
+# SUGAR 1.6.0
+
+本版恢复交互式纸雕首页，提供 16 个独立技能。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
 
@@ -26,9 +28,19 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 
 ```sh
 python3 -m pip install -r tools/requirements.txt
-python3 -B tools/build.py
-python3 -B -m unittest discover -s tests
-python3 -B tools/pack.py
+npm install --no-save --no-package-lock playwright@1.56.1
+npx playwright install chromium
+python3 tools/doctor.py
+python3 tools/check.py --benchmark
+python3 tools/check.py --release
 ```
 
-构建会同步更新网站首页与离线手册。打包会校验每个文件，运行解压后套件的测试和安装预览，再生成 `outputs/SUGAR.zip`。
+构建会同步更新网站首页与离线手册。打包会校验每个文件，运行解压后套件的测试和安装预览，在 `dist/` 生成版本化整包、独立包、组合包和校验清单。
+
+## 带文档的设计访谈
+
+使用 `$sugar-grill-with-docs` 按依赖顺序确认设计选择，澄清术语并按需记录 ADR。分轮访谈和领域建模规则已随套件提供。
+
+`$sugar-grilling` 可单独用于分轮提问，`$sugar-domain-modeling` 可单独维护术语表和 ADR。使用 `$sugar-grill-with-docs` 时请同时安装这两项依赖。
+
+开发、验证、依赖闭包和发布入口见 [工程指南](docs/engineering.md)。

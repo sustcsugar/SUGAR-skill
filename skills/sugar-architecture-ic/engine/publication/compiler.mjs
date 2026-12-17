@@ -1,6 +1,8 @@
+import {textLayer} from '../render/layers.mjs'
 import {project} from '../representation/layouts.mjs'
-import {calloutLayout} from '../representation/detail.mjs'
-import {validateRepresentation} from '../representation/validate.mjs'
+import {calloutLayout,detailPlan} from '../representation/detail.mjs'
+import {visualGraph,layoutIR,review} from './passes.mjs'
+import {validateRepresentation,checkNetworks} from '../representation/validate.mjs'
 import {escapeText} from '../render/svg.mjs'
 import {overlap,segments} from '../geometry/segments.mjs'
 import {layouts} from './layouts.mjs'
@@ -23,15 +25,18 @@ function clean(points){
 export function publication(ir,contract=null){
   if(ir.version!==2||ir.profile!=='publication'||!ir.title||!positive(ir.height)||!Array.isArray(ir.panels))throw Error('Invalid publication IR')
   let height=ir.height
+  const graph=visualGraph(ir)
   const visuals=[],guides=[],details=[]
   const width=ir.width||516,print=ir.printWidthPt||515.52
   if(!positive(width)||!(print>0&&print<=516))throw Error('Invalid print width')
   const errors=[],warnings=[],blocks=[],paths=[],texts=[],decor=[],dots=[],nets=[],index=new Map(),owners=new Map()
   const fail=(code,subject)=>errors.push({code,subject})
   const box=(x,y,w,h,fill='base',stroke='none',r=2)=>decor.push({x,y,w,h,fill,stroke,r})
-  const label=(x,y,str,size=9,color='ink',bold=false,align='middle',limit=width,owner=null)=>{
+  const label=(x,y,str,size=9,color='ink',bold=false,align='middle',limit=width,owner=null,role='note')=>{
     if(!str)return
-    texts.push({x,y,str:String(str),size,color,bold,align,limit,owner})
+    const split=String(str).match(/^(.+?)(\s+[/·]\s+T[1-9]\d*\b.*)$/)
+    const layer=split?(role==='note'?'module':role):textLayer(str,role)
+    texts.push({x,y,layer,...(split?{suffix:split[2]}:{}),str:String(str),size,color,bold,align,limit,owner})
   }
   function block(n){
     if(!n.id||index.has(n.id)||owners.has(n.id)||!n.label||!(n.w>0&&n.h>0))throw Error('Invalid or duplicate block '+n.id)
@@ -41,16 +46,16 @@ export function publication(ir,contract=null){
       owners.set(id,n.id)
     }
     if(n.representation){
-      const v=project(n)
+      const v=project(n,graph.nodes.find(x=>x.id===n.id))
       visuals.push(v)
-      for(const c of v.cells)label(c.x+c.w/2,c.y+c.h/2,c.text,9,'ink',true,'middle',c.w-2,n.id)
+      for(const c of v.cells)label(c.x+c.w/2,c.y+c.h/2,c.text,9,'ink',true,'middle',c.w-2,n.id,'module')
       return
     }
     const lines=[n.label,...n.lines||[]]
     const step=n.step||11.4
     if((lines.length-1)*step+10>n.h)fail('T_HEIGHT',n.id)
     lines.forEach((s,i)=>label(n.x+n.w/2,n.y+n.h/2+(i-(lines.length-1)/2)*step,s,i?9:n.font||9.5,
-      i?'muted':styles[n.type]||'ink',!i,'middle',n.w-5,n.id))
+      i?'muted':styles[n.type]||'ink',!i,'middle',n.w-5,n.id,i?'description':'module'))
   }
   function path(id,points,opts={}){
     const pts=clean(points)
@@ -59,8 +64,10 @@ export function publication(ir,contract=null){
   }
   const ctx={width,height,box,label,block,path,fail,dots}
   for(const panel of ir.panels)layouts(ctx,panel)
+  const placement=layoutIR({width,height,blocks,visuals,paths:[],texts})
+  const placed=new Map(placement.blocks.map(rect=>[rect.id,rect]))
   const resolve=id=>{
-    const n=index.get(owners.get(id)||id)
+    const n=placed.get(owners.get(id)||id)
     if(!n)throw Error('Unknown endpoint '+id)
     return n
   }
@@ -118,19 +125,31 @@ export function publication(ir,contract=null){
     }
     if(e.caption){
       const str=e.caption.replaceAll('{count}',count).replaceAll('{bits}',bits).replaceAll('{total}',net.totalBits)
-      label(...e.at,str,9,'ink',false,e.align||'middle')
+      label(...e.at,str,9,'ink',false,e.align||'middle',width,null,'net')
     }
   }
   for(const b of blocks.filter(b=>b.detail)){
     const d=b.detail
-    if(!d.nodes?.length||d.nodes.length-1!==(d.edges||[]).length||d.edges?.some(id=>nets.some(e=>e.id===id)))throw Error('R010 invalid detail edges')
+    if(!d.nodes?.length||(!d.links&&d.nodes.length-1!==(d.edges||[]).length)||d.edges?.some(id=>nets.some(e=>e.id===id)))throw Error('R010 invalid detail edges')
     const pos=calloutLayout({width,height,blocks,texts,paths},b,d)
     details.push({...pos,target:d.target})
     const {x,y,w,h,guide}=pos
     if(guide)guides.push(guide)
     height=Math.max(height,Math.ceil(y+h+5))
     box(x,y,w,h,'base','rule')
-    label(x+8,y+11,d.target+'   /   '+(d.title||'Detail'),9,'accent',true,'start',w-16)
+    label(x+8,y+11,d.target+'   /   '+(d.title||'Detail'),9,'accent',true,'start',w-16,null,'heading')
+    const plan=detailPlan(d)
+    if(!plan.chain){
+      const step=(w-16)/3
+      d.nodes.forEach((n,i)=>block({...n,x:x+8+(i%3)*step,y:y+22+34*Math.floor(i/3),w:step-6,h:26,type:'compute',reference:d.target}))
+      plan.rows.forEach(([id,line],i)=>{
+        const ty=y+32+34*Math.ceil(d.nodes.length/3)+i*16
+        label(x+8,ty,id,9,'muted',true,'start',116,null,'net')
+        label(x+132,ty,line,9,'ink',false,'start',w-140,null,'net')
+      })
+      details.at(-1).references=plan.links.map(e=>e.id)
+      continue
+    }
     const step=w/d.nodes.length
     d.nodes.forEach((n,i)=>{
       const left=x+8+i*step
@@ -191,10 +210,12 @@ export function publication(ir,contract=null){
   for(const t of texts)if(!inside(t.x,t.y)||t.size/2>Math.min(t.y,height-t.y))fail('T_BOUNDS',t.str)
   for(const v of visuals)validateRepresentation(index.get(v.id),v)
   const scene={width,height,print,title:ir.title,visuals,guides,details,blocks,paths,texts,decor,dots,nets}
-  const report={ok:!errors.length,errors,warnings,crossings,minFontPt:+font.toFixed(2),printWidthPt:print,
+  checkNetworks(ir.nets||[],nets)
+  for(const edge of graph.edges)if((edge.ordered||edge.detail)&&!paths.some(p=>p.id===edge.id)&&!details.some(d=>d.references?.includes(edge.id)))fail('R010',edge.id)
+  const report={review:review(scene),ok:!errors.length,errors,warnings,crossings,minFontPt:+font.toFixed(2),printWidthPt:print,
     blocks:blocks.length,paths:paths.length,logicalLanes:nets.reduce((s,n)=>s+n.lanes.length,0),
     contract:contract?'checked':'not-supplied',browser:'unchecked',visualReview:'pending'}
-  return {scene,report}
+  return {scene,report,graph,layout:layoutIR(scene)}
 }
 
 export function render(s){
@@ -205,11 +226,11 @@ export function render(s){
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${s.print}pt" height="${s.print*h/w}pt" viewBox="0 0 ${w} ${h}" font-family="Arial, Helvetica, sans-serif"><title>${escapeText(s.title)}</title>
 <rect width="100%" height="100%" fill="white"/>
 ${s.decor.map(d=>rect(d,d.fill,d.stroke,d.r)).join('\n')}
-${s.blocks.map(n=>rect(n,n.type||'base',styles[n.type]||'line',2)).join('\n')}
+${s.blocks.filter(n=>n.representation?.mode!=='stack').map(n=>rect(n,n.type||'base',styles[n.type]||'line',2)).join('\n')}
 ${(s.visuals||[]).map(v=>[...v.layers,...v.cells].map(c=>c.hidden?'':rect(c,c.selected?'memory':c.sources?'compute':'base',c.selected?'accent':'line')).join('')).join('')}
-${(s.guides||[]).map(g=>`<polyline points="${g.join(' ')}" fill="none" stroke="#435770" stroke-width="0.85" stroke-dasharray="2 2"/>`).join('')}
-${s.paths.map(({id,points:p,control,both,wide,plain})=>`<g data-net="${escapeText(id)}"><polyline points="${p.join(' ')}" stroke="${colors.line}" fill="none" stroke-width="${wide?1.65:1}" ${control?'stroke-dasharray="3 2"':''}/>${plain?'':arrow(p.at(-2),p.at(-1))}${both?arrow(p[1],p[0]):''}</g>`).join('\n')}
-${s.dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.1" fill="${colors.line}"/>`).join('')}
-${s.texts.map(t=>`<text x="${t.x}" y="${t.y}" text-anchor="${t.align}" dominant-baseline="central" font-size="${t.size}" font-weight="${t.bold?700:400}" fill="${color(t.color)}">${escapeText(t.str)}</text>`).join('\n')}
+${(s.guides||[]).map(g=>`<polyline data-layer="guide" points="${g.join(' ')}" fill="none" stroke="#435770" stroke-width="0.85" stroke-dasharray="2 2"/>`).join('')}
+${s.paths.map(({id,points:p,control,both,wide,plain})=>`<g data-layer="wire" data-net="${escapeText(id)}"><polyline points="${p.join(' ')}" stroke="${colors.line}" fill="none" stroke-width="${wide?1.65:1}" ${control?'stroke-dasharray="3 2"':''}/>${plain?'':arrow(p.at(-2),p.at(-1))}${both?arrow(p[1],p[0]):''}</g>`).join('\n')}
+${s.dots.map(([x,y])=>`<circle data-layer="wire" cx="${x}" cy="${y}" r="2.1" fill="${colors.line}"/>`).join('')}
+${s.texts.map(t=>`<text data-layer="${escapeText(t.layer)}" x="${t.x}" y="${t.y}" text-anchor="${t.align}" dominant-baseline="central" font-size="${t.size}" font-weight="${t.bold?700:400}" fill="${color(t.color)}">${t.suffix?escapeText(t.str.slice(0,-t.suffix.length))+'<tspan data-layer="clock">'+escapeText(t.suffix)+'</tspan>':escapeText(t.str)}</text>`).join('\n')}
 </svg>`
 }

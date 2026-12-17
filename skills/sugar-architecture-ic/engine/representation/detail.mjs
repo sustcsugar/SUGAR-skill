@@ -1,7 +1,21 @@
 const hit=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y
+export function detailPlan(d){
+  const links=d.links||d.edges?.map((id,i)=>({id,from:d.nodes[i].id,to:d.nodes[i+1]?.id}))||[]
+  const chain=links.length===d.nodes.length-1&&links.every((e,i)=>e.from===d.nodes[i].id&&e.to===d.nodes[i+1].id)
+  if(chain)return {links,chain}
+  const names=new Map(d.nodes.map(n=>[n.id,n.label]))
+  const title=id=>names.get(id)||id
+  const rows=links.map(e=>[e.id,[].concat(e.from).map(title).join(', ')+' → '+[].concat(e.to).map(title).join(', ')])
+  return {chain,links,rows}
+}
 export function calloutLayout(s,b,d){
   const {width,height}=s
   if(!['panel','callout','inset'].includes(d.mode)||!d.nodes?.length||!(b.members||[b.id]).includes(d.target))throw Error('R009 invalid detail')
+  const plan=detailPlan(d)
+  if(!plan.chain){
+    const count=Math.ceil(d.nodes.length/3)
+    return {side:'panel',guide:null,x:5,y:height+4,w:width-10,h:32+count*34+plan.rows.length*16}
+  }
   const w=Math.ceil(Math.max(...d.nodes.map(n=>n.label.length*5.3+10),44))*d.nodes.length+16*(d.nodes.length-1)+16,h=56
   if(w>width-8)throw Error('Detail needs a separate view')
   const cx=b.x+b.w/2,cy=b.y+b.h/2

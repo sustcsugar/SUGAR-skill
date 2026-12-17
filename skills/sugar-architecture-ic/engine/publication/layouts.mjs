@@ -5,8 +5,8 @@ function cycle(index){
 // Geometry in typographic design units. Stages share one axis across lanes.
 export function layouts(c,p){
   const {width,label,block,box,path}=c
-  if(p.heading)label(6,p.top,p.heading,10.5,'ink',true,'start')
-  if(p.subtitle)label(width-6,p.top,p.subtitle,9,'muted',false,'end')
+  if(p.heading)label(6,p.top,p.heading,10.5,'ink',true,'start',width,null,'heading')
+  if(p.subtitle)label(width-6,p.top,p.subtitle,9,'muted',false,'end',width,null,'heading')
   for(const band of p.bands||[])box(...band)
   for(const t of p.notes||[])label(...t)
   for(const n of p.blocks||[])block(n)
@@ -75,13 +75,13 @@ export function layouts(c,p){
     }
     rows.forEach((r,i)=>{
       const y=axisY+(i+1)*pitch
-      label(7,y,r.label,9.5,'ink',true,'start',left-10)
+      label(7,y,r.label,9.5,'ink',true,'start',left-10,null,'heading')
       let last=start-1
       for(const [a,b,name,type] of r.spans){
         if(a<=last||b<a||b>end)throw Error('Invalid timing span '+name)
         const x=left+(a-start)*step,w=(b-a+1)*step-3
         box(x+1,y-pitch/2+2,w,pitch-4,type,stylesFor(type),2)
-        label(x+1+w/2,y,name,9,'ink',false,'middle',w-2)
+        label(x+1+w/2,y,name,9,'ink',false,'middle',w-2,null,'description')
         last=b
       }
     })

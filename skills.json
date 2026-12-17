@@ -1,0 +1,38 @@
+{
+  "skills": {
+    "sugar-architecture": {},
+    "sugar-architecture-ic": {
+      "optional": [
+        "sugar-grill-with-docs"
+      ]
+    },
+    "sugar-check": {},
+    "sugar-decide": {},
+    "sugar-domain-modeling": {},
+    "sugar-evolve": {},
+    "sugar-go": {},
+    "sugar-grill-with-docs": {
+      "required": [
+        "sugar-grilling",
+        "sugar-domain-modeling"
+      ]
+    },
+    "sugar-grilling": {},
+    "sugar-implement": {},
+    "sugar-implement-spec": {},
+    "sugar-reframe": {},
+    "sugar-review": {},
+    "sugar-sharpen": {},
+    "sugar-spec": {},
+    "sugar-tdd": {}
+  },
+  "bundles": {
+    "hardware-design": [
+      "sugar-architecture-ic",
+      "sugar-grill-with-docs"
+    ],
+    "design-interview": [
+      "sugar-grill-with-docs"
+    ]
+  }
+}

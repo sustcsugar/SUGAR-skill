@@ -7,6 +7,8 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 ## 新绘和结构变更的必经步骤
 
+需求含糊、术语冲突或用户要求深入澄清时，显式使用 `$sugar-grill-with-docs`，由该入口协调独立技能 `$sugar-grilling` 和 `$sugar-domain-modeling`。把以下确认节点作为访谈轮次。独立安装时按 planning.md 逐轮给出推荐并等待答复。两种 HTML 的文字和连线筛选见 [图层规则](references/layers.md)。
+
 先读 [模块确认与拓扑](references/planning.md)。第一轮只汇总模块清单并请求确认，未获明确同意立即停止。之后落盘包含树和有向连接，展示绘图类型与布局候选及推荐理由，再分析重复实例并逐组询问呈现方式。等用户选定后才写图稿。所有视图共用拓扑。已有明确决定可复用，仅改样式无需重新确认。
 
 时钟周期统一显示 T1、T2、T3…，首个采样点为 T1，间隔按编号之差计算。内部 edge、firstEdge、start 和区间索引从 0 起。跨图同步更新图注及断言，不改 RTL 信号名。
@@ -35,4 +37,4 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 4. 对照原始资料复核实例数、连接端点与方向。能使用浏览器时查看目标尺寸下的图，检查标签、箭头、共享范围和跨线。区分程序检查、浏览器检查与人工复核。
 5. 返回 HTML、IR 和 SVG 链接，说明未确定信息。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
 
-开发验证用 `node --test tests/compiler.test.mjs tests/orientation.test.mjs tests/symbols.test.mjs tests/publication.test.mjs tests/topology.test.mjs tests/representation.test.mjs`。浏览器集成测试依赖 Playwright，详见检查与交付。
+开发验证运行本目录 tests 下所有 *.test.mjs。新图交付前按 planning.md 分阶段写入 session.json，重新编译已交付图使用 --mode rebuild。浏览器集成测试依赖 Playwright，详见检查与交付。

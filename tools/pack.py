@@ -12,7 +12,11 @@ ARCHIVE = OUTPUT / 'SUGAR.zip'
 
 
 def main():
+    from doctor import run
+    from distribute import distribute, publish
+    run(sys.executable,'-B','tools/check.py','--full')
     subprocess.run([sys.executable, '-B', str(ROOT/'tools/build.py')], check=True)
+    run('node','tools/site-test.cjs')
     files = package_files()
     with TemporaryDirectory(dir=OUTPUT) as tmp:
         archive = Path(tmp)/ARCHIVE.name
@@ -32,7 +36,8 @@ def main():
                 raise ValueError(f'Checksum mismatch: {name}')
         for args in (['-m', 'unittest', 'discover', '-s', 'tests'], ['tools/install.py', '--dest', str(Path(tmp)/'preview')]):
             subprocess.run([sys.executable, '-B', '-X', 'utf8', *args], cwd=extracted, check=True)
-        archive.replace(ARCHIVE)
+        distribute(archive,files)
+        publish(archive, ARCHIVE)
     print(ARCHIVE, sha256(ARCHIVE.read_bytes()).hexdigest())
 
 

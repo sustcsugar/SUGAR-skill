@@ -70,9 +70,11 @@ export function checkView(m,t,ir){
     const d=b.detail
     const children=t.nodes.filter(n=>n.parent===d.target)
     const nodes=children.map(n=>({id:n.id,label:n.label}))
-    const links=t.edges.filter(e=>children.some(n=>n.id===e.from)&&children.some(n=>n.id===e.to))
-    requireThat(nodes.length&&links.length===nodes.length-1&&links.every((e,i)=>e.from===nodes[i].id&&e.to===nodes[i+1].id),'R009 detail needs ordered chain')
+    const inside=id=>children.some(n=>n.id===id.split('.')[0])
+    const links=t.edges.filter(e=>[].concat(e.from).some(inside)&&[].concat(e.to).some(inside))
+    requireThat(nodes.length&&nodes.every(n=>n.label),'R009 missing child labels')
     d.nodes=nodes
+    d.links=links
     d.edges=links.map(e=>e.id)
   }
   const links=ir.nets||ir.connections||[]

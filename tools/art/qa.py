@@ -21,34 +21,27 @@ def inspect_page(browser, width, url, fast, motion):
         value:{writeText:async s=>{window.copiedText=s}}})""")
     try:
         page.goto(url)
-        page.get_by_role('button', name='复制', exact=True).first.click()
-        page.wait_for_function("window.copiedText?.startsWith('$sugar-decide ')")
-        for anchor in page.locator('a[href^="#"]').evaluate_all('(a)=>a.map(x=>x.hash.slice(1))'):
-            assert page.evaluate('id=>!!document.getElementById(id)', anchor), anchor
-
-        page.get_by_role('link', name='实例', exact=True).click()
-        page.locator('#adr-index > summary').click()
-        page.locator('#adr-index a').first.click()
-        page.wait_for_function("document.getElementById('adr-adr-001').open")
-        page.locator('#adr-adr-001 a', has_text='REQ-1').click()
-        page.wait_for_function("document.getElementById('specs-workflow').open")
-        assert page.url.endswith('#specs-workflow-req-1')
-        page.reload()
-        assert page.locator('#specs-workflow-req-1').is_visible()
-
-        page.locator('#schedule > summary').click()
-        cases = page.locator('#schedule > details')
-        assert cases.count() == 4
-        for index in range(1 if fast else cases.count()):
-            case = cases.nth(index)
+        assert page.locator('#sculpture').is_visible()
+        assert page.locator('.stage').count()==5
+        assert page.locator('.chapter').count()==17
+        page.locator('#enter').click()
+        page.locator('[data-tab=schedule]').click()
+        cases = page.locator('.chapterReports details')
+        assert cases.count()==4
+        for case in cases.all()[:1 if fast else 4]:
             case.locator('summary').click()
             assert case.locator('table').is_visible()
             assert 'skills/sugar-implement/scripts/plan.py' in case.locator('pre').inner_text()
-            case.locator('summary').click()
-        overflow = page.evaluate('document.documentElement.scrollWidth-innerWidth')
-        assert overflow <= 1, f'{width}px overflow={overflow}'
+        page.locator('[data-tab=architecture]').click()
+        page.keyboard.press('Control+k')
+        page.fill('#query','sugar-architecture-ic')
+        assert page.locator('#chapters mark').count()
+        page.fill('#query','')
+        page.goto(url+'#specs-workflow-req-1')
+        page.reload()
+        assert page.locator('#specs-workflow-req-1').is_visible()
         assert not errors, errors
-        print(f'{width}px · offline links, record navigation, copy and schedule passed')
+        print('Handbook passed',width)
     finally:
         page.close()
 

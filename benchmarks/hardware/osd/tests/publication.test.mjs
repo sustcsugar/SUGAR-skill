@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {publication,render} from '../engine/publication/compiler.mjs'
-const read=f=>JSON.parse(readFileSync(new URL('../examples/osd/'+f+'.json',import.meta.url)))
+import {publication,render} from '../../../../skills/sugar-architecture-ic/engine/publication/compiler.mjs'
+const read=f=>JSON.parse(readFileSync(new URL('../examples/'+f+'.json',import.meta.url)))
 const overview=()=>read('01-overview')
 for(const f of ['01-overview','02-pipe','03-tree','04-timing'])test(f+' satisfies independent assertions',()=>{
   const ir=read(f),contract=read('contracts/'+f.slice(0,2))
@@ -64,4 +64,13 @@ test('explicit block collision is caught',()=>{
   const ir=overview()
   ir.panels[0].blocks[0].x=80
   assert.ok(publication(ir).report.errors.some(e=>e.code==='G_OVERLAP'))
+})
+
+test('OSD clock labels use one-based ticks without changing latency',()=>{
+  const read=name=>JSON.parse(readFileSync(new URL('../examples/'+name+'.json',import.meta.url)))
+  const labels=publication(read('04-timing')).scene.texts.map(x=>x.str)
+  assert.deepEqual(labels.filter(x=>/^T\d+$/.test(x)),Array.from({length:11},(_,i)=>'T'+(i+1)))
+  const pipe=read('02-pipe')
+  pipe.panels[0].stages[0].title='E1'
+  assert.throws(()=>publication(pipe),/Expected cycle/)
 })

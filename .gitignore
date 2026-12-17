@@ -31,5 +31,7 @@ node_modules/
 /tools/art/qa/
 /tools/art/handbook.pdf
 /outputs/
+/dist/
+/projects/
 /assets/references/
 *.log
