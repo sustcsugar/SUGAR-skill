@@ -1,5 +1,5 @@
 // Independent invariants. Never import a layout or projection algorithm here.
-import {isDeepStrictEqual as equal} from 'node:util'
+
 const near=(a,b)=>Math.abs(a-b)<1e-6
 export function validateRepresentation(b,v){
   const ids=b.members||[b.id],o=b.representation,flat=v.cells.flatMap(c=>c.sources)
@@ -8,7 +8,7 @@ export function validateRepresentation(b,v){
   check(v.id===b.id&&mode===v.mode,'R006')
   check(new Set(flat).size===flat.length,'R002')
   check(flat.length===ids.length&&ids.every(id=>flat.includes(id)),'R001')
-  check(equal(flat,ids),'R004')
+  check(flat.every((id,i)=>id===ids[i]),'R004')
   const folded=['stack','collapsed'].includes(mode)
   const head=o.head??1,tail=o.tail??1,skip=mode==='ellipsis'
   const count=folded?1:skip?head+tail+1:ids.length

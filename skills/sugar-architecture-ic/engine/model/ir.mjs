@@ -1,3 +1,4 @@
+import {instancePlans} from '../representation/scene.mjs'
 import {symbolPorts} from './library.mjs'
 // Only the keywords used in the bundled schema are needed at runtime.
 export function normalize(ir,schema){
@@ -16,7 +17,7 @@ export function normalize(ir,schema){
         }
         break
       case 'array':
-        if(!Array.isArray(v)||v.length<s.minItems)return fail('S_ARRAY',path)
+        if(!Array.isArray(v)||v.length<s.minItems||v.length>s.maxItems)return fail('S_ARRAY',path)
         v.forEach((x,i)=>check(x,s.items,path+'['+i+']'));break
       case 'string':
         if(typeof v!=='string'||!v.trim()||v.length>s.maxLength||!new RegExp(s.pattern).test(v))fail('S_TEXT',path)
@@ -32,6 +33,7 @@ export function normalize(ir,schema){
   }
   check(ir,schema,'$')
   if(errors.length)return {errors}
+  const groups=instancePlans(ir)
   const nodes=[], ports=new Map(), ids=new Set(), used=new Set(), edges=[]
   function expand(list,parent){
     const children=[]
@@ -40,10 +42,13 @@ export function normalize(ir,schema){
       if(ids.has(m.id))fail('M_DUPLICATE',m.id)
       ids.add(m.id)
       if((m.type==='group')!==!!m.modules || (m.modules && m.repeat>1))fail('M_GROUP',m.id)
-      for(let i=0;i<(m.repeat||1);i++){
-        const id=m.id+(m.repeat>1?'['+i+']':'')
+      const count=m.members?.length??m.repeat??1
+      if(m.members&&(m.repeat||m.modules||m.box)||count===1&&(m.representation||m.target))fail('R002',m.id)
+      for(let i=0;i<count;i++){
+        const id=m.members?.[i]??(m.id+(m.repeat>1?'['+i+']':''))
         const edit=Object.hasOwn(ir.edits||{},id)?ir.edits[id]:{}
-        const node={...m,id,parent,rotation:edit.rotation??m.rotation??0,mirror:edit.mirror??m.mirror??"none",label:edit.label??(m.label+(m.repeat>1?' '+i:'')),edit}
+        const node={...m,id,parent,rotation:edit.rotation??m.rotation??0,mirror:edit.mirror??m.mirror??"none",label:edit.label??(m.label+(count>1?' '+i:'')),edit}
+        for(const key of ['members','representation','target'])delete node[key]
         nodes.push(node);children.push(node)
         if(m.modules && !(m.repeat>1))node.children=expand(m.modules,id)
         const names=new Set()
@@ -60,6 +65,21 @@ export function normalize(ir,schema){
     return children
   }
   const roots=expand(ir.modules,null)
+  const byId=new Map(nodes.map(n=>[n.id,n])),claimed=new Set(),names=new Set()
+  if(byId.size!==nodes.length)fail('M_DUPLICATE','instances')
+  for(const g of groups){
+    if(names.has(g.id)||byId.has(g.id))fail('R002',g.id)
+    names.add(g.id)
+    const first=byId.get(g.members[0])
+    for(const id of g.members){
+      const n=byId.get(id)
+      if(!n||!first||n.children||n.parent!==first.parent||n.type!==first.type||n.symbol!==first.symbol||claimed.has(id))fail('R002',id)
+      claimed.add(id)
+    }
+    if(g.target&&!g.members.includes(g.target))fail('R009',g.id)
+    if(g.representation.mode==='array-detail'&&!g.target)fail('R009',g.id)
+  }
+  for(const id of Object.keys(ir.display||{}))if(!names.has(id))fail('R001',id)
   if(!ir.canvas&&!roots.length)fail('M_EMPTY','modules')
   for(const n of nodes)if(!!n.box!==!!ir.canvas||n.box&&n.repeat>1)fail('M_CANVAS',n.id)
   for(const k of Object.keys(ir.edits||{}))if(!nodes.some(n=>n.id===k))fail('M_EDIT',k)
@@ -84,5 +104,5 @@ export function normalize(ir,schema){
       edges.push({...e,src,dst,key})
     })
   }
-  return {errors,roots,nodes,edges,ports}
+  return {errors,roots,nodes,edges,ports,groups}
 }

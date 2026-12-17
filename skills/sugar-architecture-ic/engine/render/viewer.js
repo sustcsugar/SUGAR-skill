@@ -23,13 +23,14 @@ function select(id){
   const n=scene.blocks.find(b=>b.id===id)
   stage.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('active',g.dataset.id===id))
   $('selection').textContent=n?n.id:'拖动模块或选中后用方向键微调'
-  $('span').hidden=n?.type!=='bus'
-  $('span').value=n?.slot.w||0
+  syncInstances(id)
+  $('span').hidden=n?.type!=='bus'||!!n.members
+  $('span').value=n?.slot?.w||0
   $('rotation').value=n?.rotation||0
   $('mirror').value=n?.mirror||'none'
   $('name').value=n?.label||''
   $('tint').value=n?.tint||'compute'
-  for(const k of ['apply','name','tint','rotation','mirror'])$(k).disabled=!n
+  for(const k of ['apply','name','tint','rotation','mirror'])$(k).disabled=!n||!!n.members
   if(n)status(n.label+'  ·  '+(n.symbol||n.type)+'  ·  '+scene.wires.filter(w=>[w.from,w.to].some(s=>s.startsWith(id+'.'))).map(w=>w.key).join('   /   '))
 }
 function draw(next,record=true){
@@ -60,7 +61,7 @@ function draw(next,record=true){
   pending=null
   select(scene.blocks.some(b=>b.id===selected)?selected:'')
   if(editing)palette()
-  status(scene.blocks.length+' 个模块   ·   '+scene.wires.length+' 条连接   ·   '+result.crossings+' 处交叉   ·   '+(overflow?'文字超宽 '+overflow.textContent:'几何检查通过'),!!overflow)
+  status(scene.blocks.length+' 个可见块   ·   '+scene.connections.length+' 条逻辑连接   ·   '+result.crossings+' 处交叉   ·   '+(overflow?'文字超宽 '+overflow.textContent:'几何检查通过'),!!overflow)
   for(const k of ['save','raster','vector'])$(k).disabled=!!overflow
   return true
 }
@@ -72,6 +73,16 @@ function change(patch){
   draw(next)
 }
 function move(dx,dy){
+  const group=scene.groups.find(g=>g.id===selected)
+  if(group){
+    const next=structuredClone(ir)
+    next.edits??={}
+    for(const id of group.members){
+      const patch=next.edits[id]??={}
+      patch.dx=(patch.dx||0)+dx;patch.dy=(patch.dy||0)+dy
+    }
+    return draw(next)
+  }
   const current=ir.edits?.[selected]
   change({dx:(current?.dx||0)+dx,dy:(current?.dy||0)+dy})
 }

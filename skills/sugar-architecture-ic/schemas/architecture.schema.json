@@ -2,6 +2,40 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "instanceGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instanceGroup"
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "fold": {"enum":["stack","collapsed","ellipsis","ends","array","array-detail"]},
+          "mode": {
+            "enum": [
+              "expanded",
+              "collapsed",
+              "stack",
+              "ellipsis",
+              "array",
+              "all",
+              "ends",
+              "array-detail"
+            ]
+          },
+          "target": {
+            "$ref": "#/$defs/instanceId"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
     "viewId": {"type":"string","minLength":1},
     "version": {
       "const": 1
@@ -73,6 +107,128 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "instanceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*(\\[\\d+\\])?$"
+    },
+    "memberIds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/instanceId"
+      }
+    },
+    "representation": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "expanded",
+            "collapsed",
+            "stack",
+            "ellipsis",
+            "array",
+            "all",
+            "ends",
+            "array-detail"
+          ]
+        },
+        "visibleLayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aspect": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "head": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tail": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "direction": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "order": {
+          "enum": [
+            "row-major",
+            "column-major",
+            "snake"
+          ]
+        },
+        "affinity": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "instanceGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/instanceId"
+        },
+        "label": {
+          "type": "string"
+        },
+        "members": {
+          "$ref": "#/$defs/memberIds"
+        },
+        "representation": {
+          "$ref": "#/$defs/representation"
+        },
+        "target": {
+          "$ref": "#/$defs/instanceId"
+        }
+      },
+      "required": [
+        "id",
+        "members",
+        "label",
+        "representation"
+      ],
+      "additionalProperties": false
+    },
     "module": {
       "type": "object",
       "properties": {
@@ -104,6 +260,15 @@
           "minLength": 1,
           "maxLength": 120,
           "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "members": {
+          "$ref": "#/$defs/memberIds"
+        },
+        "representation": {
+          "$ref": "#/$defs/representation"
+        },
+        "target": {
+          "$ref": "#/$defs/instanceId"
         },
         "repeat": {
           "type": "integer",

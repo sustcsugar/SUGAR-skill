@@ -1,10 +1,51 @@
+function syncInstances(id){
+  const list=$('instanceList'),groups=scene.groups
+  $('instancePanel').hidden=!groups.length
+  if(!groups.length)return
+  const g=groups.find(g=>g.id===id||g.members.includes(id))||groups.find(g=>g.id===list.value)||groups[0]
+  list.replaceChildren(...groups.map(a=>new Option(a.label+' ×'+a.members.length+' · '+a.id,a.id)))
+  list.value=g.id
+  const mode=canonical(g.mode)==='array'&&scene.details.some(d=>d.id===g.id)?'array-detail':canonical(g.mode)
+  $('instanceMode').value=mode
+  $('instanceMode').querySelector('[value=ellipsis]').disabled=g.members.length<3
+  $('instanceTarget').replaceChildren(...g.members.map(a=>new Option(a,a)))
+  $('instanceTarget').value=g.target
+  $('instanceTarget').hidden=mode!=='array-detail'
+  $('toggleGroup').textContent=mode==='expanded'?'折叠':'展开全部实例'
+  const lanes=scene.connections.filter(c=>c.source===g.id||c.target===g.id||[c.source,c.target].some(k=>g.members.includes(k)))
+  $('instanceInfo').textContent=g.members.length+' 个实例 · '+lanes.length+' 条逻辑连接'
+  $('instanceInfo').title=g.members.join(', ')+'\n'+lanes.map(l=>l.id).join('\n')
+}
+function displayGroup(mode){
+  const id=$('instanceList').value
+  const g=scene.groups.find(g=>g.id===id)
+  if(!g)return
+  const next=structuredClone(ir),target=$('instanceTarget').value
+  next.display={...ir.display,[id]:{mode,target}}
+  if(mode==='expanded')next.display[id].fold=g.mode
+  if(!commit(next,mode==='expanded'?target:id))syncInstances(id)
+}
+function toggleInstances(){
+  const id=$('instanceList').value
+  const g=scene.groups.find(g=>g.id===id)
+  if(!g)return
+  const base=g.representation.mode
+  const fold=ir.display?.[id]?.fold||(canonical(base)==='expanded'?'stack':base)
+  displayGroup(canonical(g.mode)==='expanded'?fold:'expanded')
+}
+function connectionIndex(next){
+  return next.connections.findIndex(e=>e.from+' → '+e.to===activeWire)
+}
+function projectedWire(w){
+  return scene.connections.some(c=>c.id===w.key&&(c.source!==c.from.split('.')[0]||c.target!==c.to.split('.')[0]))
+}
 let connecting=false,pending=null,activeWire='',bend=null
 
 // Materialize repeated instances and wildcard edges before a topology edit.
 // Coordinates in a group are relative to its frame.
 function freeze(){
   const model=normalize(ir,schema)
-  const frames=new Map(scene.blocks.map(b=>[b.id,b]))
+  const frames=new Map((scene.physical||scene.blocks).map(b=>[b.id,b]))
   function instance(n){
     const raw={...n},b=frames.get(n.id)
     for(const key of ['parent','edit','children','repeat'])delete raw[key]
@@ -13,9 +54,9 @@ function freeze(){
     if(n.children)raw.modules=n.children.map(instance)
     return raw
   }
-  const next={...ir,canvas:{width:scene.width,height:scene.height},modules:model.roots.map(instance),
+  const next={...ir,canvas:scene.frame||{width:scene.width,height:scene.height},instanceGroups:model.groups,modules:model.roots.map(instance),
     connections:model.edges.map(({src,dst,key,...e})=>({...e,from:src.key,to:dst.key})),edits:{}}
-  for(const b of scene.blocks)if(b.tint!==b.type)next.edits[b.id]={tint:b.tint}
+  for(const b of frames.values())if(b.tint!==b.type)next.edits[b.id]={tint:b.tint}
   return structuredClone(next)
 }
 function allNodes(list){
@@ -34,20 +75,21 @@ function insert(k,at){
   if(!editing||!Object.hasOwn(library,k))return
   const {type,pins}=library[k],next=freeze()
   let i=1
-  while(scene.blocks.some(b=>b.id===k+'_'+i))i++
+  while(allNodes(next.modules).some(b=>b.id===k+'_'+i)||next.instanceGroups.some(g=>g.id===k+'_'+i))i++
   const id=k+'_'+i,label=k.toUpperCase()
   const w=type==='bus'?Math.max(260,scene.width-96):Math.max(148,textWidth(label,16)+80)
   const h=type==='bus'?52:pins?104:80
   let x=at?Math.max(16,Math.round(at.x-w/2)):48
-  let y=at?Math.max(64,Math.round(at.y-h/2)):Math.max(76,...scene.blocks.map(b=>b.y+b.h+64))
+  let y=at?Math.max(64,Math.round(at.y-h/2)):Math.max(76,...(scene.physical||scene.blocks).map(b=>b.y+b.h+64))
   if(type==='bus')x=48
   next.modules.push({id,type,symbol:k,label,box:{x,y,w,h}})
-  next.canvas.width=Math.max(scene.width,x+w+48)
-  next.canvas.height=Math.max(scene.height,y+h+48)
+  next.canvas.width=Math.max(next.canvas.width,x+w+48)
+  next.canvas.height=Math.max(next.canvas.height,y+h+48)
   if(commit(next,id)&&!at)stage.querySelector('.active')?.scrollIntoView({block:'nearest'})
 }
 function palette(){
   if(!editing)return
+  groupingChoices()
   const term=$('search').value.trim().toLowerCase(),group=$('category').value
   const tiles=$('tiles')
   tiles.replaceChildren()
@@ -68,8 +110,13 @@ function palette(){
 function removeSelected(){
   if(!editing||(!activeWire&&!selected))return
   const next=freeze()
-  if(activeWire)next.connections.splice(scene.wires.findIndex(w=>w.key===activeWire),1)
+  if(activeWire){
+    const index=connectionIndex(next)
+    if(index<0)return
+    next.connections.splice(index,1)
+  }
   else{
+    if(scene.groups.some(g=>g.id===selected))return status('请先展开，再选择要删除的真实实例',true)
     const removed=new Set()
     function prune(nodes){
       return nodes.filter(n=>{
@@ -87,6 +134,15 @@ function removeSelected(){
     next.modules=prune(next.modules)
     next.connections=next.connections.filter(e=>![e.from,e.to].some(k=>removed.has(k.split('.')[0])))
     for(const id of removed)delete next.edits[id]
+    next.instanceGroups=next.instanceGroups.filter(g=>{
+      if(!g.members.some(id=>removed.has(id)))return true
+      if(next.display)delete next.display[g.id]
+      g.members=g.members.filter(id=>!removed.has(id))
+      if(g.members.length<2)return false
+      if(removed.has(g.target))g.target=g.members[0]
+      g.representation={mode:'expanded'}
+      return true
+    })
   }
   commit(next)
 }
@@ -113,7 +169,7 @@ function wirePin(pin){
 function overlay(){
   $('connect').setAttribute('aria-pressed',connecting)
   $('remove').disabled=!activeWire&&!selected
-  $('automatic').disabled=!activeWire
+  $('automatic').disabled=!activeWire||scene.wires.some(w=>w.key===activeWire&&projectedWire(w))
   stage.querySelector('#handles')?.remove()
   if(!editing)return
   const ns='http://www.w3.org/2000/svg'
@@ -132,7 +188,7 @@ function overlay(){
   }
   for(const w of scene.wires){
     add('polyline',{'data-hit':w.key,points:w.points.join(' '),class:w.key===activeWire?'chosen':''},w.key)
-    if(w.key!==activeWire)continue
+    if(w.key!==activeWire||projectedWire(w))continue
     const s=segments(w.points).sort((a,b)=>b.w+b.h-a.w-a.h)[0]
     const {x,y}=w.via||{x:s.x+s.w/2,y:s.y+s.h/2}
     add('circle',{'data-bend':'',cx:x,cy:y,r:8,fill:'#2763d7',stroke:'white','stroke-width':2},'拖动设置途经点')
@@ -141,7 +197,7 @@ function overlay(){
   const used=new Set(scene.wires.flatMap(w=>[w.from,w.to]))
   const pins=scene.ports.filter(p=>!used.has(p.key))
   for(const b of scene.blocks){
-    if(library[b.symbol]?.pins)continue
+    if(b.members||library[b.symbol]?.pins)continue
     for(const side of ['left','right','top','bottom']){
       const localSide=mapSide(inverse(b.matrix),side)
       const onSide=scene.ports.filter(p=>p.key.startsWith(b.id+'.')&&p.side===side)
@@ -169,7 +225,7 @@ function editPointer(e){
   if(hit){
     connecting=false;pending=null;select('')
     activeWire=hit.dataset.hit||hit.dataset.wire
-    overlay();status(activeWire+' · 拖动蓝点修改路径，或恢复自动布线')
+    overlay();status(activeWire+(projectedWire({key:activeWire})?' · 展开实例后调整真实路径':' · 拖动蓝点修改路径，或恢复自动布线'))
     return true
   }
   if(connecting){status('请选择圆形端口，Esc 退出连线');return true}
@@ -180,7 +236,7 @@ function previewBend(e){
   bend.setAttribute('cx',p.x);bend.setAttribute('cy',p.y)
 }
 function setBend(via){
-  const next=freeze(),index=scene.wires.findIndex(w=>w.key===activeWire)
+  const next=freeze(),index=connectionIndex(next)
   if(index<0)return
   if(via)next.connections[index].via=via
   else delete next.connections[index].via
@@ -189,7 +245,46 @@ function setBend(via){
   activeWire=key;overlay()
 }
 function finishBend(e){bend=null;setBend(point(e))}
+function groupingChoices(){
+  const used=new Set(scene.groups.flatMap(g=>g.members))
+  const choices=$('groupChoices')
+  choices.replaceChildren()
+  for(const n of scene.physical||scene.blocks){
+    if(n.type==='group'||used.has(n.id))continue
+    const input=document.createElement('input'),label=document.createElement('label')
+    input.type='checkbox';input.value=n.id;input.style.width='auto'
+    label.style.display='block'
+    label.append(input,document.createTextNode(' '+n.id))
+    choices.append(label)
+  }
+}
+function makeGroup(){
+  const members=[...$('groupChoices').querySelectorAll(':checked')].map(el=>el.value)
+  if(members.length<2)return status('请选择至少两个同类实例',true)
+  const next=freeze(),nodes=allNodes(next.modules)
+  let i=1
+  while([...nodes,...next.instanceGroups].some(n=>n.id==='group_'+i))i++
+  const id='group_'+i,label=$('groupLabel').value.trim()||nodes.find(n=>n.id===members[0]).label
+  next.instanceGroups.push({id,label,members,representation:{mode:'stack'}})
+  if(commit(next,id)){$('groupMaker').open=false;$('groupLabel').value=''}
+}
 function initEditor(){
+  $('makeGroup').onclick=makeGroup
+  $('ungroup').onclick=()=>{
+    const id=$('instanceList').value
+    const next=freeze()
+    next.instanceGroups=next.instanceGroups.filter(g=>g.id!==id)
+    if(next.display)delete next.display[id]
+    commit(next)
+  }
+  $('instanceList').onchange=()=>syncInstances($('instanceList').value)
+  $('instanceMode').onchange=()=>displayGroup($('instanceMode').value)
+  $('instanceTarget').onchange=()=>displayGroup('array-detail')
+  $('toggleGroup').onclick=toggleInstances
+  stage.ondblclick=e=>{
+    const id=e.target.closest('[data-id]')?.dataset.id
+    if(editing&&scene.groups.some(g=>g.id===id||g.members.includes(id))){syncInstances(id);toggleInstances()}
+  }
   for(const group of new Set(Object.values(library).map(d=>d.group)))$('category').add(new Option(group,group))
   $('search').oninput=$('category').onchange=palette
   stage.ondragover=e=>{if(editing)e.preventDefault()}

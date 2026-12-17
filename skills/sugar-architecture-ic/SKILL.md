@@ -15,7 +15,7 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 ## 实例表达与详图
 
-堆叠、省略、阵列、聚合与局部放大使用论文模式，读取 [实例表达配置](references/representation.md)。按选定策略使用自动布局，在 scene.visuals 核对源实例，检查详图是否回退到独立分图。项目原则见 [README](README.md)。
+两种模式均支持重复实例。向用户使用“堆叠实例、首尾实例与省略号、阵列加局部放大、阵列、单块聚合、全部展开”，内部字段仅写入 IR。读取 [实例表达配置](references/representation.md)。按选定策略使用自动布局，在 scene.visuals 核对源实例，检查详图是否回退到独立分图。项目原则见 [README](README.md)。
 
 ## 论文图模式
 

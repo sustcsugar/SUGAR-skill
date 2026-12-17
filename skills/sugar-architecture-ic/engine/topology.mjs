@@ -1,3 +1,4 @@
+import {instancePlans} from './representation/scene.mjs'
 import {canonical} from './representation/layouts.mjs'
 import {isDeepStrictEqual as equal} from 'node:util'
 function requireThat(ok,why){if(!ok)throw Error('Topology: '+why)}
@@ -36,9 +37,9 @@ export function checkView(m,t,ir){
   const blocks=[]
   function walk(ms,parent){
     for(const n of ms){
-      for(let i=0;i<(n.repeat||1);i++){
-        const id=n.repeat>1?n.id+'['+i+']':n.id
-        blocks.push({...n,id})
+      for(let i=0;i<(n.members?.length||n.repeat||1);i++){
+        const id=n.members?.[i]??(n.repeat>1?n.id+'['+i+']':n.id)
+        blocks.push({id})
         if(parent)requireThat(t.nodes.find(x=>x.id===id)?.parent===parent,'wrong parent '+id)
       }
       if(n.modules)walk(n.modules,n.id)
@@ -53,17 +54,18 @@ export function checkView(m,t,ir){
         for(let i=0;i<count;i++)blocks.push({id:'reduce_'+k+'_'+i})
     }
   }
+  const groups=ir.modules?instancePlans(ir):blocks
   const visible=unique(blocks.flatMap(n=>n.members||[n.id]))
   requireThat(equal([...visible].sort(),[...unique(v.nodes)].sort())&&visible.every(id=>t.nodes.some(n=>n.id===id)),'view membership')
   for(const g of repeated)if(g.instances.some(x=>visible.includes(x)))
   {
     const choice=v.repeat?.[g.type]
     requireThat(['stack','ends','array-detail','all','expanded','collapsed','ellipsis','array'].includes(choice),'choose display for '+g.type)
-    const group=blocks.find(n=>n.members?.some(id=>g.instances.includes(id)))
+    const group=groups.find(n=>n.members?.some(id=>g.instances.includes(id)))
     if(group){
       requireThat(equal(group.members,g.instances.filter(id=>visible.includes(id))),'R004 order '+g.type)
       requireThat(canonical(choice)===canonical(group.representation?.mode||'collapsed'),'R006 '+g.type)
-      if(choice==='array-detail')requireThat(group.detail,'R009 missing detail')
+      if(choice==='array-detail')requireThat(group.detail||group.target,'R009 missing detail')
     }else requireThat(canonical(choice)==='expanded','R006 '+g.type)
   }
   for(const b of blocks)if(b.detail){

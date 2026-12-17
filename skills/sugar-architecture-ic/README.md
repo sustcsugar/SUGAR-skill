@@ -41,7 +41,7 @@
 
 V1 在 modules 中指定 symbol，V2 在面板的 blocks 或流水线单元中指定。固定引脚可通过 V2 的 fromPin、toPin 指定，例如 Q 接 B。图标中的槽数和 bank 数仅作示意。
 
-**重复实例的画法由视图决定。** V1 的 repeat 表示展开数量。V2 才支持将多个实例按 members 顺序投影成堆叠、首尾省略或阵列。详见[实例表达](references/representation.md)。
+**重复实例的画法由视图决定。** 两种模式均可选择堆叠实例、首尾实例与省略号、阵列、单块聚合和阵列加局部放大。V1 进入编辑布局后可动态切换。详见[实例表达](references/representation.md)。
 
 在技能目录复验[工程图](examples/cells/storage.json)和[论文图](examples/cells/storage-paper.json)。V2 导出需要 Playwright 和 Chromium。
 
@@ -50,6 +50,26 @@ node bin/catalog.mjs out/library
 node bin/hwdiagram.mjs finalize examples/cells/storage.json out/storage.html
 node bin/hwdiagram.mjs finalize examples/cells/storage-paper.json out/storage-paper.html
 ```
+
+## 两种模式如何共享实例
+
+```mermaid
+flowchart TD
+    T[已确认的拓扑与实例顺序] --> V[选择实例表达]
+    V --> A[V1 模块与端口]
+    V --> B[V2 面板与网络]
+    A --> P[共享投影与映射校验]
+    B --> P
+    P --> E[工程网格与正交布线]
+    P --> F[论文分区与专用布线]
+    E --> S[共享场景模型]
+    F --> S
+    S --> H[可编辑 HTML 与 SVG]
+    S --> J[印刷检查与 PDF]
+    H -->|切换视图保留物理实例| V
+```
+
+[四路 PE 工程图](examples/cells/instances.json)把四个真实实例显示为一组，保留八条独立连接。打开 HTML 后点“编辑布局”，在“重复实例”中选择表达方式。双击成员或实例组可快速切换。保存 IR 和另存 HTML 均保留当前显示选择。
 
 ## 编译和复验
 

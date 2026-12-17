@@ -27,6 +27,15 @@ function* paths(e,boxes){
       yield path(first,[u,v],last)
     return
   }
+  // At a group boundary, route the outside lanes nearer the narrower end first.
+  if(e.projected&&e.src.dir[0]===-e.dst.dir[0]&&e.src.dir[0]){
+    const shrink=e.src.node.h>e.dst.node.h
+    const outer=shrink?e.src:e.dst
+    const delta=Math.abs(outer.at[1]-outer.node.y-outer.node.h/2)
+    const fraction=Math.min(.94,2*delta/outer.node.h)
+    const k=x+(a-x)*(shrink?fraction:1-fraction)
+    yield path([k,y],[k,b])
+  }
   yield path([x,b]);yield path([a,y])
   const xs=new Set([(a+x)/2,x,a]),ys=new Set([(b+y)/2,y,b])
   for(const r of boxes){

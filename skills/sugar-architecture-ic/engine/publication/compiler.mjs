@@ -1,9 +1,9 @@
 import {component,componentSVG,endpoint} from './components.mjs'
 import {textLayer} from '../render/layers.mjs'
-import {project} from '../representation/layouts.mjs'
+import {projectInstances,instanceScene,paintInstances} from '../representation/scene.mjs'
 import {calloutLayout,detailPlan} from '../representation/detail.mjs'
 import {visualGraph,layoutIR,review} from './passes.mjs'
-import {validateRepresentation,checkNetworks} from '../representation/validate.mjs'
+import {checkNetworks} from '../representation/validate.mjs'
 import {escapeText} from '../render/svg.mjs'
 import {overlap,segments} from '../geometry/segments.mjs'
 import {layouts} from './layouts.mjs'
@@ -53,7 +53,7 @@ export function publication(ir,contract=null){
       return
     }
     if(n.representation){
-      const v=project(n,graph.nodes.find(x=>x.id===n.id))
+      const v=projectInstances(n,graph.nodes.find(x=>x.id===n.id))
       visuals.push(v)
       for(const c of v.cells)label(c.x+c.w/2,c.y+c.h/2,c.text,9,'ink',true,'middle',c.w-2,n.id,'module')
       return
@@ -221,8 +221,10 @@ export function publication(ir,contract=null){
   if(font<8||!Number.isFinite(font))fail('T_PRINT',font)
   if(print*height/width>650)fail('G_PAGE_HEIGHT',height)
   for(const t of texts)if(!inside(t.x,t.y)||t.size/2>Math.min(t.y,height-t.y))fail('T_BOUNDS',t.str)
-  for(const v of visuals)validateRepresentation(index.get(v.id),v)
-  const scene={width,height,print,title:ir.title,...(componentTexts.length?{componentTexts}:{}),visuals,guides,details,blocks,paths,texts,decor,dots,nets}
+  const scene=instanceScene({width,height,print,title:ir.title,...(componentTexts.length?{componentTexts}:{}),visuals,guides,details,blocks,paths,texts,decor,dots,nets},
+    [...nets.flatMap(n=>n.lanes.map(([from,to])=>({
+      id:n.id,kind:n.kind,from,to,fromPin:n.fromPin,toPin:n.toPin,internal:n.folded
+    }))),...graph.edges.filter(e=>e.ordered||e.detail)] )
   checkNetworks(ir.nets||[],nets)
   for(const edge of graph.edges)if((edge.ordered||edge.detail)&&!paths.some(p=>p.id===edge.id)&&!details.some(d=>d.references?.includes(edge.id)))fail('R010',edge.id)
   const report={review:review(scene),ok:!errors.length,errors,warnings,crossings,minFontPt:+font.toFixed(2),printWidthPt:print,
@@ -240,7 +242,7 @@ export function render(s){
 <rect width="100%" height="100%" fill="white"/>
 ${s.decor.map(d=>rect(d,d.fill,d.stroke,d.r)).join('\n')}
 ${s.blocks.filter(n=>n.representation?.mode!=='stack').map(n=>n.symbol?'<g font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">'+componentSVG(n)+'</g>':rect(n,n.type||'base',styles[n.type]||'line',2)).join('\n')}
-${(s.visuals||[]).map(v=>[...v.layers,...v.cells].map(c=>c.hidden?'':rect(c,c.selected?'memory':c.sources?'compute':'base',c.selected?'accent':'line')).join('')).join('')}
+${(s.visuals||[]).map(v=>paintInstances(v,rect)).join('')}
 ${(s.guides||[]).map(g=>`<polyline data-layer="guide" points="${g.join(' ')}" fill="none" stroke="#435770" stroke-width="0.85" stroke-dasharray="2 2"/>`).join('')}
 ${s.paths.map(({id,points:p,control,both,wide,plain})=>`<g data-layer="wire" data-net="${escapeText(id)}"><polyline points="${p.join(' ')}" stroke="${colors.line}" fill="none" stroke-width="${wide?1.65:1}" ${control?'stroke-dasharray="3 2"':''}/>${plain?'':arrow(p.at(-2),p.at(-1))}${both?arrow(p[1],p[0]):''}</g>`).join('\n')}
 ${s.dots.map(([x,y])=>`<circle data-layer="wire" cx="${x}" cy="${y}" r="2.1" fill="${colors.line}"/>`).join('')}

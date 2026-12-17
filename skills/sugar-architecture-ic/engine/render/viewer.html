@@ -59,6 +59,22 @@ footer{border-top:1px solid var(--rule);border-bottom:none;color:var(--muted);fo
 <select id="tint" aria-label="模块配色"><option value="compute">蓝</option><option value="memory">绿</option><option value="bus">紫</option><option value="interface">青</option><option value="control">橙</option><option value="external">灰</option><option value="group">底色</option></select>
 <button id="apply">应用</button><button id="undo">撤销</button><button id="reset">恢复初始</button></aside>
 <div id="workspace"><section id="shelf" hidden>
+<section id="instancePanel" hidden style="border-bottom:1px solid var(--rule);margin-bottom:14px">
+<strong style="margin-bottom:8px">重复实例</strong>
+<select aria-label="选择实例组" id="instanceList"></select>
+<select aria-label="实例表达方式" id="instanceMode">
+<option value="expanded">全部展开</option><option value="stack">堆叠实例</option>
+<option value="ellipsis">首尾实例与省略号</option><option value="array">阵列</option>
+<option value="collapsed">单块聚合</option><option value="array-detail">阵列加局部放大</option></select>
+<select aria-label="放大实例" id="instanceTarget" hidden></select>
+<button id="toggleGroup" class="primary" style="width:100%;margin-bottom:8px">折叠</button>
+<p id="instanceInfo"></p>
+<button id="ungroup" style="margin-bottom:10px">解除显示分组</button></section>
+<details id="groupMaker" style="margin:10px 0 16px"><summary style="cursor:pointer">选择已有实例分组</summary>
+<p>选择同一父模块下的同类实例，顺序沿用图稿。分组只改变显示。</p>
+<input id="groupLabel" placeholder="组名，例如 PE" aria-label="组名" maxlength="50">
+<div id="groupChoices" style="max-height:170px;overflow:auto"></div>
+<button id="makeGroup">堆叠所选实例</button></details>
 <input id="search" type="search" placeholder="搜索名称或符号">
 <select aria-label="组件类别" id="category"><option value="">全部组件</option></select>
 <p>拖入空白处，或点击追加到下方。选线后拖动圆点调整路径。</p>
