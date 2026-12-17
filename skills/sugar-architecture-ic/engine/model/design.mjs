@@ -6,7 +6,7 @@ const object=v=>v&&typeof v==='object'&&!Array.isArray(v)
 export function design(source){
   if(![1,2,3].includes(source.version))throw Error('Unsupported Hardware Architecture IR version')
   const s=structuredClone(source)
-  const allowed='version title drawing layout representation theme colorMode permission visibility quality export modules connections viewId columns instanceGroups edits canvas display width height printWidthPt required editor'.split(' ')
+  const allowed='version title drawing layout representation theme colorMode permission visibility quality export modules connections viewId columns instanceGroups edits canvas hierarchy display width height printWidthPt required editor'.split(' ')
   if(s.version===2)allowed.push('panels','nets','profile')
   for(const k of Object.keys(s))if(!allowed.includes(k))throw Error('S_FIELD '+k)
   const legacy=s.version===2
@@ -133,7 +133,7 @@ export function resolveDesign(s){
   if(l.type==='bus')for(const n of free)if(n.type==='bus')n.full=true
   const graph={version:3,title:s.title,modules:free,connections:[],columns}
   if(!columns)delete graph.columns
-  for(const k of ['viewId','instanceGroups','canvas'])if(data[k]!==undefined)graph[k]=data[k]
+  for(const k of ['viewId','instanceGroups','canvas','hierarchy'])if(data[k]!==undefined)graph[k]=data[k]
   for(const k of ['edits','display'])if(data[k])graph[k]=Object.fromEntries(Object.entries(data[k]).filter(([id])=>!assigned.has(id)))
   const nets=[]
   for(const e of connections){

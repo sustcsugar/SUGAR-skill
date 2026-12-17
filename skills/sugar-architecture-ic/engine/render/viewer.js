@@ -5,7 +5,7 @@ const readonly=permission==='readonly'
 let preview=false,report,proofWidth=0,pan
 const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),initial.visibility)
 let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1
-const undoStack=[],stage=$('stage'),main=stage.parentElement
+const redoStack=[],undoStack=[],stage=$('stage'),main=stage.parentElement
 function status(msg,bad=false){
   $('status').textContent=msg
   $('status').classList.toggle('bad',bad)
@@ -26,6 +26,8 @@ function select(id){
   if(!readonly)overlay()
   const n=scene.blocks.find(b=>b.id===id)
   syncInstances(id)
+  for(const item of $('branchTree').querySelectorAll('[data-focus]'))
+    item.setAttribute('aria-pressed',item.dataset.focus===id)
   if(readonly||preview)return
   stage.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('active',g.dataset.id===id))
   $('selection').textContent=n?n.id:'拖动模块或选中后用方向键微调'
@@ -40,7 +42,7 @@ function select(id){
 }
 function draw(next,record=true){
   if(!readonly&&next.permission==='readonly'){status('请用“导出只读页”创建只读副本',true);return false}
-  if(readonly&&next!==initial)next={...initial,theme:next.theme,colorMode:next.colorMode,display:next.display}
+  if(readonly&&next!==initial)next={...initial,theme:next.theme,colorMode:next.colorMode,display:next.display,hierarchy:next.hierarchy}
   const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
@@ -57,7 +59,7 @@ function draw(next,record=true){
     status('文字超宽 · '+overflow.textContent,true)
     return false
   }
-  if(record){undoStack.push(ir);if(undoStack.length>100)undoStack.shift()}
+  if(record){redoStack.length=0;undoStack.push(ir);if(undoStack.length>100)undoStack.shift()}
   layers.apply(stage)
   ir=next;scene=result.scene;report=result
   $('groups').hidden=editing||!scene.groups.length
@@ -68,6 +70,8 @@ function draw(next,record=true){
   for(const [k,v] of Object.entries({ink:p.ink,bg:p.bg,muted:p.muted,rule:p.group[1],surface:p.group[0]}))document.body.style.setProperty('--'+k,v)
   $('theme').value=typeof theme==='object'?'custom':theme
   if(!readonly)for(const id of ['connect','kind','automatic','remove','ungroup','extend','groupMaker','tiles','search','category'])$(id).hidden=!canFreeze()
+  syncHierarchy()
+  if(!readonly)$('redo').disabled=!redoStack.length
   if(!readonly)$('undo').disabled=!undoStack.length
   size()
   pending=null
@@ -112,6 +116,7 @@ $('edit').onclick=()=>{
   select('');size()
 }
 stage.onpointerdown=e=>{
+  if(e.target.closest('[data-branch]'))return
   if(editing&&editPointer(e))return
   const g=e.target.closest('[data-id]')
   select(g?.dataset.id||'')
@@ -191,7 +196,14 @@ $('apply').onclick=()=>{
     commit(next,selected)
   }else change(patch)
 }
-$('undo').onclick=()=>{if(undoStack.length)draw(undoStack.pop(),false)}
+function historyStep(from,to){
+  if(!from.length)return
+  const previous=from.pop()
+  to.push(ir)
+  if(!draw(previous,false)){from.push(previous);to.pop()}
+}
+$('undo').onclick=()=>historyStep(undoStack,redoStack)
+$('redo').onclick=()=>historyStep(redoStack,undoStack)
 $('reset').onclick=()=>draw(structuredClone(initial))
 $('theme').onchange=e=>{
   if(!draw({...ir,theme:e.target.value}))e.target.value=typeof ir.theme==='object'?'custom':ir.theme
@@ -218,6 +230,7 @@ function snapshot(access=permission){
   }
   const next=design({...ir,permission:readonly?'readonly':access,export:['html'],
     visibility:{...layers.state},quality:{...ir.quality,printWidthPt:preview?targetWidth():scene.print}})
+  if(next.hierarchy)next.hierarchy.viewport={scale,left:main.scrollLeft,top:main.scrollTop}
   const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
@@ -327,6 +340,71 @@ $('quality').onclick=()=>{
   $('checks').textContent=rows.join('\n')
   $('qualityDialog').showModal()
 }
+function toggleBranch(id){
+  const n=scene.hierarchy.find(b=>b.id===id)
+  if(!n||drag||pending||bend)return
+  const expanded={...ir.hierarchy.expanded,[id]:!n.open}
+  const locate=()=>stage.querySelector('[data-id="'+CSS.escape(id)+'"]')?.getBoundingClientRect()
+  const before=locate()
+  if(commit({...ir,hierarchy:{...ir.hierarchy,expanded}},id)&&before){
+    const after=locate()
+    if(after)main.scrollBy(after.x-before.x,after.y-before.y)
+  }
+}
+function branchTree(){
+  const q=$('branchSearch').value.trim().toLowerCase(),list=$('branchTree')
+  list.replaceChildren()
+  const tree=scene.hierarchy||[]
+  for(const n of tree){
+    if(q?!(n.label+' '+n.id).toLowerCase().includes(q):!scene.blocks.some(b=>b.id===n.id))continue
+    const row=document.createElement('div'),toggle=document.createElement('button'),focus=document.createElement('button')
+    row.style.margin='6px 0 0 '+(n.depth-1)*14+'px'
+    toggle.textContent=n.open?'−':'+'
+    toggle.setAttribute('aria-expanded',n.open)
+    focus.textContent=n.label+' · '+n.count
+    focus.dataset.focus=n.id
+    focus.setAttribute('aria-pressed',selected===n.id)
+    focus.title=n.id
+    toggle.onclick=()=>toggleBranch(n.id)
+    focus.onclick=()=>{
+      const expanded={...ir.hierarchy.expanded}
+      for(let p=n.parent;p;p=tree.find(b=>b.id===p)?.parent)expanded[p]=true
+      if(!scene.blocks.some(b=>b.id===n.id)&&!commit({...ir,hierarchy:{...ir.hierarchy,expanded}},n.id))return
+      select(n.id)
+      $('branchPanel').hidePopover()
+      stage.querySelector('[data-id="'+CSS.escape(n.id)+'"]')?.scrollIntoView({block:'center',inline:'center'})
+    }
+    row.append(toggle,focus);list.append(row)
+  }
+}
+function syncHierarchy(){
+  const tree=scene.hierarchy||[]
+  if(!tree.length&&$('branchPanel').matches(':popover-open'))$('branchPanel').hidePopover()
+  $('branches').hidden=!tree.length
+  if(!tree.length)return
+  const depth=$('depth'),max=Math.max(...tree.map(n=>n.depth))+1
+  depth.replaceChildren(new Option('显示层级',''))
+  for(let i=1;i<=max;i++)depth.add(new Option(i===1?'全部折叠':i===max?'全部展开':'展开至 L'+i,i))
+  for(const n of tree){
+    const g=stage.querySelector('[data-id="'+CSS.escape(n.id)+'"]'),b=scene.blocks.find(v=>v.id===n.id)
+    if(!g||!b)continue
+    const icon=document.createElementNS(g.namespaceURI,'text')
+    icon.setAttribute('x',b.x+b.w-21);icon.setAttribute('y',b.y+23)
+    icon.setAttribute('fill','currentColor');icon.style.cssText='cursor:pointer;pointer-events:all;font-weight:bold'
+    icon.dataset.branch=n.id;icon.textContent=n.open?'⊟':'⊞'
+    g.append(icon)
+  }
+  branchTree()
+}
+stage.addEventListener('click',e=>{
+  const id=e.target.closest('[data-branch]')?.dataset.branch
+  if(id&&e.detail<2)toggleBranch(id)
+})
+$('branchSearch').oninput=branchTree
+$('depth').onchange=e=>{
+  if(e.target.value&&!commit({...ir,hierarchy:{initialDepth:Number(e.target.value)}}))syncHierarchy()
+}
+$('branchReset').onclick=()=>commit({...ir,hierarchy:initial.hierarchy??{}})
 $('access').textContent=readonly?'只读':''
 const instanceShelf=$('shelf')
 instanceShelf.classList.add('browsing')
@@ -340,4 +418,10 @@ if(readonly){
   initGroupControls()
 }else initEditor()
 draw(ir,false)
+if(scene&&ir.hierarchy?.viewport){
+  const view=ir.hierarchy.viewport
+  scale=view.scale||0
+  size()
+  main.scrollTo(view.left||0,view.top||0)
+}
 if(!readonly&&!ir.modules.length&&scene.auto)$('edit').click()

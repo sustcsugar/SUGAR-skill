@@ -1,0 +1,20 @@
+{
+  "version":3,"title":"Signal processing","columns":2,
+  "hierarchy":{"initialDepth":1},
+  "modules":[
+    {"id":"front","type":"group","label":"Front end","modules":[
+      {"id":"pipe","type":"group","label":"Filter","columns":2,"modules":[
+        {"id":"buffer","type":"memory","label":"Buffer","ports":[{"id":"q","side":"right","direction":"out"}]},
+        {"id":"alu","type":"compute","label":"ALU","ports":[{"id":"d","side":"left","direction":"in"},{"id":"out","side":"right","direction":"out"}]}
+      ]},
+      {"id":"lane","type":"compute","label":"Lane","repeat":2,"representation":{"mode":"stack"}}
+    ]},
+    {"id":"back","type":"group","label":"Output","modules":[
+      {"id":"write","type":"memory","label":"Store","ports":[{"id":"in","side":"left","direction":"in"}]}
+    ]}
+  ],
+  "connections":[
+    {"id":"read","from":"buffer.q","to":"alu.d","kind":"data","bits":16},
+    {"id":"result","from":"alu.out","to":"write.in","kind":"data","bits":16}
+  ]
+}

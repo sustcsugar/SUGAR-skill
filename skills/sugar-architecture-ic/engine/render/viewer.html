@@ -80,8 +80,13 @@ body.preview #stage [data-id]>rect{pointer-events:none}
 <header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>芯片架构图 <small id="access"></small></strong>
 <nav><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">单色主题</option><option value="academic">学术</option><option value="manual">芯片手册</option><option value="custom" hidden>自定义</option></select>
 <select id="colorMode" aria-label="颜色输出"><option value="color">彩色</option><option value="grayscale">灰度</option><option value="bw">纯黑白</option></select>
-<button id="groups" hidden>实例</button><button id="proofToggle">印刷预览</button><button id="quality">质量检查</button>
+<button id="branches" hidden popovertarget="branchPanel">层级</button><button id="groups" hidden>实例</button><button id="proofToggle">印刷预览</button><button id="quality">质量检查</button>
 <button id="edit">编辑布局</button><button id="vector">SVG</button><button id="pdf" title="在打印对话框中选择另存为 PDF">PDF</button><button id="raster">PNG ×2</button><button id="json">保存 IR</button><button id="snapshot">导出只读页</button><button class="primary" id="save">另存 HTML</button></nav></header>
+<section popover id="branchPanel" style="margin:85px 18px auto auto;max-height:65vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:14px">
+<input id="branchSearch" type="search" placeholder="搜索子系统或 ID">
+<select id="depth" aria-label="显示层级"></select>
+<button id="branchReset">默认</button>
+<div id="branchTree"></div></section>
 <div id="proof" hidden>
 <label>版宽 <select id="paperPreset"><option value="0">图稿设定</option><option value="85">单栏 85 mm</option><option value="180">双栏 180 mm</option><option value="-1">自定义</option></select></label>
 <label><input id="paperWidth" type="number" min="10" max="1000" step="0.1"> mm</label>
@@ -97,7 +102,7 @@ body.preview #stage [data-id]>rect{pointer-events:none}
 <select id="mirror" aria-label="镜像" title="旋转后镜像"><option value="none">无镜像</option><option value="horizontal">水平镜像</option><option value="vertical">垂直镜像</option></select>
 <input id="span" hidden type="number" min="120" max="10000" style="width:90px" title="总线宽度" aria-label="总线宽度"><input id="name" maxlength="120" aria-label="模块名称" placeholder="模块名称">
 <select id="tint" aria-label="模块配色"><option value="compute">蓝</option><option value="memory">绿</option><option value="bus">紫</option><option value="interface">青</option><option value="control">橙</option><option value="external">灰</option><option value="group">底色</option></select>
-<button id="apply">应用</button><button id="undo">撤销</button><button id="reset">恢复初始</button></aside>
+<button id="apply">应用</button><button id="undo">撤销</button><button id="redo">重做</button><button id="reset">恢复初始</button></aside>
 <div id="workspace"><section id="shelf" hidden>
 <section id="instancePanel" hidden style="border-bottom:1px solid var(--rule);margin-bottom:14px">
 <strong style="margin-bottom:8px">重复实例</strong>

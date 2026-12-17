@@ -46,3 +46,7 @@ Call the Skill tool for "sugar-assets".
 5. 默认只返回可编辑 HTML 链接，说明未确定信息。用户微调确认后从页面按需导出只读页、SVG、PDF、PNG 和 IR。CLI 再交付时使用已保存的最新 IR，禁止从未编辑的旧输入重建最终文件。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
 
 开发验证运行本目录 tests 下所有 *.test.mjs。新图交付前按 planning.md 分阶段写入 session.json，重新编译已交付图使用 --mode rebuild。浏览器集成测试依赖 Playwright，详见检查与交付。
+
+## 子系统浏览
+
+用户需要系统概览和逐层展开时，按[层级交互](references/hierarchy.md)在模块清单中列一级分区、职责和接口，保留内部实例映射。确认分区后使用嵌套 group 与 hierarchy，顶层概览默认 L1。分别验证折叠、部分展开、全部展开以及保存后重开。

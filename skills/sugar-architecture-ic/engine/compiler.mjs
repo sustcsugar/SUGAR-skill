@@ -87,6 +87,7 @@ function assemble(input,plan,schema,contract,gap){
   }
   const ctx={width,height,box,label,block,path,fail,dots}
   for(const panel of ir.panels)layouts(ctx,panel)
+  for(const [id,ancestor] of ports?.model.hidden||[])owners.set(id,ancestor.id)
   if(ports)for(const n of ports.view.nodes){
     if(index.has(n.id))throw Error('Duplicate module '+n.id)
     const pins=ports.view.ports.filter(p=>p.node.id===n.id).map(p=>({id:p.key.slice(n.id.length+1),side:p.side[0].toUpperCase(),at:p.at,direction:p.direction,width:p.width,protocol:p.protocol}))

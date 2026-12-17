@@ -46,8 +46,8 @@ export function instanceScene(scene,links){
     if(!routed.has(id))routed.set(id,[])
     routed.get(id).push(i)
   })
-  const connections=links.map(({id,from,to,internal,kind,fromPin,toPin})=>({
-    id,kind,from,to,fromPin,toPin,source:owner(from),target:owner(to),internal:!!internal,
+  const connections=links.map(({id,from,to,internal,kind,fromPin,toPin,source,target})=>({
+    id,kind,from,to,fromPin,toPin,source:source??owner(from),target:target??owner(to),internal:!!internal,
     paths:routed.get(id)||[]
   }))
   const groups=scene.groups||scene.blocks.filter(b=>b.members).map(b=>({

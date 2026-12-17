@@ -1,3 +1,4 @@
+import {visibleHierarchy} from '../model/hierarchy.mjs'
 import {normalize} from '../model/ir.mjs'
 import {layout,anchors} from '../layout/grid.mjs'
 import {audit} from '../validation/drc.mjs'
@@ -10,8 +11,9 @@ function sceneBlock({id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,
 
 // Physical placement and projection. Network geometry is assigned after all placements.
 export function placePorts(ir,schema,gap){
-    const model=normalize(ir,schema)
-    if(model.errors.length)return {ok:false,errors:model.errors}
+    const logical=normalize(ir,schema)
+    if(logical.errors.length)return {ok:false,errors:logical.errors}
+    const model=visibleHierarchy(logical,ir.hierarchy)
     const frame=layout(model,ir,gap)
     anchors(model)
     let view
@@ -31,12 +33,12 @@ export function placePorts(ir,schema,gap){
     }
     return {view,model,frame,finish(){
       const crossings=audit(view,frame)
-      const scene={width,height,title:ir.title,visuals,groups,details,
+      const scene={hierarchy:model.tree,width,height,title:ir.title,visuals,groups,details,
       ...(visuals.length?{physical,frame}:{}),
       ports:view.ports.map(({key,at,direction,side,node})=>({key,at,direction,side,owner:node.id})),
       blocks:view.nodes.map(sceneBlock),
       wires:view.edges.map(({key,id,main,src,dst,points,badge,label,kind,via})=>({key,id,main,via,wide:kind==='interface'&&[src.node,dst.node].some(n=>n.type==='bus'&&n.symbol),from:src.key,to:dst.key,points,badge,label,kind}))}
-      const links=model.edges.map(e=>({id:e.id??e.key,bits:e.bits,kind:e.kind,from:e.src.key,to:e.dst.key,internal:internal.includes(e.key)}))
+      const links=logical.edges.map(e=>({id:e.id??e.key,bits:e.bits,kind:e.kind,from:e.src.key,to:e.dst.key,source:model.hidden?.get(e.src.node.id)?.id,target:model.hidden?.get(e.dst.node.id)?.id,internal:internal.includes(e.key)||!!model.internal?.includes(e.key)}))
       return {scene,links,crossings}
     }}
 }

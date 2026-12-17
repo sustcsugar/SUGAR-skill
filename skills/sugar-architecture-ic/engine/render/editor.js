@@ -44,6 +44,7 @@ let connecting=false,pending=null,activeWire='',bend=null
 // Materialize repeated instances and wildcard edges before a topology edit.
 // Coordinates in a group are relative to its frame.
 function canFreeze(){
+  if(scene.hierarchy?.some(n=>!n.open))return false
   return scene.auto&&scene.paths.every(p=>p.auto)&&!scene.blocks.some(b=>!b.slot&&!b.projected)
 }
 function freeze(){
@@ -290,6 +291,7 @@ function initGroupControls(){
   $('toggleGroup').onclick=toggleInstances
   stage.ondblclick=e=>{
     const id=e.target.closest('[data-id]')?.dataset.id
+    if(scene.hierarchy?.some(n=>n.id===id))return toggleBranch(id)
     if(scene.groups.some(g=>g.id===id||g.members.includes(id))){syncInstances(id);toggleInstances()}
   }
   if(readonly)return
