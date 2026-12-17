@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-implement-spec"
+  short_description: "按依赖次序实施整份 spec，把各张工作票集成并逐项验收。"

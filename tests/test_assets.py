@@ -24,8 +24,10 @@ class Assets(unittest.TestCase):
     def install(self, skill):
         dest = self.root/'install'
         self.command(sys.executable, ROOT/'tools/install.py', '--dest', dest, '--skill', skill, '--apply')
-        self.assertEqual(list(dest.iterdir()), [dest/skill])
-        self.assertIn('.sugar/project.md', (dest/skill/'SKILL.md').read_text(encoding='utf8'))
+        self.assertCountEqual(dest.iterdir(), [dest/skill, dest/'sugar-assets'])
+        entry = (dest/skill/'SKILL.md').read_text(encoding='utf8')
+        self.assertIn('Call the Skill tool for "sugar-assets".', entry.splitlines())
+        self.assertIn('.sugar/project.md', (dest/'sugar-assets/SKILL.md').read_text(encoding='utf8'))
         return dest/skill
 
     def test_standalone_task_and_existing_layout(self):

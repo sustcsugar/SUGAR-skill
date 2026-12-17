@@ -6,7 +6,7 @@
 |---|---|---|---|
 | TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
 | ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
 
 每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
 
@@ -18,7 +18,7 @@
 
 ## 其他资产
 
-同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
 
 | 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
 |---|---|---|---|

@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-implement"
+  short_description: "按一张已明确的工单或一个可验收改动实施，交付变更和验证结果。"

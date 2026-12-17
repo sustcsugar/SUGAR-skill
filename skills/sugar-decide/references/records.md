@@ -1,17 +1,12 @@
 # 讨论中怎样留档
 
-先按[项目设置](../../sugar-check/references/project-settings.md)定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。
+先按[项目设置](../../sugar-assets/references/project-settings.md)定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。
 
 在当前项目里，沿用已有文档目录和命名。首次有内容时再建相应文件。每轮结束只记这轮新增或改变的内容。短暂的猜想留在对话里，确定会影响方案的分歧才进入记录。
 
-## 两张词表
+## 项目术语表
 
-| 文件 | 一行的格式 | 何时加入 |
-|---|---|---|
-| `GLOSSARY.md` · 项目术语表 | 项目叫法 ｜ 双方约定的含义 ｜ 适用实例或边界 | 团队选定一个叫法，需要后来的人按同一含义理解需求时 |
-| `VOCABULARY.md` · 专业词汇表 | 专业词（原文）｜ 通俗解释 ｜ 在本题中怎么用 ｜ 核对过的出处 | reframe 找到能帮助用户描述问题或提出更好问题的专业词时 |
-
-词义就写在索引行内。同一个词在项目里获得更窄的定义时，项目术语表补充这个约定，专业词汇表保留原义和来源。
+全项目共用一份 `GLOSSARY.md`，默认位于项目根目录。先查已有条目，按[术语模板](../assets/glossary.md)维护术语、定义、项目约定或实例、出处。核实专业词义后补充原文与来源，项目内确认的特殊含义记在同一行。遇到同名异义时注明适用领域。
 
 ## ADR、ISSUE、TODO
 
@@ -19,9 +14,9 @@
 
 | 要留下的内容 | 使用模板 | 项目索引 |
 |---|---|---|
-| 已形成且值得追溯的取舍 | [决策技能的 ADR 模板](../assets/decision.md) | `docs/adr/index.md` |
-| 需要跟踪的问题、需求或缺陷 | [审查技能的 ISSUE 模板](../../sugar-review/assets/issue.md) | `docs/issues/index.md` |
-| 已明确动作和完成条件的工作票 | [整份规格实施技能的 TODO 模板](../../sugar-implement-spec/assets/todo.md) | `docs/todos/index.md` |
+| 已形成且值得追溯的取舍 | [决策技能的 ADR 模板](../assets/decision.md) | `docs/adr/ADR-index.md` |
+| 需要跟踪的问题、需求或缺陷 | [审查技能的 ISSUE 模板](../../sugar-review/assets/issue.md) | `docs/issues/ISSUE-index.md` |
+| 已明确动作和完成条件的工作票 | [整份规格实施技能的 TODO 模板](../../sugar-implement-spec/assets/todo.md) | `docs/todos/TODO-index.md` |
 
 每个模板都包含可复制的索引行和详情正文。讨论、审查或实施中都可以直接使用对应模板。
 

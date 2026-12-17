@@ -83,14 +83,18 @@ class ScopeTest(unittest.TestCase):
                     self.assertEqual(dest.read_bytes(), raw)
                     dest.unlink()
 
-    def test_new_suite_skill_inherits_project_policy(self):
-        (self.suite/'docs').mkdir()
-        policy = (SCRIPT.parents[3]/'docs/asset-policy.md').read_text(encoding='utf8')
-        (self.suite/'docs/asset-policy.md').write_text(policy, encoding='utf8')
+    def test_suite_asset_dependency_is_explicit(self):
+        self.cli('create', 'assets', '--scope', 'suite', '--description', '资产约定',
+                 '--body', '约定正文', '--apply')
+        call = 'Call the Skill tool for "sugar-assets".'
         self.cli('create', 'audit', '--scope', 'suite', '--description', '检查版本',
-                 '--body', '检查标签。', '--apply')
+                 '--body', call, '--apply')
+        skills = json.loads(self.registry.read_text())['skills']
+        self.assertEqual(skills['sugar-assets'], {})
+        self.assertEqual(skills['sugar-audit']['required'], ['sugar-assets'])
         text = (self.suite/'skills/sugar-audit/SKILL.md').read_text(encoding='utf8')
-        self.assertEqual(text.count(policy), 1)
+        self.assertNotIn('约定正文', text)
+        self.assertIn(call, text)
 
     def test_bound_suite_and_references(self):
         with patch.dict(os.environ, {'SUGAR_ROOT': ''}), patch.object(Path, 'home', return_value=self.root):

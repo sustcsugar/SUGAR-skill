@@ -36,11 +36,11 @@ CI 对提交和合并请求运行发布和项目基准。手动开发先运行 q
 
 ## 发布与来源
 
-skills.json 声明必需依赖 required、可选依赖 optional 和组合 bundles。使用 python tools/install.py --skill sugar-architecture-ic --with-optional 预览闭包，或 --bundle hardware-design。增加 --apply 才执行，不自动覆盖已有不同版本。单技能包只包含自身，组合包包含必需闭包。
+skills.json 声明必需依赖 required、可选依赖 optional 和组合 bundles。使用 python tools/install.py --skill sugar-architecture-ic --with-optional 预览闭包，或 --bundle hardware-design。增加 --apply 才执行，不自动覆盖已有不同版本。单技能包和组合包均包含递归解析的必需依赖。
 
 通用样例放在技能目录内。独立基准放在 benchmarks/hardware/项目名，项目私有数据放在受 Git 忽略的 projects。仓库中已有的通用示例仅按 tools/release.py 白名单发布。禁止将客户资料置于任何发布路径，合并前人工核对来源、再分发许可、隐私和硬件语义。自动检查不能证明文件不含敏感信息。
 
-vendor/manifest.json 记录上游名称和标准化换行后的 SHA-256。上游版本与许可证未知时保留 null，发布前需自行核实授权。升级时从可信上游逐项比对，只替换技能名和必需调用名，运行 python tools/asset_policy.py 同步 docs/asset-policy.md 到全部技能入口，审查后更新指纹。上游 grill-with-docs 保留 disable-model-invocation，官方 quick_validate 不接受此字段。保留原文的例外不能表述为官方校验通过。
+vendor/manifest.json 记录上游名称和标准化换行后的 SHA-256。上游版本与许可证未知时保留 null，发布前需自行核实授权。升级时从可信上游逐项比对，替换技能名和必需调用名，保留领域建模技能的一份项目术语表和带前缀索引约定，对需要资产约定的入口保留 `Call the Skill tool for "sugar-assets".` 和对应 required 依赖，审查后更新指纹。上游 grill-with-docs 保留 disable-model-invocation，官方 quick_validate 不接受此字段。保留原文的例外不能表述为官方校验通过。
 
 dist/CHECKSUMS.sha256 列出当前发布的版本化套件、网站部署包、独立包和组合包。旧 outputs 下手工归档仅用于追溯，不是发布入口。按清单选择文件，不发布整个工作目录。
 

@@ -5,7 +5,7 @@
     "license": null,
     "sha256": {
       "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
-      "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      "agents/openai.yaml": "55e4d3f041553e9815e05d52c6827a8329499198ebacdfb6df73654cf48e348c"
     }
   },
   "sugar-domain-modeling": {
@@ -13,10 +13,10 @@
     "version": null,
     "license": null,
     "sha256": {
-      "ADR-FORMAT.md": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
-      "GLOSSARY-FORMAT.md": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
-      "SKILL.md": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
-      "agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+      "ADR-FORMAT.md": "df82176fc741c1e6314222f1589fdff904a3c5d2b71ca6d7f45b89d147051108",
+      "GLOSSARY-FORMAT.md": "8c6c554a005fa63274bc7717b60cb03a9fd8dded75146ea7c545d2a584591543",
+      "SKILL.md": "d5f59478b769f6c68dcf9b190bec1894e1abc9db51afe6dfb7dbefcb5c808a20",
+      "agents/openai.yaml": "facef6ec8cfb225e6bd8ef16b0aa8a1341a76e7fab9cd06717a88b2e4587ad3e"
     }
   },
   "sugar-grill-with-docs": {
@@ -25,7 +25,16 @@
     "license": null,
     "sha256": {
       "SKILL.md": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
-      "agents/openai.yaml": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+      "agents/openai.yaml": "bf7ef7cd9447ffb5928b96354782960a50b133d1349dc32d1125263d9b1dd583"
+    }
+  },
+  "sugar-grill-me": {
+    "upstream": "grill-me",
+    "version": null,
+    "license": null,
+    "sha256": {
+      "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "agents/openai.yaml": "cf36abc8b965b9f91b1f5d2ffccbde94112baa3ab56406bd68715ed6f51f9126"
     }
   }
 }

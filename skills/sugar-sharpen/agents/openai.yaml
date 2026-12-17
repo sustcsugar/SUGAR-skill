@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-sharpen"
+  short_description: "改写用户已有的任务提示词，补足原始材料、验证方法与完成条件。"

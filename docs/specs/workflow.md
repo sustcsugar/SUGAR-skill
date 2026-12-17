@@ -12,7 +12,7 @@
 
 ### REQ-2
 
-在两张单层词表中分别保留项目约定和有出处的专业词。在 ADR、ISSUE、TODO 各自的简明索引中可打开任一条目的同号详情。ADR 记录事实、判断、依据及受影响的 spec 条款。见[留档约定](../../skills/sugar-decide/references/records.md)。
+每个项目只维护一份 GLOSSARY.md，在同一张表中记录项目约定、专业词义和出处。在 ADR、ISSUE、TODO 各自的简明索引中可打开任一条目的同号详情。ADR 记录事实、判断、依据及受影响的 spec 条款。见[留档约定](../../skills/sugar-decide/references/records.md)。
 
 ### REQ-3
 
@@ -20,7 +20,7 @@ $sugar-spec 从讨论中提炼规格。单项交给 $sugar-implement；整份规
 
 ### REQ-4
 
-$sugar-review 对照规格和项目规范检查实现。$sugar-architecture 检查结构方面的改进机会。$sugar-evolve 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。用户要求把经验做成技能时，$sugar-create-skill 接收案例并创建或修订技能，回放正例和反例。
+$sugar-review 对照规格和项目规范检查实现。$sugar-audit 逐模块核对存量质量与覆盖缺口。$sugar-codebase 检查结构方面的改进机会。$sugar-refine 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。用户要求把经验做成技能时，$sugar-create-skill 接收案例并创建或修订技能，回放正例和反例。
 
 ## 验收
 

@@ -1,17 +1,56 @@
 {
   "skills": {
-    "sugar-architecture": {},
+    "sugar-codebase": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
     "sugar-architecture-ic": {
       "optional": [
         "sugar-grill-with-docs"
+      ],
+      "required": [
+        "sugar-assets"
       ]
     },
-    "sugar-check": {},
-    "sugar-create-skill": {},
-    "sugar-decide": {},
-    "sugar-domain-modeling": {},
-    "sugar-evolve": {"optional": ["sugar-create-skill"]},
-    "sugar-go": {"optional": ["sugar-create-skill"]},
+    "sugar-check": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-create-skill": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-decide": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-domain-modeling": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-refine": {
+      "optional": [
+        "sugar-create-skill"
+      ],
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-go": {
+      "optional": [
+        "sugar-create-skill"
+      ]
+    },
+    "sugar-grill-me": {
+      "required": [
+        "sugar-grilling"
+      ]
+    },
     "sugar-grill-with-docs": {
       "required": [
         "sugar-grilling",
@@ -19,13 +58,43 @@
       ]
     },
     "sugar-grilling": {},
-    "sugar-implement": {},
-    "sugar-implement-spec": {},
-    "sugar-reframe": {},
-    "sugar-review": {},
+    "sugar-implement": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-implement-spec": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-reframe": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-review": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
     "sugar-sharpen": {},
-    "sugar-spec": {},
-    "sugar-tdd": {}
+    "sugar-spec": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-tdd": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-assets": {},
+    "sugar-audit": {
+      "required": [
+        "sugar-assets"
+      ]
+    }
   },
   "bundles": {
     "hardware-design": [
@@ -33,6 +102,7 @@
       "sugar-grill-with-docs"
     ],
     "design-interview": [
+      "sugar-grill-me",
       "sugar-grill-with-docs"
     ]
   }

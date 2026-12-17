@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-spec"
+  short_description: "将已讨论的需求、决定和验收例子整理为可交接的规格。"

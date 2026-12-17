@@ -86,7 +86,7 @@ def main():
         raise ValueError('VERSION 应为 主版本.次版本.修订号')
 
     sections = {GUIDE: 'guide', RECORDS: 'records', SPEC_TEMPLATE: 'spec-template',
-                ROOT/'GLOSSARY.md': 'glossary', ROOT/'VOCABULARY.md': 'vocabulary'}
+                ROOT/'GLOSSARY.md': 'glossary'}
     sections.update({
         ROOT/'skills/sugar-decide/assets/decision.md': 'adr-template',
         ROOT/'skills/sugar-review/assets/issue.md': 'issue-template',

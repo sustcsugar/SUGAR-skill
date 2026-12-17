@@ -50,27 +50,34 @@ class Kit(unittest.TestCase):
         self.assertEqual(names, {
             'sugar-decide', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
-            'sugar-review', 'sugar-architecture', 'sugar-evolve',
-            'sugar-create-skill', 'sugar-go', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
+            'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine',
+            'sugar-create-skill', 'sugar-go', 'sugar-assets', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-me', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
         })
         for name in names:
             folder = SKILLS / name
             self.assertIn('name: '+name+'\n', (folder/'SKILL.md').read_text(encoding='utf8'))
             header = (folder/'SKILL.md').read_text(encoding='utf8').split('---',2)[1]
-            if name in {'sugar-grill-with-docs','sugar-grilling','sugar-domain-modeling'}:
-                self.assertTrue((folder/'agents/openai.yaml').is_file())
+            interface = (folder/'agents/openai.yaml').read_text(encoding='utf8')
+            self.assertIn(f'  display_name: "{name}"', interface.splitlines())
+            if name in {'sugar-grill-me','sugar-grill-with-docs','sugar-grilling','sugar-domain-modeling'}:
                 fields = ['name','description']
-                if name == 'sugar-grill-with-docs':
+                if name in {'sugar-grill-me', 'sugar-grill-with-docs'}:
                     fields.append('disable-model-invocation')
                     self.assertIn('disable-model-invocation: true',header)
                     self.assertIn('allow_implicit_invocation: false',(folder/'agents/openai.yaml').read_text(encoding='utf8'))
-                    for dep in ['sugar-grilling','sugar-domain-modeling']:
+                    deps = ['sugar-grilling']
+                    if name == 'sugar-grill-with-docs':
+                        deps.append('sugar-domain-modeling')
+                    for dep in deps:
                         self.assertIn('"'+dep+'"', (folder/'SKILL.md').read_text(encoding='utf8'))
                         self.assertTrue((SKILLS/dep/'SKILL.md').is_file())
                 if name == 'sugar-domain-modeling':
                     for ref in ['ADR-FORMAT.md','GLOSSARY-FORMAT.md']:
                         self.assertTrue((folder/ref).is_file())
                 self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], fields)
+                continue
+            if name == 'sugar-assets':
+                self.assertNotIn('disable-model-invocation', header)
                 continue
             if name == 'sugar-architecture-ic':
                 self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description'])
@@ -79,11 +86,21 @@ class Kit(unittest.TestCase):
                 continue
             self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description','disable-model-invocation'])
             self.assertIn('disable-model-invocation: true',header)
-            self.assertFalse((folder/'agents').exists())
+
+    def test_audit_scope(self):
+        audit = (SKILLS/'sugar-audit/SKILL.md').read_text(encoding='utf8')
+        for term in ('没有 Git 差异', '部分审计', '人工抽样', '未覆盖项', 'sugar-review', 'sugar-codebase'):
+            self.assertIn(term, audit)
+
+    def test_go_links_to_suite(self):
+        guide = (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8')
+        for skill in SKILLS.glob('*/SKILL.md'):
+            if skill.parent.name != 'sugar-go':
+                self.assertIn(f'../{skill.parent.name}/SKILL.md', guide)
 
     def test_skill_creation_handoff(self):
         target = SKILLS/'sugar-create-skill'/'SKILL.md'
-        for source in ('sugar-go', 'sugar-evolve'):
+        for source in ('sugar-go', 'sugar-refine'):
             body = (SKILLS/source/'SKILL.md').read_text(encoding='utf8')
             self.assertIn('../sugar-create-skill/SKILL.md', body)
         self.assertTrue(target.is_file())
@@ -145,7 +162,7 @@ class Kit(unittest.TestCase):
     def test_assets(self):
         for a, path in [('plan.json','examples/schedule/plan.json'),
                         ('glossary.md','skills/sugar-decide/assets/glossary.md'),
-                        ('lesson.md','skills/sugar-evolve/assets/lesson.md')]:
+                        ('lesson.md','skills/sugar-refine/assets/lesson.md')]:
             self.assertEqual((SKILLS/'sugar-implement/assets'/a).read_bytes(), (BASE/path).read_bytes())
 
 

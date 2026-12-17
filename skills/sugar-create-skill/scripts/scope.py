@@ -247,19 +247,16 @@ def run(args):
     text = document(args, name, source)
     registry = None
     if scope == 'suite':
-        policy = dest.parents[1]/'docs/asset-policy.md'
-        if policy.is_file():
-            header, sep, body = text.partition('\n---\n')
-            rules = policy.read_text(encoding='utf8')
-            if '<!-- SUGAR assets -->' in body and not body.startswith(rules):
-                raise ValueError('待迁入的资产规则与套件不一致，请先核对')
-            if not body.startswith(rules):
-                text = header + sep + rules + body
+        if '<!-- SUGAR assets -->' in text:
+            raise ValueError('请先将旧版内嵌约定改为按需调用 sugar-assets')
         registry = dest.parents[1]/'skills.json'
         manifest = read_json(registry)
         if name in manifest['skills']:
             raise ValueError('技能已注册')
-        manifest['skills'][name] = {}
+        required = 'Call the Skill tool for "sugar-assets".' in text.splitlines()
+        if required and 'sugar-assets' not in manifest['skills']:
+            raise ValueError('套件缺少 sugar-assets')
+        manifest['skills'][name] = {'required': ['sugar-assets']} if required else {}
     if source and args.origin == 'suite':
         registry_path = source.parents[1]/'skills.json'
         manifest = read_json(registry_path)

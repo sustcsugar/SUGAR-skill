@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-go"
+  short_description: "SUGAR 使用指导。根据用户想得到的结果和已有进展，推荐下一步技能，说明必要的先后关系，并给出可直接使用的请求。"

@@ -1,8 +1,6 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
-
-Create the `docs/adr/` directory lazily: only when the first ADR is needed.
+Use `docs/adr/ADR-index.md` for the index and sequential files such as `ADR-001.md` for details. Preserve existing IDs. When the first ADR is needed, create the index and link its ID to the detail file with a summary and status.
 
 ## Template
 

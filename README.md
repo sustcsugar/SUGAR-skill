@@ -1,8 +1,8 @@
 # SUGAR 1.6.0
 
-各技能内置[资产管理约定](docs/asset-policy.md)，独立复制同样生效。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-check/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
+[sugar-assets](skills/sugar-assets/SKILL.md) 统一管理项目资产约定。安装器、单技能包和组合包都会带上必需依赖。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-assets/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
 
-本版恢复交互式纸雕首页，提供 17 个独立技能。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
+本版恢复交互式纸雕首页，提供 20 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
 
@@ -18,7 +18,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 
 尚未安装时，直接在仓库里请代理读取 `skills/sugar-decide/SKILL.md`，再告诉它你的想法。需要在其他项目中调用时，参见[安装说明](docs/package-readme.md#安装)。
 
-要把重复流程做成技能，可直接调用 `$sugar-create-skill`，也可带上 `$sugar-evolve` 的复盘结果。例如：
+要把重复流程做成技能，可直接调用 `$sugar-create-skill`，也可带上 `$sugar-refine` 的复盘结果。例如：
 
 ```text
 $sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项目技能，先查有没有同类技能，再用一致和不一致的样例验证。
@@ -28,7 +28,7 @@ $sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项
 
 ## 项目记录
 
-[术语表](GLOSSARY.md) 约定项目里一个词指什么。[专业词汇表](VOCABULARY.md) 记录从资料里学到的词、来源和适用范围。本项目的词表、规格和三类记录作为公开示例随发布包分发。讨论产生的取舍、待解决的问题和具体行动分别记入[决策索引](docs/adr/index.md)、[问题索引](docs/issues/index.md)和[待办索引](docs/todos/index.md)。沿索引可以读到每条详情以及它影响的 [spec](docs/specs/workflow.md)。
+[项目术语表](GLOSSARY.md) 统一记录项目约定、专业词义、来源和适用范围。本项目的词表、规格和三类记录作为公开示例随发布包分发。讨论产生的取舍、待解决的问题和具体行动分别记入[决策索引](docs/adr/ADR-index.md)、[问题索引](docs/issues/ISSUE-index.md)和[待办索引](docs/todos/TODO-index.md)。沿索引可以读到每条详情以及它影响的 [spec](docs/specs/workflow.md)。
 
 ## 硬件架构绘图
 
@@ -54,6 +54,8 @@ python3 tools/check.py --release
 构建会同步更新网站首页与离线手册。打包会校验每个文件，运行解压后套件的测试和安装预览，在 `dist/` 生成版本化整包、网站部署包、独立包、组合包和校验清单。网站改版须遵循[视觉与交互规范](docs/site-design.md)。
 
 ## 带文档的设计访谈
+
+只想在对话中把想法问透，用 `$sugar-grill-me`。运行 `python3 tools/install.py --skill sugar-grill-me` 可预览它和必需依赖 `sugar-grilling`。
 
 使用 `$sugar-grill-with-docs` 按依赖顺序确认设计选择，澄清术语并按需记录 ADR。分轮访谈和领域建模规则已随套件提供。
 
