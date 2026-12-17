@@ -34,7 +34,7 @@ $sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项
 
 [`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。**统一硬件语义模型，统一绘图编译过程，统一视觉表达能力，按需配置交付形式。**
 
-绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。确认修改后可导出只读页、SVG、PDF、PNG 或 IR，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。[层级浏览](skills/sugar-architecture-ic/references/hierarchy.md)支持逐层展开子系统。点击“导出”选择 SVG、PDF、PNG×2、保存 IR、导出只读页或另存 HTML，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
 
 ## 开发与验证
 

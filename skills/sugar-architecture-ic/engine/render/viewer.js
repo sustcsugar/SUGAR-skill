@@ -239,8 +239,22 @@ function snapshot(access=permission){
   }
   return {ir:next,svg:render(result.scene),width:result.scene.width,height:result.scene.height}
 }
+const exportMenu=$('exportMenu')
+function positionExports(){
+  if(!exportMenu.matches(':popover-open'))return
+  const button=$('exportButton').getBoundingClientRect()
+  const below=innerHeight-button.bottom-14,above=button.top-14
+  const up=below<exportMenu.scrollHeight+2&&above>below
+  exportMenu.style.maxHeight=Math.max(40,up?above:below)+'px'
+  exportMenu.style.left=Math.max(8,Math.min(innerWidth-8,button.right)-exportMenu.offsetWidth)+'px'
+  exportMenu.style.top=(up?button.top-exportMenu.offsetHeight-6:button.bottom+6)+'px'
+}
+exportMenu.addEventListener('beforetoggle',()=>{exportMenu.style.top=''})
+exportMenu.addEventListener('toggle',positionExports)
+window.addEventListener('resize',positionExports)
 function onExport(id,action,access){
   $(id).onclick=()=>{
+    exportMenu.hidePopover()
     const data=snapshot(access)
     if(data)action(data)
   }

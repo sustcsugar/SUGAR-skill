@@ -43,7 +43,7 @@ Call the Skill tool for "sugar-assets".
 2. 阅读 [IR 与布局约定](references/authoring.md)，按需参考 [GPU 层级和阵列](examples/gpu/architecture.json)、[SoC 总线](examples/soc/architecture.json)、[DMA 数据通路](examples/dma/architecture.json)。字段见 [Schema](schemas/architecture.schema.json)。写 UTF-8 JSON 到 design.json，不手写 SVG。
 3. 默认仅生成一份可编辑 HTML，省略 export 和 permission。运行 `node bin/hwdiagram.mjs finalize .sugar/work/architecture-ic/demo/design.json --task demo`。只有用户要求额外交付或批量回归时才设置 export 或 --export。非零退出时按 [检查与交付](references/quality.md) 修复 IR 并重跑。不得靠删边、虚构端口、改变数据方向、缩小字体绕过检查。
 4. 对照原始资料复核实例数、连接端点与方向。能使用浏览器时查看目标尺寸下的图，检查标签、箭头、共享范围和跨线。区分程序检查、浏览器检查与人工复核。
-5. 默认只返回可编辑 HTML 链接，说明未确定信息。用户微调确认后从页面按需导出只读页、SVG、PDF、PNG 和 IR。CLI 再交付时使用已保存的最新 IR，禁止从未编辑的旧输入重建最终文件。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
+5. 默认只返回可编辑 HTML 链接，说明未确定信息。用户微调确认后从页面顶部的“导出”菜单按需导出只读页、SVG、PDF、PNG 和 IR。CLI 再交付时使用已保存的最新 IR，禁止从未编辑的旧输入重建最终文件。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
 
 开发验证运行本目录 tests 下所有 *.test.mjs。新图交付前按 planning.md 分阶段写入 session.json，重新编译已交付图使用 --mode rebuild。浏览器集成测试依赖 Playwright，详见检查与交付。
 

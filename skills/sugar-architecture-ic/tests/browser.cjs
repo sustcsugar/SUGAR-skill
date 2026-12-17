@@ -37,6 +37,7 @@ const out=resolve(process.argv[2]||'../../outputs/hardware')
     await page.fill('#name','L2 <A> & B')
     await page.click('#apply')
     for(const [id,ext] of [['save','html'],['vector','svg'],['json','json'],['raster','png']]){
+      await page.click('#exportButton')
       const [download]=await Promise.all([page.waitForEvent('download'),page.click('#'+id)])
       const dest=join(out,'edited.'+ext)
       await download.saveAs(dest)

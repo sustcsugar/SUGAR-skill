@@ -1719,7 +1719,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </tbody>
 </table></div>
 <h3 id="c07-_3">硬件设计</h3>
-<p>使用 <code>$sugar-architecture-ic</code> 时，先确认模块清单，再核对拓扑、布局与实例表达。再分别设置主题、颜色输出、质量约束、编辑权限和导出列表。学术主题可以保留彩色，印刷预览支持调整版宽和检查灰度辨识度。只读页仍含设计源数据。可在同一张图中使用 76 个组件、动态切换实例表达并检查印刷版宽。默认只交付一份可编辑 HTML。用户微调确认后可按需导出只读页、SVG、PDF、PNG 或 IR。批量导出使用最新保存的 IR。</p>
+<p>使用 <code>$sugar-architecture-ic</code> 时，先确认模块清单，再核对拓扑、布局与实例表达。再分别设置主题、颜色输出、质量约束、编辑权限和导出列表。学术主题可以保留彩色，印刷预览支持调整版宽和检查灰度辨识度。双击子系统可展开或折叠，点击“层级”可批量切换。点击“导出”选择 SVG、PDF、PNG×2、保存 IR、导出只读页或另存 HTML。只读页仍含设计源数据。可在同一张图中使用 76 个组件、动态切换实例表达并检查印刷版宽。默认只交付一份可编辑 HTML。用户微调确认后可按需导出只读页、SVG、PDF、PNG 或 IR。批量导出使用最新保存的 IR。</p>
 <h3 id="c07-_4">讨论、访谈与记录</h3>
 <p>只想访谈时，用 <code>$sugar-grill-me</code> 调用分轮追问方法 <code>$sugar-grilling</code>。希望同步留档时，用 <code>$sugar-grill-with-docs</code> 澄清术语和取舍。</p></section><section class="chapter" id="c08"><div class="cap">08</div><h2 id="c08-_1">排期与子代理 · 谁在什么时候做什么</h2>
 <blockquote>
@@ -2694,7 +2694,7 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 </table></div>
 <h3 id="c16-_3">安装时会带上什么</h3>
 <p>安装器按注册表补齐必需依赖。使用 <code>python tools/install.py --bundle hardware-design</code> 预览硬件组合，使用 <code>--bundle design-interview</code> 预览访谈组合。</p>
-<p>两个组合都包含访谈所需的依赖。<code>design-interview</code> 提供纯对话和带记录两种访谈入口，<code>hardware-design</code> 把带记录的访谈与硬件绘图组合起来。只需要绘图时，可单选 <code>$sugar-architecture-ic</code>。安装器会带上 <code>$sugar-assets</code>，访谈技能为可选项。下列命令仅预览，确认目标与清单后再加 <code>--apply</code> 写入。</p>
+<p>两个组合都包含访谈所需的依赖。<code>design-interview</code> 提供纯对话和带记录两种访谈入口，<code>hardware-design</code> 把带记录的访谈与硬件绘图组合起来。只需要绘图时，可单选 <code>$sugar-architecture-ic</code>。必需依赖为 <code>$sugar-assets</code>，可选依赖为 <code>$sugar-grill-with-docs</code>。层级浏览和导出菜单内置于离线 HTML，无需额外技能。下列命令仅预览，确认目标与清单后再加 <code>--apply</code> 写入。</p>
 <pre><code class="language-sh">python3 tools/install.py --skill sugar-architecture-ic
 python3 tools/install.py --bundle design-interview
 </code></pre>
@@ -3723,7 +3723,7 @@ const skills={
  review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','refine']],
  audit:['全量项目质量审计','当前代码库、项目标准和检查配置','审计整个项目的存量质量，逐模块报告风险、覆盖缺口和复验方法。',4,['codebase','review']],
  codebase:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
- 'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据模块例化和端口定义绘制微架构图。先汇总模块清单，等我确认后再建拓扑。',7,['grill-with-docs','review']],
+ 'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据 RTL 绘制可折叠的子系统架构图。先确认模块清单，再建拓扑。交付带“导出”菜单的离线 HTML。',7,['grill-with-docs','review']],
  refine:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
  'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['refine','go']]
 }

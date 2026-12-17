@@ -31,6 +31,7 @@ try{
       await page.selectOption('#theme','night')
       assert.ok(await page.locator('[data-layer=wire][display=none]').count())
       for(const id of ['vector','save']){
+        await page.click('#exportButton')
         const [d]=await Promise.all([page.waitForEvent('download'),page.click('#'+id)])
         const file=await d.path()
         if(id==='save'){

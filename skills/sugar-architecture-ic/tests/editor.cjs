@@ -45,6 +45,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await click('[data-branch="back"]')
   for(const action of ['save','snapshot']){
     const filename='branch-'+action+'.html'
+    await page.click('#exportButton')
     const [file]=await Promise.all([page.waitForEvent('download'),click('#'+action)])
     await file.saveAs(resolve(root,filename))
     await open(filename)
@@ -96,6 +97,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await click('[data-pin="buf_1.A"][data-side="top"]')
   await count('[data-wire]',1)
   for(const [id,ext] of [['json','json'],['save','html'],['vector','svg']]){
+    await page.click('#exportButton')
     const [d]=await Promise.all([page.waitForEvent('download'),click('#'+id)])
     await d.saveAs(resolve(root,'oriented.'+ext))
   }
@@ -122,6 +124,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await page.mouse.up()
   assert.equal(await page.locator('#status.bad').count(),0,await page.innerText('#status'))
   for(const [id,ext] of [['json','json'],['save','html'],['vector','svg']]){
+    await page.click('#exportButton')
     const [d]=await Promise.all([page.waitForEvent('download'),click('#'+id)])
     await d.saveAs(resolve(root,'manual.'+ext))
   }
@@ -170,6 +173,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   await click('#toggleGroup')
   await count('[data-detail="pe2"]',1)
   const downloadGroup=async (button,file)=>{
+    await page.click('#exportButton')
     const [item]=await Promise.all([page.waitForEvent('download'),click(button)])
     await item.saveAs(resolve(root,file))
   }
@@ -256,6 +260,7 @@ const root=resolve(process.argv[2]||'../../outputs/hardware')
   }
   assert.equal(await page.locator('#json,#sourceDialog,#tools,#snapshot').count(),0)
   await open('unified.html')
+  await page.click('#exportButton')
   const [copy]=await Promise.all([page.waitForEvent('download'),click('#snapshot')])
   await copy.saveAs(resolve(root,'readonly-copy.html'))
   await open('readonly-copy.html')
