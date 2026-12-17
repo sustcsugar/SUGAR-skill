@@ -1,7 +1,6 @@
 import {installLayers} from '../render/layers.mjs'
 import {createRequire} from 'node:module'
-import {mkdirSync,writeFileSync} from 'node:fs'
-import {dirname} from 'node:path'
+import {writeAssets} from '../assets.mjs'
 import {publication,render} from './compiler.mjs'
 import {escapeText} from '../render/svg.mjs'
 const require=createRequire(import.meta.url)
@@ -42,11 +41,11 @@ function measure(s){
   }
   return errors
 }
-export async function deliver(ir,out,validateOnly=false,contract=null){
+export async function deliver(ir,out,validateOnly=false,contract=null,dirs=null,input=null){
   const {scene:s,report:r,graph,layout}=publication(ir,contract)
   if(validateOnly||!r.ok)return r
   if(!out?.endsWith('.html'))throw Error('Specify output.html')
-  const base=out.slice(0,-5),markup=render(s)
+  const markup=render(s)
   const {chromium}=require('playwright')
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH})
   try{
@@ -61,11 +60,9 @@ export async function deliver(ir,out,validateOnly=false,contract=null){
     const png=await page.screenshot()
     await page.locator('svg').evaluate(el=>el.style.filter='grayscale(1)')
     const gray=await page.screenshot()
-    mkdirSync(dirname(out),{recursive:true})
-    for(const [ext,data] of Object.entries({pdf,png,'gray.png':gray,svg:markup,html:reader(ir,markup),
+    r.artifacts=writeAssets(out,{pdf,png,'gray.png':gray,svg:markup,html:reader(ir,markup),
       'visual.json':JSON.stringify(graph,null,2),'layout.json':JSON.stringify(layout,null,2),
-      'ir.json':JSON.stringify(ir,null,2),'scene.json':JSON.stringify(s,null,2),'report.json':JSON.stringify(r,null,2)}))
-      writeFileSync(base+'.'+ext,data)
+      'ir.json':JSON.stringify(ir,null,2),'scene.json':JSON.stringify(s,null,2),'report.json':JSON.stringify(r,null,2)},dirs,input)
     return r
   }finally{await browser.close()}
 }

@@ -1,3 +1,4 @@
+from asset_policy import check
 from hashlib import sha256
 import json
 import re
@@ -22,6 +23,8 @@ def verify():
                 target=(path.parent/ref).resolve()
                 if not target.is_relative_to(ROOT/'skills'/name.split('/')[1]):
                     raise ValueError('External implementation '+name)
+    for name in data['skills']:
+        check(ROOT/'skills'/name/'SKILL.md')
     manifest=json.loads((ROOT/'vendor/manifest.json').read_text(encoding='utf8'))
     for name,record in manifest.items():
         folder=ROOT/'skills'/name
@@ -31,7 +34,7 @@ def verify():
             key=f.relative_to(folder).as_posix()
             raw=f.read_bytes().replace(b'\r\n',b'\n')
             if key=='SKILL.md':
-                raw=raw.replace(('name: '+name+'\n').encode(),('name: '+record['upstream']+'\n').encode(),1)
+                raw=check(f).replace(('name: '+name+'\n').encode(),('name: '+record['upstream']+'\n').encode(),1)
                 for dep in data['skills'][name].get('required',[]):
                     raw=raw.replace(('"'+dep+'"').encode(),('"'+manifest[dep]['upstream']+'"').encode())
             actual[key]=sha256(raw).hexdigest()

@@ -6,7 +6,7 @@ OUTPUT = ROOT / 'outputs'
 
 def package_files():
     files = {name: OUTPUT / name for name in ('README.md', 'SUGAR.md', 'SUGAR.html')}
-    for name in ('VERSION', 'skills.json', 'vendor/manifest.json', 'tools/install.py', 'GLOSSARY.md', 'VOCABULARY.md'):
+    for name in ('VERSION', 'docs/asset-policy.md', 'skills.json', 'vendor/manifest.json', 'tools/install.py', 'GLOSSARY.md', 'VOCABULARY.md'):
         files[name] = ROOT / name
     for topic in ('adr', 'issues', 'todos', 'specs'):
         for path in (ROOT / 'docs' / topic).glob('*.md'):

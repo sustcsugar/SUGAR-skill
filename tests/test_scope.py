@@ -83,6 +83,15 @@ class ScopeTest(unittest.TestCase):
                     self.assertEqual(dest.read_bytes(), raw)
                     dest.unlink()
 
+    def test_new_suite_skill_inherits_project_policy(self):
+        (self.suite/'docs').mkdir()
+        policy = (SCRIPT.parents[3]/'docs/asset-policy.md').read_text(encoding='utf8')
+        (self.suite/'docs/asset-policy.md').write_text(policy, encoding='utf8')
+        self.cli('create', 'audit', '--scope', 'suite', '--description', '检查版本',
+                 '--body', '检查标签。', '--apply')
+        text = (self.suite/'skills/sugar-audit/SKILL.md').read_text(encoding='utf8')
+        self.assertEqual(text.count(policy), 1)
+
     def test_bound_suite_and_references(self):
         with patch.dict(os.environ, {'SUGAR_ROOT': ''}), patch.object(Path, 'home', return_value=self.root):
             self.assertEqual(scope.suite_root(self.root, {'suite_root': '套件'}), self.suite.resolve())

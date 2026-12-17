@@ -22,6 +22,12 @@ __pycache__/
 htmlcov/
 node_modules/
 
+/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+
 # Local build and browser test output
 /tools/cache/
 /tools/tmp/*

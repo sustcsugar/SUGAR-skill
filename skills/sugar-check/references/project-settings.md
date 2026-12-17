@@ -15,3 +15,23 @@
 读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
 
 若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+
+## 其他资产
+
+同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
+| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
+| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
+
+共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
+
+```gitignore
+/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+```

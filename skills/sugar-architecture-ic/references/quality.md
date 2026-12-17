@@ -1,5 +1,7 @@
 # 检查与交付
 
+从项目根运行 `finalize 输入路径 --task demo`，成果位于 .sugar/outputs/architecture-ic/demo/，报告和灰度图在 reports，场景、布局和视觉数据在 cache，按返回的 artifacts 列表交付。可按已确认设置追加 `--outputs build/figures --reports qa --cache build/cache`，三者是项目内的分类根，自动追加 architecture-ic/demo/。工作路径直接由输入文件决定。CLI 不解析自然语言设置。若已有脚本约定同目录输出，保留显式 HTML 路径，注意会覆盖同名前缀文件。
+
 validate input.json 只检查，finalize input.json out.html 通过后输出同名前缀的 HTML、SVG、scene.json、report.json。HTML 包含原始 IR，分享前检查是否含项目敏感字段。SVG 不含编辑界面。浏览器的 PNG 是完整画布的双倍分辨率。
 
 - S_ 开头的错误指向字段，核对 Schema。M_ 检查 ID、分组与编辑目标。
