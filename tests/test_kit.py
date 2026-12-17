@@ -36,14 +36,27 @@ class Kit(unittest.TestCase):
         self.assertIn('V.' + version + '</div>', (BASE/'SUGAR.html').read_text(encoding='utf8'))
 
     def test_links(self):
-        for p in SKILLS.rglob('*.md'):
+        self.check_links(SKILLS)
+
+    def test_isolated_installs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for entry in SKILLS.glob('*/SKILL.md'):
+                name = entry.parent.name
+                dest = Path(tmp) / name
+                with self.subTest(skill=name):
+                    run(BASE/'tools/install.py', '--skill', name, '--dest', dest, '--apply')
+                    self.assertTrue((dest/name/'SKILL.md').is_file())
+                    self.check_links(dest)
+
+    def check_links(self, root):
+        for p in root.rglob('*.md'):
             prose = re.sub(r'^```[^\n]*\n.*?^```[ \t]*$', '', p.read_text(encoding='utf8'),
                           flags=re.MULTILINE | re.DOTALL)
             for rel in re.findall(r'\]\(([^)]+)\)', prose):
                 if rel.startswith(('https://', 'http://')):
                     continue
                 q = (p.parent / rel).resolve()
-                self.assertTrue(q.is_file() and SKILLS in q.parents, (p, q))
+                self.assertTrue(q.is_file() and root.resolve() in q.parents, (p, q))
 
     def test_skills(self):
         names = {p.parent.name for p in SKILLS.glob('*/SKILL.md')}
@@ -92,17 +105,17 @@ class Kit(unittest.TestCase):
         for term in ('没有 Git 差异', '部分审计', '人工抽样', '未覆盖项', 'sugar-review', 'sugar-codebase'):
             self.assertIn(term, audit)
 
-    def test_go_links_to_suite(self):
+    def test_go_lists_suite(self):
         guide = (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8')
         for skill in SKILLS.glob('*/SKILL.md'):
             if skill.parent.name != 'sugar-go':
-                self.assertIn(f'../{skill.parent.name}/SKILL.md', guide)
+                self.assertIn(f'${skill.parent.name}', guide)
 
     def test_skill_creation_handoff(self):
         target = SKILLS/'sugar-create-skill'/'SKILL.md'
         for source in ('sugar-go', 'sugar-refine'):
             body = (SKILLS/source/'SKILL.md').read_text(encoding='utf8')
-            self.assertIn('../sugar-create-skill/SKILL.md', body)
+            self.assertIn('$sugar-create-skill', body)
         self.assertTrue(target.is_file())
 
     def test_install(self):

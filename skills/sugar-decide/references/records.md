@@ -14,9 +14,9 @@
 
 | 要留下的内容 | 使用模板 | 项目索引 |
 |---|---|---|
-| 已形成且值得追溯的取舍 | [决策技能的 ADR 模板](../assets/decision.md) | `docs/adr/ADR-index.md` |
-| 需要跟踪的问题、需求或缺陷 | [审查技能的 ISSUE 模板](../../sugar-review/assets/issue.md) | `docs/issues/ISSUE-index.md` |
-| 已明确动作和完成条件的工作票 | [整份规格实施技能的 TODO 模板](../../sugar-implement-spec/assets/todo.md) | `docs/todos/TODO-index.md` |
+| 已形成且值得追溯的取舍 | [ADR 模板](../../sugar-assets/assets/decision.md) | `docs/adr/ADR-index.md` |
+| 需要跟踪的问题、需求或缺陷 | [ISSUE 模板](../../sugar-assets/assets/issue.md) | `docs/issues/ISSUE-index.md` |
+| 已明确动作和完成条件的工作票 | [TODO 模板](../../sugar-assets/assets/todo.md) | `docs/todos/TODO-index.md` |
 
 每个模板都包含可复制的索引行和详情正文。讨论、审查或实施中都可以直接使用对应模板。
 
@@ -24,4 +24,4 @@
 
 ## 从记录到规格
 
-讨论收敛后，把已确认行为和验收条件写进一份 [spec](../../sugar-spec/assets/spec.md)。给需要回指的条款稳定编号，如 `REQ-1`、`验收条件 1`。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。
+讨论收敛后，把已确认行为和验收条件写进一份 [spec](../../sugar-assets/assets/spec.md)。给需要回指的条款稳定编号，如 `REQ-1`、`验收条件 1`。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。

@@ -1,6 +1,6 @@
 # ISSUE-002 · 单技能安装缺少实施依赖和跨技能模板
 
-状态：已复现。
+状态：已解决。
 
 ## 现象与证据
 
@@ -12,4 +12,4 @@
 
 ## 关联与结果
 
-关联 [REQ-3](../specs/workflow.md#req-3) 和 [REQ-4](../specs/workflow.md#req-4)。待修复后回验。
+关联 [REQ-3](../specs/workflow.md#req-3) 和 [REQ-4](../specs/workflow.md#req-4)。实施入口已补齐执行依赖，四份共享模板随 sugar-assets 分发。20 个技能已逐个安装到空目录并检查本地链接。

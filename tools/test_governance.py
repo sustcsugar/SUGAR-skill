@@ -18,14 +18,12 @@ class Governance(unittest.TestCase):
         self.assertCountEqual(bundle, ['sugar-assets', 'sugar-grill-me', 'sugar-grilling',
                                        'sugar-grill-with-docs', 'sugar-domain-modeling'])
 
-    def test_asset_dependencies(self):
+    def test_implementation_dependencies(self):
         graph = registry(ROOT)['skills']
-        for name in graph:
-            closure = resolve_skills(graph, [name])
-            if name in {'sugar-go', 'sugar-sharpen', 'sugar-grilling', 'sugar-grill-me'}:
-                self.assertNotIn('sugar-assets', closure, name)
-            else:
-                self.assertEqual(closure.count('sugar-assets'), 1, name)
+        required = resolve_skills(graph, ['sugar-implement-spec'])
+        self.assertCountEqual(required, ['sugar-assets', 'sugar-tdd', 'sugar-review',
+                                         'sugar-implement', 'sugar-implement-spec'])
+        self.assertIn('sugar-decide', resolve_skills(graph, ['sugar-implement'], True))
 
     def test_release(self):
         files=package_files()

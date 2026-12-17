@@ -60,12 +60,20 @@
     "sugar-grilling": {},
     "sugar-implement": {
       "required": [
-        "sugar-assets"
+        "sugar-assets",
+        "sugar-tdd",
+        "sugar-review"
+      ],
+      "optional": [
+        "sugar-decide"
       ]
     },
     "sugar-implement-spec": {
       "required": [
-        "sugar-assets"
+        "sugar-assets",
+        "sugar-implement",
+        "sugar-tdd",
+        "sugar-review"
       ]
     },
     "sugar-reframe": {

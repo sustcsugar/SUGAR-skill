@@ -2772,17 +2772,17 @@ python3 -B -m unittest discover -s tests
 <tbody>
 <tr>
 <td>已形成且值得追溯的取舍</td>
-<td><a href="#adr-template">决策技能的 ADR 模板</a></td>
+<td><a href="#adr-template">ADR 模板</a></td>
 <td><code>docs/adr/ADR-index.md</code></td>
 </tr>
 <tr>
 <td>需要跟踪的问题、需求或缺陷</td>
-<td><a href="#issue-template">审查技能的 ISSUE 模板</a></td>
+<td><a href="#issue-template">ISSUE 模板</a></td>
 <td><code>docs/issues/ISSUE-index.md</code></td>
 </tr>
 <tr>
 <td>已明确动作和完成条件的工作票</td>
-<td><a href="#todo-template">整份规格实施技能的 TODO 模板</a></td>
+<td><a href="#todo-template">TODO 模板</a></td>
 <td><code>docs/todos/TODO-index.md</code></td>
 </tr>
 </tbody>
@@ -3231,7 +3231,56 @@ python3 -B -m unittest discover -s tests
 <p><strong>现象与证据</strong>　用户为理解一次工作如何开始，先后追问五个阶段与六条路线之间的关系，随后指出双层决策与日常工作习惯不符。基线及方案取舍见 <a href="#adr-adr-001">ADR-001</a>。</p>
 <p><strong>影响范围</strong>　首次入口、从讨论到 spec 的交接，以及面向使用者的手册。</p>
 <p><strong>解决条件</strong>　用户带着一个未定型的想法即可开始讨论；入口能接着已确认的决定提问，并在共识形成后给出 spec 的交接方式。见<a href="#specs-workflow">工作流规格</a>。</p>
-<p><strong>跟踪</strong>　<a href="#todos-todo-001">TODO-001</a> 记录两轮模拟与文档走读结果。真实使用中的体验仍需由用户反馈。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
+<p><strong>跟踪</strong>　<a href="#todos-todo-001">TODO-001</a> 记录两轮模拟与文档走读结果。真实使用中的体验仍需由用户反馈。</p></div><div id="issues-issue-002"><h2 id="issues-issue-002-issue-002">ISSUE-002 · 单技能安装缺少实施依赖和跨技能模板</h2>
+<p>状态：已解决。</p>
+<h3 id="issues-issue-002-_1">现象与证据</h3>
+<p>以独立空目录运行 <code>python3 tools/install.py --skill sugar-implement-spec --dest &lt;目录&gt; --apply</code>，仅得到 sugar-implement-spec 和 sugar-assets。实施说明还要求调用 sugar-implement、sugar-tdd 和 sugar-review。基线 3b59a5e 已缺少这些依赖。单装 sugar-codebase 时，问题和待办模板链接也失效。</p>
+<h3 id="issues-issue-002-_2">影响与解决条件</h3>
+<p>按需安装后，用户无法按说明完成整份规格交接。单技能安装与压缩包应能找到必要的执行技能及模板，可选交接应提供缺项时的处理方式。用独立目录逐项验收，避免模板之间形成依赖环。</p>
+<h3 id="issues-issue-002-_3">关联与结果</h3>
+<p>关联 <a href="#specs-workflow-req-3">REQ-3</a> 和 <a href="#specs-workflow-req-4">REQ-4</a>。实施入口已补齐执行依赖，四份共享模板随 sugar-assets 分发。20 个技能已逐个安装到空目录并检查本地链接。</p></div><div id="issues-issue-003"><h2 id="issues-issue-003-issue-003">ISSUE-003 · 资产依赖阻断套件技能复制</h2>
+<p>状态：已解决。</p>
+<h3 id="issues-issue-003-_1">现象与证据</h3>
+<p>以空的个人目录运行 <code>python3 skills/sugar-create-skill/scripts/scope.py migrate sugar-review --from suite --to personal</code>。基线 3b59a5e 预览成功，修复前因必需依赖退出 2。对照 sugar-go 在两版都成功。</p>
+<h3 id="issues-issue-003-_2">影响与解决条件</h3>
+<p>新增 sugar-assets 依赖后，普通复制也会触发迁出限制。预览应列出所需依赖或给出可执行的安装替代命令。验收覆盖空目标、依赖已安装、依赖冲突以及移动时保护源目录。</p>
+<h3 id="issues-issue-003-_3">关联与结果</h3>
+<p>关联 <a href="#issues-issue-003-source-bfcebff80445">范围管理说明</a>。安装与迁移共用依赖解析。20 个技能分别复制到空目录，结果与按需安装一致。回归测试覆盖依赖复用、冲突、重命名冲突和保护被引用的源技能。</p><details id="issues-issue-003-source-bfcebff80445"><summary>skills/sugar-create-skill/references/scopes.md</summary><pre># 保存与迁移技能
+
+脚本只依赖 Python 3.10+ 标准库。下列命令从 SUGAR 源码根执行。独立安装后从工作项目根执行，将脚本名换成相对当前工作目录的实际路径。默认只预览，确认参数后给同一命令追加 `--apply`。配置不存在时使用内置默认值，只有配置命令会保存个人设置。
+
+## 个人配置
+
+Windows、macOS 和 Linux 统一使用 `~/.sugar/` 作为个人数据根目录，配置文件为 `~/.sugar/config.json`。`~` 由 Python 的 Path.home() 解析。设置 `SUGAR_CONFIG_HOME` 可覆盖个人数据根目录。项目内的 `./.sugar/project.md` 和个人技能目录保持原位。
+
+旧版用户可先运行 `python skills/sugar-create-skill/scripts/scope.py migrate-config` 预览，再追加 `--apply`。脚本从当前系统的旧配置目录读取文件，逐字节校验新副本后才删除旧文件。两份配置同时存在时不会覆盖。使用自定义根目录时不迁移。新用户直接运行下方配置命令。
+
+```sh
+python skills/sugar-create-skill/scripts/scope.py config
+python skills/sugar-create-skill/scripts/scope.py config --default ask --apply
+python skills/sugar-create-skill/scripts/scope.py config --default project --project-path .agents/skills --personal-path skills
+```
+
+- default_scope 可选 ask、project、personal、suite。ask 时先向用户确认，脚本不交互，缺少范围会退出。显式 --scope 优先。
+- project_path 相对工作项目根，默认为 .agents/skills。工作项目根默认为当前目录，可通过 --project 传相对目录。personal_path 相对 CODEX_HOME，未设置 CODEX_HOME 时相对主目录下的 .codex。非标准位置需要宿主支持才能自动发现。
+- suite_root 默认 auto，依次从工作目录及其祖先、脚本所在目录及其祖先查找源码。可在源码根用 `config --suite-root . --apply` 绑定，输入相对当前目录，保存为相对用户主目录的位置。跨盘符时保持 auto，在启动环境设置 SUGAR_ROOT 指向源码根。SUGAR_ROOT 优先于绑定。可用 `config --suite-root auto --apply` 取消绑定。
+- 设置路径使用正斜杠。保留未修改字段。配置不控制 tools/install.py 的安装参数。
+
+## 创建、复制与移动
+
+```sh
+python skills/sugar-create-skill/scripts/scope.py create check-version --scope project --description "发版前核对清单和标签时使用" --body "读取清单和标签，逐项报告版本差异。不要发布。"
+python skills/sugar-create-skill/scripts/scope.py migrate check-version --from project --to personal
+python skills/sugar-create-skill/scripts/scope.py migrate check-version --from personal --to suite
+python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --from suite --to project --rename local-version --move
+```
+
+逐条核对预览并按需追加 --apply。create 生成显式调用的 SKILL.md。需要多行正文时可先保存最小可用版本，再编辑正文并添加资源。migrate 默认复制整个目录，--rename 指定新名，进入套件自动补 sugar- 前缀。重命名会更新 SKILL.md 的 name 和正文中的同名调用。检查脚本、界面元数据、其他文件的引用和外部依赖。禁止覆盖、合并或经链接迁移。
+
+**移动会移除源目录。** 优先复制，再验证实际调用。明确要求移动时使用 --move，核实源端没有未保存的工作。移动跨文件系统时先复制和校验，最后删除源目录；如删除中断，以完整目标为准，检查源端剩余文件。撤回时先核对两端差异，必要时反向复制并恢复原名。
+
+进入套件前先审查整个目录，排除私有材料、缓存和凭据。脚本同步 skills.json。从套件复制或移动时自动补齐必需依赖，复用内容相同的目录，遇到不同内容时停止。移动只移除选定技能，依赖保留在源套件。上游技能和仍被注册表引用的技能不能直接移走。按[套件接入清单](sugar.md)同步导航、手册和测试，迁出时清理对应条目。脚本不改用户项目以外的导航，也不发布。
+</pre></details></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3244,6 +3293,16 @@ python3 -B -m unittest discover -s tests
 <tr>
 <td><a href="#issues-issue-001">ISSUE-001</a></td>
 <td>入口要求使用者先理解路线和阶段</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td><a href="#issues-issue-002">ISSUE-002</a></td>
+<td>单技能安装缺少实施依赖和跨技能模板</td>
+<td>已解决</td>
+</tr>
+<tr>
+<td><a href="#issues-issue-003">ISSUE-003</a></td>
+<td>提取资产约定后，部分技能无法通过 scope.py 复制到个人目录</td>
 <td>已解决</td>
 </tr>
 </tbody>
@@ -3645,7 +3704,7 @@ window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 refresh(0)
 </script>
 <script>
-const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets"]}, "sugar-implement-spec": {"required": ["sugar-assets"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}}
+const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}}
 const skills={
  go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
  assets:['确定资产约定','任务范围、项目约定和预期成果','说明这次任务的源稿、报告和交付物分别放在哪里，先只说明规则。',11,['check']],

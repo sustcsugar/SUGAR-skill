@@ -15,7 +15,7 @@ from release import ROOT, OUTPUT, package_files
 
 GUIDE = ROOT / 'docs/guide/01.md'
 RECORDS = ROOT / 'skills/sugar-decide/references/records.md'
-SPEC_TEMPLATE = ROOT / 'skills/sugar-spec/assets/spec.md'
+SPEC_TEMPLATE = ROOT / 'skills/sugar-assets/assets/spec.md'
 
 
 def write(path, content):
@@ -88,9 +88,9 @@ def main():
     sections = {GUIDE: 'guide', RECORDS: 'records', SPEC_TEMPLATE: 'spec-template',
                 ROOT/'GLOSSARY.md': 'glossary'}
     sections.update({
-        ROOT/'skills/sugar-decide/assets/decision.md': 'adr-template',
-        ROOT/'skills/sugar-review/assets/issue.md': 'issue-template',
-        ROOT/'skills/sugar-implement-spec/assets/todo.md': 'todo-template',
+        ROOT/'skills/sugar-assets/assets/decision.md': 'adr-template',
+        ROOT/'skills/sugar-assets/assets/issue.md': 'issue-template',
+        ROOT/'skills/sugar-assets/assets/todo.md': 'todo-template',
     })
     for topic in ('adr', 'issues', 'todos', 'specs'):
         for path in sorted((ROOT/'docs'/topic).glob('*.md')):

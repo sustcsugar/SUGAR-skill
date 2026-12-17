@@ -14,4 +14,4 @@ Call the Skill tool for "sugar-assets".
 
 需要展开比较时参照[如何比较方案](references/evaluate-options.md)。能通过一次小实验消除分歧时，先写下预测、判据和成本，再决定是否试验。把能够改变建议的观察和仍需用户判断的偏好说清楚。
 
-纯聊天时在回复中交付决定。在项目里，形成决定时使用本技能的 [ADR 模板](assets/decision.md)。把已确认的本地定义写入术语表；有实质取舍时，按已确认的项目位置更新记录；采用默认布局时更新 `docs/adr/ADR-index.md` 和同号详情，沿用已有编号。详情记录理由、证据、事实判断及受影响的 spec 条款。未形成共识的部分标待决。按[留档约定](references/records.md)更新决定及相关条目。讨论收敛后，已确认的行为和待决项可交给 `$sugar-spec`。
+纯聊天时在回复中交付决定。在项目里，形成决定时使用共享的 [ADR 模板](../sugar-assets/assets/decision.md)。把已确认的本地定义写入术语表；有实质取舍时，按已确认的项目位置更新记录；采用默认布局时更新 `docs/adr/ADR-index.md` 和同号详情，沿用已有编号。详情记录理由、证据、事实判断及受影响的 spec 条款。未形成共识的部分标待决。按[留档约定](references/records.md)更新决定及相关条目。讨论收敛后，已确认的行为和待决项可交给 `$sugar-spec`。
