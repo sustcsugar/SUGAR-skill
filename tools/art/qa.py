@@ -22,7 +22,7 @@ def inspect_page(browser, width, url, fast, motion):
     try:
         page.goto(url)
         assert page.locator('#sculpture').is_visible()
-        assert page.locator('.stage').count()==5
+        assert page.locator('.stage').count()==6
         assert page.locator('.chapter').count()==17
         page.locator('#enter').click()
         page.locator('[data-tab=schedule]').click()

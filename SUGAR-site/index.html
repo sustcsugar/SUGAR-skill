@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 个人工作方法论。交互浏览五个阶段、六条工作路线、十六个技能与十七章完整手册。">
-<title>SUGAR — 个人工作方法论</title>
+<meta name="description" content="SUGAR 从手头的材料开始。交互浏览六类工作入口、十六个技能与十七章完整手册。">
+<title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
 /* finesse · register=brand · A=bone/ink/vermilion · B=neo-grotesk/italic book · C=art monograph · D=parametric WebGL · E=paper · SOUL=9 SPECTACLE=8 DENSITY=4 */
@@ -510,6 +510,62 @@ body.exhibit{overflow:hidden}
  .exhibit .artName{height:44px;bottom:2%}
  .exhibit .paging,.exhibit figcaption{bottom:2%}
 }
+#stages{grid-template-columns:repeat(6,1fr)}
+#stages svg{width:clamp(26px,2.4vw,50px);height:auto;stroke:currentColor;fill:none;stroke-width:1.2}
+#stages .stageText{min-width:0}
+#stages .stageText b{font-size:clamp(14px,1.18vw,20px)}
+#work .pageTitle h2{font-size:clamp(31px,3.6vw,68px);letter-spacing:-.03em}
+#materials{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+#materials button{font-size:15px;border:1px solid #bab8ae;padding:10px 18px;border-radius:30px}
+#materials button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.finder,.atlas{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:start;margin-bottom:80px}
+#intents{margin-top:18px}
+#intents button,#directory button{display:flex;align-items:center;text-align:left;width:100%;padding:18px 0;border-top:1px solid #cccac2;font-size:clamp(16px,1.35vw,22px)}
+#directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+#directory button{font-size:15px;padding:16px 0}
+#directory em{font:12px var(--mono);margin-right:12px;color:var(--mute)}
+#intents button[aria-pressed=true],#directory button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+#intents button[aria-pressed=true]:after{content:'↗';margin-left:auto}
+.pick{border-top:2px solid var(--red);padding:25px 0;min-width:0}
+.pick>.cap{color:var(--red)}
+.pick h3,.pick h2{font-size:clamp(27px,2.6vw,48px);margin:18px 0 12px;letter-spacing:-.035em}
+.pick p{color:var(--mute);line-height:1.8;margin:12px 0 26px}
+.pick textarea,.pick .command{font:16px/1.8 var(--sans);color:var(--ink);width:100%;background:#ebe9e1;border:0;border-radius:0;resize:vertical;padding:18px;margin:12px 0 20px}
+.pick dd button{margin:0 15px 8px 0}
+.pick dt{color:var(--mute);font-size:13px;margin-bottom:9px}
+.pick dd{margin:0 0 18px}
+.pick .spread{gap:15px;flex-wrap:wrap}
+.atlas{grid-template-columns:1fr 1fr}
+.chapterReports summary{padding:19px 0;border-top:1px solid #cccac2;cursor:pointer}
+.chapterReports .table-wrap{overflow:auto}
+.chapterReports table{border-collapse:collapse;font-size:14px;width:100%}
+.chapterReports :is(th,td){padding:10px;border-bottom:1px solid #cccac2}
+.chapterReports pre{overflow:auto;padding:14px 0}
+@media(max-width:900px){#stages .stage{gap:6px}.atlas{grid-template-columns:1fr;gap:24px}}
+@media(max-width:760px){
+.cover{grid-template-rows:minmax(440px,1fr) auto}
+#stages{grid-template-columns:repeat(3,1fr)}
+#stages .stage{display:flex;gap:7px;min-height:58px;padding:0}
+#stages svg{width:21px}
+#stages .stageText span{display:none}
+#stages .stageText b{font-size:13px}
+.finder{grid-template-columns:1fr;gap:24px}
+#materials button{padding:8px 12px;font-size:13px}
+#directory button{font-size:14px}
+#work .pageTitle h2{font-size:28px}
+.pick .action{gap:12px}
+.title h2{font-size:clamp(16px,4.3vw,24px)}
+}
+
+.handoff{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px;padding:28px 0;border-top:1px solid var(--red);margin:28px 0}
+.handoff h3{font-size:24px;margin:12px 0}
+.handoff p{font-size:16px;color:var(--mute)}
+#shelves{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+#shelves button{font-size:13px;padding:6px 10px;border:1px solid #cdcac2;border-radius:30px}
+#shelves button[aria-pressed=true]{color:white;background:var(--ink)}
+.skillRef{color:var(--red);font-family:var(--mono);font-size:.93em;text-decoration:underline;text-underline-offset:4px}
+
+@media print{#shelves,.handoff button{display:none}}
 
 </style>
 </head>
@@ -527,7 +583,7 @@ body.exhibit{overflow:hidden}
 <header><div class="frame mast">
 <button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
 <nav aria-label="主导航">
-<button data-tab="home" aria-pressed="true"><span class="long">工作主线</span><span class="short">主线</span></button>
+<button data-tab="home" aria-pressed="true"><span class="long">技能导航</span><span class="short">导航</span></button>
 <button data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></button>
 <button data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></button>
 <button data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></button>
@@ -541,9 +597,9 @@ body.exhibit{overflow:hidden}
 <section class="title">
 <div class="edition cap"><i></i> FIELD MANUAL <span> / </span> V.1.6.0</div>
 <h1>SU<span>GA</span>R</h1>
-<h2>个人工作方法论</h2>
-<p id="subtitle">从界定问题到核验结果，把复杂工作拆成可验证的五步。</p>
-<button id="enter" class="action"><span id="enterLabel">展开工作主线</span><svg class="ico"><use href="#arr"/></svg></button>
+<h2>从手头的材料开始</h2>
+<p id="subtitle">选一个起点，找到合适的技能和一条可以直接使用的指令。</p>
+<button id="enter" class="action"><span>帮我选技能</span><svg class="ico"><use href="#arr"/></svg></button>
 </section>
 <figure>
 <div class="folioHead"><div class="brand"><svg><use href="#identity"/></svg><strong>SUGAR</strong></div><span class="cap">FORM STUDIES　/　112 SHEETS</span><button id="leave" aria-label="退出画廊"><span>ESC</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
@@ -554,37 +610,22 @@ body.exhibit{overflow:hidden}
 <canvas id="sculpture" role="img" tabindex="0" aria-label="纸雕，拖动或按方向键旋转，按回车复位"></canvas>
 </div>
 <figcaption>
-<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">SCOPE</b></span>
+<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">FOLD</b></span>
 <div class="handling"><button id="reset" title="重置视角" aria-label="重置纸雕视角"><svg class="ico"><use href="#rotate"/></svg><span id="hint">拖动旋转</span></button>
 <button id="motion" aria-label="暂停动画"><svg class="ico"><use href="#hold"/></svg></button><button id="expand" aria-label="打开纸雕画廊" title="打开纸雕画廊"><svg class="ico" viewBox="0 0 20 20"><path d="M8 2H2v6m10-6h6v6M8 18H2v-6m10 6h6v-6"/></svg></button></div>
 </figcaption>
 </figure>
 </div>
-<div id="stages" aria-label="工作阶段"></div>
+<div id="stages" aria-label="选择已有材料"></div>
 </div>
 <section id="work" tabindex="-1">
-<div class="kicker"><span class="cap">01　/　WORKFLOW</span><button class="link" data-go="c01">快速上手　↗</button></div>
-<div class="workTitle"><h2>这次要交付什么？</h2><div id="steps" aria-label="选择阶段"></div></div>
-<div class="editorial">
-<aside><div class="label">工作路线</div><div id="routes"></div></aside>
-<div class="practice" aria-live="polite">
-<div class="cap" id="point"></div>
-<h2 id="question"></h2><p id="do"></p>
-<dl><dt>留下什么</dt><dd id="output"></dd><dt>何时继续</dt><dd id="gate"></dd></dl>
-<div class="spread"><button class="link" id="prev">上一步</button><button class="action" id="next">下一步</button></div>
-</div>
-<div class="case">
-<div class="label">实例</div><h3 id="exampleTitle"></h3><p id="example"></p>
-<div class="spread ruled"><h4>发给代理</h4><button class="link" id="copy">复制指令</button></div>
-<p class="command" id="prompt"></p>
-<div class="actions"><button class="link" id="related"></button><button class="link" data-go="c07">路线说明　↗</button></div>
-</div>
-</div>
-<button class="fold" aria-controls="recovery" aria-expanded="false" id="backLink">遇到问题，退回哪一步？<span aria-hidden="true"></span></button>
-<div id="recovery" hidden>
-<div><label for="error" class="label">现在的情况</label><select id="error"><option>证据推翻了假设</option><option>目标或验收变了</option><option>资源或方案不可行</option><option>实现明确有误</option><option>漏采最终证据</option><option>不确定外部写入是否成功</option></select></div>
-<div><p id="backHint" aria-live="polite"></p><div class="actions"><button class="action" id="returnBtn"></button><button class="link" data-go="c10">恢复指南　↗</button><button class="link" id="hideBack">收起 ↑</button></div></div>
-</div>
+<div class="kicker"><span class="cap">01　/　SKILL FINDER</span><button class="link" data-go="c01">快速上手　↗</button></div>
+<div class="pageTitle"><h2>你手上有什么？</h2><p>直接选择最接近的情况。已有明确任务时，可以跳到对应技能。</p></div>
+<div id="materials"></div>
+<div class="finder"><div><span class="cap">希望得到什么</span><div id="intents"></div></div>
+<div class="pick" aria-live="polite"><span class="cap" id="pickName"></span><h3 id="pickTitle"></h3><p id="pickBody"></p>
+<label class="cap" for="brief">替换为自己的任务</label><textarea id="brief" rows="3"></textarea>
+<div class="spread"><button class="action" id="copy">复制完整指令</button><button class="link" id="inspect">查看技能关系 ↗</button></div></div></div>
 </section></div>
 <div id="schedule" class="frame inner" hidden>
 <div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
@@ -600,6 +641,7 @@ body.exhibit{overflow:hidden}
 </div>
 </div>
 <div class="result"><div id="explain" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
+<div class="handoff"><div><span class="cap">从排期到行动</span><h3 id="scenarioTitle"></h3><p id="scenarioText"></p></div><button id="scenarioSkill" class="action"></button></div>
 <div class="actions"><button class="action" id="planCmd">复制复算命令</button><button class="link" data-go="c13">交接与复算说明　↗</button></div>
 <section class="chapterReports" style="margin:40px 0;overflow:auto"><h2>排期复算结果</h2><details><summary>许可正常</summary><div class="table-wrap"><h2>2026-12-16 单日排期（当地时间）</h2>
 <ul>
@@ -877,14 +919,13 @@ body.exhibit{overflow:hidden}
 </div>
 <div id="architecture" class="frame inner" hidden>
 <div class="kicker"><span class="cap">03　/　SKILLS</span><button class="link" data-go="c04">技能目录与用法　↗</button></div>
-<div class="pageTitle"><h1>技能架构</h1><p>选择入口用 $sugar-go，关键取舍交给决策技能。<br>需要改变工作方法时，再启动评估。</p></div>
-<div id="archButtons" aria-label="选择技能"></div>
-<section class="archPanel">
-<div><div class="cap" id="archId"></div><h2 id="archHead"></h2><p id="archBody"></p><dl><dt>输入</dt><dd id="archIn"></dd><dt>交回主线</dt><dd id="archOut"></dd></dl></div>
-<div><div class="spread"><h3>调用示范</h3><button class="link" id="copyArch">复制指令</button></div><p id="archPrompt" class="command"></p><button class="link" id="archDoc"></button></div>
-</section>
+<div class="pageTitle"><h1>技能架构</h1><p>根据产物选择技能。展开任一技能，查看需要的材料、可选衔接和实际依赖。</p></div>
+<div class="atlas"><div id="directory"></div><div class="pick" id="passport" tabindex="-1">
+<span class="cap" id="archId"></span><h2 id="archHead"></h2><p id="archBody"></p>
+<dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>可能接着用</dt><dd id="links"></dd></dl>
+<p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div></div></div>
 <section class="catalog">
-<div class="kicker"><span class="cap">INDEX　/　16 SKILLS　+　06 ROUTES</span></div><h2>已实现的技能</h2>
+<div class="kicker"><span class="cap">INDEX　/　16 SKILLS　+　06 ENTRIES</span></div><h2>已实现的技能</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -970,9 +1011,10 @@ body.exhibit{overflow:hidden}
 <aside class="rail">
 <div class="kicker"><span class="cap">04　/　MANUAL</span><button class="link" id="print">打印手册</button></div>
 <label class="searchField"><svg class="ico"><use href="#loupe"/></svg><input type="search" placeholder="检索全文" id="query" aria-label="检索手册全文"><span id="found" aria-live="polite">17 章</span></label>
-<div id="index"></div>
+<div id="shelves" aria-label="按主题阅读"></div><div id="index"></div>
 </aside>
 <article id="chapters"><p id="none" hidden>没有匹配的章节，请更换关键词。</p><section class="chapter" id="c01"><div class="cap">01</div><h2 id="c01-_1">从一个真实问题开始</h2>
+<p>从手头的材料和想得到的结果选择技能。首页的六个入口可以任选，彼此没有先后顺序。</p>
 <p>在新项目或已有项目中使用 <code>$sugar-check</code> 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 <code>.sugar/project.md</code>，供其他技能读写记录时使用。</p>
 <p>拿不准下一步时，把目标和已有材料告诉 <code>$sugar-go</code>。它会推荐适合的技能，并说明先做什么、为什么。</p>
 <p>带上一个例子，告诉 <code>$sugar-decide</code> 你还拿不准什么。你可以在讨论中决定下一步，也可以带着已有的 spec 或 ISSUE 直接调用实施技能。</p>
@@ -1367,7 +1409,49 @@ body.exhibit{overflow:hidden}
 <li>留下 D-1“当前导出只做候选匹配，不自动合并”。状态为提议或已接受，准确写明决定者。重开条件为上游提供跨项目稳定身份且验证了改名与冲突路径。由 AC-1 约束保留两条，T-1 构造同名样例，E-1 指向实际差异。</li>
 </ul>
 <h4 id="c06-_5">一份交付级别的实验约定</h4>
-<p>先写假设 H1 与替代 H2。写固定变量、唯一改动、样本选择、预热、重复办法、原始结果目录、通过阈值、预计时间、超时处理和停止条件。记录失败样本，不能只挑最好的一次。性能问题报告样本量、测量窗口、离散程度和可能偏差。结论分直接观察、支持某解释、已排除的范围和未知。相关性只能支撑下一实验。</p></section><section class="chapter" id="c07"><div class="cap">07</div><h2 id="c07-_1">六条工作路线</h2>
+<p>先写假设 H1 与替代 H2。写固定变量、唯一改动、样本选择、预热、重复办法、原始结果目录、通过阈值、预计时间、超时处理和停止条件。记录失败样本，不能只挑最好的一次。性能问题报告样本量、测量窗口、离散程度和可能偏差。结论分直接观察、支持某解释、已排除的范围和未知。相关性只能支撑下一实验。</p></section><section class="chapter" id="c07"><div class="cap">07</div><h2 id="c07-_1">从材料到交付物</h2>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>首页入口</th>
+<th>想得到的结果</th>
+<th>可直接调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>还没想清</td>
+<td>明确下一步</td>
+<td><code>$sugar-go</code></td>
+</tr>
+<tr>
+<td>已有项目</td>
+<td>盘点项目记录</td>
+<td><code>$sugar-check</code></td>
+</tr>
+<tr>
+<td>讨论记录</td>
+<td>把共识写成规格</td>
+<td><code>$sugar-spec</code></td>
+</tr>
+<tr>
+<td>规格与工单</td>
+<td>按规格实施</td>
+<td><code>$sugar-implement-spec</code></td>
+</tr>
+<tr>
+<td>代码与变更</td>
+<td>识别变更风险</td>
+<td><code>$sugar-review</code></td>
+</tr>
+<tr>
+<td>硬件设计</td>
+<td>绘制芯片架构图</td>
+<td><code>$sugar-architecture-ic</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c07-_2">如何判断工作已完成</h3>
 <p>从交付物选择路线，尚未确定目标时先用 <code>$sugar-go</code>。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -1403,7 +1487,7 @@ body.exhibit{overflow:hidden}
 </tr>
 </tbody>
 </table></div>
-<h3 id="c07-_2">硬件设计</h3>
+<h3 id="c07-_3">硬件设计</h3>
 <p>使用 <code>$sugar-architecture-ic</code> 时，先确认模块清单，再核对拓扑、布局与实例表达。论文模式保留可见模型、布局坐标和质量报告。用 <code>$sugar-grill-with-docs</code> 澄清术语和取舍。</p></section><section class="chapter" id="c08"><div class="cap">08</div><h2 id="c08-_1">排期与子代理 · 谁在什么时候做什么</h2>
 <blockquote>
 <p>多票执行遇到协作或资源约束时按需查阅。日常讨论入口见<a href="#c01">从一个真实问题开始</a>。</p>
@@ -2854,61 +2938,11 @@ python3 -B -m unittest discover -s tests
 <footer class="frame"><div><svg><use href="#identity"/></svg><span>SUGAR      /      1.6.0</span></div><div class="actions"><button class="link" data-go="c02">修订依据　↗</button><button class="link" data-go="c15">术语表　↗</button></div><button class="link" id="top">回到顶部　↑</button></footer>
 <script>
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],put=(k,v)=>$(k).textContent=v;
-const stages=[
-['S','Scope','界定','定义可交付结果','要交给谁，怎样才算完成？','先把完成条件、不能触碰的范围和时间写清楚。自己能查到的事实先查，只把会改变目标或风险承担的取舍留给用户。','目标、非目标、验收条件 AC','能说出一个可观察的结果和操作边界。'],
-['U','Understand','求证','查事实与反例','哪个事实会改变判断？','固定当前版本，对照原始材料，拆开已知、推测与未知。给最可能的解释找一个竞争解释，优先做能区分两者的检查。','基线、原件定位、两个预测','能选择下一动作，或能描述一个有判别力的实验。'],
-['G','Gate','决策','做、试、等或停','现在值得承诺哪一步？','先排除不满足硬条件的选项，把待证项单列。比较现状和最小替代，核对时间、资源、权限与恢复成本，决定做、试、等或停。','决定 D、任务 T、前置与排期','有一项能开始的任务，或写明等待对象、复查时点和停止理由。'],
-['A','Act','执行','做最小验证单元','最小动作能检验哪个预期？','限定一张票的写入范围，先留下基线，再做一次可观察的变更或实验。只并行安排输入明确、互不覆盖的工作，保留失败证据。','当前产物、观察结果、异常记录','实际结果能和预期比较。失败也应留下可复查的位置。'],
-['R','Review','验收','逐项核对与学习','哪些结论经得起复核？','先按验收条件核对集成结果，再检查质量与反例。分别报告通过、失败和未验证。交代适用边界，值得复用的经验留作改进候选。','AC 与证据 E 的对照、剩余风险','必要验收已通过才称完成。否则转回最早失效的阶段，或交接阻塞。']
-];
-const routes=[
-['调试','debug','后仿换种子就通过了',13,'对照后仿日志找首处分歧，只读定位，15:45 前给出证据与未决项。',[
-'先把交付定为定位报告。原始失败必须保留，禁止改工程。只知道更换随机种子后通过，还不能确认根因。',
-'对齐网表、时延标注、工况、种子和采样时标。要区分接口先偏离，还是检查器在不合适的时刻取值。',
-'如果仿真许可 11:00 才确认，连续 95 分钟的作业午前放不下。重放保持待办，另排离线资料核对。',
-'固定原失败输入，在获准环境重放。若暂时不能跑，先比较历史日志与约束，留下最小重放请求。',
-'把首次异常时间、信号与预测逐条对照。若只有换种子后通过，结论停在相关线索，不能报告已修复。']],
-['构建','build','插件的同步预览',12,'给插件设计并实现只读同步预览。用隔离数据验证同名、改名和取消，不访问真实库。',[
-'目标是用户能在同步前看到差异。取消后外部写请求数必须为零。同名不同源的任务应分列。',
-'先查真实导出是否包含稳定身份。项目和标题都能改名时，不能仅按显示名称连接记录。',
-'先做只读差异列表，无法定位身份的行标待核。计算和界面分开，先定数据合同，再并行推进。',
-'用两条同名记录、一次改名和一次取消检查状态转换，给写入入口加计数器，在隔离环境运行。',
-'在集成版本核对可见列表和外部写计数。合成模型通过，只能支持对应机制，真实插件单独验收。']],
-['调研','research','两种计算平台怎么选',6,'比较两个候选平台和现状。先统一模型、精度与延迟口径，给出一手证据和翻转条件。',[
-'交付一个受工作负载约束的选型建议。先问清 20 毫秒指平均延迟还是第 99 百分位。',
-'回到手册与原始报告。厂商峰值和实测延迟分列，记录版本、输入、批量与测量边界。',
-'若乙的延迟未知却可能显著降低迁移成本，优先试乙。预算不够就写条件建议，不能把未知当达标。',
-'按同一输入、预热方式和测量区间做对照。无硬件时，交付可执行的测量设计和资料局限。',
-'给建议和最有力的反对理由。若成本权重或尾部延迟改变会导致翻案，把这个条件写入决定。']],
-['审查','review','一次同步改动能合入吗',7,'只审查同步变更是否会丢任务或重复创建，给触发路径、严重度、证据和复验方法。',[
-'锁定改动版本和比较基线。终点为合并意见，不直接改动代码。',
-'追踪远端写入、本地缓存和回执的顺序。若回执丢失，局部成功是否会使下一次同步重复创建？',
-'先验同名、改名和丢回执，再查并发、历史兼容与恢复路径。让只读调查者独立找反例。',
-'隔离重放超时场景，同时检查两端记录数。将原有问题和当前改动引入的问题分开。',
-'列阻塞、建议和待核项。审查已完成仍可建议暂缓合并，标明未覆盖的并发条件。']],
-['学习','learn','读懂四拍握手时序',7,'用四拍时序解释反压，演示一次，给一道变式和答案，不保存笔记。',[
-'目标是从一张新时序图读出发生传输的拍数。讲解完成与读者掌握分开判断。',
-'先固定本例的采样约定。双方在上升沿同时为 1 才成交，单看有效信号不能确定传输。',
-'选一个等待拍、两个连续成交拍和一个空闲拍。再变动一拍就绪信号，检验能否迁移。',
-'有效信号 1110，就绪信号 0111。第 2、3 拍成交。若第 3 拍就绪变为 0，会怎样？',
-'变式仅第 2 拍成交。解释为何等待拍不能计入。未观察到用户作答时，不宣称其已经掌握。']],
-['事务','operate','任务创建后加入清单超时',11,'请只拟飞书部分成功后的恢复步骤，说明如何确认成员关系，不执行真实写入。',[
-'先区分拟定恢复方案和授权实际操作。本例只要方案，不发起任何写入。',
-'保留创建返回的任务标识。核对目标清单成员关系与身份，必要时检查分页和可见性延迟。',
-'任务存在且不在目标清单才需补加。若无法判断，保留待核状态并指定下一次检查。',
-'若另有执行授权，仅补加原任务到指定清单。不得因加清单超时重新创建任务。',
-'同时回读任务和清单成员关系。分开报告创建、入单和实际工作是否办妥。']]
-];
-const back=[
-[1,'冻结依赖旧解释的工作。固定输入，找一个能让两种解释产生不同预测的最小检查。'],
-[0,'重写目标、非目标和验收版本，核对新范围的权限。保留不受影响的工作。'],
-[2,'保留事实，重排依赖和资源。不能按时交付时给出缩小范围或改期的代价。'],
-[3,'保留失败输入，在隔离范围修正当前单元，再跑原例和相邻路径。'],
-[4,'在集成版本补采证据。若真实结果失败，再按原因退回，不能复用旧版通过记录。'],
-[1,'先暂停写入。查回执与目标系统，确认哪些步骤已完成。未能判断时禁止盲目重放。']
-];
-let route=0,step=0,sit=0;
 const on=(el,v)=>el.setAttribute('aria-pressed',String(v));
+function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
+async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
+const stages=[['','Fold','折页','','纸面沿中轴转折，形成连续的 S 形。'],['','Orbit','环绕','','从侧面观察纸页之间的空隙。'],['','Fan','扇面','','绕中心展开的页片。'],['','Tower','叠塔','','旋转视角，观察边缘的错位。'],['','Twist','扭转','','纸页围绕轴线逐层转动。']]
+let step=0,sit=0
 const {PI,abs,sin,cos,pow,exp,sqrt,min,max}=Math;
 const poses=[
 [.64,.28,.12,.02],
@@ -3132,7 +3166,7 @@ function gallery(){
    from=!frozen&&active&&prev.length?prev:null;
    start=performance.now();oldClosed=closed;id=k;
    put('plate','Fig. 0'+(k+1));put('plateName',stages[k][1].toUpperCase());
-   cv.setAttribute('aria-label',stages[k][2]+'阶段纸雕，拖动或按方向键旋转，按回车复位');
+   cv.setAttribute('aria-label',stages[k][2]+'纸雕，拖动或按方向键旋转，按回车复位');
    reset()
  }
 }
@@ -3147,14 +3181,6 @@ function refresh(k){
  turn(k);
  put('plateNo','0'+(k+1));put('pageNo','0'+(k+1)+' / 05');
  put('formName',stages[k][2]+'　'+stages[k][1]);put('artNote',stages[k][4]);
- all('#steps button').forEach((b,i)=>on(b,k===i));
- put('subtitle',[
- '从界定问题到核验结果，用五个阶段推进一项工作。',
- '查找原始证据，用一个反例检验最可能的解释。',
- '比较可行方案，决定现在做、先试验、等待或停止。',
- '每次只改变一个关键条件，记录预期与实际结果。',
- '对照验收条件核验结果，回到最早失效的那一步。'][k]);
- put('enterLabel',k===0?'展开工作主线':'进入'+stages[k][2]+'阶段')
 }
 function focusWork(){
  $('work').focus({preventScroll:true});$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
@@ -3185,7 +3211,7 @@ function exhibit(enter){
  }
  (enter?$('leave'):expand).focus({preventScroll:true});
 }
-function stepArt(d){step=(step+5+d)%5;render()}
+function stepArt(d){step=(step+5+d)%5;refresh(step)}
 expand.onclick=()=>exhibit(true);
 $('leave').onclick=()=>exhibit(false);
 $('beforeArt').onclick=()=>stepArt(-1);
@@ -3205,36 +3231,80 @@ window.addEventListener('keydown',e=>{
 },true);
 window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 
-function render(){
-refresh(step);
-const st=stages[step],rt=routes[route];
-all('#routes button').forEach((b,i)=>on(b,i==route));all('#stages button').forEach((b,i)=>on(b,i==step));
-put('point','0'+(step+1)+' / 05　'+st[1].toUpperCase()+'　·　'+st[2]);put('question',st[4]);put('do',st[5]);put('output',st[6]);put('gate',st[7]);
-put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar-go '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
-put('prev',step?'← '+stages[step-1][2]:'查看主线说明　↗');put('next',step==4?'新一轮　↺':stages[step+1][0]+'　'+stages[step+1][2]+'　→');
-put('related','第 '+rt[3]+' 章　↗');$('related').onclick=()=>go('c'+String(rt[3]).padStart(2,'0'))
+refresh(0)
+const registry={"sugar-architecture": {}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"]}, "sugar-check": {}, "sugar-decide": {}, "sugar-domain-modeling": {}, "sugar-evolve": {}, "sugar-go": {}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {}, "sugar-implement-spec": {}, "sugar-reframe": {}, "sugar-review": {}, "sugar-sharpen": {}, "sugar-spec": {}, "sugar-tdd": {}}
+const skills={
+ go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
+ check:['盘点项目记录','项目目录和既有文档','检查当前项目中 TODO、ISSUE、ADR 的位置。先列出冲突，让我确认后再调整。',11,['go','decide']],
+ decide:['做出关键取舍','一个具体例子和未决问题','同步时同一编号改了标题，应更新还是新增？请先和我讨论判据，暂不实施。',6,['spec','grilling']],
+ sharpen:['改写任务请求','原始想法和预期结果','把“提高同步可靠性”改写为可验证的开发请求，保留原有范围。',1,['decide','spec']],
+ reframe:['找到准确的术语','原话和使用情境','帮我准确表达“重复发送后仍然只有一条记录”，给出术语和反例。',15,['domain-modeling','decide']],
+ grilling:['分轮追问','方案和仍有争议的假设','逐轮追问离线同步方案中尚未解决的选择，每题给出推荐理由。',7,['decide','spec']],
+ 'grill-with-docs':['访谈并记录决定','问题、项目上下文与已有文档','与我讨论双向同步的冲突处理规则，边讨论边记录术语，必要时提议建立 ADR。',7,['spec']],
+ 'domain-modeling':['整理领域模型','领域概念、业务规则和边界案例','核对“来源编号”和“记录身份”的区别，将已确认的定义写入项目术语表。',15,['spec','decide']],
+ spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['implement-spec','implement']],
+ implement:['实施单项改动','一张工作票或明确的局部改动','按工作票修复重复创建记录的问题，验证原始失败能否重现及修复。',5,['review','tdd']],
+ 'implement-spec':['集成交付完整规格','需求规格、多张工作票和依赖','根据现有 spec 拆解依赖，安排实施与集成，逐条核对验收证据。',8,['review']],
+ tdd:['从失败测试开始','一个可以观察的行为','用失败测试复现同一请求重试两次后重复创建的问题，再做最小修复。',5,['implement','review']],
+ review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','evolve']],
+ architecture:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
+ 'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据模块例化和端口定义绘制微架构图。先汇总模块清单，等我确认后再建拓扑。',7,['grill-with-docs','review']],
+ evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['decide','spec']]
 }
-function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
-buttons('routes',routes,x=>x[0]+'<span>'+x[1]+'</span>',i=>{route=i;render()});
+const groups=[
+ ['还没想清','Explore','go decide sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
+ ['已有项目','Project','check architecture domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
+ ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
+ ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
+ ['代码与变更','Code','review architecture tdd evolve','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
+ ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
+]
+const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k
+let selected,active
+const drafts=new Map()
+function pick(k){
+ if(selected)drafts.set(selected,$('brief').value)
+ selected=k
+ const [title,input,example]=skills[k]
+ put('pickName',nameOf(k));put('pickTitle',title);put('pickBody','准备材料　'+input)
+ $('brief').value=drafts.get(k)??example
+ all('#intents button').forEach(el=>on(el,el.dataset.skill===k))
+}
+function choose(i,scroll=true){
+ for(const id of ['stages','materials'])all('#'+id+' button').forEach((e,j)=>on(e,i===j))
+ $('intents').replaceChildren()
+ groups[i][2].split(' ').forEach(k=>{
+ const b=document.createElement('button');b.dataset.skill=k;b.textContent=skills[k][0];b.onclick=()=>pick(k);$('intents').append(b)
+ })
+ pick(groups[i][2].split(' ')[0])
+ if(scroll)focusWork()
+}
+buttons('stages',groups,g=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+g[3]+'"/></svg><span class="stageText"><span>'+g[1]+'</span><b>'+g[0]+'</b></span>',choose,'stage')
+buttons('materials',groups,g=>g[0],i=>choose(i,false))
+choose(0,false)
+$('copy').onclick=()=>copy($('copy'),nameOf(selected)+' '+$('brief').value.trim())
+function arch(k){
+ active=k
+ const [title,input,example,doc,next]=skills[k]
+ put('archId',nameOf(k));put('archHead',title);put('archIn',input);put('archPrompt',nameOf(k)+' '+example)
+ const row=all('#architecture table tbody tr').find(r=>r.cells[1].textContent.trim().split(/[（ ]/)[0]===nameOf(k))
+ put('archBody',row?.cells[0].textContent||title)
+ $('archDoc').onclick=()=>go('c'+String(doc).padStart(2,'0'))
+ all('#directory button').forEach((b,i)=>on(b,ids[i]===k))
+ const info=registry['sugar-'+k]
+ $('deps').replaceChildren();$('links').replaceChildren()
+ function link(id,key,label){
+ const b=document.createElement('button');b.className='link';b.textContent=label+' ↗';b.onclick=()=>arch(key);$(id).append(b)
+ }
+ for(const [field,prefix] of [['required','必需'],['optional','可选']])for(const dep of info[field]||[])link('deps',dep.slice(6),prefix+' · '+dep)
+ if(!$('deps').children.length)put('deps','可独立使用')
+ next.forEach(key=>link('links',key,skills[key][0]))
+}
+buttons('directory',ids,(k,i)=>'<em>'+String(i+1).padStart(2,'0')+'</em>'+skills[k][0],i=>{arch(ids[i]);if(innerWidth<760)$('passport').scrollIntoView({block:'start'})})
+arch('go')
+$('inspect').onclick=()=>{go('architecture');arch(selected);$('passport').scrollIntoView({block:'start'})}
+$('copyArch').onclick=()=>copy($('copyArch'),$('archPrompt').textContent)
 
-    buttons('stages',stages,(x,i)=>figureIcon(i)+'<span class="stageText"><span><em>0'+(i+1)+'</em>'+x[1]+'</span><b>'+x[2]+'</b></span>',i=>{if(i===step)focusWork();else{step=i;render()}},'stage');
-    buttons('steps',stages,x=>'<em>'+x[0]+'</em><span>'+x[2]+'</span>',i=>{step=i;render()});
-    $('next').onclick=()=>{step=(step+1)%5;render()};$('prev').onclick=()=>{if(step){step--;render()}else go('c05')};
-function showBack(v){
-     $('backLink').setAttribute('aria-expanded',String(v));
-     if(v)requestAnimationFrame(()=>$('recovery').scrollIntoView({block:'nearest'}));
-     $('recovery').hidden=!v;let [n,t]=back[$('error').selectedIndex];all('.stage').forEach((b,i)=>b.classList.toggle('back',v&&n==i));put('backHint',t);put('returnBtn','返回 '+stages[n][0]+' · '+stages[n][2]+' →');$('returnBtn').onclick=()=>{step=n;showBack(false);render();focusWork()}}
-$('backLink').onclick=()=>showBack($('recovery').hidden);$('hideBack').onclick=()=>showBack(false);$('error').onchange=()=>showBack(true);
-async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
-$('copy').onclick=()=>copy($('copy'),$('prompt').textContent);
-render();
-const archData=[
-['$sugar-decide','关键决策','选择会改变路线时','U → G','先做哪项决定？','拆开能查清的事实与需要选择的偏好，按依赖关系分轮澄清。先检查硬约束，再比较现状和备选。','候选、必须满足的条件、能推翻首选的反例','D、状态、适用边界、何时重开。未经授权不实施。','两个项目各有一条同名同序号任务。项目名也能改。本周要不要合并？只给决策。','c06','调研与决策'],
-['$sugar-go','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
-['$sugar-evolve','方法改进','有可重放的失败时','R → 评估 → 新版本','这条经验值得变成规则吗？','先找最小失败和不应该触发的反例。在隔离副本上比较基线和候选，先约定判据与成本上限。','失败证据、旧版、候选变化、未见过的题','保留、补证、试用、推广或撤回的判决与依据。','评估“每次同步都要查远端”是否过宽。列反例和受控试用计划，不改正式版。','c14','升级与评估']];
-function arch(i){let a=archData[i];all('#archButtons button').forEach((b,j)=>on(b,i==j));['archId','archHead','archBody','archIn','archOut'].forEach((k,j)=>put(k,a[j+3]));put('archPrompt',a[0]+' '+a[8]);put('archDoc',a[10]+'　↗');$('archDoc').onclick=()=>go(a[9])}
-buttons('archButtons',archData,x=>'<div class="serial">'+x[0]+'</div><b>'+x[1]+'</b><small>'+x[2]+'</small>',arch);
-arch(1);$('copyArch').onclick=()=>copy($('copyArch'),$('archPrompt').textContent);
 const trail=[['AC-2','重放不重复','可观察条件','同一来源已经写入，第一次回执丢失。第二次请求后，接收端仍应只有一条，客户端拿到原来的编号。'],['D-1','稳定身份','取舍与边界','使用来源库与任务编号共同标识对象。只有接收端能按键复用记录时，才认为自动重放可以安全进行。'],['T-2','只换本地索引','先隔离一个变量','保留接收端逻辑。局部修改能消除同名碰撞，却可能仍有重复写入。去看接收端实际行数。'],['E-2','仍创建两条','反例 · 退回 U','本地只缓存了 R2，接收端却同时有 R1 和 R2。证据见 observed.txt 第 24–25 行。回 U 查写入和回执的顺序，再回 G 核对接收端能力。'],['T-3 → E-3','接收端复用','回到 R 核验','重试返回 R1。最终组十个用例通过，接收端只留一条。本例未验证真实接口、并发和去重键过期。']];
 function trace(i){all('#traceGrid button').forEach((b,j)=>on(b,i===j));put('traceText',trail[i][3])}
 buttons('traceGrid',trail,x=>'<b>'+x[0]+'</b><strong>'+x[1]+'</strong><small>'+x[2]+'</small>',trace);trace(3);
@@ -3256,7 +3326,16 @@ const situations=[
 ['假设 11:00 获证','15:05','2 项','缺 80 分钟','午前放不下连续重放','11:00 到午休只有 60 分钟，95 分钟重放最早下午 15:05 结束。后续复核还要 90 分钟，距硬截止仍缺 50 分钟。','post-sim/at-1100',[...fixed,[0,1,0,90],[2,1,240,335]],2,'未排入　T-5、T-6'],
 ['改交离线简报','14:35','0 项','40 分钟','切换交付范围','离线分支新增 T-7 和 T-8。资料齐全才交离线比对，资料不足则交缺口。原重放、技术验收没有被关闭，变更承诺需由负责人确认。','post-sim/offline',[...fixed,...finals(7)],7,'仅统计离线分支']];
 function chooseTicket(id){all('[data-ticket]').forEach(b=>on(b,+b.dataset.ticket===id));$('ticket').innerHTML='<div class="cap">T-'+id+'　/　任务</div><h3>'+jobs[id][0]+'</h3><p>'+jobs[id][1]+'</p>'}
-function schedule(i){sit=i;const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
+function schedule(i){sit=i;
+const [skill,title,text]=[
+ ['implement-spec','按规格安排集成','资源可用，核对任务依赖和验收条件后再安排实施。'],
+ ['decide','先确认许可边界','许可恢复时间未定，先判断是否等待、并行核验或调整承诺。'],
+ ['decide','重新协商截止时间','许可恢复后仍有工时缺口。比较延期和缩小范围的影响。'],
+ ['spec','明确离线简报的交付范围','将可交付的证据与仍待重放的技术结论分开记录。']
+][i]
+put('scenarioTitle',title);put('scenarioText',text);put('scenarioSkill',nameOf(skill)+' ↗')
+$('scenarioSkill').onclick=()=>{go('architecture');arch(skill);$('passport').scrollIntoView({block:'start'})}
+const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
 $('plot').innerHTML='<div class="lane"><div></div><div class="axis">'+['09:30','12:00','13:30','15:15','15:45'].map((a,n)=>'<span style="left:'+ [0,40,64,92,100][n]+'%">'+a+'</span>').join('')+'</div></div>'+['工程师','仿真器','分析代理'].map((n,j)=>'<div class="lane"><b>'+n+'</b><div class="track">'+z[7].filter(y=>y[1]===j).map(([k,_,a,b])=>'<button class="bar" title="'+jobs[k][0]+'" data-row="'+j+'" data-ticket="'+k+'" style="left:'+a/3.75+'%;width:'+(b-a)/3.75+'%">T-'+k+'</button>').join('')+'</div></div>').join('');
 const at=t=>String(Math.floor((570+t)/60)).padStart(2,'0')+':'+String((570+t)%60).padStart(2,'0');
 $('mobileChart').innerHTML=['工程师','仿真器','分析代理'].map((n,j)=>{
@@ -3268,32 +3347,47 @@ $('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar-implement/scrip
 const chapters=all('.chapter');
 chapters.forEach(c=>{let a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<span class="num">'+c.id.slice(1)+'</span>'+c.querySelector('h2').textContent.split(' · ')[0];a.onclick=e=>{e.preventDefault();go(c.id,true)};$('index').appendChild(a)});
 all('.codeWrap').forEach(w=>{const btn=document.createElement('button');btn.textContent='复制';btn.onclick=()=>copy(btn,w.querySelector('code').textContent);w.appendChild(btn)});
+const shelves=['全部','入门','实践','复盘','记录']
+let shelf=0
+buttons('shelves',shelves,x=>x,i=>{shelf=i;$('query').value='';filter();window.scrollTo(0,0)})
+for(const code of all('.chapter :not(pre)>code, .catalog td code')){
+ const key=code.textContent.slice(7)
+ if(!ids.includes(key)||code.textContent!==nameOf(key)||code.closest('a,pre'))continue
+ const b=document.createElement('button')
+ b.className='skillRef';b.textContent=code.textContent
+ b.onclick=()=>{go('architecture');arch(key);$('passport').scrollIntoView({block:'start'})}
+ code.replaceWith(b)
+}
 function filter(){
+ all('#shelves button').forEach((b,i)=>on(b,shelf===i))
+
  let q=$('query').value.trim().toLowerCase(),count=0;
  chapters.forEach((c,i)=>{
  c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));c.normalize();
- let ok=!q||c.textContent.toLowerCase().includes(q);c.hidden=!ok;all('#index a')[i].hidden=!ok;
- if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON')nodes.push(it.currentNode);
+ let ok=(!shelf||shelf===(i<5?1:i<13?2:i<16?3:4))&&(!q||c.textContent.toLowerCase().includes(q));c.hidden=!ok;all('#index a')[i].hidden=!ok;
+ if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON'||it.currentNode.parentNode.classList.contains('skillRef'))nodes.push(it.currentNode);
  for(let t of nodes){let p=t.nodeValue.toLowerCase().indexOf(q);if(p<0)continue;let f=document.createDocumentFragment(),s=t.nodeValue;
  while(p>=0){f.appendChild(document.createTextNode(s.slice(0,p)));let m=document.createElement('mark');m.textContent=s.slice(p,p+q.length);f.appendChild(m);s=s.slice(p+q.length);p=s.toLowerCase().indexOf(q)}f.appendChild(document.createTextNode(s));t.replaceWith(f)}}}
  });put('found',count+' / 17 章');$('none').hidden=count>0;
 }
-$('query').oninput=()=>{filter();window.scrollTo(0,0)};
+$('query').oninput=()=>{shelf=0;filter();window.scrollTo(0,0)};
 function go(key,keep=false,push=true){
  let target=$(key),section=target?.closest('.chapter')||null;
  let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
  for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
  all('nav button').forEach(b=>on(b,b.dataset.tab===id));
- if(section&&section.hidden)keep=false; if(!keep&&$('query').value){$('query').value='';filter()}
+ if(section&&section.hidden)keep=false;
+ if(!keep&&($('query').value||shelf)){shelf=0;$('query').value='';filter()}
+ document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',schedule:'排期推演',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
  if(push&&location.hash!=='#'+key)history.pushState(null,'','#'+key);
- document.title=(section?section.querySelector('h2').textContent:({home:'个人工作方法论',book:'完整手册',schedule:'排期推演',architecture:'技能架构'})[id])+' — SUGAR'; if(section)(section.querySelector('mark')||target||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
+ if(section)(section.querySelector('mark')||target||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
 }
 function highlight(){if($('book').hidden)return;const vis=chapters.filter(c=>!c.hidden),c=vis.filter(n=>n.getBoundingClientRect().top<145).pop()||vis[0];all('#index a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+c?.id))}
 all('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('toc').onclick=()=>go('book',true);$('print').onclick=()=>window.print();
 window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1),true,false));
 window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchBook()}});
-go(location.hash.slice(1),false,false);
+filter();go(location.hash.slice(1),false,false);
 
 </script>
 </body></html>

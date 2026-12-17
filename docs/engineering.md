@@ -14,7 +14,9 @@ CI 对提交和合并请求运行发布和项目基准。手动开发先运行 q
 
 ## 网站与离线手册
 
-红色纸雕、五阶段导航和全屏画廊来自 tools/art 下的 page.html、geometry.js、paper.js 和 motion.js。编辑源模板和 tools/ui.js，再由 tools/build.py 同步生成 SUGAR-site/index.html 与 outputs/SUGAR.html。不要手改生成页面。发布时用 tools/site-test.cjs 检查四种屏宽、导航、目录、画廊及搜索。截图输出到 outputs/site。
+修改网站前先阅读[网站视觉与交互规范](site-design.md)，对照桌面和手机基准图。发布检查会验证实际渲染及交互。
+
+红色纸雕、材料导航和全屏画廊来自 tools/art 下的 page.html、geometry.js、paper.js 和 motion.js。编辑源模板和 tools/ui.js，再由 tools/build.py 同步生成 SUGAR-site/index.html 与 outputs/SUGAR.html。不要手改生成页面。发布时用 tools/site-test.cjs 检查四种屏宽、导航、目录、画廊及搜索。截图输出到 outputs/site。
 
 ## 发布与来源
 
@@ -24,7 +26,7 @@ skills.json 声明必需依赖 required、可选依赖 optional 和组合 bundle
 
 vendor/manifest.json 记录上游名称和标准化换行后的 SHA-256。上游版本与许可证未知时保留 null，发布前需自行核实授权。升级时从可信上游逐项比对，只替换技能名和必需调用名，审查后更新指纹。上游 grill-with-docs 保留 disable-model-invocation，官方 quick_validate 不接受此字段。保留原文的例外不能表述为官方校验通过。
 
-dist/CHECKSUMS.sha256 列出当前发布的版本化套件、独立包和组合包。旧 outputs 下手工归档仅用于追溯，不是发布入口。按清单选择文件，不发布整个工作目录。
+dist/CHECKSUMS.sha256 列出当前发布的版本化套件、网站部署包、独立包和组合包。旧 outputs 下手工归档仅用于追溯，不是发布入口。按清单选择文件，不发布整个工作目录。
 
 ## 人工复核
 

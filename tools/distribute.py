@@ -25,6 +25,16 @@ def distribute(archive, files):
     with TemporaryDirectory(dir=dest) as tmp:
         stage=Path(tmp)
         shutil.copyfile(archive,stage/f'SUGAR-{version}.zip')
+        site=stage/f'SUGAR-site-{version}.zip'
+        with ZipFile(archive) as kit:
+            html=kit.read('SUGAR/SUGAR.html')
+        if html!=(ROOT/'SUGAR-site/index.html').read_bytes():
+            raise ValueError('Website differs from packaged handbook')
+        with ZipFile(site,'w',ZIP_DEFLATED) as z:
+            z.writestr('index.html',html)
+        with ZipFile(site) as z:
+            if z.namelist()!=['index.html'] or z.read('index.html')!=html:
+                raise ValueError('Invalid website archive')
         packages={'skills/'+n:[n] for n in data['skills']}
         packages.update({'bundles/'+n:resolve_skills(data['skills'],roots) for n,roots in data['bundles'].items()})
         for name,names in packages.items():

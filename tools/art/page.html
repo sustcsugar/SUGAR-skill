@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 个人工作方法论。交互浏览五个阶段、六条工作路线、十六个技能与十七章完整手册。">
-<title>SUGAR — 个人工作方法论</title>
+<meta name="description" content="SUGAR 从手头的材料开始。交互浏览六类工作入口、十六个技能与十七章完整手册。">
+<title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
 <!--CSS-->
@@ -25,7 +25,7 @@
 <header><div class="frame mast">
 <button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
 <nav aria-label="主导航">
-<button data-tab="home" aria-pressed="true"><span class="long">工作主线</span><span class="short">主线</span></button>
+<button data-tab="home" aria-pressed="true"><span class="long">技能导航</span><span class="short">导航</span></button>
 <button data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></button>
 <button data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></button>
 <button data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></button>
@@ -39,9 +39,9 @@
 <section class="title">
 <div class="edition cap"><i></i> FIELD MANUAL <span> / </span> V.{{VERSION}}</div>
 <h1>SU<span>GA</span>R</h1>
-<h2>个人工作方法论</h2>
-<p id="subtitle">从界定问题到核验结果，把复杂工作拆成可验证的五步。</p>
-<button id="enter" class="action"><span>展开工作主线</span><svg class="ico"><use href="#arr"/></svg></button>
+<h2>从手头的材料开始</h2>
+<p id="subtitle">选一个起点，找到合适的技能和一条可以直接使用的指令。</p>
+<button id="enter" class="action"><span>帮我选技能</span><svg class="ico"><use href="#arr"/></svg></button>
 </section>
 <figure>
 <div class="folioHead"><div class="brand"><svg><use href="#identity"/></svg><strong>SUGAR</strong></div><span class="cap">FORM STUDIES　/　112 SHEETS</span><button id="leave" aria-label="退出画廊"><span>ESC</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
@@ -52,37 +52,22 @@
 <canvas id="sculpture" role="img" tabindex="0" aria-label="纸雕，拖动或按方向键旋转，按回车复位"></canvas>
 </div>
 <figcaption>
-<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">SCOPE</b></span>
+<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">FOLD</b></span>
 <div class="handling"><button id="reset" title="重置视角" aria-label="重置纸雕视角"><svg class="ico"><use href="#rotate"/></svg><span id="hint">拖动旋转</span></button>
 <button id="motion" aria-label="暂停动画"><svg class="ico"><use href="#hold"/></svg></button><button id="expand" aria-label="打开纸雕画廊" title="打开纸雕画廊"><svg class="ico" viewBox="0 0 20 20"><path d="M8 2H2v6m10-6h6v6M8 18H2v-6m10 6h6v-6"/></svg></button></div>
 </figcaption>
 </figure>
 </div>
-<div id="stages" aria-label="工作阶段"></div>
+<div id="stages" aria-label="选择已有材料"></div>
 </div>
 <section id="work" tabindex="-1">
-<div class="kicker"><span class="cap">01　/　WORKFLOW</span><button class="link" data-go="c01">快速上手　↗</button></div>
-<div class="workTitle"><h2>这次要交付什么？</h2><div id="steps" aria-label="选择阶段"></div></div>
-<div class="editorial">
-<aside><div class="label">工作路线</div><div id="routes"></div></aside>
-<div class="practice" aria-live="polite">
-<div class="cap" id="point"></div>
-<h2 id="question"></h2><p id="do"></p>
-<dl><dt>留下什么</dt><dd id="output"></dd><dt>何时继续</dt><dd id="gate"></dd></dl>
-<div class="spread"><button class="link" id="prev">上一步</button><button class="action" id="next">下一步</button></div>
-</div>
-<div class="case">
-<div class="label">实例</div><h3 id="exampleTitle"></h3><p id="example"></p>
-<div class="spread ruled"><h4>发给代理</h4><button class="link" id="copy">复制指令</button></div>
-<p class="command" id="prompt"></p>
-<div class="actions"><button class="link" id="related"></button><button class="link" data-go="c07">路线说明　↗</button></div>
-</div>
-</div>
-<button class="fold" aria-controls="recovery" aria-expanded="false" id="backLink">遇到问题，退回哪一步？<span aria-hidden="true"></span></button>
-<div id="recovery" hidden>
-<div><label for="error" class="label">现在的情况</label><select id="error"><option>证据推翻了假设</option><option>目标或验收变了</option><option>资源或方案不可行</option><option>实现明确有误</option><option>漏采最终证据</option><option>不确定外部写入是否成功</option></select></div>
-<div><p id="backHint" aria-live="polite"></p><div class="actions"><button class="action" id="returnBtn"></button><button class="link" data-go="c10">恢复指南　↗</button><button class="link" id="hideBack">收起 ↑</button></div></div>
-</div>
+<div class="kicker"><span class="cap">01　/　SKILL FINDER</span><button class="link" data-go="c01">快速上手　↗</button></div>
+<div class="pageTitle"><h2>你手上有什么？</h2><p>直接选择最接近的情况。已有明确任务时，可以跳到对应技能。</p></div>
+<div id="materials"></div>
+<div class="finder"><div><span class="cap">希望得到什么</span><div id="intents"></div></div>
+<div class="pick" aria-live="polite"><span class="cap" id="pickName"></span><h3 id="pickTitle"></h3><p id="pickBody"></p>
+<label class="cap" for="brief">替换为自己的任务</label><textarea id="brief" rows="3"></textarea>
+<div class="spread"><button class="action" id="copy">复制完整指令</button><button class="link" id="inspect">查看技能关系 ↗</button></div></div></div>
 </section></div>
 <div id="schedule" class="frame inner" hidden>
 <div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
@@ -98,19 +83,19 @@
 </div>
 </div>
 <div class="result"><div id="explain" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
+<div class="handoff"><div><span class="cap">从排期到行动</span><h3 id="scenarioTitle"></h3><p id="scenarioText"></p></div><button id="scenarioSkill" class="action"></button></div>
 <div class="actions"><button class="action" id="planCmd">复制复算命令</button><button class="link" data-go="c13">交接与复算说明　↗</button></div>
 <section class="chapterReports" style="margin:40px 0;overflow:auto"><h2>排期复算结果</h2><!--REPORTS--></section>
 </div>
 <div id="architecture" class="frame inner" hidden>
 <div class="kicker"><span class="cap">03　/　SKILLS</span><button class="link" data-go="c04">技能目录与用法　↗</button></div>
-<div class="pageTitle"><h1>技能架构</h1><p>选择入口用 $sugar-go，关键取舍交给决策技能。<br>需要改变工作方法时，再启动评估。</p></div>
-<div id="archButtons" aria-label="选择技能"></div>
-<section class="archPanel">
-<div><div class="cap" id="archId"></div><h2 id="archHead"></h2><p id="archBody"></p><dl><dt>输入</dt><dd id="archIn"></dd><dt>交回主线</dt><dd id="archOut"></dd></dl></div>
-<div><div class="spread"><h3>调用示范</h3><button class="link" id="copyArch">复制指令</button></div><p id="archPrompt" class="command"></p><button class="link" id="archDoc"></button></div>
-</section>
+<div class="pageTitle"><h1>技能架构</h1><p>根据产物选择技能。展开任一技能，查看需要的材料、可选衔接和实际依赖。</p></div>
+<div class="atlas"><div id="directory"></div><div class="pick" id="passport" tabindex="-1">
+<span class="cap" id="archId"></span><h2 id="archHead"></h2><p id="archBody"></p>
+<dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>可能接着用</dt><dd id="links"></dd></dl>
+<p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div></div></div>
 <section class="catalog">
-<div class="kicker"><span class="cap">INDEX　/　16 SKILLS　+　06 ROUTES</span></div><h2>已实现的技能</h2>
+<div class="kicker"><span class="cap">INDEX　/　16 SKILLS　+　06 ENTRIES</span></div><h2>已实现的技能</h2>
 <!--CAT-->
 </section>
 <section class="trace"><div class="kicker"><span class="cap">CASE　/　EVIDENCE</span><button class="link" data-go="c12">重放同步实验　↗</button></div>
@@ -123,7 +108,7 @@
 <aside class="rail">
 <div class="kicker"><span class="cap">04　/　MANUAL</span><button class="link" id="print">打印手册</button></div>
 <label class="searchField"><svg class="ico"><use href="#loupe"/></svg><input type="search" placeholder="检索全文" id="query" aria-label="检索手册全文"><span id="found" aria-live="polite">17 章</span></label>
-<div id="index"></div>
+<div id="shelves" aria-label="按主题阅读"></div><div id="index"></div>
 </aside>
 <article id="chapters"><p id="none" hidden>没有匹配的章节，请更换关键词。</p><!--BOOK--></article>
 </div><button id="toc" aria-label="返回目录">目录</button>

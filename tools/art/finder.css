@@ -1,0 +1,56 @@
+#stages{grid-template-columns:repeat(6,1fr)}
+#stages svg{width:clamp(26px,2.4vw,50px);height:auto;stroke:currentColor;fill:none;stroke-width:1.2}
+#stages .stageText{min-width:0}
+#stages .stageText b{font-size:clamp(14px,1.18vw,20px)}
+#work .pageTitle h2{font-size:clamp(31px,3.6vw,68px);letter-spacing:-.03em}
+#materials{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+#materials button{font-size:15px;border:1px solid #bab8ae;padding:10px 18px;border-radius:30px}
+#materials button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.finder,.atlas{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:start;margin-bottom:80px}
+#intents{margin-top:18px}
+#intents button,#directory button{display:flex;align-items:center;text-align:left;width:100%;padding:18px 0;border-top:1px solid #cccac2;font-size:clamp(16px,1.35vw,22px)}
+#directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+#directory button{font-size:15px;padding:16px 0}
+#directory em{font:12px var(--mono);margin-right:12px;color:var(--mute)}
+#intents button[aria-pressed=true],#directory button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+#intents button[aria-pressed=true]:after{content:'↗';margin-left:auto}
+.pick{border-top:2px solid var(--red);padding:25px 0;min-width:0}
+.pick>.cap{color:var(--red)}
+.pick h3,.pick h2{font-size:clamp(27px,2.6vw,48px);margin:18px 0 12px;letter-spacing:-.035em}
+.pick p{color:var(--mute);line-height:1.8;margin:12px 0 26px}
+.pick textarea,.pick .command{font:16px/1.8 var(--sans);color:var(--ink);width:100%;background:#ebe9e1;border:0;border-radius:0;resize:vertical;padding:18px;margin:12px 0 20px}
+.pick dd button{margin:0 15px 8px 0}
+.pick dt{color:var(--mute);font-size:13px;margin-bottom:9px}
+.pick dd{margin:0 0 18px}
+.pick .spread{gap:15px;flex-wrap:wrap}
+.atlas{grid-template-columns:1fr 1fr}
+.chapterReports summary{padding:19px 0;border-top:1px solid #cccac2;cursor:pointer}
+.chapterReports .table-wrap{overflow:auto}
+.chapterReports table{border-collapse:collapse;font-size:14px;width:100%}
+.chapterReports :is(th,td){padding:10px;border-bottom:1px solid #cccac2}
+.chapterReports pre{overflow:auto;padding:14px 0}
+@media(max-width:900px){#stages .stage{gap:6px}.atlas{grid-template-columns:1fr;gap:24px}}
+@media(max-width:760px){
+.cover{grid-template-rows:minmax(440px,1fr) auto}
+#stages{grid-template-columns:repeat(3,1fr)}
+#stages .stage{display:flex;gap:7px;min-height:58px;padding:0}
+#stages svg{width:21px}
+#stages .stageText span{display:none}
+#stages .stageText b{font-size:13px}
+.finder{grid-template-columns:1fr;gap:24px}
+#materials button{padding:8px 12px;font-size:13px}
+#directory button{font-size:14px}
+#work .pageTitle h2{font-size:28px}
+.pick .action{gap:12px}
+.title h2{font-size:clamp(16px,4.3vw,24px)}
+}
+
+.handoff{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px;padding:28px 0;border-top:1px solid var(--red);margin:28px 0}
+.handoff h3{font-size:24px;margin:12px 0}
+.handoff p{font-size:16px;color:var(--mute)}
+#shelves{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+#shelves button{font-size:13px;padding:6px 10px;border:1px solid #cdcac2;border-radius:30px}
+#shelves button[aria-pressed=true]{color:white;background:var(--ink)}
+.skillRef{color:var(--red);font-family:var(--mono);font-size:.93em;text-decoration:underline;text-underline-offset:4px}
+
+@media print{#shelves,.handoff button{display:none}}

@@ -86,7 +86,7 @@ function gallery(){
    from=!frozen&&active&&prev.length?prev:null;
    start=performance.now();oldClosed=closed;id=k;
    put('plate','Fig. 0'+(k+1));put('plateName',stages[k][1].toUpperCase());
-   cv.setAttribute('aria-label',stages[k][2]+'阶段纸雕，拖动或按方向键旋转，按回车复位');
+   cv.setAttribute('aria-label',stages[k][2]+'纸雕，拖动或按方向键旋转，按回车复位');
    reset()
  }
 }
@@ -101,14 +101,6 @@ function refresh(k){
  turn(k);
  put('plateNo','0'+(k+1));put('pageNo','0'+(k+1)+' / 05');
  put('formName',stages[k][2]+'　'+stages[k][1]);put('artNote',stages[k][4]);
- all('#steps button').forEach((b,i)=>on(b,k===i));
- put('subtitle',[
- '从界定问题到核验结果，用五个阶段推进一项工作。',
- '查找原始证据，用一个反例检验最可能的解释。',
- '比较可行方案，决定现在做、先试验、等待或停止。',
- '每次只改变一个关键条件，记录预期与实际结果。',
- '对照验收条件核验结果，回到最早失效的那一步。'][k]);
- put('enterLabel',k===0?'展开工作主线':'进入'+stages[k][2]+'阶段')
 }
 function focusWork(){
  $('work').focus({preventScroll:true});$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
@@ -139,7 +131,7 @@ function exhibit(enter){
  }
  (enter?$('leave'):expand).focus({preventScroll:true});
 }
-function stepArt(d){step=(step+5+d)%5;render()}
+function stepArt(d){step=(step+5+d)%5;refresh(step)}
 expand.onclick=()=>exhibit(true);
 $('leave').onclick=()=>exhibit(false);
 $('beforeArt').onclick=()=>stepArt(-1);

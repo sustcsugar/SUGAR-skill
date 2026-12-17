@@ -1,6 +1,60 @@
 const {chromium}=require('playwright')
 const {resolve}=require('node:path'),{pathToFileURL}=require('node:url'),fs=require('node:fs')
 const assert=require('node:assert/strict')
+async function checkCover(page,width){
+ const art=page.locator('#sculpture'),motion=page.locator('#motion')
+ const mobile=width<760
+ const title=await page.locator('.title h1').boundingBox(),box=await art.boundingBox()
+ assert.ok(box.width>width*.33 && box.height>300,'paper sculpture too small')
+ assert.ok(mobile?box.y>=title.y+title.height:box.x>title.x+title.width*.9,'cover composition')
+ const style=await page.evaluate(()=>{
+  const css=s=>getComputedStyle(document.querySelector(s))
+  return [css('html').backgroundColor,css('.title h1').color,css('.stage[aria-pressed=true]').color,
+   parseFloat(css('.title h1').fontSize),parseFloat(css('.title h1').fontWeight)]
+ })
+ assert.deepEqual(style.slice(0,3),['rgb(247, 246, 241)','rgb(25, 25, 22)','rgb(222, 48, 14)'])
+ assert.ok(style[3]>=width*(mobile ? .2 : .1)&&style[4]>=600,'brand type too small or light')
+ assert.equal(await motion.getAttribute('aria-label'),width===1440?'暂停动画':'播放动画')
+ if(width===1440){await motion.click();await page.click('#reset')}
+ await page.mouse.move(1,1)
+ // Read the composited screenshot, including WebGL canvases without preserveDrawingBuffer.
+ const frame=async()=>page.evaluate(async png=>{
+  const img=new Image();img.src='data:image/png;base64,'+png;await img.decode()
+  const ctx=document.createElement('canvas').getContext('2d')
+  ctx.drawImage(img,0,0,80,80)
+  const pixels=ctx.getImageData(0,0,80,80).data
+  let count=0,dark=0,hash=0
+  for(let i=0;i<pixels.length;i+=4){
+   const r=pixels[i],g=pixels[i+1],b=pixels[i+2]
+   if(r>90&&r>g*1.8&&r>b*1.8){count++;if(r<195)dark++}
+   hash=(hash*31+r-g)|0
+  }
+  return {count,dark,hash}
+ },(await art.screenshot()).toString('base64'))
+ const still=await frame()
+ assert.ok(still.count>650 && still.dark>30,'missing red paper or layer shading '+JSON.stringify(still))
+ if(width!==1440)return
+ assert.deepEqual(await frame(),still,'paused sculpture changed')
+ const x=box.x+box.width/2,y=box.y+box.height/2
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+95,y+25,{steps:5});await page.mouse.up()
+ assert.equal(await page.innerText('#hint'),'重置视角')
+ assert.notEqual((await frame()).hash,still.hash,'drag did not rotate sculpture')
+ await page.click('#reset')
+ assert.equal((await frame()).hash,still.hash,'view reset')
+ await motion.click()
+ assert.equal(await motion.getAttribute('aria-label'),'暂停动画')
+ await page.waitForTimeout(350)
+ assert.notEqual((await frame()).hash,still.hash,'animation did not resume')
+ await motion.click()
+ await page.click('#expand')
+ for(const name of ['FOLD','ORBIT','FAN','TOWER','TWIST']){
+  assert.equal(await page.textContent('#plateName'),name)
+  await page.click('#afterArt')
+ }
+ assert.equal(await page.textContent('#plateName'),'FOLD')
+ await page.keyboard.press('Escape')
+ assert.ok(await page.locator('#expand:focus').count())
+}
 ;(async()=>{
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']})
 try{
@@ -17,14 +71,25 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  await page.screenshot({path:'outputs/site/home-'+width+'.png'})
  assert.deepEqual(errors,[])
  assert.ok((await page.locator('.edition').innerText()).includes(version))
- assert.equal(await page.locator('.stage').count(),5)
+ assert.equal(await page.locator('.stage').count(),6)
  assert.equal(await page.locator('.chapter').count(),17)
  const broken=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"],[data-go]')].map(a=>a.dataset.go||decodeURIComponent(a.hash.slice(1))).filter(id=>!document.getElementById(id)))
  assert.deepEqual(broken,[])
- if(width===1440){
-  await page.click('#motion');await page.click('#expand');await page.click('#afterArt');await page.click('#leave')
- }
+ await checkCover(page,width)
  await page.click('#enter')
+ if(width===1440)await page.waitForTimeout(900)
+ await page.click('#materials button:last-child')
+ assert.equal(await page.innerText('#pickName'),'$sugar-architecture-ic')
+ await page.fill('#brief','测试保留草稿')
+ await page.click('#intents button:last-child')
+ await page.click('#intents button:first-child')
+ assert.equal(await page.inputValue('#brief'),'测试保留草稿')
+ if(width===1440){await page.reload();await page.click('#stages button:last-child');await page.waitForTimeout(1000);await page.screenshot({path:'outputs/site/finder.png'})}
+ await page.click('#inspect')
+ assert.equal(await page.locator('#directory button').count(),16)
+ if(width===1440){await page.waitForTimeout(800);await page.screenshot({path:'outputs/site/atlas.png'})}
+ await page.click('#deps button')
+ assert.equal(await page.locator('#deps button').count(),2)
  for(const id of ['schedule','architecture','book','home']){
    await page.click('[data-tab='+id+']')
    assert.ok(await page.locator('#'+id).isVisible())
@@ -32,7 +97,13 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  }
  assert.equal(await page.locator('.chapterReports details').count(),4)
  assert.equal(await page.locator('#architecture table tbody tr').count(),16)
+ await page.click('[data-tab=schedule]')
+ await page.click('#situations button:last-child')
+ await page.click('#scenarioSkill')
+ assert.equal(await page.innerText('#archId'),'$sugar-spec')
  await page.keyboard.press('Control+k')
+ await page.click('#shelves button:last-child')
+ assert.equal(await page.locator('.chapter:visible').count(),1)
  await page.fill('#query','no-match-70617')
  assert.ok(await page.locator('#none').isVisible())
  await page.fill('#query','sugar-architecture-ic')

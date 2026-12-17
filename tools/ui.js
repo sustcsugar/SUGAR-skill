@@ -1,83 +1,84 @@
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],put=(k,v)=>$(k).textContent=v;
-const stages=[
-['S','Scope','界定','定义可交付结果','要交给谁，怎样才算完成？','先把完成条件、不能触碰的范围和时间写清楚。自己能查到的事实先查，只把会改变目标或风险承担的取舍留给用户。','目标、非目标、验收条件 AC','能说出一个可观察的结果和操作边界。'],
-['U','Understand','求证','查事实与反例','哪个事实会改变判断？','固定当前版本，对照原始材料，拆开已知、推测与未知。给最可能的解释找一个竞争解释，优先做能区分两者的检查。','基线、原件定位、两个预测','能选择下一动作，或能描述一个有判别力的实验。'],
-['G','Gate','决策','做、试、等或停','现在值得承诺哪一步？','先排除不满足硬条件的选项，把待证项单列。比较现状和最小替代，核对时间、资源、权限与恢复成本，决定做、试、等或停。','决定 D、任务 T、前置与排期','有一项能开始的任务，或写明等待对象、复查时点和停止理由。'],
-['A','Act','执行','做最小验证单元','最小动作能检验哪个预期？','限定一张票的写入范围，先留下基线，再做一次可观察的变更或实验。只并行安排输入明确、互不覆盖的工作，保留失败证据。','当前产物、观察结果、异常记录','实际结果能和预期比较。失败也应留下可复查的位置。'],
-['R','Review','验收','逐项核对与学习','哪些结论经得起复核？','先按验收条件核对集成结果，再检查质量与反例。分别报告通过、失败和未验证。交代适用边界，值得复用的经验留作改进候选。','AC 与证据 E 的对照、剩余风险','必要验收已通过才称完成。否则转回最早失效的阶段，或交接阻塞。']
-];
-const routes=[
-['调试','debug','后仿换种子就通过了',13,'对照后仿日志找首处分歧，只读定位，15:45 前给出证据与未决项。',[
-'先把交付定为定位报告。原始失败必须保留，禁止改工程。只知道更换随机种子后通过，还不能确认根因。',
-'对齐网表、时延标注、工况、种子和采样时标。要区分接口先偏离，还是检查器在不合适的时刻取值。',
-'如果仿真许可 11:00 才确认，连续 95 分钟的作业午前放不下。重放保持待办，另排离线资料核对。',
-'固定原失败输入，在获准环境重放。若暂时不能跑，先比较历史日志与约束，留下最小重放请求。',
-'把首次异常时间、信号与预测逐条对照。若只有换种子后通过，结论停在相关线索，不能报告已修复。']],
-['构建','build','插件的同步预览',12,'给插件设计并实现只读同步预览。用隔离数据验证同名、改名和取消，不访问真实库。',[
-'目标是用户能在同步前看到差异。取消后外部写请求数必须为零。同名不同源的任务应分列。',
-'先查真实导出是否包含稳定身份。项目和标题都能改名时，不能仅按显示名称连接记录。',
-'先做只读差异列表，无法定位身份的行标待核。计算和界面分开，先定数据合同，再并行推进。',
-'用两条同名记录、一次改名和一次取消检查状态转换，给写入入口加计数器，在隔离环境运行。',
-'在集成版本核对可见列表和外部写计数。合成模型通过，只能支持对应机制，真实插件单独验收。']],
-['调研','research','两种计算平台怎么选',6,'比较两个候选平台和现状。先统一模型、精度与延迟口径，给出一手证据和翻转条件。',[
-'交付一个受工作负载约束的选型建议。先问清 20 毫秒指平均延迟还是第 99 百分位。',
-'回到手册与原始报告。厂商峰值和实测延迟分列，记录版本、输入、批量与测量边界。',
-'若乙的延迟未知却可能显著降低迁移成本，优先试乙。预算不够就写条件建议，不能把未知当达标。',
-'按同一输入、预热方式和测量区间做对照。无硬件时，交付可执行的测量设计和资料局限。',
-'给建议和最有力的反对理由。若成本权重或尾部延迟改变会导致翻案，把这个条件写入决定。']],
-['审查','review','一次同步改动能合入吗',7,'只审查同步变更是否会丢任务或重复创建，给触发路径、严重度、证据和复验方法。',[
-'锁定改动版本和比较基线。终点为合并意见，不直接改动代码。',
-'追踪远端写入、本地缓存和回执的顺序。若回执丢失，局部成功是否会使下一次同步重复创建？',
-'先验同名、改名和丢回执，再查并发、历史兼容与恢复路径。让只读调查者独立找反例。',
-'隔离重放超时场景，同时检查两端记录数。将原有问题和当前改动引入的问题分开。',
-'列阻塞、建议和待核项。审查已完成仍可建议暂缓合并，标明未覆盖的并发条件。']],
-['学习','learn','读懂四拍握手时序',7,'用四拍时序解释反压，演示一次，给一道变式和答案，不保存笔记。',[
-'目标是从一张新时序图读出发生传输的拍数。讲解完成与读者掌握分开判断。',
-'先固定本例的采样约定。双方在上升沿同时为 1 才成交，单看有效信号不能确定传输。',
-'选一个等待拍、两个连续成交拍和一个空闲拍。再变动一拍就绪信号，检验能否迁移。',
-'有效信号 1110，就绪信号 0111。第 2、3 拍成交。若第 3 拍就绪变为 0，会怎样？',
-'变式仅第 2 拍成交。解释为何等待拍不能计入。未观察到用户作答时，不宣称其已经掌握。']],
-['事务','operate','任务创建后加入清单超时',11,'请只拟飞书部分成功后的恢复步骤，说明如何确认成员关系，不执行真实写入。',[
-'先区分拟定恢复方案和授权实际操作。本例只要方案，不发起任何写入。',
-'保留创建返回的任务标识。核对目标清单成员关系与身份，必要时检查分页和可见性延迟。',
-'任务存在且不在目标清单才需补加。若无法判断，保留待核状态并指定下一次检查。',
-'若另有执行授权，仅补加原任务到指定清单。不得因加清单超时重新创建任务。',
-'同时回读任务和清单成员关系。分开报告创建、入单和实际工作是否办妥。']]
-];
-const back=[
-[1,'冻结依赖旧解释的工作。固定输入，找一个能让两种解释产生不同预测的最小检查。'],
-[0,'重写目标、非目标和验收版本，核对新范围的权限。保留不受影响的工作。'],
-[2,'保留事实，重排依赖和资源。不能按时交付时给出缩小范围或改期的代价。'],
-[3,'保留失败输入，在隔离范围修正当前单元，再跑原例和相邻路径。'],
-[4,'在集成版本补采证据。若真实结果失败，再按原因退回，不能复用旧版通过记录。'],
-[1,'先暂停写入。查回执与目标系统，确认哪些步骤已完成。未能判断时禁止盲目重放。']
-];
-let route=0,step=0,sit=0;
 const on=(el,v)=>el.setAttribute('aria-pressed',String(v));
-function render(){
-const st=stages[step],rt=routes[route];
-all('#routes button').forEach((b,i)=>on(b,i==route));all('#stages button').forEach((b,i)=>on(b,i==step));
-put('point','0'+(step+1)+' / 05　'+st[1].toUpperCase()+'　·　'+st[2]);put('question',st[4]);put('do',st[5]);put('output',st[6]);put('gate',st[7]);
-put('exampleTitle',rt[0]+'示例　/　'+rt[2]);put('example',rt[5][step]);put('prompt','$sugar-go '+rt[1]+' '+rt[4]+' '+['先明确验收和边界。','先列事实、未知和反例。','先给决定和排期。','按最小验证单元推进。','逐项核对当前证据。'][step]);
-put('prev',step?'← '+stages[step-1][2]:'查看主线说明　↗');put('next',step==4?'新一轮　↺':stages[step+1][0]+'　'+stages[step+1][2]+'　→');
-put('related','第 '+rt[3]+' 章　↗');$('related').onclick=()=>go('c'+String(rt[3]).padStart(2,'0'))
-}
 function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
-buttons('routes',routes,x=>x[0]+'<span>'+x[1]+'</span>',i=>{route=i;render()});
-buttons('stages',stages,x=>'<b>'+x[0]+'</b><div class="en">'+x[1]+'</div><span>'+x[2]+'</span><small>'+x[3]+'</small>',i=>{step=i;render()},'stage');
-$('next').onclick=()=>{step=(step+1)%5;render()};$('prev').onclick=()=>{if(step){step--;render()}else go('c05')};
-function showBack(v){$('recovery').hidden=!v;let [n,t]=back[$('error').selectedIndex];all('.stage').forEach((b,i)=>b.classList.toggle('back',v&&n==i));put('backHint',t);put('returnBtn','返回 '+stages[n][0]+' · '+stages[n][2]+' →');$('returnBtn').onclick=()=>{step=n;showBack(false);render()}}
-$('backLink').onclick=()=>showBack($('recovery').hidden);$('hideBack').onclick=()=>showBack(false);$('error').onchange=()=>showBack(true);
 async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
-$('copy').onclick=()=>copy($('copy'),$('prompt').textContent);
-render();
-const archData=[
-['$sugar-decide','关键决策','选择会改变路线时','U → G','先做哪项决定？','拆开能查清的事实与需要选择的偏好，按依赖关系分轮澄清。先检查硬约束，再比较现状和备选。','候选、必须满足的条件、能推翻首选的反例','D、状态、适用边界、何时重开。未经授权不实施。','两个项目各有一条同名同序号任务。项目名也能改。本周要不要合并？只给决策。','c06','调研与决策'],
-['$sugar-go','日常工作','按交付物选一条路线','S → U → G → A → R','一条主线，六种完成条件','定位原因、交付工具、给出建议、审查风险、学会判读或完成事务。每次保留一种主要交付物，其余路线只解决当前的阻塞。','目标、验收口径、约束、已知材料','最终工件、验收证据、未验证项和恢复点。','只读诊断同步故障。区分身份冲突与超时重试，给出能复验的证据。','c05','主线与开发步骤'],
-['$sugar-evolve','方法改进','有可重放的失败时','R → 评估 → 新版本','这条经验值得变成规则吗？','先找最小失败和不应该触发的反例。在隔离副本上比较基线和候选，先约定判据与成本上限。','失败证据、旧版、候选变化、未见过的题','保留、补证、试用、推广或撤回的判决与依据。','评估“每次同步都要查远端”是否过宽。列反例和受控试用计划，不改正式版。','c14','升级与评估']];
-function arch(i){let a=archData[i];all('#archButtons button').forEach((b,j)=>on(b,i==j));['archId','archHead','archBody','archIn','archOut'].forEach((k,j)=>put(k,a[j+3]));put('archPrompt',a[0]+' '+a[8]);put('archDoc',a[10]+'　↗');$('archDoc').onclick=()=>go(a[9])}
-buttons('archButtons',archData,x=>'<div class="serial">'+x[0]+'</div><b>'+x[1]+'</b><small>'+x[2]+'</small>',arch);
-arch(1);$('copyArch').onclick=()=>copy($('copyArch'),$('archPrompt').textContent);
+const stages=[['','Fold','折页','','纸面沿中轴转折，形成连续的 S 形。'],['','Orbit','环绕','','从侧面观察纸页之间的空隙。'],['','Fan','扇面','','绕中心展开的页片。'],['','Tower','叠塔','','旋转视角，观察边缘的错位。'],['','Twist','扭转','','纸页围绕轴线逐层转动。']]
+let step=0,sit=0
+/*PAPER*/
+refresh(0)
+const registry=/*REGISTRY*/
+const skills={
+ go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
+ check:['盘点项目记录','项目目录和既有文档','检查当前项目中 TODO、ISSUE、ADR 的位置。先列出冲突，让我确认后再调整。',11,['go','decide']],
+ decide:['做出关键取舍','一个具体例子和未决问题','同步时同一编号改了标题，应更新还是新增？请先和我讨论判据，暂不实施。',6,['spec','grilling']],
+ sharpen:['改写任务请求','原始想法和预期结果','把“提高同步可靠性”改写为可验证的开发请求，保留原有范围。',1,['decide','spec']],
+ reframe:['找到准确的术语','原话和使用情境','帮我准确表达“重复发送后仍然只有一条记录”，给出术语和反例。',15,['domain-modeling','decide']],
+ grilling:['分轮追问','方案和仍有争议的假设','逐轮追问离线同步方案中尚未解决的选择，每题给出推荐理由。',7,['decide','spec']],
+ 'grill-with-docs':['访谈并记录决定','问题、项目上下文与已有文档','与我讨论双向同步的冲突处理规则，边讨论边记录术语，必要时提议建立 ADR。',7,['spec']],
+ 'domain-modeling':['整理领域模型','领域概念、业务规则和边界案例','核对“来源编号”和“记录身份”的区别，将已确认的定义写入项目术语表。',15,['spec','decide']],
+ spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['implement-spec','implement']],
+ implement:['实施单项改动','一张工作票或明确的局部改动','按工作票修复重复创建记录的问题，验证原始失败能否重现及修复。',5,['review','tdd']],
+ 'implement-spec':['集成交付完整规格','需求规格、多张工作票和依赖','根据现有 spec 拆解依赖，安排实施与集成，逐条核对验收证据。',8,['review']],
+ tdd:['从失败测试开始','一个可以观察的行为','用失败测试复现同一请求重试两次后重复创建的问题，再做最小修复。',5,['implement','review']],
+ review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','evolve']],
+ architecture:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
+ 'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据模块例化和端口定义绘制微架构图。先汇总模块清单，等我确认后再建拓扑。',7,['grill-with-docs','review']],
+ evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['decide','spec']]
+}
+const groups=[
+ ['还没想清','Explore','go decide sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
+ ['已有项目','Project','check architecture domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
+ ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
+ ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
+ ['代码与变更','Code','review architecture tdd evolve','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
+ ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
+]
+const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k
+let selected,active
+const drafts=new Map()
+function pick(k){
+ if(selected)drafts.set(selected,$('brief').value)
+ selected=k
+ const [title,input,example]=skills[k]
+ put('pickName',nameOf(k));put('pickTitle',title);put('pickBody','准备材料　'+input)
+ $('brief').value=drafts.get(k)??example
+ all('#intents button').forEach(el=>on(el,el.dataset.skill===k))
+}
+function choose(i,scroll=true){
+ for(const id of ['stages','materials'])all('#'+id+' button').forEach((e,j)=>on(e,i===j))
+ $('intents').replaceChildren()
+ groups[i][2].split(' ').forEach(k=>{
+ const b=document.createElement('button');b.dataset.skill=k;b.textContent=skills[k][0];b.onclick=()=>pick(k);$('intents').append(b)
+ })
+ pick(groups[i][2].split(' ')[0])
+ if(scroll)focusWork()
+}
+buttons('stages',groups,g=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+g[3]+'"/></svg><span class="stageText"><span>'+g[1]+'</span><b>'+g[0]+'</b></span>',choose,'stage')
+buttons('materials',groups,g=>g[0],i=>choose(i,false))
+choose(0,false)
+$('copy').onclick=()=>copy($('copy'),nameOf(selected)+' '+$('brief').value.trim())
+function arch(k){
+ active=k
+ const [title,input,example,doc,next]=skills[k]
+ put('archId',nameOf(k));put('archHead',title);put('archIn',input);put('archPrompt',nameOf(k)+' '+example)
+ const row=all('#architecture table tbody tr').find(r=>r.cells[1].textContent.trim().split(/[（ ]/)[0]===nameOf(k))
+ put('archBody',row?.cells[0].textContent||title)
+ $('archDoc').onclick=()=>go('c'+String(doc).padStart(2,'0'))
+ all('#directory button').forEach((b,i)=>on(b,ids[i]===k))
+ const info=registry['sugar-'+k]
+ $('deps').replaceChildren();$('links').replaceChildren()
+ function link(id,key,label){
+ const b=document.createElement('button');b.className='link';b.textContent=label+' ↗';b.onclick=()=>arch(key);$(id).append(b)
+ }
+ for(const [field,prefix] of [['required','必需'],['optional','可选']])for(const dep of info[field]||[])link('deps',dep.slice(6),prefix+' · '+dep)
+ if(!$('deps').children.length)put('deps','可独立使用')
+ next.forEach(key=>link('links',key,skills[key][0]))
+}
+buttons('directory',ids,(k,i)=>'<em>'+String(i+1).padStart(2,'0')+'</em>'+skills[k][0],i=>{arch(ids[i]);if(innerWidth<760)$('passport').scrollIntoView({block:'start'})})
+arch('go')
+$('inspect').onclick=()=>{go('architecture');arch(selected);$('passport').scrollIntoView({block:'start'})}
+$('copyArch').onclick=()=>copy($('copyArch'),$('archPrompt').textContent)
+
 const trail=[['AC-2','重放不重复','可观察条件','同一来源已经写入，第一次回执丢失。第二次请求后，接收端仍应只有一条，客户端拿到原来的编号。'],['D-1','稳定身份','取舍与边界','使用来源库与任务编号共同标识对象。只有接收端能按键复用记录时，才认为自动重放可以安全进行。'],['T-2','只换本地索引','先隔离一个变量','保留接收端逻辑。局部修改能消除同名碰撞，却可能仍有重复写入。去看接收端实际行数。'],['E-2','仍创建两条','反例 · 退回 U','本地只缓存了 R2，接收端却同时有 R1 和 R2。证据见 observed.txt 第 24–25 行。回 U 查写入和回执的顺序，再回 G 核对接收端能力。'],['T-3 → E-3','接收端复用','回到 R 核验','重试返回 R1。最终组十个用例通过，接收端只留一条。本例未验证真实接口、并发和去重键过期。']];
 function trace(i){all('#traceGrid button').forEach((b,j)=>on(b,i===j));put('traceText',trail[i][3])}
 buttons('traceGrid',trail,x=>'<b>'+x[0]+'</b><strong>'+x[1]+'</strong><small>'+x[2]+'</small>',trace);trace(3);
@@ -99,7 +100,16 @@ const situations=[
 ['假设 11:00 获证','15:05','2 项','缺 80 分钟','午前放不下连续重放','11:00 到午休只有 60 分钟，95 分钟重放最早下午 15:05 结束。后续复核还要 90 分钟，距硬截止仍缺 50 分钟。','post-sim/at-1100',[...fixed,[0,1,0,90],[2,1,240,335]],2,'未排入　T-5、T-6'],
 ['改交离线简报','14:35','0 项','40 分钟','切换交付范围','离线分支新增 T-7 和 T-8。资料齐全才交离线比对，资料不足则交缺口。原重放、技术验收没有被关闭，变更承诺需由负责人确认。','post-sim/offline',[...fixed,...finals(7)],7,'仅统计离线分支']];
 function chooseTicket(id){all('[data-ticket]').forEach(b=>on(b,+b.dataset.ticket===id));$('ticket').innerHTML='<div class="cap">T-'+id+'　/　任务</div><h3>'+jobs[id][0]+'</h3><p>'+jobs[id][1]+'</p>'}
-function schedule(i){sit=i;const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
+function schedule(i){sit=i;
+const [skill,title,text]=[
+ ['implement-spec','按规格安排集成','资源可用，核对任务依赖和验收条件后再安排实施。'],
+ ['decide','先确认许可边界','许可恢复时间未定，先判断是否等待、并行核验或调整承诺。'],
+ ['decide','重新协商截止时间','许可恢复后仍有工时缺口。比较延期和缩小范围的影响。'],
+ ['spec','明确离线简报的交付范围','将可交付的证据与仍待重放的技术结论分开记录。']
+][i]
+put('scenarioTitle',title);put('scenarioText',text);put('scenarioSkill',nameOf(skill)+' ↗')
+$('scenarioSkill').onclick=()=>{go('architecture');arch(skill);$('passport').scrollIntoView({block:'start'})}
+const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
 $('plot').innerHTML='<div class="lane"><div></div><div class="axis">'+['09:30','12:00','13:30','15:15','15:45'].map((a,n)=>'<span style="left:'+ [0,40,64,92,100][n]+'%">'+a+'</span>').join('')+'</div></div>'+['工程师','仿真器','分析代理'].map((n,j)=>'<div class="lane"><b>'+n+'</b><div class="track">'+z[7].filter(y=>y[1]===j).map(([k,_,a,b])=>'<button class="bar" title="'+jobs[k][0]+'" data-row="'+j+'" data-ticket="'+k+'" style="left:'+a/3.75+'%;width:'+(b-a)/3.75+'%">T-'+k+'</button>').join('')+'</div></div>').join('');
 const at=t=>String(Math.floor((570+t)/60)).padStart(2,'0')+':'+String((570+t)%60).padStart(2,'0');
 $('mobileChart').innerHTML=['工程师','仿真器','分析代理'].map((n,j)=>{
@@ -111,23 +121,38 @@ $('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar-implement/scrip
 const chapters=all('.chapter');
 chapters.forEach(c=>{let a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<span class="num">'+c.id.slice(1)+'</span>'+c.querySelector('h2').textContent.split(' · ')[0];a.onclick=e=>{e.preventDefault();go(c.id,true)};$('index').appendChild(a)});
 all('.codeWrap').forEach(w=>{const btn=document.createElement('button');btn.textContent='复制';btn.onclick=()=>copy(btn,w.querySelector('code').textContent);w.appendChild(btn)});
+const shelves=['全部','入门','实践','复盘','记录']
+let shelf=0
+buttons('shelves',shelves,x=>x,i=>{shelf=i;$('query').value='';filter();window.scrollTo(0,0)})
+for(const code of all('.chapter :not(pre)>code, .catalog td code')){
+ const key=code.textContent.slice(7)
+ if(!ids.includes(key)||code.textContent!==nameOf(key)||code.closest('a,pre'))continue
+ const b=document.createElement('button')
+ b.className='skillRef';b.textContent=code.textContent
+ b.onclick=()=>{go('architecture');arch(key);$('passport').scrollIntoView({block:'start'})}
+ code.replaceWith(b)
+}
 function filter(){
+ all('#shelves button').forEach((b,i)=>on(b,shelf===i))
+
  let q=$('query').value.trim().toLowerCase(),count=0;
  chapters.forEach((c,i)=>{
  c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));c.normalize();
- let ok=!q||c.textContent.toLowerCase().includes(q);c.hidden=!ok;all('#index a')[i].hidden=!ok;
- if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON')nodes.push(it.currentNode);
+ let ok=(!shelf||shelf===(i<5?1:i<13?2:i<16?3:4))&&(!q||c.textContent.toLowerCase().includes(q));c.hidden=!ok;all('#index a')[i].hidden=!ok;
+ if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON'||it.currentNode.parentNode.classList.contains('skillRef'))nodes.push(it.currentNode);
  for(let t of nodes){let p=t.nodeValue.toLowerCase().indexOf(q);if(p<0)continue;let f=document.createDocumentFragment(),s=t.nodeValue;
  while(p>=0){f.appendChild(document.createTextNode(s.slice(0,p)));let m=document.createElement('mark');m.textContent=s.slice(p,p+q.length);f.appendChild(m);s=s.slice(p+q.length);p=s.toLowerCase().indexOf(q)}f.appendChild(document.createTextNode(s));t.replaceWith(f)}}}
  });put('found',count+' / 17 章');$('none').hidden=count>0;
 }
-$('query').oninput=()=>{filter();window.scrollTo(0,0)};
+$('query').oninput=()=>{shelf=0;filter();window.scrollTo(0,0)};
 function go(key,keep=false,push=true){
  let target=$(key),section=target?.closest('.chapter')||null;
  let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
  for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
  all('nav button').forEach(b=>on(b,b.dataset.tab===id));
- if(!keep&&$('query').value){$('query').value='';filter()}
+ if(section&&section.hidden)keep=false;
+ if(!keep&&($('query').value||shelf)){shelf=0;$('query').value='';filter()}
+ document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',schedule:'排期推演',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
  if(push&&location.hash!=='#'+key)history.pushState(null,'','#'+key);
  if(section)(section.querySelector('mark')||target||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
 }
@@ -135,5 +160,5 @@ function highlight(){if($('book').hidden)return;const vis=chapters.filter(c=>!c.
 all('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('toc').onclick=()=>go('book',true);$('print').onclick=()=>window.print();
 window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1),true,false));
-window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();go('book');$('query').focus()}});
-go(location.hash.slice(1),false,false);
+window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchBook()}});
+filter();go(location.hash.slice(1),false,false);
