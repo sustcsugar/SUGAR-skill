@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 从手头的材料开始。交互浏览六类工作入口、十六个技能与十七章完整手册。">
+<meta name="description" content="SUGAR 从手头的材料开始。交互浏览六类工作入口、十七个技能与十七章完整手册。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -925,7 +925,7 @@ body.exhibit{overflow:hidden}
 <dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>可能接着用</dt><dd id="links"></dd></dl>
 <p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div></div></div>
 <section class="catalog">
-<div class="kicker"><span class="cap">INDEX　/　16 SKILLS　+　06 ENTRIES</span></div><h2>已实现的技能</h2>
+<div class="kicker"><span class="cap">INDEX　/　17 SKILLS　+　06 ENTRIES</span></div><h2>已实现的技能</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -993,6 +993,10 @@ body.exhibit{overflow:hidden}
 <tr>
 <td>访谈过程中同步记录领域决定</td>
 <td><code>$sugar-grill-with-docs</code></td>
+</tr>
+<tr>
+<td>把重复流程做成技能，或修订并验证已有技能</td>
+<td><code>$sugar-create-skill</code></td>
 </tr>
 <tr>
 <td>从真实损失复盘，提出可检验的流程改进</td>
@@ -1322,6 +1326,10 @@ body.exhibit{overflow:hidden}
 <tr>
 <td>访谈过程中同步记录领域决定</td>
 <td><code>$sugar-grill-with-docs</code></td>
+</tr>
+<tr>
+<td>把重复流程做成技能，或修订并验证已有技能</td>
+<td><code>$sugar-create-skill</code></td>
 </tr>
 <tr>
 <td>从真实损失复盘，提出可检验的流程改进</td>
@@ -2022,6 +2030,9 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <p>运行 <code>python3 skills/sugar-implement/scripts/plan.py examples/post-sim/blocked.json</code>，替换末尾文件名即可复算其他情形。无许可分支中 11:00 是复查时间，不能直接填成“已拿到许可”。即使获证，上午最晚连续开跑点 10:25 已经过了。如果仿真器能跨午休无人值守，或预定了独立的机器窗口，先修改共同窗口假设，不能套用本例的延期值。</p>
 <p><strong>关键动作在 G。</strong> 保持原问题，选择一项在已有证据下能交付的次级成果，明确对方是否接受改变承诺。给出的离线简报不能代替原定位结论。复查发现无法取得输入时，优先给下一班可直接执行的最小重放请求。将许可、数据与实际执行权限分别核实。</p>
 <p>这次试用还暴露了一个工具问题。初稿只给正常样本，执行者必须读源码才知道 <code>blocked</code> 要配 <code>reason</code>。当前包已把这一点、单项截止和退出码放入脚本帮助及技能引用。它仍不原生表达“某一台资源 11:00 才可用”，示例用带依赖的占位任务模拟，必须检查是否落在预期区间。</p></section><section class="chapter" id="c14"><div class="cap">14</div><h2 id="c14-_1">升级与评估 · 怎样知道方法变好了</h2>
+<p>只想知道哪里值得改，先用 <code>$sugar-evolve</code>。已确定要创建或修改技能，直接把请求和交付标准交给 <code>$sugar-create-skill</code>。可选当前项目、个人环境或 SUGAR 源码库。只有套件级改动需要同步注册和手册。</p>
+<pre><code class="language-text">$sugar-create-skill 沿用本次复盘的失败记录，把版本核对步骤做成项目技能。检查清单与标签不一致时能否提示差异，改文案时不要介入。
+</code></pre>
 <blockquote>
 <p>准备比较流程改进的效果时按需查阅。日常讨论入口见<a href="#c01">从一个真实问题开始</a>。</p>
 </blockquote>
@@ -2902,7 +2913,7 @@ python3 -B -m unittest discover -s tests
 <h4 id="specs-workflow-req-3">REQ-3</h4>
 <p>$sugar-spec 从讨论中提炼规格。单项交给 $sugar-implement；整份规格有多张相互依赖的工作票时，交给 $sugar-implement-spec。实现中围绕约定的公开行为运行 TDD。已确定的验收条件和相关 ADR 随工作交接。</p>
 <h4 id="specs-workflow-req-4">REQ-4</h4>
-<p>$sugar-review 对照规格和项目规范检查实现。$sugar-architecture 检查结构方面的改进机会。$sugar-evolve 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。</p>
+<p>$sugar-review 对照规格和项目规范检查实现。$sugar-architecture 检查结构方面的改进机会。$sugar-evolve 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。用户要求把经验做成技能时，$sugar-create-skill 接收案例并创建或修订技能，回放正例和反例。</p>
 <h3 id="specs-workflow-_2">验收</h3>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -3232,7 +3243,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 
 refresh(0)
-const registry={"sugar-architecture": {}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"]}, "sugar-check": {}, "sugar-decide": {}, "sugar-domain-modeling": {}, "sugar-evolve": {}, "sugar-go": {}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {}, "sugar-implement-spec": {}, "sugar-reframe": {}, "sugar-review": {}, "sugar-sharpen": {}, "sugar-spec": {}, "sugar-tdd": {}}
+const registry={"sugar-architecture": {}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"]}, "sugar-check": {}, "sugar-create-skill": {}, "sugar-decide": {}, "sugar-domain-modeling": {}, "sugar-evolve": {"optional": ["sugar-create-skill"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {}, "sugar-implement-spec": {}, "sugar-reframe": {}, "sugar-review": {}, "sugar-sharpen": {}, "sugar-spec": {}, "sugar-tdd": {}}
 const skills={
  go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
  check:['盘点项目记录','项目目录和既有文档','检查当前项目中 TODO、ISSUE、ADR 的位置。先列出冲突，让我确认后再调整。',11,['go','decide']],
@@ -3249,14 +3260,15 @@ const skills={
  review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','evolve']],
  architecture:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
  'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据模块例化和端口定义绘制微架构图。先汇总模块清单，等我确认后再建拓扑。',7,['grill-with-docs','review']],
- evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['decide','spec']]
+ evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
+ 'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['evolve','go']]
 }
 const groups=[
  ['还没想清','Explore','go decide sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
  ['已有项目','Project','check architecture domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
- ['代码与变更','Code','review architecture tdd evolve','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
+ ['代码与变更','Code','review architecture tdd evolve create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
  ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
 const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k

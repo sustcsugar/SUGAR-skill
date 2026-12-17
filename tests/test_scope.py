@@ -1,0 +1,152 @@
+import json
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+SCRIPT = Path(__file__).resolve().parents[1]/'skills/sugar-create-skill/scripts/scope.py'
+spec = importlib.util.spec_from_file_location('scope', SCRIPT)
+scope = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(scope)
+
+
+class ScopeTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.config = self.root/'config'/'config.json'
+        self.personal = self.root/'personal'/'skills'
+        self.project = self.root/'.agents'/'skills'
+        self.suite = self.root/'套件'
+        (self.suite/'tools').mkdir(parents=True)
+        (self.suite/'tools/check.py').touch()
+        (self.suite/'skills').mkdir()
+        self.registry = self.suite/'skills.json'
+        self.registry.write_text('{"skills":{},"bundles":{}}')
+
+    def cli(self, *args, fail=False):
+        env = dict(os.environ, SUGAR_CONFIG_HOME=str(self.config.parent),
+                   CODEX_HOME=str(self.personal.parent), SUGAR_ROOT=str(self.suite),
+                   PYTHONUTF8='1')
+        result = subprocess.run([sys.executable, '-B', SCRIPT, *args], cwd=self.root,
+                                env=env, capture_output=True, encoding='utf8')
+        self.assertEqual(result.returncode, 2 if fail else 0, result.stderr)
+        return result.stdout
+
+    def test_config_and_create(self):
+        self.cli('config', '--default', 'project')
+        self.assertFalse(self.config.exists())
+        self.cli('config', '--default', 'project', '--apply')
+        self.assertNotIn(str(self.root), self.config.read_text())
+        args = ('create', 'audit', '--description', '检查版本', '--body', '比较标签与清单。')
+        self.cli(*args)
+        self.assertFalse(self.project.exists())
+        self.cli(*args, '--apply')
+        self.assertIn('比较标签', (self.project/'audit/SKILL.md').read_text(encoding='utf8'))
+        self.cli(*args, '--apply', fail=True)
+
+    def test_platform_paths(self):
+        home = self.root
+        with patch.dict(os.environ, {}, clear=True), patch.object(Path, 'home', return_value=home):
+            for platform in ('win32', 'darwin', 'linux'):
+                with patch.object(sys, 'platform', platform):
+                    self.assertEqual(scope.config_path(), home/'.sugar/config.json')
+            with patch.dict(os.environ, SUGAR_CONFIG_HOME=str(self.config.parent)):
+                self.assertEqual(scope.config_path(), self.config)
+
+    def test_config_migration(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(Path, 'home', return_value=self.root):
+            for platform, folder in [('win32', 'AppData/Roaming'),
+                                     ('darwin', 'Library/Application Support'),
+                                     ('linux', '.config')]:
+                with patch.object(sys, 'platform', platform):
+                    old = self.root/folder/'SUGAR/config.json'
+                    old.parent.mkdir(parents=True)
+                    raw = b'{"skill_creation":{"default_scope":"project"},"extra":1}'
+                    old.write_bytes(raw)
+                    dest = scope.config_path()
+                    scope.migrate_config(dest, False)
+                    self.assertFalse(dest.exists())
+                    scope.migrate_config(dest, True)
+                    self.assertEqual(dest.read_bytes(), raw)
+                    self.assertFalse(old.exists())
+                    scope.migrate_config(dest, True)
+                    old.write_bytes(b'{}')
+                    with self.assertRaises(ValueError):
+                        scope.migrate_config(dest, True)
+                    self.assertEqual(old.read_bytes(), b'{}')
+                    self.assertEqual(dest.read_bytes(), raw)
+                    dest.unlink()
+
+    def test_bound_suite_and_references(self):
+        with patch.dict(os.environ, {'SUGAR_ROOT': ''}), patch.object(Path, 'home', return_value=self.root):
+            self.assertEqual(scope.suite_root(self.root, {'suite_root': '套件'}), self.suite.resolve())
+        self.cli('create', 'audit', '--scope', 'suite', '--description', '检查版本',
+                 '--body', '检查标签。', '--apply')
+        data = json.loads(self.registry.read_text())
+        data['bundles']['example'] = ['sugar-audit']
+        self.registry.write_text(json.dumps(data))
+        self.cli('migrate', 'sugar-audit', '--from', 'suite', '--to', 'project',
+                 '--move', '--apply', fail=True)
+        self.assertFalse(self.project.exists())
+        self.assertTrue((self.suite/'skills/sugar-audit/SKILL.md').exists())
+
+    def test_failed_registration_keeps_source(self):
+        source = self.project/'audit'
+        source.mkdir(parents=True)
+        (source/'SKILL.md').write_text('---\nname: audit\ndescription: example\n---\nTest')
+        argv = ['scope.py', 'migrate', 'audit', '--from', 'project', '--to', 'suite', '--move', '--apply']
+        with patch.object(sys, 'argv', argv), patch.object(scope, 'config_path', return_value=self.config), \
+                patch.object(scope, 'suite_root', return_value=self.suite), \
+                patch.object(Path, 'resolve', autospec=True, return_value=self.root), \
+                patch.object(scope, 'save_json', side_effect=PermissionError), \
+                patch('sys.stderr'), self.assertRaises(SystemExit):
+            scope.main()
+        self.assertTrue(source.exists())
+        self.assertFalse((self.suite/'skills/sugar-audit').exists())
+        self.assertEqual(json.loads(self.registry.read_text())['skills'], {})
+
+    def test_migration(self):
+        self.cli('create', 'audit', '--scope', 'project', '--description', '检查版本',
+                 '--body', '核实版本。', '--apply')
+        source = self.project/'audit'
+        (source/'asset').write_bytes(b'example')
+        args = ('migrate', 'audit', '--from', 'project', '--to', 'personal')
+        self.cli(*args)
+        self.assertFalse(self.personal.exists())
+        self.cli(*args, '--apply')
+        self.cli(*args, '--move', '--apply', fail=True)
+        self.assertTrue(source.exists())
+        self.cli('migrate', 'audit', '--from', 'personal', '--to', 'suite', '--move', '--apply')
+        dest = self.suite/'skills/sugar-audit'
+        self.assertFalse((self.personal/'audit').exists())
+        self.assertEqual((dest/'asset').read_bytes(), b'example')
+        self.assertIn('name: sugar-audit', (dest/'SKILL.md').read_text(encoding='utf8'))
+        self.assertIn('sugar-audit', json.loads(self.registry.read_text())['skills'])
+        self.cli('migrate', 'sugar-audit', '--from', 'suite', '--to', 'personal', '--apply')
+        self.assertTrue((self.personal/'sugar-audit/SKILL.md').exists())
+
+    def test_copy_and_move_out_of_suite(self):
+        self.cli('create', 'audit', '--scope', 'suite', '--description', '核对',
+                 '--body', '调用 $sugar-audit', '--apply')
+        self.cli('migrate', 'sugar-audit', '--from', 'suite', '--to', 'project',
+                 '--rename', 'local-audit', '--move', '--apply')
+        text = (self.project/'local-audit/SKILL.md').read_text(encoding='utf8')
+        self.assertIn('$local-audit', text)
+        self.assertNotIn('sugar-audit', text)
+        self.assertFalse((self.suite/'skills/sugar-audit').exists())
+        self.assertEqual(json.loads(self.registry.read_text())['skills'], {})
+
+    def test_guardrails(self):
+        for name in ('../escape', 'con', 'a/b', 'x--y'):
+            self.cli('create', name, '--scope', 'project', '--description', '检查',
+                     '--body', '正文', '--apply', fail=True)
+        for path in ('../escape', str(self.root), '.. /escape'):
+            self.cli('config', '--project-path', path, '--apply', fail=True)
+        self.assertFalse(self.project.exists())
+        self.assertFalse(self.config.exists())

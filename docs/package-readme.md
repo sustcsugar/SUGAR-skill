@@ -1,6 +1,6 @@
 # SUGAR　{{VERSION}}
 
-本版包含 16 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
+本版包含 17 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
 
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：
 
@@ -24,6 +24,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 对照规格与项目标准审查变更 | `$sugar-review` |
 | 找出值得改进的模块结构与测试接口 | `$sugar-architecture` |
 | 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | `$sugar-architecture-ic`（Node.js 18+） |
+| 把重复流程做成技能，或修订并验证已有技能 | `$sugar-create-skill` |
 | 从真实损失复盘，提出可检验的流程改进 | `$sugar-evolve` |
 
 [工作流 spec](docs/specs/workflow.md) 记录这套流程自身的要求。[术语表](GLOSSARY.md) 和[专业词汇表](VOCABULARY.md) 各自维护一张表。用[决策索引](docs/adr/index.md)、[问题索引](docs/issues/index.md)和[待办索引](docs/todos/index.md)进入每条记录的详情。

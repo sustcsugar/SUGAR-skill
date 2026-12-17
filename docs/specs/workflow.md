@@ -20,7 +20,7 @@ $sugar-spec 从讨论中提炼规格。单项交给 $sugar-implement；整份规
 
 ### REQ-4
 
-$sugar-review 对照规格和项目规范检查实现。$sugar-architecture 检查结构方面的改进机会。$sugar-evolve 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。
+$sugar-review 对照规格和项目规范检查实现。$sugar-architecture 检查结构方面的改进机会。$sugar-evolve 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。用户要求把经验做成技能时，$sugar-create-skill 接收案例并创建或修订技能，回放正例和反例。
 
 ## 验收
 

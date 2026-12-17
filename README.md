@@ -1,6 +1,6 @@
 # SUGAR 1.6.0
 
-本版恢复交互式纸雕首页，提供 16 个独立技能。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
+本版恢复交互式纸雕首页，提供 17 个独立技能。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
 
@@ -15,6 +15,14 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 [使用手册](SUGAR-site/index.html) · [技能目录与用法](docs/guide/04.md) · [版本](VERSION)
 
 尚未安装时，直接在仓库里请代理读取 `skills/sugar-decide/SKILL.md`，再告诉它你的想法。需要在其他项目中调用时，参见[安装说明](docs/package-readme.md#安装)。
+
+要把重复流程做成技能，可直接调用 `$sugar-create-skill`，也可带上 `$sugar-evolve` 的复盘结果。例如：
+
+```text
+$sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项目技能，先查有没有同类技能，再用一致和不一致的样例验证。
+```
+
+[范围管理说明](skills/sugar-create-skill/references/scopes.md)包含创建与迁移命令。各平台统一使用 `~/.sugar/config.json`。旧版用户运行 `python skills/sugar-create-skill/scripts/scope.py migrate-config` 预览，追加 `--apply` 迁移。首次使用可在仓库根运行 `python skills/sugar-create-skill/scripts/scope.py config --apply`，默认每次未指定范围时询问。
 
 ## 项目记录
 

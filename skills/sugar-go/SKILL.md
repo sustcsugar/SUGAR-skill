@@ -21,6 +21,7 @@ disable-model-invocation: true
 | 判断一份变更是否符合需求和项目标准 | 用 [sugar-review](../sugar-review/SKILL.md)。带上比较基线和对应 spec。 |
 | 调查模块职责、接口和可测试性 | 用 [sugar-architecture](../sugar-architecture/SKILL.md)。从具体结构摩擦或频繁修改的模块切入。 |
 | 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | 用 [sugar-architecture-ic](../sugar-architecture-ic/SKILL.md) 生成可编辑 HTML 和 SVG。 |
+| 创建、修订或跨范围迁移技能 | 用 [sugar-create-skill](../sugar-create-skill/SKILL.md)。明确要求把对话做成技能时可直接开始；只想找出返工原因时先复盘。 |
 | 从一次返工或遗漏中改进工作方式 | 用 [sugar-evolve](../sugar-evolve/SKILL.md)。带上本次经过、实际损失和已有证据。 |
 | 盘点项目是否采用 TODO、ISSUE、ADR，或询问目录迁移 | 用 [sugar-check](../sugar-check/SKILL.md) 盘点实际入口，确认沿用或迁移，并记录项目选择。 |
 

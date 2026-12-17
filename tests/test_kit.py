@@ -51,7 +51,7 @@ class Kit(unittest.TestCase):
             'sugar-decide', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
             'sugar-review', 'sugar-architecture', 'sugar-evolve',
-            'sugar-go', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
+            'sugar-create-skill', 'sugar-go', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
         })
         for name in names:
             folder = SKILLS / name
@@ -80,6 +80,13 @@ class Kit(unittest.TestCase):
             self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description','disable-model-invocation'])
             self.assertIn('disable-model-invocation: true',header)
             self.assertFalse((folder/'agents').exists())
+
+    def test_skill_creation_handoff(self):
+        target = SKILLS/'sugar-create-skill'/'SKILL.md'
+        for source in ('sugar-go', 'sugar-evolve'):
+            body = (SKILLS/source/'SKILL.md').read_text(encoding='utf8')
+            self.assertIn('../sugar-create-skill/SKILL.md', body)
+        self.assertTrue(target.is_file())
 
     def test_install(self):
         with tempfile.TemporaryDirectory() as d:

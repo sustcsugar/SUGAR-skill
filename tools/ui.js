@@ -23,14 +23,15 @@ const skills={
  review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','evolve']],
  architecture:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
  'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据模块例化和端口定义绘制微架构图。先汇总模块清单，等我确认后再建拓扑。',7,['grill-with-docs','review']],
- evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['decide','spec']]
+ evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
+ 'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['evolve','go']]
 }
 const groups=[
  ['还没想清','Explore','go decide sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
  ['已有项目','Project','check architecture domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
- ['代码与变更','Code','review architecture tdd evolve','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
+ ['代码与变更','Code','review architecture tdd evolve create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
  ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
 const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k

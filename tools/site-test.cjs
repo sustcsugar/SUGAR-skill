@@ -86,17 +86,21 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.equal(await page.inputValue('#brief'),'测试保留草稿')
  if(width===1440){await page.reload();await page.click('#stages button:last-child');await page.waitForTimeout(1000);await page.screenshot({path:'outputs/site/finder.png'})}
  await page.click('#inspect')
- assert.equal(await page.locator('#directory button').count(),16)
+ assert.equal(await page.locator('#directory button').count(),17)
  if(width===1440){await page.waitForTimeout(800);await page.screenshot({path:'outputs/site/atlas.png'})}
  await page.click('#deps button')
  assert.equal(await page.locator('#deps button').count(),2)
+ await page.locator('#directory button').filter({hasText:'复盘与改进方法'}).click()
+ await page.locator('#links button').filter({hasText:'创建与改进技能'}).click()
+ assert.equal(await page.innerText('#archId'),'$sugar-create-skill')
+ assert.match(await page.innerText('#archPrompt'),/^\$sugar-create-skill /)
  for(const id of ['schedule','architecture','book','home']){
    await page.click('[data-tab='+id+']')
    assert.ok(await page.locator('#'+id).isVisible())
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow '+width)
  }
  assert.equal(await page.locator('.chapterReports details').count(),4)
- assert.equal(await page.locator('#architecture table tbody tr').count(),16)
+ assert.equal(await page.locator('#architecture table tbody tr').count(),17)
  await page.click('[data-tab=schedule]')
  await page.click('#situations button:last-child')
  await page.click('#scenarioSkill')

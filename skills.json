@@ -7,10 +7,11 @@
       ]
     },
     "sugar-check": {},
+    "sugar-create-skill": {},
     "sugar-decide": {},
     "sugar-domain-modeling": {},
-    "sugar-evolve": {},
-    "sugar-go": {},
+    "sugar-evolve": {"optional": ["sugar-create-skill"]},
+    "sugar-go": {"optional": ["sugar-create-skill"]},
     "sugar-grill-with-docs": {
       "required": [
         "sugar-grilling",

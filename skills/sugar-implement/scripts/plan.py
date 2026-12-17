@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """SUGAR 单日排期。仅使用标准库，只读输入并打印 Markdown。"""
 import argparse
 import bisect
