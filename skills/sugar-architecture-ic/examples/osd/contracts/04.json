@@ -1,0 +1,18 @@
+{
+  "paths": [
+    "event0",
+    "event1",
+    "event2",
+    "event3"
+  ],
+  "labels": [
+    "T11",
+    "Wait 10 cycles",
+    "Wait 1 cycle",
+    "2 FF for req",
+    "2 FF for ack",
+    "Timing delay   /   8 cycles",
+    "RGB delay   /   6 cycles",
+    "frame_start"
+  ]
+}

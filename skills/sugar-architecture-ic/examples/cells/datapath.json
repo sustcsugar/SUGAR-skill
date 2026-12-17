@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "title": "数据通路  /  选择、乘加与寄存",
+  "columns": 4,
+  "modules": [
+    {
+      "id": "mux",
+      "symbol": "mux",
+      "type": "compute",
+      "label": "MUX"
+    },
+    {
+      "id": "mul",
+      "symbol": "mul",
+      "type": "compute",
+      "label": "MUL"
+    },
+    {
+      "id": "add",
+      "symbol": "add",
+      "type": "compute",
+      "label": "ADD"
+    },
+    {
+      "id": "dff",
+      "symbol": "dff",
+      "type": "memory",
+      "label": "DFF"
+    }
+  ],
+  "connections": [
+    {
+      "from": "mux.Y",
+      "to": "mul.A",
+      "kind": "data"
+    },
+    {
+      "from": "mul.Y",
+      "to": "add.A",
+      "kind": "data"
+    },
+    {
+      "from": "add.Y",
+      "to": "dff.D",
+      "kind": "data"
+    }
+  ]
+}

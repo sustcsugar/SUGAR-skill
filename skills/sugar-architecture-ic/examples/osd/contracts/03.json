@@ -1,0 +1,21 @@
+{
+  "paths": [
+    "Slot 7 → reduce_1_0 F",
+    "Slot 6 → reduce_1_0 B",
+    "Slot 5 → reduce_1_1 F",
+    "Slot 4 → reduce_1_1 B",
+    "Slot 3 → reduce_1_2 F",
+    "Slot 2 → reduce_1_2 B",
+    "Slot 1 → reduce_1_3 F",
+    "Slot 0 → reduce_1_3 B",
+    "reduce_1_0 → reduce_2_0 F",
+    "reduce_1_1 → reduce_2_0 B",
+    "reduce_1_2 → reduce_2_1 F",
+    "reduce_1_3 → reduce_2_1 B",
+    "reduce_2_0 → reduce_3_0 F",
+    "reduce_2_1 → reduce_3_0 B",
+    "opaque",
+    "fg",
+    "out"
+  ]
+}

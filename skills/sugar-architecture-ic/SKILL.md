@@ -1,0 +1,38 @@
+---
+name: sugar-architecture-ic
+description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图、GPU/NPU 计算阵列、SoC 总线、IP 内部模块、逻辑门、触发器、时钟单元及数据通路。支持论文插图、广播网络、接口聚合、流水线、归约树、分层视图和出版质量检查。默认生成可离线编辑、保存及导出 SVG/PNG 的 HTML。适用于硬件结构与互联图，不用于软件流程图或物理版图。
+---
+
+# 硬件架构图编译器
+
+## 新绘和结构变更的必经步骤
+
+先读 [模块确认与拓扑](references/planning.md)。第一轮只汇总模块清单并请求确认，未获明确同意立即停止。之后落盘包含树和有向连接，展示绘图类型与布局候选及推荐理由，再分析重复实例并逐组询问呈现方式。等用户选定后才写图稿。所有视图共用拓扑。已有明确决定可复用，仅改样式无需重新确认。
+
+时钟周期统一显示 T1、T2、T3…，首个采样点为 T1，间隔按编号之差计算。内部 edge、firstEdge、start 和区间索引从 0 起。跨图同步更新图注及断言，不改 RTL 信号名。
+
+## 实例表达与详图
+
+堆叠、省略、阵列、聚合与局部放大使用论文模式，读取 [实例表达配置](references/representation.md)。按选定策略使用自动布局，在 scene.visuals 核对源实例，检查详图是否回退到独立分图。项目原则见 [README](README.md)。
+
+## 论文图模式
+
+用户要求论文、印刷、多视图分解或有序归约时，先读 [出版流程](references/publication.md)，采用 version 2 和 publication 配置。按目标版宽验证，保留原图，分别交付矢量图、源数据、检查报告和灰度预览。论文 HTML 只供查看，修改 IR 后重新编译。下文为默认交互编辑模式。
+
+## 默认模式
+
+使用 Node.js 18+，绘图不需要安装依赖。以下命令用本技能目录下的绝对路径替换 bin/hwdiagram.mjs，输入输出相对当前工作目录。每份图使用独立输出目录，保留输入 IR。
+
+组件可用 rotation（顺时针 0、90、180、270、360）和 mirror（none、horizontal、vertical）指定方向。先旋转后镜像，保持逻辑端口名称和声明顺序。
+
+绘制具体单元时先查 [组件与引脚](references/components.md)，明确器件种类后设置 symbol。用 `node bin/catalog.mjs 输出目录` 生成可搜索的离线图鉴和全部单件 SVG。参考 [数据通路](examples/cells/datapath.json) 与 [时钟通路](examples/cells/clock.json)。
+
+要求从零编辑时编译 [空白画布](examples/cells/blank.json)。多级 AMBA 互联参考 [协议桥示例](examples/soc/amba.json)，使用 bus 类型和对应 symbol，聚合双向接口用 interface。处理浏览器保存的 IR 时保留 canvas、box、via 和展开后的实例 ID，详见 [编辑与保存](references/authoring.md)。
+
+1. 从已确认的 modules.json 和 topology.json 读取当前视图。标明概念示意或资料来源，未知位宽、协议和数量不补猜。若连接关系缺失，先做明确标注的结构视图，说明哪些内容尚未确认。不能用示例填充项目事实。
+2. 阅读 [IR 与布局约定](references/authoring.md)，按需参考 [GPU 层级和阵列](examples/gpu/architecture.json)、[SoC 总线](examples/soc/architecture.json)、[DMA 数据通路](examples/dma/architecture.json)。字段见 [Schema](schemas/architecture.schema.json)。写 UTF-8 JSON 到 design.json，不手写 SVG。
+3. 运行 `node bin/hwdiagram.mjs finalize design.json diagram.html`。非零退出时按 [检查与交付](references/quality.md) 修复 IR 并重跑。不得靠删边、虚构端口、改变数据方向、缩小字体绕过检查。
+4. 对照原始资料复核实例数、连接端点与方向。能使用浏览器时查看目标尺寸下的图，检查标签、箭头、共享范围和跨线。区分程序检查、浏览器检查与人工复核。
+5. 返回 HTML、IR 和 SVG 链接，说明未确定信息。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
+
+开发验证用 `node --test tests/compiler.test.mjs tests/orientation.test.mjs tests/symbols.test.mjs tests/publication.test.mjs tests/topology.test.mjs tests/representation.test.mjs`。浏览器集成测试依赖 Playwright，详见检查与交付。

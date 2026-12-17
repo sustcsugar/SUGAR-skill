@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芯片架构图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px "Segoe UI","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;height:100dvh;color:var(--ink);background:var(--bg)}
+header,footer,aside,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,aside,footer{padding:14px 22px;border-bottom:1px solid var(--rule)}
+strong{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:.4px}
+.logo{display:grid;place-items:center;width:30px;height:30px;background:#2461dc;color:white;border-radius:7px}
+nav{margin-left:auto}
+button,input,select{font:inherit;color:inherit;background:var(--bg);padding:7px 11px;border-radius:6px;border:1px solid var(--rule)}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:#5386eb}
+button:disabled{opacity:.42;cursor:default}
+.primary,[aria-pressed=true]{color:white;background:#245bd6;border-color:#245bd6}
+aside{padding-block:10px} [hidden]{display:none!important}
+main{flex:1;min-height:0;overflow:auto;background:radial-gradient(var(--rule) .8px,transparent 1px) 0 0/18px 18px;background-color:var(--surface)}
+#stage{min-height:100%;width:max-content;min-width:100%;display:grid;place-items:center;padding:24px}
+#stage svg{border-radius:7px;box-shadow:0 1px 3px #152e481a,0 10px 35px #152e480c;outline:1px solid var(--rule);user-select:none}
+[data-id]{cursor:pointer}
+[data-id]:hover>rect,.active>rect,[data-symbol]:hover>g>rect,.active[data-symbol]>g>rect{stroke:#438dff;stroke-width:3}
+.editing [data-id]{cursor:move;touch-action:none}
+footer{border-top:1px solid var(--rule);border-bottom:none;color:var(--muted);font-size:13px;padding-block:10px}
+#status{flex:1;min-width:180px} #status.bad{color:#df6238}
+#zoom{font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+@media(max-width:740px){header,aside,footer{padding:8px}nav{margin:0}button,select{padding:6px}strong{font-size:14px}}
+#workspace{display:flex;flex:1;min-height:0}
+#shelf{width:240px;overflow:auto;padding:12px;border-right:1px solid var(--rule)}
+#shelf input,#shelf select{width:100%;margin-bottom:8px}
+#shelf p{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 10px}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#tiles button{font-size:11px;min-width:0;padding:5px 2px;cursor:grab}
+#tiles svg{display:block;width:100%;height:58px;pointer-events:none}
+#tiles svg text{font-weight:700}
+#tools{font-size:13px;gap:6px}
+#name{width:138px}
+#selection{max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#status{overflow-wrap:anywhere}
+.editing [data-wire]{cursor:pointer}
+[data-hit]{cursor:pointer;stroke:transparent;stroke-width:14;fill:none;pointer-events:stroke}
+[data-hit]:hover,[data-hit].chosen{stroke:#438dff55}
+[data-pin]{cursor:crosshair}
+[data-pin]:hover{stroke:#ff9943;stroke-width:4}
+[data-bend]{cursor:move;touch-action:none}
+#remove{color:#ce5749}
+@media(max-width:740px){#shelf{width:145px}#tiles{grid-template-columns:1fr}}
+</style>
+<header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>芯片架构图</strong>
+<nav><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">黑白</option></select>
+<button id="edit">编辑布局</button><button id="vector">SVG</button><button id="raster">PNG ×2</button><button id="json">保存 IR</button><button class="primary" id="save">另存 HTML</button></nav></header>
+<aside hidden id="tools"><button id="connect">手动连线</button>
+<select id="kind" aria-label="线型"><option value="data">数据 →</option><option value="interface">接口 ↔</option><option value="control">控制 ⇢</option></select>
+<button id="automatic" disabled>自动布线</button><button id="remove" disabled>删除</button>
+<span id="selection">拖动模块或选中后用方向键微调</span>
+<select id="rotation" aria-label="顺时针旋转" title="顺时针旋转"><option value="0">旋转 0°</option><option value="90">旋转 90°</option><option value="180">旋转 180°</option><option value="270">旋转 270°</option><option value="360">旋转 360°</option></select>
+<select id="mirror" aria-label="镜像" title="旋转后镜像"><option value="none">无镜像</option><option value="horizontal">水平镜像</option><option value="vertical">垂直镜像</option></select>
+<input id="span" hidden type="number" min="120" max="10000" style="width:90px" title="总线宽度" aria-label="总线宽度"><input id="name" maxlength="120" aria-label="模块名称" placeholder="模块名称">
+<select id="tint" aria-label="模块配色"><option value="compute">蓝</option><option value="memory">绿</option><option value="bus">紫</option><option value="interface">青</option><option value="control">橙</option><option value="external">灰</option><option value="group">底色</option></select>
+<button id="apply">应用</button><button id="undo">撤销</button><button id="reset">恢复初始</button></aside>
+<div id="workspace"><section id="shelf" hidden>
+<input id="search" type="search" placeholder="搜索名称或符号">
+<select aria-label="组件类别" id="category"><option value="">全部组件</option></select>
+<p>拖入空白处，或点击追加到下方。选线后拖动圆点调整路径。</p>
+<button id="extend">扩展画布 ＋</button><button id="blank">新建空图</button>
+<div id="tiles" style="margin-top:10px"></div></section>
+<main><div id="stage"></div></main></div>
+<footer><span id="status" role="status"></span><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="fit">适应窗口</button></footer>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>
+__ENGINE__
+__VIEWER__
+</script></html>

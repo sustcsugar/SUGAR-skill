@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "title": "SoC  /  系统互联",
+  "columns": 3,
+  "modules": [
+    {
+      "id": "CPU",
+      "type": "compute",
+      "label": "CPU",
+      "ports": [
+        {
+          "id": "bus",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "DMA",
+      "type": "compute",
+      "label": "DMA",
+      "ports": [
+        {
+          "id": "bus",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "DSP",
+      "type": "compute",
+      "label": "DSP",
+      "ports": [
+        {
+          "id": "bus",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "axi",
+      "type": "bus",
+      "label": "AXI4 Fabric",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "direction": "io",
+          "count": 3
+        },
+        {
+          "id": "down",
+          "side": "bottom",
+          "direction": "io",
+          "count": 3
+        }
+      ],
+      "symbol": "axi"
+    },
+    {
+      "id": "SRAM",
+      "type": "memory",
+      "label": "SRAM",
+      "ports": [
+        {
+          "id": "bus",
+          "side": "top",
+          "direction": "io"
+        }
+      ],
+      "symbol": "sram"
+    },
+    {
+      "id": "DDR",
+      "type": "interface",
+      "label": "DDR",
+      "ports": [
+        {
+          "id": "bus",
+          "side": "top",
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "Bridge",
+      "type": "interface",
+      "label": "Bridge",
+      "ports": [
+        {
+          "id": "bus",
+          "side": "top",
+          "direction": "io"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "CPU.bus",
+      "to": "axi.up[0]",
+      "kind": "interface"
+    },
+    {
+      "from": "DMA.bus",
+      "to": "axi.up[1]",
+      "kind": "interface"
+    },
+    {
+      "from": "DSP.bus",
+      "to": "axi.up[2]",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[0]",
+      "to": "SRAM.bus",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[1]",
+      "to": "DDR.bus",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[2]",
+      "to": "Bridge.bus",
+      "kind": "interface"
+    }
+  ]
+}

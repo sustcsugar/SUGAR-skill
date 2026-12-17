@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "title": "DMA  /  数据通路",
+  "columns": 3,
+  "modules": [
+    {
+      "id": "rd",
+      "type": "interface",
+      "label": "AXI Read",
+      "ports": [
+        {
+          "id": "tx",
+          "side": "right",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "id": "fifo",
+      "type": "memory",
+      "label": "FIFO",
+      "ports": [
+        {
+          "id": "rx",
+          "side": "left",
+          "direction": "in"
+        },
+        {
+          "id": "tx",
+          "side": "right",
+          "direction": "out"
+        }
+      ],
+      "symbol": "fifo"
+    },
+    {
+      "id": "wr",
+      "type": "interface",
+      "label": "AXI Write",
+      "ports": [
+        {
+          "id": "rx",
+          "side": "left",
+          "direction": "in"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "rd.tx",
+      "to": "fifo.rx",
+      "kind": "data",
+      "label": "128 b"
+    },
+    {
+      "from": "fifo.tx",
+      "to": "wr.rx",
+      "kind": "data",
+      "label": "128 b"
+    }
+  ]
+}

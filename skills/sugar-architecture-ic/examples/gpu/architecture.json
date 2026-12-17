@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "title": "GPU  /  计算与存储体系",
+  "columns": 4,
+  "modules": [
+    {
+      "id": "sm0",
+      "type": "group",
+      "label": "SM 00",
+      "ports": [
+        {
+          "id": "mem",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ],
+      "modules": [
+        {
+          "id": "simd0",
+          "type": "compute",
+          "label": "Vector ALU",
+          "ports": [
+            {
+              "id": "rf",
+              "side": "bottom",
+              "direction": "io"
+            }
+          ],
+          "detail": "32 lanes"
+        },
+        {
+          "id": "rf0",
+          "type": "memory",
+          "label": "Register File",
+          "ports": [
+            {
+              "id": "exec",
+              "side": "top",
+              "direction": "io"
+            }
+          ],
+          "symbol": "rf"
+        }
+      ],
+      "symbol": "sm"
+    },
+    {
+      "id": "sm1",
+      "type": "group",
+      "label": "SM 01",
+      "ports": [
+        {
+          "id": "mem",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ],
+      "modules": [
+        {
+          "id": "simd1",
+          "type": "compute",
+          "label": "Vector ALU",
+          "ports": [
+            {
+              "id": "rf",
+              "side": "bottom",
+              "direction": "io"
+            }
+          ],
+          "detail": "32 lanes"
+        },
+        {
+          "id": "rf1",
+          "type": "memory",
+          "label": "Register File",
+          "ports": [
+            {
+              "id": "exec",
+              "side": "top",
+              "direction": "io"
+            }
+          ],
+          "symbol": "rf"
+        }
+      ],
+      "symbol": "sm"
+    },
+    {
+      "id": "sm2",
+      "type": "group",
+      "label": "SM 02",
+      "ports": [
+        {
+          "id": "mem",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ],
+      "modules": [
+        {
+          "id": "simd2",
+          "type": "compute",
+          "label": "Vector ALU",
+          "ports": [
+            {
+              "id": "rf",
+              "side": "bottom",
+              "direction": "io"
+            }
+          ],
+          "detail": "32 lanes"
+        },
+        {
+          "id": "rf2",
+          "type": "memory",
+          "label": "Register File",
+          "ports": [
+            {
+              "id": "exec",
+              "side": "top",
+              "direction": "io"
+            }
+          ],
+          "symbol": "rf"
+        }
+      ],
+      "symbol": "sm"
+    },
+    {
+      "id": "sm3",
+      "type": "group",
+      "label": "SM 03",
+      "ports": [
+        {
+          "id": "mem",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ],
+      "modules": [
+        {
+          "id": "simd3",
+          "type": "compute",
+          "label": "Vector ALU",
+          "ports": [
+            {
+              "id": "rf",
+              "side": "bottom",
+              "direction": "io"
+            }
+          ],
+          "detail": "32 lanes"
+        },
+        {
+          "id": "rf3",
+          "type": "memory",
+          "label": "Register File",
+          "ports": [
+            {
+              "id": "exec",
+              "side": "top",
+              "direction": "io"
+            }
+          ],
+          "symbol": "rf"
+        }
+      ],
+      "symbol": "sm"
+    },
+    {
+      "id": "noc",
+      "type": "bus",
+      "label": "On-chip Interconnect",
+      "ports": [
+        {
+          "id": "sm",
+          "side": "top",
+          "direction": "io",
+          "count": 4
+        },
+        {
+          "id": "cache",
+          "side": "bottom",
+          "direction": "io",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "memory",
+      "label": "L2 Slice",
+      "ports": [
+        {
+          "id": "net",
+          "side": "top",
+          "direction": "io"
+        },
+        {
+          "id": "mem",
+          "side": "bottom",
+          "direction": "io"
+        }
+      ],
+      "repeat": 4,
+      "detail": "1 MiB",
+      "symbol": "cache"
+    },
+    {
+      "id": "mc",
+      "type": "interface",
+      "label": "Memory Controller",
+      "ports": [
+        {
+          "id": "l2",
+          "side": "top",
+          "direction": "io",
+          "count": 4
+        },
+        {
+          "id": "dram",
+          "side": "bottom",
+          "direction": "io",
+          "count": 2
+        }
+      ],
+      "full": true,
+      "alignPorts": true
+    },
+    {
+      "id": "hbm",
+      "type": "external",
+      "label": "HBM Stack",
+      "ports": [
+        {
+          "id": "mc",
+          "side": "top",
+          "direction": "io"
+        }
+      ],
+      "repeat": 2
+    }
+  ],
+  "connections": [
+    {
+      "from": "simd0.rf",
+      "to": "rf0.exec",
+      "kind": "interface"
+    },
+    {
+      "from": "sm0.mem",
+      "to": "noc.sm[0]",
+      "kind": "interface"
+    },
+    {
+      "from": "simd1.rf",
+      "to": "rf1.exec",
+      "kind": "interface"
+    },
+    {
+      "from": "sm1.mem",
+      "to": "noc.sm[1]",
+      "kind": "interface"
+    },
+    {
+      "from": "simd2.rf",
+      "to": "rf2.exec",
+      "kind": "interface"
+    },
+    {
+      "from": "sm2.mem",
+      "to": "noc.sm[2]",
+      "kind": "interface"
+    },
+    {
+      "from": "simd3.rf",
+      "to": "rf3.exec",
+      "kind": "interface"
+    },
+    {
+      "from": "sm3.mem",
+      "to": "noc.sm[3]",
+      "kind": "interface"
+    },
+    {
+      "from": "noc.cache[*]",
+      "to": "l2[*].net",
+      "kind": "interface"
+    },
+    {
+      "from": "l2[*].mem",
+      "to": "mc.l2[*]",
+      "kind": "interface"
+    },
+    {
+      "from": "mc.dram[*]",
+      "to": "hbm[*].mc",
+      "kind": "interface",
+      "label": "256 bit"
+    }
+  ]
+}

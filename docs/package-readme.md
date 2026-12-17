@@ -10,6 +10,8 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 
 | 想交付什么 | 调用 |
 |---|---|
+| 根据当前意图获取下一步与技能建议 | `$sugar-go` |
+| 盘点记录位置、确认沿用或迁移，并保存项目设置 | `$sugar-check` |
 | 澄清一个取舍，留下决定及依据 | `$sugar-decide` |
 | 得到一条更准确、可直接发送的提示词 | `$sugar-sharpen` |
 | 学习专业词汇，用核实的概念重述问题 | `$sugar-reframe` |
@@ -19,13 +21,14 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 围绕一个公开行为做测试先行开发 | `$sugar-tdd` |
 | 对照规格与项目标准审查变更 | `$sugar-review` |
 | 找出值得改进的模块结构与测试接口 | `$sugar-architecture` |
+| 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | `$sugar-architecture-ic`（Node.js 18+） |
 | 从真实损失复盘，提出可检验的流程改进 | `$sugar-evolve` |
 
 [工作流 spec](docs/specs/workflow.md) 记录这套流程自身的要求。[术语表](GLOSSARY.md) 和[专业词汇表](VOCABULARY.md) 各自维护一张表。用[决策索引](docs/adr/index.md)、[问题索引](docs/issues/index.md)和[待办索引](docs/todos/index.md)进入每条记录的详情。
 
 ## 安装
 
-在解压后的套件目录运行。第一条命令预览安装位置，第二条复制本套件的十个技能。Windows 可用 `py -3` 代替 `python3`。
+在解压后的套件目录运行。第一条命令预览安装位置，第二条复制套件的技能目录，包含项目约定检查技能。Windows 可用 `py -3` 代替 `python3`。
 
 ```sh
 python3 tools/install.py

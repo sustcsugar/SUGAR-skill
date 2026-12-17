@@ -1,0 +1,702 @@
+{
+  "version": 2,
+  "profile": "publication",
+  "title": "One window engine: concurrent resource access and tag alignment",
+  "height": 393,
+  "panels": [
+    {
+      "layout": "pipeline",
+      "top": 12,
+      "heading": "(a)   Single window engine",
+      "subtitle": "One pixel position per cycle",
+      "axisY": 35,
+      "gap": 17,
+      "stages": [
+        {
+          "title": "T2",
+          "edge": 1,
+          "weight": 0.94
+        },
+        {
+          "title": "T3",
+          "edge": 2,
+          "weight": 1.04
+        },
+        {
+          "title": "T4",
+          "edge": 3,
+          "weight": 1.15
+        },
+        {
+          "title": "T5",
+          "edge": 4,
+          "weight": 1.13
+        },
+        {
+          "title": "T6",
+          "edge": 5,
+          "weight": 0.94
+        }
+      ],
+      "lanes": [
+        {
+          "y": 69,
+          "h": 42,
+          "cells": [
+            {
+              "id": "xy",
+              "label": "Position",
+              "lines": [
+                "x, y, valid",
+                "22 bits"
+              ],
+              "col": 0,
+              "type": "base"
+            },
+            {
+              "id": "agu",
+              "label": "Hit + AGU A",
+              "lines": [
+                "Local (u, v)",
+                "Range check"
+              ],
+              "col": 1,
+              "type": "compute",
+              "members": [
+                "win",
+                "ra"
+              ]
+            },
+            {
+              "id": "a",
+              "label": "Read A",
+              "lines": [
+                "Decode word",
+                "Form B address"
+              ],
+              "col": 2,
+              "type": "memory",
+              "members": [
+                "decode",
+                "agub"
+              ]
+            },
+            {
+              "id": "b",
+              "label": "Read B",
+              "lines": [
+                "Select color",
+                "and opacity"
+              ],
+              "col": 3,
+              "type": "memory",
+              "members": [
+                "extract",
+                "mux",
+                "color"
+              ]
+            },
+            {
+              "id": "out",
+              "label": "Scale alpha",
+              "lines": [
+                "RGBA8888",
+                "+ valid"
+              ],
+              "col": 4,
+              "type": "blend",
+              "members": [
+                "split",
+                "mul",
+                "norm"
+              ]
+            }
+          ]
+        },
+        {
+          "y": 136,
+          "h": 32,
+          "cells": [
+            {
+              "id": "cfg",
+              "label": "Window",
+              "lines": [
+                "258 bits"
+              ],
+              "col": 0,
+              "type": "control"
+            },
+            {
+              "id": "tag2",
+              "label": "Tag T3",
+              "lines": [
+                "Hit, page, type"
+              ],
+              "col": 1,
+              "type": "control"
+            },
+            {
+              "id": "tag3",
+              "label": "Tag T4",
+              "lines": [
+                "Lane, bank"
+              ],
+              "col": 2,
+              "type": "control"
+            },
+            {
+              "id": "tag4",
+              "label": "Tag T5",
+              "lines": [
+                "Mask, FG / BG"
+              ],
+              "col": 3,
+              "type": "control"
+            },
+            {
+              "id": "err",
+              "label": "Status",
+              "lines": [
+                "asset_err"
+              ],
+              "col": 4,
+              "type": "control"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        [
+          6,
+          105,
+          "T3 snapshot",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          192,
+          105,
+          "A: 21 → 32 b",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          304,
+          105,
+          "B: 21 → 32 b",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          476,
+          105,
+          "Fault",
+          9,
+          "muted",
+          false,
+          "start"
+        ]
+      ],
+      "bands": [
+        [
+          2,
+          26,
+          512,
+          16,
+          "base"
+        ]
+      ]
+    },
+    {
+      "layout": "panel",
+      "heading": "(b)   Shared datapath, mutually exclusive modes",
+      "top": 174,
+      "subtitle": "A and B are synchronous reads",
+      "blocks": [],
+      "notes": [
+        [
+          10,
+          195,
+          "Mode",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          79,
+          195,
+          "T3   /   A request",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          197,
+          195,
+          "T4   /   A return → B request",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          368,
+          195,
+          "T5   /   B return → color",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          10,
+          216,
+          "Text",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          79,
+          216,
+          "Cell address",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          197,
+          216,
+          "Descriptor → glyph row",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          368,
+          216,
+          "Glyph bit → FG or BG",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          10,
+          236,
+          "Logo",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          79,
+          236,
+          "Index word",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          197,
+          236,
+          "Byte index → palette entry",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          368,
+          236,
+          "CLUT → RGBA",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          8,
+          258,
+          "A and B each use enable (1), address (16), region (3) and page (1). Each returns a 32-bit word.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          8,
+          273,
+          "Delayed validity masks stale memory data. An invalid layer contributes transparent black.",
+          9,
+          "muted",
+          false,
+          "start"
+        ]
+      ],
+      "bands": [
+        [
+          3,
+          185,
+          510,
+          20,
+          "control"
+        ],
+        [
+          3,
+          206,
+          510,
+          20,
+          "base"
+        ],
+        [
+          3,
+          226,
+          510,
+          20,
+          "memory"
+        ]
+      ]
+    },
+    {
+      "layout": "panel",
+      "heading": "(c)   Color selection and alpha scaling",
+      "top": 292,
+      "subtitle": "T5 → T6   /   straight RGB",
+      "blocks": [
+        {
+          "id": "textColor",
+          "label": "Glyph FG / BG",
+          "x": 6,
+          "y": 309,
+          "w": 80,
+          "h": 20,
+          "type": "base",
+          "lines": []
+        },
+        {
+          "id": "logoColor",
+          "label": "Palette RGBA",
+          "x": 6,
+          "y": 344,
+          "w": 80,
+          "h": 20,
+          "type": "base",
+          "lines": []
+        },
+        {
+          "id": "choice",
+          "label": "Mode",
+          "x": 110,
+          "y": 319,
+          "w": 51,
+          "h": 40,
+          "type": "compute",
+          "lines": [
+            "select"
+          ]
+        },
+        {
+          "id": "wa",
+          "label": "Window alpha",
+          "x": 107,
+          "y": 368,
+          "w": 77,
+          "h": 20,
+          "type": "control",
+          "lines": []
+        },
+        {
+          "id": "scale",
+          "label": "Multiply",
+          "x": 206,
+          "y": 343,
+          "w": 78,
+          "h": 30,
+          "type": "blend",
+          "lines": [
+            "8 × 8 bits"
+          ]
+        },
+        {
+          "id": "round",
+          "label": "Round",
+          "x": 307,
+          "y": 343,
+          "w": 76,
+          "h": 30,
+          "type": "blend",
+          "lines": [
+            "+127, ÷255"
+          ]
+        },
+        {
+          "id": "pack",
+          "label": "Pack",
+          "x": 428,
+          "y": 322,
+          "w": 79,
+          "h": 32,
+          "type": "compute",
+          "lines": [
+            "RGBA + valid"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          276,
+          307,
+          "RGB24 bypass",
+          9,
+          "muted",
+          true,
+          "middle"
+        ],
+        [
+          182,
+          339,
+          "A8",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          403,
+          367,
+          "A8",
+          9,
+          "muted",
+          false,
+          "middle"
+        ]
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "textMode",
+      "from": "textColor",
+      "to": "choice",
+      "kind": "data",
+      "ports": [
+        "R",
+        "L",
+        0,
+        -9
+      ]
+    },
+    {
+      "id": "logoMode",
+      "from": "logoColor",
+      "to": "choice",
+      "kind": "data",
+      "ports": [
+        "R",
+        "L",
+        0,
+        9
+      ]
+    },
+    {
+      "id": "rgbBypass",
+      "from": "choice",
+      "to": "pack",
+      "kind": "data",
+      "ports": [
+        "T",
+        "T"
+      ],
+      "via": [
+        [
+          135.5,
+          314
+        ],
+        [
+          467.5,
+          314
+        ]
+      ]
+    },
+    {
+      "id": "scaleA",
+      "from": "choice",
+      "to": "scale",
+      "kind": "data",
+      "ports": [
+        "R",
+        "L",
+        10,
+        0
+      ]
+    },
+    {
+      "id": "alphaW",
+      "from": "wa",
+      "to": "scale",
+      "kind": "data",
+      "ports": [
+        "R",
+        "B"
+      ],
+      "bits": 8
+    },
+    {
+      "id": "product",
+      "from": "scale",
+      "to": "round",
+      "kind": "data"
+    },
+    {
+      "id": "rounded",
+      "from": "round",
+      "to": "pack",
+      "kind": "data",
+      "ports": [
+        "R",
+        "L",
+        0,
+        8
+      ]
+    },
+    {
+      "id": "forward0",
+      "from": "xy",
+      "to": "agu",
+      "kind": "data",
+      "main": true
+    },
+    {
+      "id": "forward1",
+      "from": "agu",
+      "to": "a",
+      "kind": "data",
+      "main": true
+    },
+    {
+      "id": "forward2",
+      "from": "a",
+      "to": "b",
+      "kind": "data",
+      "main": true
+    },
+    {
+      "id": "forward3",
+      "from": "b",
+      "to": "out",
+      "kind": "data",
+      "main": true
+    },
+    {
+      "id": "forward4",
+      "from": "cfg",
+      "to": "tag2",
+      "kind": "control",
+      "main": false
+    },
+    {
+      "id": "forward5",
+      "from": "tag2",
+      "to": "tag3",
+      "kind": "control",
+      "main": false
+    },
+    {
+      "id": "forward6",
+      "from": "tag3",
+      "to": "tag4",
+      "kind": "control",
+      "main": false
+    },
+    {
+      "id": "snapshot",
+      "from": "cfg",
+      "to": "agu",
+      "kind": "control",
+      "ports": [
+        "T",
+        "B",
+        19,
+        -20
+      ]
+    },
+    {
+      "id": "carry",
+      "from": "agu",
+      "to": "tag2",
+      "kind": "control",
+      "ports": [
+        "B",
+        "T",
+        10,
+        10
+      ]
+    },
+    {
+      "id": "decodeTags",
+      "from": "tag3",
+      "to": "a",
+      "kind": "control",
+      "ports": [
+        "T",
+        "B"
+      ]
+    },
+    {
+      "id": "select",
+      "from": "tag4",
+      "to": "b",
+      "kind": "control",
+      "ports": [
+        "T",
+        "B"
+      ]
+    },
+    {
+      "id": "error",
+      "from": "out",
+      "to": "err",
+      "kind": "control",
+      "ports": [
+        "B",
+        "T"
+      ]
+    },
+    {
+      "id": "valid",
+      "from": "tag4",
+      "to": "out",
+      "kind": "control",
+      "ports": [
+        "T",
+        "B",
+        22,
+        -20
+      ]
+    }
+  ],
+  "required": [
+    "snapshot",
+    "tag2",
+    "tag3",
+    "tag4",
+    "a",
+    "b",
+    "out",
+    "err"
+  ]
+}

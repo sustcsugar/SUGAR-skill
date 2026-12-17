@@ -1,0 +1,43 @@
+# sugar-architecture-ic
+
+> **以硬件拓扑为结构事实来源，以用户意图为抽象依据，以确定性算法完成视觉表达，以可执行的约束验证交付质量。**
+>
+> AI 负责理解设计语义、识别架构特征、组织信息层次并推荐表达策略。用户负责确认设计范围、抽象层次和视觉偏好。绘图编译器负责实例变换、空间布局、网络布线、图形渲染及一致性验证。
+>
+> 所有视觉抽象均应保持硬件语义的完整性、准确性和可追溯性，使同一份硬件拓扑能够稳定生成适用于体系结构分析、微架构设计、工程评审及学术出版的多层次架构插图。
+
+**SUGAR 套件 · 由 Skill 驱动的轻量级硬件架构绘图编译器**
+
+同一组八路 OSD_PIPE，在系统总览中可以压缩成一个模块，在微架构图中可以画出每一路，并展开其中一路的处理过程。无论哪种表达，八路独立数据、共享坐标和图层优先级都应可追溯。
+
+## 从设计到插图
+
+1. 从 RTL 或设计说明提取模块、实例、职责与不确定项。用户确认清单后才建立拓扑。
+2. 在 `modules.json` 保留清单，在 `topology.json` 记录包含树和有向网络。先选图种与布局，再逐组确认重复实例的表达。
+3. 将拓扑投影为可见节点和网络。布局引擎计算坐标，布线器生成路径，校验器检查几何和语义。
+4. 工程模式交付可离线编辑的 HTML 和 SVG。论文模式交付浏览型 HTML、矢量 SVG/PDF、彩色与灰度 PNG、IR、场景和报告。
+
+| 设计问题 | 可用能力 |
+|---|---|
+| 模块归属和资源数量 | 嵌套分组、网格、实例展开、聚合、堆叠、首尾省略 |
+| 哪些运算并行 | 阵列、局部详图、广播主干、接口聚合 |
+| 数据如何逐拍推进 | 多泳道流水线、周期矩阵，内部索引 0 对应 T1 |
+| 图层如何合成 | 有序平衡归约树，保持前景、背景操作数顺序 |
+| 电路与接口如何表达 | 逻辑门、时钟、存储、计算、AMBA 等组件，支持旋转和镜像 |
+| 插图能否缩放到目标版宽 | 字号、线宽、文字边界、交叉、碰撞与灰度预览 |
+
+## 快速验证
+
+从技能目录运行，使用 Node.js 18+。以下命令复验已有样例。
+
+```sh
+node bin/hwdiagram.mjs validate examples/osd/01-overview.json --contract examples/osd/contracts/01.json
+node bin/hwdiagram.mjs finalize examples/dma/architecture.json out/dma.html
+node tests/representations.mjs out/comparison
+```
+
+第三条命令需要 Playwright 和 Chromium，可通过 CHROME_PATH 指定浏览器。打开 out/comparison/index.html 比较五种投影。基准复用冻结样例，不代表对新设计的用户确认。
+
+[绘图入口](SKILL.md) · [范围与拓扑](references/planning.md) · [实例表达](references/representation.md) · [论文验收](references/publication.md)
+
+版宽下 8 pt 字号和 0.5 pt 线宽是本项目默认阈值。实测结果还需结合投稿要求和人工阅读检查。绘图校验不承担 RTL 等价、CDC 或 STA 签核。

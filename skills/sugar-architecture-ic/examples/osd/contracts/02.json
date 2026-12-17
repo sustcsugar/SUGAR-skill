@@ -1,0 +1,22 @@
+{
+  "paths": [
+    "forward0",
+    "forward1",
+    "forward2",
+    "forward3",
+    "snapshot",
+    "valid",
+    "select",
+    "decodeTags",
+    "rgbBypass",
+    "alphaW",
+    "error",
+    "rounded"
+  ],
+  "labels": [
+    "Glyph bit",
+    "CLUT",
+    "+127",
+    "32-bit word"
+  ]
+}

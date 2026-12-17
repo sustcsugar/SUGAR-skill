@@ -1,0 +1,225 @@
+{
+  "version": 2,
+  "profile": "publication",
+  "title": "Ordered alpha reduction with opaque background",
+  "height": 326,
+  "panels": [
+    {
+      "layout": "reduction",
+      "top": 12,
+      "heading": "Ordered alpha composition",
+      "subtitle": "Higher slot is foreground   /   7 highest",
+      "axisY": 35,
+      "topY": 56,
+      "pitch": 27,
+      "inputs": [
+        "Slot 7",
+        "Slot 6",
+        "Slot 5",
+        "Slot 4",
+        "Slot 3",
+        "Slot 2",
+        "Slot 1",
+        "Slot 0"
+      ],
+      "columns": [
+        [
+          37,
+          59
+        ],
+        [
+          135,
+          55
+        ],
+        [
+          235,
+          55
+        ],
+        [
+          335,
+          55
+        ]
+      ],
+      "blocks": [
+        {
+          "id": "mix",
+          "label": "Mix",
+          "x": 403,
+          "y": 134.5,
+          "w": 44,
+          "h": 32,
+          "type": "blend",
+          "lines": [
+            "Opaque"
+          ]
+        },
+        {
+          "id": "tx",
+          "label": "RGB",
+          "x": 467,
+          "y": 134.5,
+          "w": 42,
+          "h": 32,
+          "type": "base",
+          "lines": [
+            "TX"
+          ]
+        },
+        {
+          "id": "bg",
+          "label": "Aligned background",
+          "x": 288,
+          "y": 216,
+          "w": 108,
+          "h": 28,
+          "type": "memory",
+          "lines": [
+            "RGB888   /   T9"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          425,
+          35,
+          "T10",
+          9,
+          "muted",
+          true,
+          "middle"
+        ],
+        [
+          488,
+          35,
+          "T11",
+          9,
+          "muted",
+          true,
+          "middle"
+        ],
+        [
+          383,
+          140,
+          "64 b",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          457,
+          140,
+          "24",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          314,
+          62,
+          "Top input: foreground (F)",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          314,
+          77,
+          "Bottom input: background (B)",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          314,
+          93,
+          "Order is fixed within each pair.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          7,
+          273,
+          "T6     Straight RGBA8888 + valid per lane.     T7     Premultiply and combine the first four pairs.",
+          9,
+          "ink",
+          true,
+          "start"
+        ],
+        [
+          7,
+          290,
+          "T7–T9     4 × 16-bit premultiplied RGBA per node.     T10     Blend onto the opaque background.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          7,
+          308,
+          "OVER(F, B) = F + (1 − αF) B     •     Normalized components; round and saturate at each node.",
+          9,
+          "muted",
+          false,
+          "start"
+        ]
+      ],
+      "bands": [
+        [
+          3,
+          25,
+          510,
+          17,
+          "base"
+        ],
+        [
+          3,
+          262,
+          510,
+          56,
+          "base"
+        ]
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "fg",
+      "from": "reduce_3_0",
+      "to": "mix",
+      "kind": "data",
+      "main": true,
+      "bits": 64
+    },
+    {
+      "id": "opaque",
+      "from": "bg",
+      "to": "mix",
+      "kind": "data",
+      "ports": [
+        "R",
+        "B"
+      ],
+      "bits": 24
+    },
+    {
+      "id": "out",
+      "from": "mix",
+      "to": "tx",
+      "kind": "data",
+      "bits": 24,
+      "main": true
+    }
+  ],
+  "required": [
+    "reduce_3_0",
+    "opaque",
+    "out"
+  ]
+}

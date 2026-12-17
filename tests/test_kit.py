@@ -49,11 +49,17 @@ class Kit(unittest.TestCase):
             'sugar-decide', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
             'sugar-review', 'sugar-architecture', 'sugar-evolve',
+            'sugar-go', 'sugar-check', 'sugar-architecture-ic',
         })
         for name in names:
             folder = SKILLS / name
             self.assertIn('name: '+name+'\n', (folder/'SKILL.md').read_text(encoding='utf8'))
             header = (folder/'SKILL.md').read_text(encoding='utf8').split('---',2)[1]
+            if name == 'sugar-architecture-ic':
+                self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description'])
+                self.assertIn('$'+name, (folder/'agents/openai.yaml').read_text(encoding='utf8'))
+                self.assertTrue((folder/'bin/hwdiagram.mjs').is_file())
+                continue
             self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description','disable-model-invocation'])
             self.assertIn('disable-model-invocation: true',header)
             self.assertFalse((folder/'agents').exists())

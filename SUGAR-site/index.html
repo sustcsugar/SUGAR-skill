@@ -10,10 +10,12 @@
 </style>
 </head>
 <body>
-<header id="top"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 40 38"><path d="M10 1H40L31 10H1ZM1 14H30L39 23H10ZM10 27H39L30 36H0Z"/></svg>SUGAR</a><nav aria-label="手册目录"><a href="#guide">工作流</a><a href="#records">留档</a><a href="#samples">实例</a></nav><div class="version">V.1.3.2</div></header>
+<header id="top"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 40 38"><path d="M10 1H40L31 10H1ZM1 14H30L39 23H10ZM10 27H39L30 36H0Z"/></svg>SUGAR</a><nav aria-label="手册目录"><a href="#guide">工作流</a><a href="#records">留档</a><a href="#samples">实例</a></nav><div class="version">V.1.5.0</div></header>
 <main>
 <div class="hero"><h1>从讨论到交付</h1><p class="phases"><b>讨论取舍 ↔ 改写提示词 ↔ 学习术语</b> → 写 spec → 测试先行实现 → 审查 → 复盘</p></div>
 <article id="guide"><h2 id="guide-_1">从一个真实问题开始</h2>
+<p>在新项目或已有项目中使用 <code>$sugar-check</code> 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 <code>.sugar/project.md</code>，供其他技能读写记录时使用。</p>
+<p>拿不准下一步时，把目标和已有材料告诉 <code>$sugar-go</code>。它会推荐适合的技能，并说明先做什么、为什么。</p>
 <p>带上一个例子，告诉 <code>$sugar-decide</code> 你还拿不准什么。你可以在讨论中决定下一步，也可以带着已有的 spec 或 ISSUE 直接调用实施技能。</p>
 <pre><code class="language-text">$sugar-decide 我想解决同步后偶尔多出一条记录的问题。先和我讨论“同一条记录”如何判定，帮我把说不清楚的地方写准确，把确认的结论留给后续 spec。
 </code></pre>
@@ -31,6 +33,7 @@
 <li>用 <code>$sugar-evolve</code> 查看本次运行的证据，提出能改善下次工作的环境、检查或流程改动。代码和结构上的后续工作记为 ISSUE 或 TODO，关联原发现。</li>
 </ul></article>
 <article id="records"><h2 id="records-_1">讨论中怎样留档</h2>
+<p>先按<a href="#records-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>在当前项目里，沿用已有文档目录和命名。首次有内容时再建相应文件。每轮结束只记这轮新增或改变的内容。短暂的猜想留在对话里，确定会影响方案的分歧才进入记录。</p>
 <h3 id="records-_2">两张词表</h3>
 <div class="table-wrap" tabindex="0"><table>
@@ -56,7 +59,7 @@
 </table></div>
 <p>词义就写在索引行内。同一个词在项目里获得更窄的定义时，项目术语表补充这个约定，专业词汇表保留原义和来源。</p>
 <h3 id="records-adrissuetodo">ADR、ISSUE、TODO</h3>
-<p>每种记录占一个目录。一条记录占一行索引和一份同号 Markdown 详情。首次使用从 001 起编，同类编号一直递增。索引中把编号做成指向同目录详情文件的相对链接。回到已有议题时更新原条目，状态变化时同步索引。</p>
+<p>默认布局下，每种记录占一个目录。一条记录占一行索引和一份同号 Markdown 详情。首次使用从 001 起编，同类编号一直递增。索引中把编号做成指向同目录详情文件的相对链接。回到已有议题时更新原条目，状态变化时同步索引。</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -86,7 +89,24 @@
 <p>每个模板都包含可复制的索引行和详情正文。讨论、审查或实施中都可以直接使用对应模板。</p>
 <p>例如讨论同步工具时，“同名记录是否代表同一对象”可以作为 ISSUE。“取两个同名对象查源系统标识”可以作为 TODO。有了证据并决定用哪个标识后，再记 ADR，并写明 spec 中身份判定条款的变化。三种条目可以单独出现。</p>
 <h3 id="records-_3">从记录到规格</h3>
-<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p></article>
+<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p><details id="records-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+
+约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
+| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
+| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+
+每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
+
+## 其他技能如何使用
+
+读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
+
+若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+</pre></details></article>
 <details id="samples"><summary>查看 SUGAR 项目的记录实例与规格模板</summary><div><details id="spec-template"><summary id="spec-template-_1">规格 ·〈要交付的能力〉</summary><article>
 <h3 id="spec-template-_2">问题与目标</h3>
 <p>谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。</p>
@@ -189,6 +209,7 @@
 </tr>
 </tbody>
 </table></div></article></details><details id="adr-template"><summary id="adr-template-_1">决策记录模板</summary><article>
+<p>先按<a href="#adr-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/adr/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ADR-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="adr-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
@@ -221,7 +242,25 @@
 | | | |
 
 讨论早于 spec 时，先记录预期影响，形成 spec 后补链接。
-</code></pre></article></details><details id="issue-template"><summary id="issue-template-_1">问题记录模板</summary><article>
+</code></pre><details id="adr-template-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+
+约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
+| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
+| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+
+每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
+
+## 其他技能如何使用
+
+读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
+
+若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+</pre></details></article></details><details id="issue-template"><summary id="issue-template-_1">问题记录模板</summary><article>
+<p>先按<a href="#issue-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/issues/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ISSUE-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="issue-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
@@ -245,7 +284,25 @@
 相关 spec 条款、ADR 或 TODO：
 
 解决后补验证结果和证据位置：
-</code></pre></article></details><details id="todo-template"><summary id="todo-template-_1">待办记录模板</summary><article>
+</code></pre><details id="issue-template-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+
+约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
+| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
+| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+
+每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
+
+## 其他技能如何使用
+
+读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
+
+若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+</pre></details></article></details><details id="todo-template"><summary id="todo-template-_1">待办记录模板</summary><article>
+<p>先按<a href="#todo-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/todos/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>TODO-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="todo-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
@@ -271,7 +328,24 @@
 
 ## 完成结果
 实际交付物、验证结论和证据位置：
-</code></pre></article></details><details id="adr-adr-001"><summary id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</summary><article>
+</code></pre><details id="todo-template-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+
+约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
+| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
+| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+
+每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
+
+## 其他技能如何使用
+
+读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
+
+若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+</pre></details></article></details><details id="adr-adr-001"><summary id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</summary><article>
 <p>状态：已采纳。决策依据为项目维护者在本轮对工作习惯和首版范围的明确要求。</p>
 <h3 id="adr-adr-001-_1">事实与判断</h3>
 <p>在提交 <code>f7f9186</code> 中，<code>skills/sugar/SKILL.md</code> 按交付类型组织六条路线，每条路线再按 S、U、G、A、R 展开。用户反馈这增加了两层选择，并说明自己通常从 grilling 开始，在追问、优化提示词和学习词汇之间往返，形成 spec 后才实施。</p>

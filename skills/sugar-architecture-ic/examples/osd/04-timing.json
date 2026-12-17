@@ -1,0 +1,295 @@
+{
+  "version": 2,
+  "profile": "publication",
+  "title": "Pixel latency and frame-synchronous page commit",
+  "height": 326,
+  "panels": [
+    {
+      "layout": "timing",
+      "top": 12,
+      "heading": "(a)   One pixel through the pipeline",
+      "subtitle": "T1 to T11 = 10 pixel periods",
+      "axisY": 35,
+      "left": 82,
+      "pitch": 24,
+      "end": 10,
+      "rows": [
+        {
+          "label": "Front end",
+          "spans": [
+            [
+              0,
+              0,
+              "RX",
+              "base"
+            ],
+            [
+              1,
+              1,
+              "XYV",
+              "compute"
+            ]
+          ]
+        },
+        {
+          "label": "Window × 8",
+          "spans": [
+            [
+              2,
+              2,
+              "Hit",
+              "compute"
+            ],
+            [
+              3,
+              3,
+              "A",
+              "memory"
+            ],
+            [
+              4,
+              4,
+              "B",
+              "memory"
+            ],
+            [
+              5,
+              5,
+              "RGBA",
+              "compute"
+            ]
+          ]
+        },
+        {
+          "label": "Composition",
+          "spans": [
+            [
+              6,
+              6,
+              "4",
+              "blend"
+            ],
+            [
+              7,
+              7,
+              "2",
+              "blend"
+            ],
+            [
+              8,
+              8,
+              "1",
+              "blend"
+            ],
+            [
+              9,
+              9,
+              "Mix",
+              "blend"
+            ],
+            [
+              10,
+              10,
+              "TX",
+              "base"
+            ]
+          ]
+        },
+        {
+          "label": "Background",
+          "spans": [
+            [
+              2,
+              2,
+              "BG",
+              "compute"
+            ],
+            [
+              3,
+              8,
+              "RGB delay   /   6 cycles",
+              "memory"
+            ],
+            [
+              9,
+              9,
+              "Mix",
+              "blend"
+            ]
+          ]
+        },
+        {
+          "label": "HS, VS, DE",
+          "spans": [
+            [
+              1,
+              1,
+              "In",
+              "base"
+            ],
+            [
+              2,
+              9,
+              "Timing delay   /   8 cycles",
+              "memory"
+            ],
+            [
+              10,
+              10,
+              "TX",
+              "base"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "pipeline",
+      "top": 184,
+      "heading": "(b)   Atomic page update",
+      "subtitle": "Event order only   /   clocks are asynchronous",
+      "axisY": 206,
+      "gap": 15,
+      "stages": [
+        {
+          "title": "PCLK",
+          "weight": 0.95
+        },
+        {
+          "title": "Pixel clock",
+          "weight": 1.09
+        },
+        {
+          "title": "Pixel clock",
+          "weight": 1.08
+        },
+        {
+          "title": "Pixel clock",
+          "weight": 1.05
+        },
+        {
+          "title": "PCLK",
+          "weight": 0.94
+        }
+      ],
+      "lanes": [
+        {
+          "y": 239,
+          "h": 44,
+          "cells": [
+            {
+              "id": "lock",
+              "col": 0,
+              "label": "Commit",
+              "type": "control",
+              "lines": [
+                "Lock page",
+                "Toggle req"
+              ]
+            },
+            {
+              "id": "sample",
+              "col": 1,
+              "label": "Capture",
+              "type": "compute",
+              "lines": [
+                "2 FF for req",
+                "Wait 1 cycle"
+              ]
+            },
+            {
+              "id": "switch",
+              "col": 2,
+              "label": "Switch page",
+              "type": "compute",
+              "lines": [
+                "Next eligible",
+                "frame_start"
+              ]
+            },
+            {
+              "id": "drain",
+              "col": 3,
+              "label": "Drain",
+              "type": "compute",
+              "lines": [
+                "Wait 10 cycles",
+                "Toggle ack"
+              ]
+            },
+            {
+              "id": "release",
+              "col": 4,
+              "label": "Release",
+              "type": "control",
+              "lines": [
+                "2 FF for ack",
+                "Free old page"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        [
+          6,
+          278,
+          "Only the request and acknowledgement toggles use two-flop synchronizers. Hold page and configuration stable.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          6,
+          295,
+          "A request arriving at frame_start waits for the next frame. Without VS, the old page remains locked.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          6,
+          312,
+          "Pixel latency and the post-switch drain are distinct 10-cycle intervals.",
+          9,
+          "ink",
+          true,
+          "start"
+        ]
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "event0",
+      "from": "lock",
+      "to": "sample",
+      "kind": "control",
+      "main": true
+    },
+    {
+      "id": "event1",
+      "from": "sample",
+      "to": "switch",
+      "kind": "control",
+      "main": true
+    },
+    {
+      "id": "event2",
+      "from": "switch",
+      "to": "drain",
+      "kind": "control",
+      "main": true
+    },
+    {
+      "id": "event3",
+      "from": "drain",
+      "to": "release",
+      "kind": "control",
+      "main": true
+    }
+  ],
+  "required": []
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "title": "时钟通路  /  门控与分频",
+  "columns": 5,
+  "modules": [
+    {
+      "id": "osc",
+      "symbol": "osc",
+      "type": "control",
+      "label": "OSC"
+    },
+    {
+      "id": "pll",
+      "symbol": "pll",
+      "type": "control",
+      "label": "PLL"
+    },
+    {
+      "id": "clkdiv",
+      "symbol": "clkdiv",
+      "type": "control",
+      "label": "CLKDIV"
+    },
+    {
+      "id": "icg",
+      "symbol": "icg",
+      "type": "control",
+      "label": "ICG"
+    },
+    {
+      "id": "clkbuf",
+      "symbol": "clkbuf",
+      "type": "control",
+      "label": "CLKBUF"
+    }
+  ],
+  "connections": [
+    {
+      "from": "osc.CLK",
+      "to": "pll.REF",
+      "kind": "control"
+    },
+    {
+      "from": "pll.CLK",
+      "to": "clkdiv.CLK",
+      "kind": "control"
+    },
+    {
+      "from": "clkdiv.Q",
+      "to": "icg.CLK",
+      "kind": "control"
+    },
+    {
+      "from": "icg.Q",
+      "to": "clkbuf.CLK",
+      "kind": "control"
+    }
+  ]
+}

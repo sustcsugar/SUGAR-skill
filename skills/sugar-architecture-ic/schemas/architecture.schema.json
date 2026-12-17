@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "viewId": {"type":"string","minLength":1},
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\x00-\\x1f]+$"
+    },
+    "theme": {
+      "enum": [
+        "paper",
+        "night",
+        "mono"
+      ]
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      },
+      "minItems": 0
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "minItems": 0
+    },
+    "edits": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/edit"
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "modules",
+    "connections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "module": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*(\\[\\d+\\])?$"
+        },
+        "type": {
+          "enum": [
+            "compute",
+            "memory",
+            "bus",
+            "control",
+            "interface",
+            "external",
+            "group"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module"
+          },
+          "minItems": 1
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          },
+          "minItems": 0
+        },
+        "symbol": {
+          "enum": [
+            "alu",
+            "mux",
+            "demux",
+            "mul",
+            "add",
+            "sub",
+            "mac",
+            "cmp",
+            "reg",
+            "dff",
+            "dffn",
+            "dffr",
+            "latch",
+            "tff",
+            "jkff",
+            "and",
+            "nand",
+            "or",
+            "nor",
+            "xor",
+            "xnor",
+            "inv",
+            "buf",
+            "tbuf",
+            "clk",
+            "osc",
+            "pll",
+            "clkdiv",
+            "clkbuf",
+            "clkinv",
+            "clkmux",
+            "icg",
+            "sicg",
+            "amp",
+            "opamp",
+            "comparator",
+            "mem",
+            "rom",
+            "ram",
+            "sram",
+            "dram",
+            "rf",
+            "fifo",
+            "cache",
+            "sm",
+            "pe",
+            "amba",
+            "axi",
+            "ahb",
+            "apb",
+            "aoi21",
+            "oai21",
+            "aoi22",
+            "oai22",
+            "sdff",
+            "sync2",
+            "cdc",
+            "cdc_pulse",
+            "cdc_handshake",
+            "async_fifo",
+            "adc",
+            "dac",
+            "ldo",
+            "serdes",
+            "phy",
+            "noc_router",
+            "tensor_core"
+          ]
+        },
+        "alignPorts": {
+          "type": "boolean"
+        },
+        "full": {
+          "type": "boolean"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 4000
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 48,
+          "maximum": 2000
+        },
+        "box": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "w": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "h": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "w",
+            "h"
+          ],
+          "additionalProperties": false
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270,
+            360
+          ]
+        },
+        "mirror": {
+          "enum": [
+            "none",
+            "horizontal",
+            "vertical"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "port": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out",
+            "io"
+          ]
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "role": {
+          "enum": [
+            "initiator",
+            "target"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "direction",
+        "side"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z][\\w-]*(\\[(\\d+|\\*)\\])?\\.[a-zA-Z][\\w-]*(\\[(\\d+|\\*)\\])?$"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z][\\w-]*(\\[(\\d+|\\*)\\])?\\.[a-zA-Z][\\w-]*(\\[(\\d+|\\*)\\])?$"
+        },
+        "kind": {
+          "enum": [
+            "data",
+            "control",
+            "interface"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "via": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "edit": {
+      "type": "object",
+      "properties": {
+        "dx": {
+          "type": "integer",
+          "minimum": -5000,
+          "maximum": 5000
+        },
+        "dy": {
+          "type": "integer",
+          "minimum": -5000,
+          "maximum": 5000
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "tint": {
+          "enum": [
+            "compute",
+            "memory",
+            "bus",
+            "control",
+            "interface",
+            "external",
+            "group"
+          ]
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270,
+            360
+          ]
+        },
+        "mirror": {
+          "enum": [
+            "none",
+            "horizontal",
+            "vertical"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

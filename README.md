@@ -1,12 +1,16 @@
 # SUGAR
 
+在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
+
+拿不准下一步时，把目标和已有材料告诉 `$sugar-go`。它会推荐适合的技能，并说明先做什么、为什么。
+
 从一个真实例子开始，用 `$sugar-decide` 追问关键取舍，按需用 `$sugar-sharpen` 改写请求、用 `$sugar-reframe` 学习专业词汇。讨论成熟后形成 spec，接着用 TDD 实现、审查改动、复盘过程。
 
 ```text
 $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会改变方案的问题。
 ```
 
-[使用手册](SUGAR-site/index.html) · [十个技能及其用法](docs/guide/04.md) · [版本](VERSION)
+[使用手册](SUGAR-site/index.html) · [技能目录与用法](docs/guide/04.md) · [版本](VERSION)
 
 尚未安装时，直接在仓库里请代理读取 `skills/sugar-decide/SKILL.md`，再告诉它你的想法。需要在其他项目中调用时，参见[安装说明](docs/package-readme.md#安装)。
 

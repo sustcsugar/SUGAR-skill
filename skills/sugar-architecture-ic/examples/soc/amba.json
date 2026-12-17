@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "title": "AMBA  /  多级总线与协议桥",
+  "columns": 4,
+  "modules": [
+    {
+      "id": "CPU",
+      "label": "CPU",
+      "type": "compute",
+      "ports": [
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "DMA",
+      "label": "DMA",
+      "type": "compute",
+      "ports": [
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "GPU",
+      "label": "GPU",
+      "type": "compute",
+      "ports": [
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "NPU",
+      "label": "NPU",
+      "type": "compute",
+      "ports": [
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "axi",
+      "label": "AXI Interconnect",
+      "symbol": "axi",
+      "type": "bus",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 4,
+          "direction": "io"
+        },
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 4,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "sram",
+      "label": "SRAM",
+      "type": "memory",
+      "symbol": "sram",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "bridge1",
+      "label": "AXI → AHB",
+      "type": "interface",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        },
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "ddr",
+      "label": "DDR Controller",
+      "type": "interface",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "rom",
+      "label": "ROM",
+      "type": "memory",
+      "symbol": "rom",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "ahb",
+      "label": "AHB Interconnect",
+      "symbol": "ahb",
+      "type": "bus",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        },
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 4,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "type": "interface",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "ethernet",
+      "label": "Ethernet",
+      "type": "interface",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "bridge2",
+      "label": "AHB → APB",
+      "type": "interface",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        },
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "sdio",
+      "label": "SDIO",
+      "type": "interface",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "apb",
+      "label": "APB Interconnect",
+      "symbol": "apb",
+      "type": "bus",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        },
+        {
+          "id": "down",
+          "side": "bottom",
+          "count": 4,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "uart",
+      "label": "UART",
+      "type": "control",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "spi",
+      "label": "SPI",
+      "type": "control",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "i2c",
+      "label": "I2C",
+      "type": "control",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "label": "TIMER",
+      "type": "control",
+      "ports": [
+        {
+          "id": "up",
+          "side": "top",
+          "count": 1,
+          "direction": "io"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "CPU.down",
+      "to": "axi.up[0]",
+      "kind": "interface"
+    },
+    {
+      "from": "DMA.down",
+      "to": "axi.up[1]",
+      "kind": "interface"
+    },
+    {
+      "from": "GPU.down",
+      "to": "axi.up[2]",
+      "kind": "interface"
+    },
+    {
+      "from": "NPU.down",
+      "to": "axi.up[3]",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[0]",
+      "to": "sram.up",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[1]",
+      "to": "bridge1.up",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[2]",
+      "to": "ddr.up",
+      "kind": "interface"
+    },
+    {
+      "from": "axi.down[3]",
+      "to": "rom.up",
+      "kind": "interface"
+    },
+    {
+      "from": "bridge1.down",
+      "to": "ahb.up",
+      "kind": "interface"
+    },
+    {
+      "from": "ahb.down[0]",
+      "to": "usb.up",
+      "kind": "interface"
+    },
+    {
+      "from": "ahb.down[1]",
+      "to": "ethernet.up",
+      "kind": "interface"
+    },
+    {
+      "from": "ahb.down[2]",
+      "to": "bridge2.up",
+      "kind": "interface"
+    },
+    {
+      "from": "ahb.down[3]",
+      "to": "sdio.up",
+      "kind": "interface"
+    },
+    {
+      "from": "bridge2.down",
+      "to": "apb.up",
+      "kind": "interface"
+    },
+    {
+      "from": "apb.down[0]",
+      "to": "uart.up",
+      "kind": "interface"
+    },
+    {
+      "from": "apb.down[1]",
+      "to": "spi.up",
+      "kind": "interface"
+    },
+    {
+      "from": "apb.down[2]",
+      "to": "i2c.up",
+      "kind": "interface"
+    },
+    {
+      "from": "apb.down[3]",
+      "to": "timer.up",
+      "kind": "interface"
+    }
+  ]
+}

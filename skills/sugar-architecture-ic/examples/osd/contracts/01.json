@@ -1,0 +1,286 @@
+{
+  "groups": {
+    "pipe": [
+      "pipe7",
+      "pipe6",
+      "pipe5",
+      "pipe4",
+      "pipe3",
+      "pipe2",
+      "pipe1",
+      "pipe0"
+    ],
+    "front": [
+      "blend0_0",
+      "blend0_1",
+      "blend0_2",
+      "blend0_3",
+      "blend1_0",
+      "blend1_1",
+      "blend2_0"
+    ]
+  },
+  "networks": {
+    "xy": {
+      "kind": "broadcast",
+      "bits": 22,
+      "lanes": [
+        [
+          "coord",
+          "pipe7"
+        ],
+        [
+          "coord",
+          "pipe6"
+        ],
+        [
+          "coord",
+          "pipe5"
+        ],
+        [
+          "coord",
+          "pipe4"
+        ],
+        [
+          "coord",
+          "pipe3"
+        ],
+        [
+          "coord",
+          "pipe2"
+        ],
+        [
+          "coord",
+          "pipe1"
+        ],
+        [
+          "coord",
+          "pipe0"
+        ],
+        [
+          "coord",
+          "bg"
+        ]
+      ]
+    },
+    "config": {
+      "kind": "bundle",
+      "bits": 258,
+      "lanes": [
+        [
+          "cfg",
+          "pipe7"
+        ],
+        [
+          "cfg",
+          "pipe6"
+        ],
+        [
+          "cfg",
+          "pipe5"
+        ],
+        [
+          "cfg",
+          "pipe4"
+        ],
+        [
+          "cfg",
+          "pipe3"
+        ],
+        [
+          "cfg",
+          "pipe2"
+        ],
+        [
+          "cfg",
+          "pipe1"
+        ],
+        [
+          "cfg",
+          "pipe0"
+        ]
+      ]
+    },
+    "layers": {
+      "kind": "bundle",
+      "bits": 33,
+      "lanes": [
+        [
+          "pipe7",
+          "front"
+        ],
+        [
+          "pipe6",
+          "front"
+        ],
+        [
+          "pipe5",
+          "front"
+        ],
+        [
+          "pipe4",
+          "front"
+        ],
+        [
+          "pipe3",
+          "front"
+        ],
+        [
+          "pipe2",
+          "front"
+        ],
+        [
+          "pipe1",
+          "front"
+        ],
+        [
+          "pipe0",
+          "front"
+        ]
+      ]
+    },
+    "read": {
+      "bits": 106,
+      "kind": "interface",
+      "lanes": [
+        [
+          "pipe7",
+          "mem"
+        ],
+        [
+          "pipe6",
+          "mem"
+        ],
+        [
+          "pipe5",
+          "mem"
+        ],
+        [
+          "pipe4",
+          "mem"
+        ],
+        [
+          "pipe3",
+          "mem"
+        ],
+        [
+          "pipe2",
+          "mem"
+        ],
+        [
+          "pipe1",
+          "mem"
+        ],
+        [
+          "pipe0",
+          "mem"
+        ]
+      ]
+    },
+    "asset_err": {
+      "bits": 1,
+      "lanes": [
+        [
+          "pipe7",
+          "cdc"
+        ],
+        [
+          "pipe6",
+          "cdc"
+        ],
+        [
+          "pipe5",
+          "cdc"
+        ],
+        [
+          "pipe4",
+          "cdc"
+        ],
+        [
+          "pipe3",
+          "cdc"
+        ],
+        [
+          "pipe2",
+          "cdc"
+        ],
+        [
+          "pipe1",
+          "cdc"
+        ],
+        [
+          "pipe0",
+          "cdc"
+        ]
+      ]
+    },
+    "G_CFG": {
+      "bits": 128,
+      "lanes": [
+        [
+          "cfg",
+          "bg"
+        ]
+      ]
+    },
+    "timing_err": {
+      "lanes": [
+        [
+          "coord",
+          "cdc"
+        ]
+      ]
+    },
+    "frame_start": {
+      "lanes": [
+        [
+          "coord",
+          "cfg"
+        ]
+      ]
+    },
+    "timing": {
+      "bits": 3,
+      "lanes": [
+        [
+          "coord",
+          "sync"
+        ]
+      ]
+    },
+    "outTiming": {
+      "bits": 3,
+      "lanes": [
+        [
+          "sync",
+          "tx"
+        ]
+      ]
+    },
+    "bgMix": {
+      "lanes": [
+        [
+          "delay",
+          "mix"
+        ]
+      ]
+    },
+    "fg": {
+      "bits": 64
+    },
+    "rgb": {
+      "bits": 24
+    }
+  },
+  "paths": [
+    "apb3",
+    "commit",
+    "status",
+    "snapshot",
+    "ack",
+    "write",
+    "video",
+    "base",
+    "delay"
+  ]
+}

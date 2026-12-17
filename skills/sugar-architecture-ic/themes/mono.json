@@ -1,0 +1,34 @@
+{
+  "bg": "#ffffff",
+  "ink": "#151515",
+  "muted": "#444444",
+  "line": "#222222",
+  "compute": [
+    "#eaeaea",
+    "#444444"
+  ],
+  "memory": [
+    "#ffffff",
+    "#444444"
+  ],
+  "bus": [
+    "#d4d4d4",
+    "#222222"
+  ],
+  "control": [
+    "#f4f4f4",
+    "#333333"
+  ],
+  "interface": [
+    "#eeeeee",
+    "#555555"
+  ],
+  "external": [
+    "#ffffff",
+    "#555555"
+  ],
+  "group": [
+    "#fafafa",
+    "#999999"
+  ]
+}

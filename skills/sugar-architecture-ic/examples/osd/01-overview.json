@@ -1,0 +1,733 @@
+{
+  "version": 2,
+  "profile": "publication",
+  "title": "Streaming OSD architecture",
+  "height": 344,
+  "panels": [
+    {
+      "layout": "panel",
+      "heading": "(a)   Frame-level control",
+      "top": 12,
+      "subtitle": "APB clock  /  pixel clock boundary at CDC",
+      "blocks": [
+        {
+          "id": "apb",
+          "label": "APB3",
+          "x": 6,
+          "y": 29,
+          "w": 48,
+          "h": 30,
+          "type": "base",
+          "lines": [
+            "32-bit"
+          ]
+        },
+        {
+          "id": "csr",
+          "label": "Shadow CSR",
+          "x": 76,
+          "y": 29,
+          "w": 84,
+          "h": 30,
+          "type": "control",
+          "lines": [
+            "page + status"
+          ]
+        },
+        {
+          "id": "cdc",
+          "label": "CDC",
+          "x": 213,
+          "y": 29,
+          "w": 76,
+          "h": 30,
+          "type": "control",
+          "lines": [
+            "req / ack"
+          ]
+        },
+        {
+          "id": "cfg",
+          "label": "Active configuration",
+          "x": 353,
+          "y": 29,
+          "w": 157,
+          "h": 30,
+          "type": "control",
+          "lines": [
+            "frame_start   •   G_CFG [127:0]"
+          ]
+        },
+        {
+          "id": "mem",
+          "label": "Asset memory",
+          "x": 148,
+          "y": 86,
+          "w": 116,
+          "h": 32,
+          "type": "memory",
+          "lines": [
+            "8 × (A + B) read ports"
+          ]
+        },
+        {
+          "id": "pipe",
+          "label": "Window engines",
+          "x": 177,
+          "y": 162,
+          "w": 108,
+          "h": 44,
+          "type": "compute",
+          "lines": [
+            "8 parallel lanes",
+            "T3–T6   /   Fig. 2"
+          ],
+          "members": [
+            "pipe7",
+            "pipe6",
+            "pipe5",
+            "pipe4",
+            "pipe3",
+            "pipe2",
+            "pipe1",
+            "pipe0"
+          ]
+        },
+        {
+          "id": "front",
+          "label": "Ordered OVER",
+          "x": 330,
+          "y": 162,
+          "w": 74,
+          "h": 44,
+          "type": "blend",
+          "lines": [
+            "4 → 2 → 1",
+            "T7–T9"
+          ],
+          "members": [
+            "blend0_0",
+            "blend0_1",
+            "blend0_2",
+            "blend0_3",
+            "blend1_0",
+            "blend1_1",
+            "blend2_0"
+          ]
+        },
+        {
+          "id": "rx",
+          "label": "RX",
+          "x": 6,
+          "y": 169,
+          "w": 46,
+          "h": 30,
+          "type": "base",
+          "lines": [
+            "T1"
+          ],
+          "members": [
+            "din"
+          ]
+        },
+        {
+          "id": "coord",
+          "label": "Position",
+          "x": 68,
+          "y": 169,
+          "w": 63,
+          "h": 30,
+          "type": "compute",
+          "lines": [
+            "T2"
+          ]
+        },
+        {
+          "id": "mix",
+          "label": "Mix",
+          "x": 424,
+          "y": 169,
+          "w": 37,
+          "h": 30,
+          "type": "blend",
+          "lines": [
+            "T10"
+          ]
+        },
+        {
+          "id": "tx",
+          "label": "TX",
+          "x": 476,
+          "y": 169,
+          "w": 34,
+          "h": 30,
+          "type": "base",
+          "lines": [
+            "T11"
+          ],
+          "members": [
+            "dout"
+          ]
+        },
+        {
+          "id": "bg",
+          "label": "Background",
+          "x": 177,
+          "y": 236,
+          "w": 102,
+          "h": 32,
+          "type": "compute",
+          "lines": [
+            "G_CFG   /   T3"
+          ]
+        },
+        {
+          "id": "delay",
+          "label": "RGB alignment",
+          "x": 308,
+          "y": 236,
+          "w": 104,
+          "h": 32,
+          "type": "memory",
+          "lines": [
+            "T4–T9   /   6 cycles"
+          ]
+        },
+        {
+          "id": "sync",
+          "label": "Timing alignment",
+          "x": 211,
+          "y": 288,
+          "w": 142,
+          "h": 28,
+          "type": "memory",
+          "lines": [
+            "T2 → T10   /   8 cycles"
+          ]
+        }
+      ],
+      "notes": [
+        [
+          186,
+          32,
+          "commit",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          186,
+          55,
+          "status",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          321,
+          32,
+          "snapshot",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          321,
+          55,
+          "ack",
+          9,
+          "muted",
+          false,
+          "middle"
+        ],
+        [
+          6,
+          82,
+          "APB asset writes",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          6,
+          96,
+          "Inactive page only",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          390,
+          83,
+          "Per-frame update",
+          9,
+          "muted",
+          true,
+          "start"
+        ],
+        [
+          390,
+          97,
+          "T2 issues frame_start.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          390,
+          110,
+          "G_CFG selects the base.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          390,
+          123,
+          "T3 captures window data.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          6,
+          132,
+          "(b)   Pixels",
+          9,
+          "ink",
+          true,
+          "start"
+        ],
+        [
+          6,
+          147,
+          "RGB888   /   1 PPC",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          110,
+          224,
+          "RGB24",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          6,
+          332,
+          "Status to CDC: asset_err[7:0] and timing_err.   Dashed lines: control.   Wide lines: bundled interfaces.",
+          9,
+          "muted",
+          false,
+          "start"
+        ],
+        [
+          469,
+          226,
+          "RGB888",
+          9,
+          "muted",
+          true,
+          "middle"
+        ],
+        [
+          102,
+          292,
+          "HS / VS / DE",
+          9,
+          "muted",
+          false,
+          "start"
+        ]
+      ],
+      "bands": [
+        [
+          1,
+          21,
+          190,
+          46,
+          "base"
+        ],
+        [
+          194,
+          21,
+          321,
+          46,
+          "base"
+        ]
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "apb3",
+      "from": "apb",
+      "to": "csr",
+      "kind": "interface"
+    },
+    {
+      "id": "commit",
+      "from": "csr",
+      "to": "cdc",
+      "kind": "control",
+      "ports": [
+        "R",
+        "L",
+        -5,
+        -5
+      ]
+    },
+    {
+      "id": "status",
+      "from": "cdc",
+      "to": "csr",
+      "kind": "control",
+      "ports": [
+        "L",
+        "R",
+        5,
+        5
+      ]
+    },
+    {
+      "id": "snapshot",
+      "from": "cdc",
+      "to": "cfg",
+      "kind": "control",
+      "ports": [
+        "R",
+        "L",
+        -5,
+        -5
+      ]
+    },
+    {
+      "id": "ack",
+      "from": "cfg",
+      "to": "cdc",
+      "kind": "control",
+      "ports": [
+        "L",
+        "R",
+        5,
+        5
+      ]
+    },
+    {
+      "id": "write",
+      "from": "csr",
+      "to": "mem",
+      "kind": "data",
+      "ports": [
+        "B",
+        "L",
+        0,
+        0
+      ]
+    },
+    {
+      "id": "read",
+      "from": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "to": "mem",
+      "kind": "interface",
+      "ports": [
+        "T",
+        "B",
+        -24,
+        1
+      ],
+      "caption": "8 × (42 req / 64 data)",
+      "at": [
+        151,
+        128
+      ],
+      "fields": [
+        {
+          "name": "A+B request",
+          "bits": 42
+        },
+        {
+          "name": "A+B return",
+          "bits": 64
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "from": "cfg",
+      "to": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "kind": "bundle",
+      "ports": [
+        "B",
+        "T",
+        -50,
+        40
+      ],
+      "caption": "{count} × {bits} b",
+      "at": [
+        325,
+        149
+      ],
+      "control": true,
+      "fields": [
+        {
+          "name": "win_cfg",
+          "bits": 256
+        },
+        {
+          "name": "page",
+          "bits": 1
+        },
+        {
+          "name": "en",
+          "bits": 1
+        }
+      ],
+      "channel": 139
+    },
+    {
+      "id": "video",
+      "from": "rx",
+      "to": "coord",
+      "kind": "data",
+      "main": true,
+      "bits": 27
+    },
+    {
+      "id": "xy",
+      "from": "coord",
+      "to": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0",
+        "bg"
+      ],
+      "kind": "broadcast",
+      "caption": "XYV 22",
+      "at": [
+        154,
+        169
+      ],
+      "bits": 22,
+      "main": true,
+      "trunk": 154
+    },
+    {
+      "id": "layers",
+      "from": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "to": "front",
+      "kind": "bundle",
+      "caption": "{count} × {bits}",
+      "at": [
+        307,
+        171
+      ],
+      "main": true,
+      "fields": [
+        {
+          "name": "RGBA",
+          "bits": 32
+        },
+        {
+          "name": "valid",
+          "bits": 1
+        }
+      ]
+    },
+    {
+      "id": "fg",
+      "from": "front",
+      "to": "mix",
+      "kind": "data",
+      "caption": "64",
+      "at": [
+        414,
+        156
+      ],
+      "bits": 64,
+      "main": true
+    },
+    {
+      "id": "rgb",
+      "from": "mix",
+      "to": "tx",
+      "kind": "data",
+      "bits": 24,
+      "main": true
+    },
+    {
+      "id": "base",
+      "from": "coord",
+      "to": "bg",
+      "kind": "data",
+      "ports": [
+        "B",
+        "L",
+        6,
+        8
+      ],
+      "bits": 24
+    },
+    {
+      "id": "delay",
+      "from": "bg",
+      "to": "delay",
+      "kind": "data",
+      "caption": "24",
+      "at": [
+        293,
+        242
+      ],
+      "main": true
+    },
+    {
+      "id": "bgMix",
+      "from": "delay",
+      "to": "mix",
+      "kind": "data",
+      "ports": [
+        "R",
+        "B"
+      ],
+      "main": true
+    },
+    {
+      "id": "timing",
+      "from": "coord",
+      "to": "sync",
+      "kind": "data",
+      "ports": [
+        "B",
+        "L",
+        -18,
+        0
+      ],
+      "bits": 3,
+      "main": true
+    },
+    {
+      "id": "outTiming",
+      "from": "sync",
+      "to": "tx",
+      "kind": "data",
+      "ports": [
+        "R",
+        "B"
+      ],
+      "bits": 3
+    },
+    {
+      "id": "asset_err",
+      "from": [
+        "pipe7",
+        "pipe6",
+        "pipe5",
+        "pipe4",
+        "pipe3",
+        "pipe2",
+        "pipe1",
+        "pipe0"
+      ],
+      "to": "cdc",
+      "kind": "named",
+      "tag": "asset_err",
+      "bits": 1
+    },
+    {
+      "id": "G_CFG",
+      "from": "cfg",
+      "to": "bg",
+      "kind": "named",
+      "tag": "G_CFG",
+      "bits": 128
+    },
+    {
+      "id": "frame_start",
+      "from": "coord",
+      "to": "cfg",
+      "kind": "named",
+      "tag": "frame_start",
+      "bits": 1
+    },
+    {
+      "id": "timing_err",
+      "from": "coord",
+      "to": "cdc",
+      "kind": "named",
+      "tag": "timing_err",
+      "bits": 1
+    }
+  ],
+  "required": [
+    "G_CFG",
+    "frame_start",
+    "timing_err",
+    "config",
+    "xy",
+    "read",
+    "layers",
+    "delay",
+    "sync",
+    "bgMix",
+    "outTiming",
+    "pipe7",
+    "pipe6",
+    "pipe5",
+    "pipe4",
+    "pipe3",
+    "pipe2",
+    "pipe1",
+    "pipe0",
+    "blend0_0",
+    "blend0_1",
+    "blend0_2",
+    "blend0_3",
+    "blend1_0",
+    "blend1_1",
+    "blend2_0"
+  ]
+}

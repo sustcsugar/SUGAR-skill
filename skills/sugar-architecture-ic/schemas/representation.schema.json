@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "enum": [
+        "expanded",
+        "collapsed",
+        "stack",
+        "ellipsis",
+        "array",
+        "all",
+        "ends",
+        "array-detail"
+      ]
+    },
+    "visibleLayers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "offset": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "aspect": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "head": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tail": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "direction": {
+      "enum": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "order": {
+      "enum": [
+        "row-major",
+        "column-major",
+        "snake"
+      ]
+    }
+  },
+  "required": [
+    "mode"
+  ]
+}

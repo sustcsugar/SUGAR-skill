@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUGAR · 硬件组件库</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:14px "Segoe UI","Microsoft YaHei",sans-serif;--base:#f4f6f9;--ink:#162a40;--edge:#d5dfea;--bg:white;--dim:#52677c;--accent:#215cca}
+body.night{--base:#0a111b;--bg:#101925;--ink:#eaf3ff;--edge:#314259;--dim:#a1b6d0;--accent:#85bcff}
+body.mono{--base:#f5f5f5;--ink:#151515;--dim:#444;--edge:#ccc;--accent:#171717}
+header,nav,section,article,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:24px 4vw 15px}h1{font-size:22px;margin:0 auto 0 0}strong{letter-spacing:2px;color:var(--accent);font:700 16px monospace}
+input,select,button{font:inherit;border:1px solid var(--edge);background:var(--bg);color:inherit;border-radius:6px;padding:8px 12px}
+button,select{cursor:pointer}button:hover,button.on{color:var(--accent);border-color:var(--accent)}
+nav{padding:0 4vw 16px;border-bottom:1px solid var(--edge)}
+section{justify-content:space-between;padding:16px 4vw;color:var(--dim)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));padding:0 4vw 32px;gap:16px}
+article{background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:15px;flex-direction:column;align-items:stretch}
+article>div{display:grid;place-items:center;height:124px}
+svg{max-width:100%;max-height:124px}
+small{color:var(--dim);font-size:12px;min-height:34px;line-height:1.5}
+footer{border-top:1px solid var(--edge);padding-top:10px;justify-content:space-between}
+footer button{font-size:13px;padding:5px 10px}footer button:first-child{color:var(--accent)}
+</style>
+<header><strong>SUGAR / IC</strong><h1>硬件组件库</h1>
+<input type="search" placeholder="搜索符号、中文名或引脚" aria-label="搜索组件">
+<select aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">黑白</option></select></header>
+<nav></nav>
+<nav id="variants" aria-label="组件方向"><span>顺时针</span>
+<button data-angle="0">0°</button><button data-angle="90">90°</button><button data-angle="180">180°</button><button data-angle="270">270°</button><button data-angle="360">360°</button>
+<span>镜像</span><button data-flip="none">无</button><button data-flip="horizontal">水平镜像</button><button data-flip="vertical">垂直镜像</button></nav>
+<section><span id="count"></span><span>固定引脚按图面顺序排列 · 宏模块端口由设计定义 · 图标不代表资源数量</span></section>
+<main></main>
+<script>
+__ENGINE__
+const {data,schema,themes}=__DATA__
+const query=s=>document.querySelector(s)
+const search=query('input'),theme=query('select')
+let group='全部',rotation=0,mirror='none'
+query('#variants').onclick=e=>{
+  const {angle,flip}=e.target.dataset
+  if(angle!==undefined)rotation=Number(angle)
+  if(flip)mirror=flip
+  render()
+}
+for(const name of new Set([group,...data.map(i=>i.group)])){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.onclick=()=>{group=name;render()}
+  query('nav').append(b)
+}
+function render(){
+  document.body.className=theme.value
+  document.querySelectorAll('nav:not(#variants) button').forEach(b=>b.classList.toggle('on',b.textContent===group))
+  document.querySelectorAll('#variants button').forEach(b=>b.classList.toggle('on',
+    Number(b.dataset.angle)===rotation||b.dataset.flip===mirror))
+  const main=query('main')
+  main.replaceChildren()
+  for(const item of data){
+    const {name,pins}=item
+    const m={...item.module,rotation,mirror}
+    if(group!=='全部'&&item.group!==group)continue
+    const {scene}=compile({title:m.label,version:1,modules:[m],connections:[]},schema)
+    const image=svg(scene,themes[theme.value],true)
+    const desc=pins?['left','top','right','bottom'].map((s,i)=>{
+      const ids=scene.ports.filter(p=>p.side===s).sort((a,b)=>a.at[1]-b.at[1]||a.at[0]-b.at[0]).map(p=>p.key.split('.')[1])
+      return ids.length?['左 ','上 ','右 ','下 '][i]+ids.join(', '):''
+    }).filter(Boolean).join(' · '):'自定义端口'
+    if(!(name+' '+m.label+' '+desc+' '+item.group).toLowerCase().includes(search.value.trim().toLowerCase()))continue
+    const el=document.createElement('article')
+    el.innerHTML='<b>'+name+'</b><div>'+image+'</div><small>'+desc+'</small><footer><button>复制 IR</button><button>下载 SVG</button></footer>'
+    const [copy,save]=el.querySelectorAll('button')
+    copy.onclick=async()=>{
+      const ir=JSON.stringify(m,null,2)
+      try{await navigator.clipboard.writeText(ir);copy.textContent='已复制';setTimeout(()=>copy.textContent='复制 IR',1400)}
+      catch{prompt('复制模块 JSON',ir)}
+    }
+    save.onclick=()=>{
+      const a=document.createElement('a')
+      a.download=m.symbol+(rotation||mirror!=='none'?'-'+rotation+'-'+mirror:'')+'.svg'
+      a.href=URL.createObjectURL(new Blob([image],{type:'image/svg+xml'}))
+      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    }
+    main.append(el)
+  }
+  query('#count').textContent=main.childElementCount+' / '+data.length+' 个组件'
+}
+search.oninput=theme.onchange=render
+render()
+</script></html>
