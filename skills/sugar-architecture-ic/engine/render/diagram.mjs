@@ -1,3 +1,4 @@
+import {paintOutput,academicStyle} from './appearance.mjs'
 import {escapeText,diagramParts} from './svg.mjs'
 import {componentSVG} from '../render/components.mjs'
 import {paletteFor} from '../themes.mjs'
@@ -10,6 +11,12 @@ export function svg(s,p,icon=false){
   return icon?diagramParts(s,p,true):render(s,p)
 }
 export function render(s,p=paletteFor(s.theme),interactive=false){
+  const raw=composeSVG(s,p,interactive)
+  const markup=paintOutput(s.theme==='academic'?academicStyle(raw):raw,s.colorMode,p.bg)
+  if(interactive||!s.visibility)return markup
+  return markup.replace(/ data-layer="([a-z]+)"/g,(attr,key)=>s.visibility[key]===false?attr+' display="none"':attr)
+}
+function composeSVG(s,p,interactive){
   const parts=s.auto?diagramParts(s,p):null
   const colors=s.theme==='paper'||!s.theme?defaults:{...defaults,white:p.bg,ink:p.ink,line:p.line,muted:p.muted,
     base:p.group[0],compute:p.compute[0],memory:p.memory[0],control:p.control[0],accent:p.memory[1],
@@ -27,7 +34,7 @@ export function render(s,p=paletteFor(s.theme),interactive=false){
 ${s.decor.map(d=>rect(d,d.fill,d.stroke,d.r)).join('\n')}
 ${panelBlocks.filter(n=>n.representation?.mode!=='stack').map(n=>n.symbol?'<g font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">'+componentSVG(n,undefined,p)+'</g>':item(n,rect(n,n.type||'base',styles[n.type]||'line',2))).join('\n')}
 ${(s.visuals||[]).filter(v=>ids.has(v.id)).map(v=>item(v,paintInstances(v,rect))).join('')}
-${(s.guides||[]).map(g=>`<polyline data-layer="guide" points="${g.join(' ')}" fill="none" stroke="#435770" stroke-width="0.85" stroke-dasharray="2 2"/>`).join('')}
+${(s.guides||[]).map(g=>`<polyline data-layer="guide" points="${g.join(' ')}" fill="none" stroke="${colors.muted}" stroke-width="0.85" stroke-dasharray="2 2"/>`).join('')}
 ${s.paths.filter(path=>!path.auto).map(({id,points:p,control,both,wide,plain})=>`<g data-layer="wire" data-net="${escapeText(id)}"><polyline points="${p.join(' ')}" stroke="${colors.line}" fill="none" stroke-width="${wide?1.65:1}" ${control?'stroke-dasharray="3 2"':''}/>${plain?'':arrow(p.at(-2),p.at(-1))}${both?arrow(p[1],p[0]):''}</g>`).join('\n')}
 ${s.dots.map(([x,y])=>`<circle data-layer="wire" cx="${x}" cy="${y}" r="2.1" fill="${colors.line}"/>`).join('')}
 ${s.texts.map(t=>`<text ${interactive&&t.owner?'data-id="'+escapeText(t.owner)+'" ':''}data-layer="${escapeText(t.layer)}" x="${t.x}" y="${t.y}" text-anchor="${t.align}" dominant-baseline="central" font-size="${t.size}" font-weight="${t.bold?700:400}" fill="${color(t.color)}">${t.suffix?escapeText(t.str.slice(0,-t.suffix.length))+'<tspan data-layer="clock">'+escapeText(t.suffix)+'</tspan>':escapeText(t.str)}</text>`).join('\n')}

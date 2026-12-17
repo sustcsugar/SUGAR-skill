@@ -1,6 +1,6 @@
 # 检查与交付
 
-validate input.json 只检查，finalize input.json out.html 通过后按 export 输出同名前缀的文件。可编辑 HTML 包含规范化 IR，分享前检查是否含项目敏感字段。SVG 不含编辑界面。浏览器的 PNG 是完整画布的双倍分辨率。
+validate input.json 只检查，finalize input.json out.html 通过后默认只写一份可编辑 HTML，显式指定 export 或 --export 时才批量输出。可编辑 HTML 包含规范化 IR，分享前检查是否含项目敏感字段。SVG 不含编辑界面。浏览器的 PNG 是完整画布的双倍分辨率。
 
 - S_ 开头的错误指向字段，核对 Schema。M_ 检查 ID、分组与编辑目标。
 - P_ 检查实例索引、端口复用、方向、角色、已声明协议和位宽。接口不匹配应回查设计说明。未声明的属性没有被验证。
@@ -13,4 +13,4 @@ CLI 使用估算字宽，报告 browser 为 unchecked。浏览器用实际 SVG �
 
 ## 浏览器集成测试
 
-从技能目录用 finalize 分别将 examples 下 gpu、soc、dma 的 architecture.json 编译到独立临时目录中的 gpu.html、soc.html、dma.html。提供可解析的 playwright 模块和可选 CHROME_PATH，运行 `node tests/browser.cjs 临时目录`。测试在该目录写入预览和 edited.* 下载副本，检查主题、拖动、改名、另存、重开及导出。
+从技能目录用 finalize 加 --export html,scene,svg 分别将 examples 下 gpu、soc、dma 的 architecture.json 编译到独立临时目录中的 gpu.html、soc.html、dma.html。提供可解析的 playwright 模块和可选 CHROME_PATH，运行 `node tests/browser.cjs 临时目录`。测试在该目录写入预览和 edited.* 下载副本，检查主题、拖动、改名、另存、重开及导出。

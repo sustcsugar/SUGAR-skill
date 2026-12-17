@@ -46,7 +46,7 @@ export function diagramParts(scene,p,icon=false,observe){
     if(!v)return block(b)
     const [fill,stroke]=p[b.tint]
     const cells=paintInstances(v,(r,kind)=>rect(r,kind==='memory'?p.control[0]:fill,kind==='memory'?p.control[1]:stroke,3))
-    const labels=v.cells.map(c=>text(c.x+c.w/2,c.y+c.h/2,13,c.text,p.ink,600,'middle',c.w-4)).join('')
+    const labels=v.cells.map(c=>text(c.x+c.w/2,c.y+c.h/2,scene.theme==='academic'?14:13,c.text,p.ink,600,'middle',c.w-4)).join('')
     return '<g data-id="'+escapeText(b.id)+'" data-mode="'+v.mode+'"><title>'+escapeText(b.members.join(', '))+'</title>'+
       (v.mode==='stack'||v.mode==='collapsed'?'':rect(b,p.bg,stroke))+cells+labels+'</g>'
   }

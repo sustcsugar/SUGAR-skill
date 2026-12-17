@@ -17,11 +17,14 @@ def full():
     OUT.mkdir(exist_ok=True,parents=True)
     for f in sorted((IC/'examples').glob('*/*.json')):
         name=f.parent.name if f.stem=='architecture' else f.stem
-        run('node','bin/hwdiagram.mjs','finalize',f,OUT/(name+'.html'),cwd=IC)
+        formats='html,svg,scene,report'
+        if name in ('overview','storage-paper','unified'):
+            formats+=',readonly,pdf,png,gray,json'
+        run('node','bin/hwdiagram.mjs','finalize',f,OUT/(name+'.html'),'--export',formats,cwd=IC)
     run('node','bin/hwdiagram.mjs','finalize',IC/'examples/cells/storage-paper.json',
         OUT/'panel-editor.html','--export','html,svg,json,report',cwd=IC)
     run('node','bin/catalog.mjs',OUT/'library',cwd=IC)
-    for name in ['browser','library','editor']:
+    for name in ['browser','library','editor','export-view']:
         run('node','tests/'+name+'.cjs',OUT,cwd=IC)
     run('node','tests/layers.mjs',OUT/'dma.html',OUT/'overview.html',cwd=IC)
     run('node','tests/gallery.mjs',OUT/'gallery',cwd=IC)
@@ -29,7 +32,12 @@ def full():
     for name,digest in baseline.items():
         if hashlib.sha256((OUT/'gallery'/(name+'.svg')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Review SVG geometry and labels before updating baseline: '+name)
-    pdf_checks([OUT/'overview.pdf', OUT/'storage-paper.pdf', OUT/'unified.pdf'])
+    import pymupdf
+    with pymupdf.open(OUT/'confirmed.pdf') as doc:
+        text=doc[0].get_text()
+        if len(doc)!=1 or abs(doc[0].rect.width*25.4/72-190)>0.5 or 'Lane XYZ' not in text or 'Parallel compute' in text:
+            raise ValueError('Edited view print mismatch')
+    pdf_checks([OUT/'confirmed.pdf',OUT/'overview.pdf', OUT/'storage-paper.pdf', OUT/'unified.pdf'])
     pdf_checks(sorted((OUT/'gallery').glob('*.pdf')))
 
 def pdf_checks(paths):

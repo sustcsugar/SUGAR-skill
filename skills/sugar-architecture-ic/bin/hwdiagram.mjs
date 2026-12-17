@@ -13,7 +13,7 @@ async function run(){
   if(action==='template'){
     const {fabric}=await import('../engine/publication/fabric.mjs')
     const model=fabric(input,Number(option('--size')||4))
-    writeFileSync(out,JSON.stringify({...design(model),export:['html','svg','json','report']},null,2)+'\n',{flag:'wx'})
+    writeFileSync(out,JSON.stringify(design(model),null,2)+'\n',{flag:'wx'})
     return {template:input,output:out}
   }
   if(action==='confirm')return session(input).confirm(out,option('--view'),option('--source'),option('--answer'))

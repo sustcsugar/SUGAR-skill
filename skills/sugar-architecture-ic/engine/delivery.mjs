@@ -1,4 +1,3 @@
-import {installLayers} from './render/layers.mjs'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {dirname} from 'node:path'
@@ -10,25 +9,19 @@ import {resolve} from 'node:path'
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8').replace(/^\uFEFF/,'')
 const schema=JSON.parse(read('schemas/architecture.schema.json'))
 
-function bundle(ir,contract){
+function bundle(ir,contract,permission=ir.permission){
   const engine=browserEngine(read)
-  const payload=JSON.stringify({ir,schema,contract}).replaceAll('<','\\u003c')
+  const payload=JSON.stringify({ir:{...ir,permission},schema,contract,permission}).replaceAll('<','\\u003c')
   return read('engine/render/viewer.html').replace('__ENGINE__',()=>engine)
     .replace('__VIEWER__',()=>read('engine/render/editor.js')+'\n'+read('engine/render/viewer.js')).replace('__PAYLOAD__',()=>payload)
 }
 
-import {escapeText} from './render/svg.mjs'
 const require=createRequire(import.meta.url)
-function reader(ir,svg){
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${escapeText(ir.title)}</title>
-<style>body{background:#edf1f6;color:#172942;margin:0;font:15px Arial}header{flex-wrap:wrap;display:flex;gap:12px;align-items:center;padding:18px;background:white}strong{margin-right:auto}button{border:1px solid #789;background:white;padding:7px;cursor:pointer}main{margin:24px auto;width:min(96%,1050px);background:white}svg{display:block;width:100%;height:auto}g[data-net]:hover polyline{stroke:#cc5300;stroke-width:2}body.gray svg{filter:grayscale(1)}@media print{header{display:none}main{width:${ir.quality.printWidthPt||515.52}pt;margin:0}}</style>
-<header><strong>${escapeText(ir.title)}</strong><button onclick="document.body.classList.toggle('gray')">Grayscale</button><button onclick="document.querySelector('main').style.width='${ir.quality.printWidthPt||515.52}pt'">Print size</button><button onclick="document.querySelector('main').style.width='min(96%,1050px)'">Fit</button></header><main>${svg}</main><script>(${installLayers.toString()})(document.querySelector('header'))</script></html>`
-}
 // Run in Chromium after fonts resolve. All boxes use the original viewBox coordinates.
 function measure(s){
   const errors=[],labels=[],over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y
   const root=document.querySelector('svg')
-  const wires=[...s.paths,...s.guides.map(points=>({points,id:'guide'}))].flatMap(p=>p.points.slice(1).map(([x,y],i)=>{
+  const wires=[...(s.visibility?.wire===false?[]:s.paths),...(s.visibility?.guide===false?[]:s.guides).map(points=>({points,id:'guide'}))].flatMap(p=>p.points.slice(1).map(([x,y],i)=>{
     const [u,v]=p.points[i]
     return {x:Math.min(x,u)-.7,y:Math.min(y,v)-.7,w:Math.abs(x-u)+1.4,h:Math.abs(y-v)+1.4,id:p.id}
   }))
@@ -36,6 +29,7 @@ function measure(s){
   for(const el of root.querySelectorAll('text')){
     const owner=el.closest('[data-symbol]')
     const t=owner||el.hasAttribute("data-limit")?{str:el.textContent,owner:(owner||el.closest("[data-id]"))?.dataset.id,limit:Number(el.dataset.limit)}:s.texts[i++]
+    if(el.closest('[display="none"]'))continue
     const box=el.getBBox()
     // Project symbol-local coordinates back into the publication viewBox.
     const m=root.getScreenCTM().inverse().multiply(el.getScreenCTM())
@@ -65,7 +59,7 @@ export async function deliver(source,out,validateOnly=false,contract=null,input=
   const wants=k=>ir.export.includes(k)
   const items=new Map(),put=(k,ext,data)=>{if(wants(k))items.set(base+'.'+ext,data)}
   if(wants('html'))put('html','html',bundle(ir,contract))
-  put('readonly',wants('html')?'readonly.html':'html',reader(ir,markup))
+  if(wants('readonly'))put('readonly',wants('html')?'readonly.html':'html',bundle(ir,contract,'readonly'))
   put('svg','svg',markup)
   for(const [k,ext,data] of [['visual','visual',graph],['coordinates','layout',layout],['json','ir',ir],['scene','scene',s]])
     if(wants(k))put(k,ext+'.json',JSON.stringify(data,null,2))
@@ -94,7 +88,7 @@ async function raster(s,r,markup,wants,put){
     if(wants('pdf'))put('pdf','pdf',await page.pdf({printBackground:true,preferCSSPageSize:true}))
     if(wants('png'))put('png','png',await page.screenshot())
     if(wants('gray')||r.quality.grayscale){
-      await page.locator('svg').evaluate(el=>el.style.filter='grayscale(1)')
+      await page.locator('svg').evaluate((el,svg)=>{el.outerHTML=svg},render({...s,colorMode:'grayscale'}))
       const gray=await page.screenshot()
       put('gray','gray.png',gray)
       r.grayscale='rendered for visual review'

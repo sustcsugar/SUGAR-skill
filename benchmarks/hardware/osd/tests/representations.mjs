@@ -28,7 +28,7 @@ for(const mode of ['expanded','collapsed','stack','ellipsis','array']){
   const ms=performance.now()-start
   assert.deepEqual(r.errors,[])
   assert.equal(render(s),render(publication(ir,contract).scene))
-  const receipt=await deliver(ir,resolve(root,mode+'.html'),false,contract)
+  const receipt=await deliver({...ir,export:['html','pdf','svg','gray','json','scene','report']},resolve(root,mode+'.html'),false,contract)
   assert.deepEqual(receipt.errors,[])
   assert.deepEqual(s.nets.map(n=>n.id),edges.map(e=>e.id))
   assert.deepEqual(cellsOf(s),groups.find(g=>g.type==='pipe').instances)

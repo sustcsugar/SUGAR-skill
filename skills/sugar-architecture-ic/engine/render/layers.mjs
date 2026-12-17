@@ -29,9 +29,12 @@ export function installLayers(host,saved={}){
     menu.lastElementChild.append(item)
   }
   apply(document)
-  return {apply,state,exportSvg(markup){
-    const doc=new DOMParser().parseFromString(markup,'image/svg+xml')
-    apply(doc)
-    return new XMLSerializer().serializeToString(doc)
-  }}
+  function restore(visibility={}){
+    for(const input of menu.querySelectorAll('[data-toggle]')){
+      const key=input.dataset.toggle
+      state[key]=input.checked=visibility[key]!==false
+    }
+    apply(document)
+  }
+  return {apply,state,restore}
 }

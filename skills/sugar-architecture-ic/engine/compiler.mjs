@@ -1,3 +1,4 @@
+import {grayReview} from './validation/grayscale.mjs'
 import {component,componentSVG,withPins} from './render/components.mjs'
 import {textLayer} from './render/layers.mjs'
 import {projectInstances,instanceScene} from './representation/scene.mjs'
@@ -142,7 +143,7 @@ function assemble(input,plan,schema,contract,gap){
       for(const n of blocks)if(overlap(n,b,1))fail('G_OVERLAP',b.id+' / '+n.id)
     }
     graph.edges.push(...links)
-    diagramParts(auto,paletteFor(input.theme),false,t=>componentTexts.push(t))
+    diagramParts({...auto,theme:input.theme},paletteFor(input.theme),false,t=>componentTexts.push(t))
   }
   checkNetworks(ir.nets,nets)
   const identities=new Set(nets.map(n=>n.id))
@@ -210,13 +211,13 @@ function assemble(input,plan,schema,contract,gap){
   if(crossings>(q.maxCrossings??(q.publication?3:Infinity)))fail('R_CROSSINGS',crossings)
   else if(crossings)warnings.push('Review '+crossings+' crossings')
   const font=Math.min(...texts.map(t=>t.size),...componentTexts.map(t=>t.size))*print/width
-  const stroke=(ir.panels.length ? .85 : 1.5)*print/width
+  const stroke=(ir.panels.length ? .85 : input.theme==='academic'?1.2:1.5)*print/width
   if(stroke<(q.minStrokePt??(q.publication ? .5 : 0)))fail('T_STROKE',stroke)
   if(font<(q.minFontPt??(q.publication?8:0))||!Number.isFinite(font))fail('T_PRINT',font)
   if(print*height/width>(q.maxHeightPt??(q.publication?650:Infinity)))fail('G_PAGE_HEIGHT',height)
   for(const t of texts)if(!inside(t.x,t.y)||t.size/2>Math.min(t.y,height-t.y))fail('T_BOUNDS',t.str)
   for(const w of auto?.wires||[])paths.push({...w,id:w.id??w.key,auto:true})
-  const scene=instanceScene({...auto,auto:!!auto,width,height,print,title:ir.title,theme:input.theme,drawing:input.drawing,
+  const scene=instanceScene({...auto,auto:!!auto,width,height,print,title:ir.title,theme:input.theme,colorMode:input.colorMode,visibility:input.visibility,drawing:input.drawing,
     componentTexts,visuals:[...visuals,...auto?.visuals||[]],guides,details:[...details,...auto?.details||[]],
     blocks:[...blocks,...auto?.blocks||[]],paths,texts,decor,dots,nets,ports:[...auto?.ports||[],...blocks.flatMap(n=>(n.pins||[]).map(p=>({
       key:n.id+'.'+p.id,at:p.at,direction:p.direction,side:({L:'left',R:'right',T:'top',B:'bottom'})[p.side],owner:n.id
@@ -225,7 +226,12 @@ function assemble(input,plan,schema,contract,gap){
       id:n.id,kind:n.kind,from,to,fromPin:n.fromPin,toPin:n.toPin,internal:n.folded
     }))),...graph.edges.filter(e=>e.ordered||e.detail)])
   for(const edge of graph.edges)if((edge.ordered||edge.detail)&&!paths.some(p=>p.id===edge.id)&&!details.some(d=>d.references?.includes(edge.id)))fail('R010',edge.id)
-  const report={review:review(scene),ok:!errors.length,errors,warnings,crossings,minFontPt:+font.toFixed(2),printWidthPt:print,
+  const gray=grayReview(scene,q)
+  if(!gray.ok){
+    if(gray.policy==='error')errors.push(...gray.issues)
+    else warnings.push(...gray.issues.map(i=>i.code+' '+i.subject+' '+i.value+' < '+i.min))
+  }
+  const report={gray,review:review(scene),ok:!errors.length,errors,warnings,crossings,minFontPt:+font.toFixed(2),printWidthPt:print,
     quality:q,width,height,gap,mainCrossings,minStrokePt:+stroke.toFixed(2),wires:scene.wires.length,blocks:scene.blocks.length,paths:paths.length,logicalLanes:nets.reduce((s,n)=>s+n.lanes.length,0),
     contract:contract?'checked':'not-supplied',browser:'unchecked',visualReview:'pending'}
   return {ir:input,scene,report,graph,layout:layoutIR(scene)}

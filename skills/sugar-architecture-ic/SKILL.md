@@ -7,7 +7,7 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 ## 新绘和结构变更的必经步骤
 
-需求含糊、术语冲突或用户要求深入澄清时，显式使用 `$sugar-grill-with-docs`，由该入口协调独立技能 `$sugar-grilling` 和 `$sugar-domain-modeling`。把以下确认节点作为访谈轮次。独立安装时按 planning.md 逐轮给出推荐并等待答复。两种 HTML 的文字和连线筛选见 [图层规则](references/layers.md)。
+需求含糊、术语冲突或用户要求深入澄清时，显式使用 `$sugar-grill-with-docs`，由该入口协调独立技能 `$sugar-grilling` 和 `$sugar-domain-modeling`。把以下确认节点作为访谈轮次。独立安装时按 planning.md 逐轮给出推荐并等待答复。统一 HTML 页面的文字和连线筛选见 [图层规则](references/layers.md)。
 
 先读 [模块确认与拓扑](references/planning.md)。第一轮只汇总模块清单并请求确认，未获明确同意立即停止。之后落盘包含树和有向连接，展示绘图类型与布局候选及推荐理由，再分析重复实例并逐组询问呈现方式。等用户选定后才写图稿。所有视图共用拓扑。已有明确决定可复用，仅改样式无需重新确认。
 
@@ -19,7 +19,7 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 ## 编译配置
 
-先读 [统一 IR](references/unified.md)。新稿统一使用 Hardware Architecture IR version 3。分别确定绘图类型、布局、实例表达、主题、质量约束和导出列表。不要要求用户选择工程或论文模式。根据用途推荐组合，允许修改任一维度。编辑与印刷可以同时交付。
+先读 [统一 IR](references/unified.md)。新稿统一使用 Hardware Architecture IR version 3。分别确定绘图类型、布局、实例表达、主题、质量约束和导出列表。不要要求用户选择工程或论文模式。根据用途推荐组合，允许修改任一维度。编辑与印刷可以同时交付。按 [视觉与交付规范](references/appearance.md) 分别选择 theme、colorMode、permission 和 export。印刷图核对 report.gray 和目标版宽。只读 HTML 内嵌设计数据，分享前核实披露范围。
 
 用户要求印刷、多视图分解或有序归约时，参考 [版面和出版检查](references/publication.md)。按目标版宽验证，保留原始图稿，明确人工复核状态。
 
@@ -35,8 +35,8 @@ description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图
 
 1. 从已确认的 modules.json 和 topology.json 读取当前视图。标明概念示意或资料来源，未知位宽、协议和数量不补猜。若连接关系缺失，先做明确标注的结构视图，说明哪些内容尚未确认。不能用示例填充项目事实。
 2. 阅读 [IR 与布局约定](references/authoring.md)，按需参考 [GPU 层级和阵列](examples/gpu/architecture.json)、[SoC 总线](examples/soc/architecture.json)、[DMA 数据通路](examples/dma/architecture.json)。字段见 [Schema](schemas/architecture.schema.json)。写 UTF-8 JSON 到 design.json，不手写 SVG。
-3. 运行 `node bin/hwdiagram.mjs finalize design.json diagram.html`。非零退出时按 [检查与交付](references/quality.md) 修复 IR 并重跑。不得靠删边、虚构端口、改变数据方向、缩小字体绕过检查。
+3. 默认仅生成一份可编辑 HTML，省略 export 和 permission。运行 `node bin/hwdiagram.mjs finalize design.json diagram.html`。只有用户要求额外交付或批量回归时才设置 export 或 --export。非零退出时按 [检查与交付](references/quality.md) 修复 IR 并重跑。不得靠删边、虚构端口、改变数据方向、缩小字体绕过检查。
 4. 对照原始资料复核实例数、连接端点与方向。能使用浏览器时查看目标尺寸下的图，检查标签、箭头、共享范围和跨线。区分程序检查、浏览器检查与人工复核。
-5. 按 export 返回实际生成的文件链接，说明未确定信息。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
+5. 默认只返回可编辑 HTML 链接，说明未确定信息。用户微调确认后从页面按需导出只读页、SVG、PDF、PNG 和 IR。CLI 再交付时使用已保存的最新 IR，禁止从未编辑的旧输入重建最终文件。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
 
 开发验证运行本目录 tests 下所有 *.test.mjs。新图交付前按 planning.md 分阶段写入 session.json，重新编译已交付图使用 --mode rebuild。浏览器集成测试依赖 Playwright，详见检查与交付。

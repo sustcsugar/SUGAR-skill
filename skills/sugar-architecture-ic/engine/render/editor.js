@@ -9,7 +9,7 @@ function syncInstances(id){
   $('instanceMode').value=mode
   $('instanceMode').querySelector('[value=ellipsis]').disabled=g.members.length<3
   $('instanceTarget').replaceChildren(...g.members.map(a=>new Option(a,a)))
-  $('instanceTarget').value=g.target
+  $('instanceTarget').value=g.target||g.members[0]
   $('instanceTarget').hidden=mode!=='array-detail'
   $('toggleGroup').textContent=mode==='expanded'?'折叠':'展开全部实例'
   const lanes=scene.connections.filter(c=>c.source===g.id||c.target===g.id||[c.source,c.target].some(k=>g.members.includes(k)))
@@ -281,14 +281,18 @@ function initEditor(){
     if(next.display)delete next.display[id]
     commit(next)
   }
+  initGroupControls()
+}
+function initGroupControls(){
   $('instanceList').onchange=()=>syncInstances($('instanceList').value)
   $('instanceMode').onchange=()=>displayGroup($('instanceMode').value)
   $('instanceTarget').onchange=()=>displayGroup('array-detail')
   $('toggleGroup').onclick=toggleInstances
   stage.ondblclick=e=>{
     const id=e.target.closest('[data-id]')?.dataset.id
-    if(editing&&scene.groups.some(g=>g.id===id||g.members.includes(id))){syncInstances(id);toggleInstances()}
+    if(scene.groups.some(g=>g.id===id||g.members.includes(id))){syncInstances(id);toggleInstances()}
   }
+  if(readonly)return
   for(const group of new Set(Object.values(library).map(d=>d.group)))$('category').add(new Option(group,group))
   $('search').oninput=$('category').onchange=palette
   stage.ondragover=e=>{if(editing)e.preventDefault()}
@@ -305,5 +309,5 @@ function initEditor(){
     next.canvas.width+=320;next.canvas.height+=240
     commit(next)
   }
-  $('blank').onclick=()=>commit({title:'硬件架构图',version:3,theme:ir.theme||'paper',canvas:{width:1080,height:680},modules:[],connections:[]})
+  $('blank').onclick=()=>commit(design({title:'硬件架构图',version:3,theme:ir.theme,colorMode:ir.colorMode,permission:ir.permission,canvas:{width:1080,height:680},modules:[],connections:[]}))
 }

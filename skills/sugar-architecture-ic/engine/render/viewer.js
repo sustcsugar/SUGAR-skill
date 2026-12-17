@@ -1,29 +1,34 @@
 const $=id=>document.getElementById(id)
 const template='<!doctype html>\n'+document.documentElement.outerHTML
-const {ir:initial,schema,contract}=JSON.parse($('payload').textContent)
-const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),JSON.parse($('payload').textContent).visibility)
-let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1,markup
+const {ir:initial,schema,contract,permission}=JSON.parse($('payload').textContent)
+const readonly=permission==='readonly'
+let preview=false,report,proofWidth=0,pan
+const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),initial.visibility)
+let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1
 const undoStack=[],stage=$('stage'),main=stage.parentElement
 function status(msg,bad=false){
   $('status').textContent=msg
   $('status').classList.toggle('bad',bad)
 }
 function size(){
-  ratio=scale||Math.max(.05,Math.min((main.clientWidth-50)/scene.width,(main.clientHeight-50)/scene.height,1.6))
+  ratio=preview?targetWidth()*96/72/scene.width:scale||Math.max(.05,Math.min((main.clientWidth-50)/scene.width,(main.clientHeight-50)/scene.height,1.6))
   const el=stage.firstElementChild
   el.style.width=scene.width*ratio+'px'
   el.style.height=scene.height*ratio+'px'
+  for(const k of ['plus','minus','fit'])$(k).disabled=preview
+  updateProof()
   $('zoom').title=ratio<1?'小字可能较难阅读，点击 ＋ 放大':'当前显示比例'
   $('zoom').textContent=Math.round(100*ratio)+'%'
 }
 function select(id){
   selected=id
   activeWire=''
-  overlay()
+  if(!readonly)overlay()
   const n=scene.blocks.find(b=>b.id===id)
+  syncInstances(id)
+  if(readonly||preview)return
   stage.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('active',g.dataset.id===id))
   $('selection').textContent=n?n.id:'拖动模块或选中后用方向键微调'
-  syncInstances(id)
   $('span').hidden=!canFreeze()||n?.type!=='bus'||!!n.members
   $('span').value=n?.slot?.w||0
   $('rotation').value=n?.rotation||0
@@ -34,6 +39,8 @@ function select(id){
   if(n)status(n.label+'  ·  '+(n.symbol||n.type)+'  ·  '+scene.wires.filter(w=>[w.from,w.to].some(s=>s.startsWith(id+'.'))).map(w=>w.key).join('   /   '))
 }
 function draw(next,record=true){
+  if(!readonly&&next.permission==='readonly'){status('请用“导出只读页”创建只读副本',true);return false}
+  if(readonly&&next!==initial)next={...initial,theme:next.theme,colorMode:next.colorMode,display:next.display}
   const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
@@ -52,18 +59,22 @@ function draw(next,record=true){
   }
   if(record){undoStack.push(ir);if(undoStack.length>100)undoStack.shift()}
   layers.apply(stage)
-  ir=next;scene=result.scene;markup=source
+  ir=next;scene=result.scene;report=result
+  $('groups').hidden=editing||!scene.groups.length
+  if(!scene.groups.length&&!editing)$('shelf').hidden=true
+  $('colorMode').value=scene.colorMode
+  $('quality').textContent=result.gray.ok?'质量检查':'灰度提醒 · '+result.gray.issues.length
   document.title=scene.title
   for(const [k,v] of Object.entries({ink:p.ink,bg:p.bg,muted:p.muted,rule:p.group[1],surface:p.group[0]}))document.body.style.setProperty('--'+k,v)
   $('theme').value=typeof theme==='object'?'custom':theme
-  for(const id of ['connect','kind','automatic','remove','ungroup','extend','groupMaker','tiles','search','category'])$(id).hidden=!canFreeze()
-  $('undo').disabled=!undoStack.length
+  if(!readonly)for(const id of ['connect','kind','automatic','remove','ungroup','extend','groupMaker','tiles','search','category'])$(id).hidden=!canFreeze()
+  if(!readonly)$('undo').disabled=!undoStack.length
   size()
   pending=null
   select(scene.blocks.some(b=>b.id===selected)?selected:'')
   if(editing)palette()
   status(scene.blocks.length+' 个可见块   ·   '+scene.connections.length+' 条逻辑连接   ·   '+result.crossings+' 处交叉   ·   '+(overflow?'文字超宽 '+overflow.textContent:'几何检查通过'),!!overflow)
-  for(const k of ['save','raster','vector'])$(k).disabled=!!overflow
+  for(const k of ['save','snapshot','raster','vector','json','pdf','print'])if($(k))$(k).disabled=!!overflow
   return true
 }
 function change(patch){
@@ -88,7 +99,11 @@ function move(dx,dy){
   change({dx:(current?.dx||0)+dx,dy:(current?.dy||0)+dy})
 }
 $('edit').onclick=()=>{
+  if(readonly)return
+  if(preview)toggleProof()
   editing=!editing
+  $('groups').hidden=editing||!scene.groups.length
+  $('shelf').classList.toggle('browsing',!editing)
   $('tools').hidden=$('shelf').hidden=!editing
   connecting=false;pending=null;palette()
   $('edit').textContent=editing?'完成编辑':'编辑布局'
@@ -100,12 +115,18 @@ stage.onpointerdown=e=>{
   if(editing&&editPointer(e))return
   const g=e.target.closest('[data-id]')
   select(g?.dataset.id||'')
+  if(!editing&&!g&&e.button===0){
+    pan={x:e.clientX,y:e.clientY,left:main.scrollLeft,top:main.scrollTop}
+    stage.setPointerCapture(e.pointerId)
+    stage.classList.add('panning')
+  }
   if(!editing||!g)return
   e.preventDefault()
   stage.setPointerCapture(e.pointerId)
   drag={g,x:e.clientX,y:e.clientY,dx:0,dy:0}
 }
 stage.onpointermove=e=>{
+  if(pan){main.scrollTo(pan.left+pan.x-e.clientX,pan.top+pan.y-e.clientY);return}
   if(bend){previewBend(e);return}
   if(!drag)return
   drag.dx=Math.round((e.clientX-drag.x)/ratio)
@@ -114,8 +135,9 @@ stage.onpointermove=e=>{
   const [x,y]=vector(inverse(b.matrix||identity),drag.dx,drag.dy)
   drag.g.setAttribute('transform','translate('+x+' '+y+')')
 }
-stage.onpointercancel=()=>{if(bend){bend=null;overlay()}drag?.g.removeAttribute('transform');drag=null}
+stage.onpointercancel=()=>{pan=null;stage.classList.remove("panning");if(bend){bend=null;overlay()}drag?.g.removeAttribute('transform');drag=null}
 stage.onpointerup=e=>{
+  if(pan){stage.onpointercancel();return}
   if(bend){finishBend(e);return}
   if(!drag)return
   const {dx,dy}=drag
@@ -171,7 +193,11 @@ $('apply').onclick=()=>{
 }
 $('undo').onclick=()=>{if(undoStack.length)draw(undoStack.pop(),false)}
 $('reset').onclick=()=>draw(structuredClone(initial))
-$('theme').onchange=e=>draw({...ir,theme:e.target.value})
+$('theme').onchange=e=>{
+  if(!draw({...ir,theme:e.target.value}))e.target.value=typeof ir.theme==='object'?'custom':ir.theme
+}
+$('colorMode').onchange=e=>{if(!draw({...ir,colorMode:e.target.value}))e.target.value=scene.colorMode}
+$('groups').onclick=()=>{$('shelf').hidden=!$('shelf').hidden;size()}
 $('plus').onclick=()=>{scale=Math.min(5,ratio*1.2);size()}
 $('minus').onclick=()=>{scale=Math.max(.05,ratio/1.2);size()}
 $('fit').onclick=()=>{scale=0;size()}
@@ -183,35 +209,135 @@ function download(ext,data,type){
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-$('vector').onclick=()=>download('svg',layers.exportSvg(markup),'image/svg+xml')
-$('json').onclick=()=>download('json',JSON.stringify(ir,null,2),'application/json')
-$('save').onclick=()=>{
-  const data=JSON.stringify({ir,schema,contract,visibility:layers.state}).replaceAll('<','\\u003c')
+// Capture the accepted design and its visible layers together. Zoom, selection,
+// handles and drag previews are deliberately absent from the exported SVG.
+function snapshot(access=permission){
+  if(drag||bend||pending){
+    status('请先完成当前拖动或连线，再导出',true)
+    return
+  }
+  const next=design({...ir,permission:readonly?'readonly':access,export:['html'],
+    visibility:{...layers.state},quality:{...ir.quality,printWidthPt:preview?targetWidth():scene.print}})
+  const result=compile(next,schema,contract)
+  if(!result.ok){
+    const err=result.errors[0]
+    status('当前版宽未通过检查 · '+err.code+' · '+err.subject+'，请调整版宽或退出预览',true)
+    return
+  }
+  return {ir:next,svg:render(result.scene),width:result.scene.width,height:result.scene.height}
+}
+function onExport(id,action,access){
+  $(id).onclick=()=>{
+    const data=snapshot(access)
+    if(data)action(data)
+  }
+}
+onExport('vector',data=>download('svg',data.svg,'image/svg+xml'))
+onExport('json',data=>download('json',JSON.stringify(data.ir,null,2),'application/json'))
+onExport('save',savePage)
+onExport('snapshot',savePage,'readonly')
+function savePage({ir}){
+  const data=JSON.stringify({ir,schema,contract,permission:ir.permission}).replaceAll('<','\\u003c')
   download('html',template.replace($('payload').textContent,()=>data),'text/html')
 }
-$('raster').onclick=async()=>{
+onExport('raster',async data=>{
   const img=new Image(),canvas=document.createElement('canvas')
-  img.src=URL.createObjectURL(new Blob([layers.exportSvg(markup)],{type:'image/svg+xml'}))
+  img.src=URL.createObjectURL(new Blob([data.svg],{type:'image/svg+xml'}))
   try{
     await img.decode()
-    canvas.width=scene.width*2;canvas.height=scene.height*2
+    canvas.width=data.width*2;canvas.height=data.height*2
     canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
     canvas.toBlob(blob=>blob?download('png',blob):status('图片过大，请导出 SVG',true))
   }catch{status('PNG 导出失败，请导出 SVG',true)}
   finally{URL.revokeObjectURL(img.src)}
+})
+function printPage(data){
+  $('printSheet').innerHTML=data.svg
+  window.print()
 }
+onExport('pdf',printPage)
+onExport('print',printPage)
+window.addEventListener('beforeprint',()=>{
+  if(!$('printSheet').firstChild)$('printSheet').innerHTML=render({...scene,visibility:layers.state})
+})
+window.addEventListener('afterprint',()=>$('printSheet').replaceChildren())
 $('openIR').onclick=()=>{
-  $('sourceIR').value=JSON.stringify(ir,null,2)
+  $('sourceIR').value=JSON.stringify({...ir,visibility:layers.state},null,2)
   $('irError').textContent=''
   $('sourceDialog').showModal()
 }
 $('closeIR').onclick=()=>$('sourceDialog').close()
 $('applyIR').onclick=()=>{
   try{
-    if(draw(design(JSON.parse($('sourceIR').value))))$('sourceDialog').close()
+    const next=design(JSON.parse($('sourceIR').value))
+    if(draw(next)){layers.restore(next.visibility);$('sourceDialog').close()}
     else $('irError').textContent=$('status').textContent
   }catch(e){$('irError').textContent=e.message}
 }
-initEditor()
+function targetWidth(){return proofWidth||scene.print}
+function updateProof(){
+  const w=preview?targetWidth():scene.print,h=w*scene.height/scene.width
+  const font=report.minFontPt*w/scene.print,stroke=report.minStrokePt*w/scene.print
+  const q=report.quality
+  $('paperWidth').value=(w*25.4/72).toFixed(2)
+  $('pageSize').textContent='@page{margin:0;size:'+w+'pt '+h+'pt}'
+  document.body.style.setProperty('--pageWidth',w+'pt')
+  const risks=[]
+  if(font<(q.minFontPt??8))risks.push('字号不足')
+  if(stroke<(q.minStrokePt??.5))risks.push('线宽不足')
+  if(h>(q.maxHeightPt??650))risks.push('高度超限')
+  const msg='最小字号 '+font.toFixed(2)+' pt · 线宽 '+stroke.toFixed(2)+' pt · '+(risks.join('、')||'尺寸通过')
+  $('proofInfo').textContent=msg
+  $('proofInfo').classList.toggle('bad',!!risks.length)
+}
+function toggleProof(){
+  if(editing)$('edit').click()
+  stage.querySelectorAll('.active').forEach(n=>n.classList.remove('active'))
+  preview=!preview
+  $('proof').hidden=!preview
+  $('proofToggle').textContent=preview?'退出预览':'印刷预览'
+  $('proofToggle').setAttribute('aria-pressed',preview)
+  document.body.classList.toggle('preview',preview)
+  $('shelf').hidden=true
+  select('')
+  size()
+}
+$('proofToggle').onclick=toggleProof
+$('paperPreset').onchange=e=>{
+  const mm=Number(e.target.value)
+  if(mm<0)return $('paperWidth').focus()
+  proofWidth=mm*72/25.4
+  size()
+}
+$('paperWidth').onchange=e=>{
+  const mm=Number(e.target.value)
+  if(mm<10||mm>1000)return updateProof()
+  $('paperPreset').value='-1'
+  proofWidth=mm*72/25.4
+  size()
+}
+
+$('quality').onclick=()=>{
+  const g=report.gray
+  const rows=['整图 · '+$('paperWidth').value+' mm · '+report.crossings+' 处交叉',$('proofInfo').textContent,
+    '灰度值（0 黑，255 白）',Object.entries(g.levels).map(([k,v])=>k+' '+v).join('   '),
+    ...g.issues.map(i=>(i.code==='GRAY_FILL'?'填充灰度差':'对比度')+' · '+i.subject+' · '+i.value+' < '+i.min),
+    g.ok?'灰度配色检查通过':'建议拉开明度差，补充标签或不同线型。',
+    '检查基于主题色。纯黑白输出会移除填充色差，请复核标签与线型。']
+  $('checks').textContent=rows.join('\n')
+  $('qualityDialog').showModal()
+}
+$('access').textContent=readonly?'只读':''
+const instanceShelf=$('shelf')
+instanceShelf.classList.add('browsing')
+for(const child of [...instanceShelf.children]){
+  if(child.id==='instancePanel')continue
+  if(readonly)child.remove()
+}
+if(readonly){
+  for(const id of ['edit','tools','sourceDialog','json','ungroup','snapshot'])$(id).remove()
+  $('save').textContent='保存只读副本'
+  initGroupControls()
+}else initEditor()
 draw(ir,false)
-if(!ir.modules.length)$('edit').click()
+if(!readonly&&!ir.modules.length&&scene.auto)$('edit').click()

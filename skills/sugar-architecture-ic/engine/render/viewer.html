@@ -19,7 +19,7 @@ main{flex:1;min-height:0;overflow:auto;background:radial-gradient(var(--rule) .8
 #stage{min-height:100%;width:max-content;min-width:100%;display:grid;place-items:center;padding:24px}
 #stage svg{border-radius:7px;box-shadow:0 1px 3px #152e481a,0 10px 35px #152e480c;outline:1px solid var(--rule);user-select:none}
 [data-id]{cursor:pointer}
-[data-id]:hover>rect,.active>rect,[data-symbol]:hover>g>rect,.active[data-symbol]>g>rect{stroke:#438dff;stroke-width:3}
+@media screen{body:not(.preview) :is([data-id]:hover>rect,.active>rect,[data-symbol]:hover>g>rect,.active[data-symbol]>g>rect){stroke:#438dff;stroke-width:3}}
 .editing [data-id]{cursor:move;touch-action:none}
 footer{border-top:1px solid var(--rule);border-bottom:none;color:var(--muted);font-size:13px;padding-block:10px}
 #status{flex:1;min-width:180px} #status.bad{color:#df6238}
@@ -45,10 +45,49 @@ footer{border-top:1px solid var(--rule);border-bottom:none;color:var(--muted);fo
 [data-bend]{cursor:move;touch-action:none}
 #remove{color:#ce5749}
 @media(max-width:740px){#shelf{width:145px}#tiles{grid-template-columns:1fr}}
-</style>
-<header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>芯片架构图</strong>
-<nav><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">黑白</option><option value="academic">学术</option><option value="manual">芯片手册</option><option value="custom" hidden>自定义</option></select>
-<button id="edit">编辑布局</button><button id="vector">SVG</button><button id="raster">PNG ×2</button><button id="json">保存 IR</button><button class="primary" id="save">另存 HTML</button></nav></header>
+#proof{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--rule);background:var(--surface)}
+#proof input{width:88px}
+#proofInfo{font-variant-numeric:tabular-nums}
+#proofInfo.bad{color:#cf5226}
+#qualityDialog{max-width:min(90vw,620px);border:1px solid var(--rule);border-radius:10px;color:var(--ink);background:var(--bg)}
+#checks{line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+#stage:not(.editing){cursor:grab}
+#stage.panning{cursor:grabbing}
+body.preview #stage svg{border-radius:0;outline:none}
+body.preview main{background:#848891}
+body.preview #stage [data-id]>rect{pointer-events:none}
+#instancePanel{min-width:165px}
+#printSheet{display:none}
+@media print{
+  #printSheet{display:block;print-color-adjust:exact}
+  #printSheet svg{display:block;width:var(--pageWidth);height:auto}
+  header,footer,aside,#shelf,#proof,dialog,#handles{display:none!important}
+  #workspace{display:none!important}
+  body{display:block!important;background:white;height:auto;overflow:visible;min-height:0;min-width:0;margin:0;padding:0}
+  #stage svg{display:block;box-shadow:none;outline:none;border-radius:0;width:var(--pageWidth)!important;height:auto!important;print-color-adjust:exact}
+}
+#shelf.browsing>*:not(#instancePanel),#shelf.browsing #ungroup{display:none}
+@media(max-width:740px){
+  header{max-height:36vh;overflow:auto}
+  nav{gap:4px;font-size:12px}
+  #proof{padding:6px 8px;font-size:12px}
+  #shelf{width:min(48vw,205px)}
+  #instancePanel{min-width:0}
+  nav details[open]>div{position:fixed!important;right:8px!important;top:55px!important}
+}
+
+</style><style id="pageSize"></style>
+<header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>芯片架构图 <small id="access"></small></strong>
+<nav><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">单色主题</option><option value="academic">学术</option><option value="manual">芯片手册</option><option value="custom" hidden>自定义</option></select>
+<select id="colorMode" aria-label="颜色输出"><option value="color">彩色</option><option value="grayscale">灰度</option><option value="bw">纯黑白</option></select>
+<button id="groups" hidden>实例</button><button id="proofToggle">印刷预览</button><button id="quality">质量检查</button>
+<button id="edit">编辑布局</button><button id="vector">SVG</button><button id="pdf" title="在打印对话框中选择另存为 PDF">PDF</button><button id="raster">PNG ×2</button><button id="json">保存 IR</button><button id="snapshot">导出只读页</button><button class="primary" id="save">另存 HTML</button></nav></header>
+<div id="proof" hidden>
+<label>版宽 <select id="paperPreset"><option value="0">图稿设定</option><option value="85">单栏 85 mm</option><option value="180">双栏 180 mm</option><option value="-1">自定义</option></select></label>
+<label><input id="paperWidth" type="number" min="10" max="1000" step="0.1"> mm</label>
+<span id="proofInfo"></span><button id="print">打印 / PDF</button>
+</div>
+<dialog id="qualityDialog"><h3>印刷与灰度检查</h3><div id="checks"></div><form method="dialog"><button class="primary">关闭</button></form></dialog>
 <dialog id="sourceDialog"><label>Hardware Architecture IR<br><textarea id="sourceIR" spellcheck="false" style="width:72vw;height:60vh"></textarea></label><p id="irError"></p><button id="applyIR">校验并应用</button><button id="closeIR">取消</button></dialog>
 <aside hidden id="tools"><button id="openIR">编辑 IR</button><button id="connect">手动连线</button>
 <select id="kind" aria-label="线型"><option value="data">数据 →</option><option value="interface">接口 ↔</option><option value="control">控制 ⇢</option></select>
@@ -82,6 +121,7 @@ footer{border-top:1px solid var(--rule);border-bottom:none;color:var(--muted);fo
 <button id="extend">扩展画布 ＋</button><button id="blank">新建空图</button>
 <div id="tiles" style="margin-top:10px"></div></section>
 <main><div id="stage"></div></main></div>
+<div id="printSheet"></div>
 <footer><span id="status" role="status"></span><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="fit">适应窗口</button></footer>
 <script type="application/json" id="payload">__PAYLOAD__</script>
 <script>

@@ -2,7 +2,7 @@
   "version": 3,
   "title": "Parallel compute · 4 lanes",
   "canvas": {
-    "width": 860,
+    "width": 800,
     "height": 620
   },
   "modules": [
@@ -31,7 +31,7 @@
       "type": "compute",
       "symbol": "pe",
       "box": {
-        "x": 328,
+        "x": 298,
         "y": 90,
         "w": 204,
         "h": 80
@@ -55,7 +55,7 @@
       "type": "compute",
       "symbol": "pe",
       "box": {
-        "x": 328,
+        "x": 298,
         "y": 216,
         "w": 204,
         "h": 80
@@ -79,7 +79,7 @@
       "type": "compute",
       "symbol": "pe",
       "box": {
-        "x": 328,
+        "x": 298,
         "y": 342,
         "w": 204,
         "h": 80
@@ -103,7 +103,7 @@
       "type": "compute",
       "symbol": "pe",
       "box": {
-        "x": 328,
+        "x": 298,
         "y": 468,
         "w": 204,
         "h": 80
@@ -126,7 +126,7 @@
       "type": "memory",
       "label": "Output",
       "box": {
-        "x": 688,
+        "x": 628,
         "y": 163,
         "w": 132,
         "h": 312
@@ -202,6 +202,8 @@
     "type": "free"
   },
   "theme": "academic",
+  "colorMode": "color",
+  "permission": "editable",
   "representation": {
     "cluster": {
       "mode": "stack"
@@ -209,20 +211,7 @@
   },
   "quality": {
     "publication": true,
-    "printWidthPt": 620,
+    "printWidthPt": 510.24,
     "grayscale": true
-  },
-  "export": [
-    "html",
-    "readonly",
-    "svg",
-    "pdf",
-    "png",
-    "gray",
-    "json",
-    "scene",
-    "report",
-    "coordinates",
-    "visual"
-  ]
+  }
 }

@@ -2,13 +2,11 @@
 export const formats=['html','readonly','svg','pdf','png','gray','json','scene','report','visual','coordinates']
 const drawings=['system','architecture','soc','ip','microarchitecture','datapath','pipeline','timing','memory','bus','array','clock-reset','interconnect','gpu','reduction']
 const layoutTypes=['grid','free','hierarchy','array','bus','pipeline','reduction','panel','timing']
-const oldExports=['html','svg','scene','report']
-const printable=['readonly','svg','pdf','png','gray','json','scene','report','visual','coordinates']
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)
 export function design(source){
   if(![1,2,3].includes(source.version))throw Error('Unsupported Hardware Architecture IR version')
   const s=structuredClone(source)
-  const allowed='version title drawing layout representation theme quality export modules connections viewId columns instanceGroups edits canvas display width height printWidthPt required editor'.split(' ')
+  const allowed='version title drawing layout representation theme colorMode permission visibility quality export modules connections viewId columns instanceGroups edits canvas display width height printWidthPt required editor'.split(' ')
   if(s.version===2)allowed.push('panels','nets','profile')
   for(const k of Object.keys(s))if(!allowed.includes(k))throw Error('S_FIELD '+k)
   const legacy=s.version===2
@@ -31,6 +29,10 @@ export function design(source){
   if(!drawings.includes(s.drawing.type))throw Error('Invalid drawing type')
   s.layout=typeof s.layout==='string'?{type:s.layout}:s.layout??{type:s.canvas?'free':'grid'}
   if(!layoutTypes.includes(s.layout.type))throw Error('Invalid layout type')
+  s.colorMode??='color'
+  s.permission??='editable'
+  if(!['color','grayscale','bw'].includes(s.colorMode))throw Error('Invalid colorMode')
+  if(!['editable','readonly'].includes(s.permission))throw Error('Invalid permission')
   s.theme??='paper'
   if(!['paper','night','mono','academic','manual'].includes(s.theme)&&!object(s.theme))throw Error('S_VALUE Unknown theme')
   if(object(s.theme)){
@@ -44,6 +46,8 @@ export function design(source){
   if(!object(s.quality))throw Error('Invalid quality')
   const q=s.quality
   for(const [k,v] of Object.entries(q)){
+    if(k==='minGrayDelta'&&Number.isInteger(v)&&v>=0&&v<=255)continue
+    if(k==='grayPolicy'&&['warn','error'].includes(v))continue
     if(['semantic','geometry','topology'].includes(k)&&v===true)continue
     if(['publication','browser','grayscale'].includes(k)&&typeof v==='boolean')continue
     if(['minFontPt','minStrokePt','printWidthPt','maxHeightPt'].includes(k)&&Number.isFinite(v)&&v>0)continue
@@ -52,7 +56,10 @@ export function design(source){
   }
   q.publication??=legacy
   if(s.printWidthPt!==undefined){q.printWidthPt??=s.printWidthPt;delete s.printWidthPt}
-  s.export??=legacy?[...printable]:[...oldExports,'json']
+  if(s.visibility!==undefined&&(!object(s.visibility)||Object.entries(s.visibility).some(([key,value])=>
+    !['wire','net','module','description','clock','heading','note','guide'].includes(key)||typeof value!=='boolean')))
+    throw Error('Invalid layer visibility')
+  s.export??=['html']
   if(!Array.isArray(s.export)||!s.export.length||new Set(s.export).size!==s.export.length||s.export.some(k=>!formats.includes(k)))throw Error('Invalid export list')
   if(s.editor?.enabled===false)s.export=[...new Set(s.export.map(k=>k==='html'?'readonly':k))]
   delete s.editor

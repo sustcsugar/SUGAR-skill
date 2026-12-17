@@ -181,6 +181,17 @@
         "maxHeightPt": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "grayPolicy": {
+          "enum": [
+            "warn",
+            "error"
+          ]
+        },
+        "minGrayDelta": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
         }
       },
       "additionalProperties": false
@@ -321,6 +332,49 @@
     },
     "edits": {
       "type": "object"
+    },
+    "colorMode": {
+      "enum": [
+        "color",
+        "grayscale",
+        "bw"
+      ]
+    },
+    "permission": {
+      "enum": [
+        "editable",
+        "readonly"
+      ]
+    },
+    "visibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wire": {
+          "type": "boolean"
+        },
+        "net": {
+          "type": "boolean"
+        },
+        "module": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "boolean"
+        },
+        "clock": {
+          "type": "boolean"
+        },
+        "heading": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "boolean"
+        },
+        "guide": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "$defs": {

@@ -5,7 +5,7 @@ import {deliver} from '../engine/publication/delivery.mjs'
 const dir=resolve(process.argv[2])
 const kinds=['mesh','systolic','ring','crossbar','butterfly','memory-bank','gpu']
 for(const kind of kinds){
-  const report=await deliver(fabric(kind),resolve(dir,kind+'.html'))
+  const report=await deliver({...fabric(kind),export:['html','svg','pdf','visual','coordinates']},resolve(dir,kind+'.html'))
   if(!report.ok)throw Error(kind+JSON.stringify(report.errors))
 }
 writeFileSync(resolve(dir,'index.html'),`<!doctype html><meta charset="utf-8"><title>SUGAR · 参考拓扑</title>
