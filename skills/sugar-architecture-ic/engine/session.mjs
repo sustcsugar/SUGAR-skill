@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {readFileSync,writeFileSync,existsSync,renameSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync,renameSync,unlinkSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {analyze} from './topology.mjs'
 
@@ -15,7 +15,8 @@ export function session(dir){
     s.history.push({state,...fields,time:new Date().toISOString()})
     const tmp=file+'.'+process.pid+'.tmp'
     writeFileSync(tmp,JSON.stringify(s,null,2)+'\n',{flag:'wx'})
-    renameSync(tmp,file)
+    try{renameSync(tmp,file)}
+    catch(error){unlinkSync(tmp);throw error}
   }
   function topology(id){
     if(!s.inventory?.source||s.inventory.digest!==digest)throw Error('Confirm inventory revision first')

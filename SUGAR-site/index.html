@@ -2516,6 +2516,26 @@ python3 -B -m unittest discover -s tests
 读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
 
 若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+
+## 其他资产
+
+同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
+| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
+| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
+
+共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
+
+```gitignore
+/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+```
 </pre></details></div><div id="spec-template"><h2 id="spec-template-_1">规格 ·〈要交付的能力〉</h2>
 <h3 id="spec-template-_2">问题与目标</h3>
 <p>谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。</p>
@@ -2668,6 +2688,26 @@ python3 -B -m unittest discover -s tests
 读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
 
 若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+
+## 其他资产
+
+同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
+| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
+| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
+
+共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
+
+```gitignore
+/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+```
 </pre></details></div><div id="issue-template"><h2 id="issue-template-_1">问题记录模板</h2>
 <p>先按<a href="#issue-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/issues/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ISSUE-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
@@ -2710,6 +2750,26 @@ python3 -B -m unittest discover -s tests
 读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
 
 若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+
+## 其他资产
+
+同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
+| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
+| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
+
+共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
+
+```gitignore
+/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+```
 </pre></details></div><div id="todo-template"><h2 id="todo-template-_1">待办记录模板</h2>
 <p>先按<a href="#todo-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/todos/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>TODO-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
@@ -2754,6 +2814,26 @@ python3 -B -m unittest discover -s tests
 读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
 
 若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+
+## 其他资产
+
+同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+
+| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+|---|---|---|---|
+| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
+| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
+| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
+
+共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
+
+```gitignore
+/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+```
 </pre></details></div><div id="adr-adr-001"><h2 id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</h2>
 <p>状态：已采纳。决策依据为项目维护者在本轮对工作习惯和首版范围的明确要求。</p>
 <h3 id="adr-adr-001-_1">事实与判断</h3>
@@ -2797,7 +2877,7 @@ python3 -B -m unittest discover -s tests
 <p>状态：已采纳。</p>
 <p>模块范围和表达选择会影响阅读结论。按阶段记录用户答复来源和摘要。重建复用已确认的同一设计，测试样例隔离。记录可检测漂移，无法证明操作者身份。</p></div><div id="adr-adr-007"><h2 id="adr-adr-007-adr-007">ADR-007　上游技能采用最小修改迁移</h2>
 <p>状态：已采纳。</p>
-<p>深度改写会增加追随上游的成本。仅允许改名和依赖名称映射。以来源摘要检测漂移，遇到格式差异记录例外，保留上游规范。</p></div><div id="adr-adr-008"><h2 id="adr-adr-008-adr-008">ADR-008　具体设计与技能发布隔离</h2>
+<p>深度改写会增加追随上游的成本。上游正文仅允许改名和依赖名称映射。为使独立安装也遵循项目资产约定，允许在元数据后注入统一资产规则。先逐字校验注入段，再仅剥离该段复核上游指纹。以来源摘要检测漂移，遇到格式差异记录例外，保留上游规范。</p></div><div id="adr-adr-008"><h2 id="adr-adr-008-adr-008">ADR-008　具体设计与技能发布隔离</h2>
 <p>状态：已采纳。</p>
 <p>真实工程适合检验算法，也可能含非公开数据。只把明确允许的目录纳入发布，基准从仓库单向引用技能。增加发布入口必须更新清单并审查内容。</p></div><div id="adr-adr-009"><h2 id="adr-adr-009-adr-009">ADR-009　独立验证设计约束</h2>
 <p>状态：已采纳。</p>

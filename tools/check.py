@@ -1,4 +1,5 @@
 """One command for source, browser, packaging and benchmark checks."""
+from pathlib import Path
 import argparse
 import hashlib
 import sys
@@ -23,6 +24,18 @@ def full():
         run('node','bin/hwdiagram.mjs','finalize',f,OUT/(name+'.html'),'--export',formats,cwd=IC)
     run('node','bin/hwdiagram.mjs','finalize',IC/'examples/cells/storage-paper.json',
         OUT/'panel-editor.html','--export','html,svg,json,report',cwd=IC)
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as project:
+        run('node', IC/'bin/hwdiagram.mjs', 'finalize', IC/'examples/cells/storage-paper.json',
+            '--task', 'paper', '--export', 'html,svg,pdf,png,json,visual,coordinates,scene,report,gray', cwd=project)
+        root = Path(project)/'.sugar'
+        expected = {'outputs': {'html','svg','pdf','png','ir.json'},
+                    'cache': {'visual.json','layout.json','scene.json'},
+                    'reports': {'report.json','gray.png'}}
+        for category, extensions in expected.items():
+            files = (root/category/'architecture-ic/paper').iterdir()
+            if {p.name for p in files} != {'diagram.'+ext for ext in extensions}:
+                raise ValueError('Unexpected managed publication files in '+category)
     run('node','bin/catalog.mjs',OUT/'library',cwd=IC)
     for name in ['browser','library','editor','export-view']:
         run('node','tests/'+name+'.cjs',OUT,cwd=IC)

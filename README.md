@@ -1,5 +1,7 @@
 # SUGAR 1.6.0
 
+各技能内置[资产管理约定](docs/asset-policy.md)，独立复制同样生效。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-check/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
+
 本版恢复交互式纸雕首页，提供 17 个独立技能。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。

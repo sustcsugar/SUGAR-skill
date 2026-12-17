@@ -12,11 +12,11 @@
 
 ## 编译与验收
 
-从技能目录运行 Node.js 18+。validate 不需要浏览器。finalize 需要 Node 能加载 playwright 和可用的 Chromium，可用 CHROME_PATH 指定浏览器路径。
+从项目根运行，bin、tests 使用技能绝对路径，输入与约束替换为工作文件路径。使用 Node.js 18+。validate 不需要浏览器。finalize 需要 Node 能加载 playwright 和可用的 Chromium，可用 CHROME_PATH 指定浏览器路径。
 
 ```sh
 node bin/hwdiagram.mjs validate design.json --contract contract.json
-node bin/hwdiagram.mjs finalize design.json out/diagram.html --contract contract.json
+node bin/hwdiagram.mjs finalize design.json --task demo --contract contract.json
 node tests/representation.test.mjs
 ```
 

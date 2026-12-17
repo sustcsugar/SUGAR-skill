@@ -7,7 +7,8 @@ import {join} from 'node:path'
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8')
 const schema=JSON.parse(read('schemas/architecture.schema.json'))
 const themes=Object.fromEntries(['paper','night','mono'].map(k=>[k,JSON.parse(read('themes/'+k+'.json'))]))
-const out=process.argv[2]||'catalog'
+import {taskDir} from '../engine/assets.mjs'
+const out=process.argv[2]||taskDir('outputs','catalog-'+Date.now())
 const data=[]
 mkdirSync(join(out,'svg'),{recursive:true})
 for(const [symbol,{type,pins,group,name}] of Object.entries(library)){

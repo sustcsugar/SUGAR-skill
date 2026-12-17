@@ -1,11 +1,9 @@
 import {createRequire} from 'node:module'
-import {mkdirSync,writeFileSync} from 'node:fs'
-import {dirname} from 'node:path'
+import {writeAssets} from './assets.mjs'
 import {build} from './compiler.mjs'
 import {render} from './render/diagram.mjs'
 import {browserEngine} from '../bin/browser-engine.mjs'
 import {readFileSync} from 'node:fs'
-import {resolve} from 'node:path'
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8').replace(/^\uFEFF/,'')
 const schema=JSON.parse(read('schemas/architecture.schema.json'))
 
@@ -51,13 +49,13 @@ function measure(s){
   }
   return errors
 }
-export async function deliver(source,out,validateOnly=false,contract=null,input=null){
+export async function deliver(source,out,validateOnly=false,contract=null,input=null,dirs=null){
   const {ir,scene:s,report:r,graph,layout}=build(source,schema,contract)
   if(!r.ok||validateOnly)return r
   if(!out?.endsWith('.html'))throw Error('Specify output.html')
-  const base=out.slice(0,-5),markup=render(s)
+  const markup=render(s)
   const wants=k=>ir.export.includes(k)
-  const items=new Map(),put=(k,ext,data)=>{if(wants(k))items.set(base+'.'+ext,data)}
+  const items=new Map(),put=(k,ext,data)=>{if(wants(k))items.set(ext,data)}
   if(wants('html'))put('html','html',bundle(ir,contract))
   if(wants('readonly'))put('readonly',wants('html')?'readonly.html':'html',bundle(ir,contract,'readonly'))
   put('svg','svg',markup)
@@ -67,10 +65,7 @@ export async function deliver(source,out,validateOnly=false,contract=null,input=
     await raster(s,r,markup,wants,put)
   if(!r.ok)return r
   put('report','report.json',JSON.stringify(r,null,2))
-  r.artifacts=[...items.keys()]
-  if(input&&r.artifacts.some(f=>resolve(f)===resolve(input)))throw Error('Output conflicts with input')
-  mkdirSync(dirname(out),{recursive:true})
-  for(const [file,data] of items)writeFileSync(file,data)
+  r.artifacts=writeAssets(out,Object.fromEntries(items),dirs,input)
   return r
 }
 

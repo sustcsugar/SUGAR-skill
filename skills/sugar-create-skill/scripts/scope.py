@@ -247,6 +247,14 @@ def run(args):
     text = document(args, name, source)
     registry = None
     if scope == 'suite':
+        policy = dest.parents[1]/'docs/asset-policy.md'
+        if policy.is_file():
+            header, sep, body = text.partition('\n---\n')
+            rules = policy.read_text(encoding='utf8')
+            if '<!-- SUGAR assets -->' in body and not body.startswith(rules):
+                raise ValueError('待迁入的资产规则与套件不一致，请先核对')
+            if not body.startswith(rules):
+                text = header + sep + rules + body
         registry = dest.parents[1]/'skills.json'
         manifest = read_json(registry)
         if name in manifest['skills']:
