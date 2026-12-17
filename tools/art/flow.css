@@ -1,0 +1,104 @@
+.mapHead,.walkBar,.advance,#journeys{display:flex;align-items:center}
+.mapHead{justify-content:space-between;gap:18px;flex-wrap:wrap}
+.mapHead :is(h1,h2){font-size:clamp(28px,3.25vw,62px);letter-spacing:-.055em;line-height:1.2}
+#journeys{gap:clamp(12px,2vw,40px)}
+#journeys button{padding:10px 0;border-bottom:2px solid transparent;font-size:clamp(13px,1.1vw,19px)}
+#journeys [aria-pressed=true]{color:var(--red);border-color:currentColor}
+.flowDiagram{position:relative;margin:clamp(24px,4vw,74px) 0 30px;--orb:min(13vw,205px)}
+#routeLines{position:absolute;top:-18px;width:100%;height:calc(var(--orb) + 36px);overflow:visible;fill:none;stroke:var(--line)}
+#routeLines path{vector-effect:non-scaling-stroke;stroke-width:1.5}
+#routeLines .passed{stroke:var(--hot)}
+#routeLines .current{stroke:var(--red);stroke-dasharray:5 5;animation:routeRun 1s linear infinite}
+@keyframes routeRun{to{stroke-dashoffset:-20}}
+#flowNodes{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+#flowNodes button{display:grid;justify-items:center;gap:4px;min-width:0}
+#flowNodes svg{width:var(--orb);height:var(--orb);background:var(--paper);border-radius:50%;transition:transform .35s ease-out,color .3s}
+#flowNodes g{transform-origin:0 0}
+#flowNodes button[aria-pressed=true] g{animation:paperSpin 22s linear infinite}
+@keyframes paperSpin{to{transform:rotate(360deg)}}
+#flowNodes b{font-size:clamp(14px,1.6vw,28px);margin-top:12px}
+#flowNodes small{font:clamp(11px,1vw,17px) var(--mono);color:var(--mute)}
+#flowNodes button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--red)}
+#flowNodes .bypass:not(:hover) svg{color:#b9b6ac}
+.walkBar{background:var(--ink);color:var(--paper);padding:24px 3%;gap:3%;justify-content:space-between;min-height:132px}
+#stepCount{display:block;font:12px var(--mono);color:#bbb9b1;letter-spacing:.1em;margin-bottom:6px}
+#stepSkill{font-weight:600;text-align:left;color:#ff7755;font-size:clamp(16px,1.5vw,26px);overflow-wrap:anywhere}
+.walkBar>div:first-child{width:27%}
+#stepCopy{color:var(--paper);flex:1;font-size:clamp(14px,1.15vw,20px);line-height:1.7}
+.advance{gap:10px;flex-shrink:0}
+.advance button{border:1px solid #77766e;border-radius:50px;padding:10px 15px;font-size:14px}
+.advance button:disabled{opacity:.4;cursor:default}
+.advance button:hover:enabled{background:var(--paper);color:var(--ink)}
+.skillMap{margin-top:clamp(48px,6vw,112px)}
+#directory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5%;margin-top:32px;border-top:1px solid var(--ink)}
+#directory section{position:relative;min-width:0}
+#directory h3{display:flex;align-items:center;gap:10px;font-size:clamp(14px,1.27vw,24px);padding:18px 0;margin:0}
+#directory i{font:italic clamp(34px,3.7vw,68px)/1 var(--serif);color:var(--red)}
+#directory button{position:relative;display:grid;text-align:left;align-content:center;gap:5px;padding:12px 0 12px clamp(16px,1.6vw,32px);width:100%;min-height:80px;overflow-wrap:anywhere;transition:color .2s,transform .3s}
+#directory button:before,#directory button:after{content:'';position:absolute;left:3px;width:clamp(8px,.85vw,17px);top:0;height:50%;border-left:1px solid #bbb9ae}
+#directory button:before{border-bottom:1px solid #bbb9ae;border-bottom-left-radius:10px}
+#directory button:after{top:50%}
+#directory button:last-child:after{display:none}
+#directory button b{font-size:clamp(14px,1.08vw,20px);font-weight:550}
+#directory button small{font:clamp(11px,.9vw,16px)/1.35 var(--mono);color:var(--mute)}
+#directory button :is(b,small){transition:translate .25s}
+#directory button:is(:hover,:focus-visible) :is(b,small){color:var(--red);translate:4px 0}
+#directory button:is(:hover,:focus-visible):before{border-color:var(--red)}
+#passport{width:min(600px,92vw);max-height:86svh;padding:0;color:var(--ink);background:var(--paper);border:0}
+#passport::backdrop{background:#14130f77;backdrop-filter:blur(5px)}
+#passport .pick{padding:30px 6%;overflow-wrap:anywhere}
+#passport[open]{animation:mapEnter .28s ease-out}
+@keyframes mapEnter{from{opacity:0;transform:translateY(14px)}}
+#closeSkill{float:right;font-size:30px;width:42px}
+#archId{font-size:clamp(16px,2vw,24px);letter-spacing:0}
+#passport .command{font:15px/1.65 var(--grotesk)}
+#passport dd button{display:block;text-align:left}
+@media(max-width:1050px){
+ #directory{column-gap:1.4%}
+ #directory h3{gap:5px;font-size:clamp(13px,1.6vw,15px)}
+ #directory button{min-height:76px;padding-left:14px}
+ #directory button b{font-size:clamp(13px,1.55vw,15px)}
+ #directory button small{font-size:11px}
+ .walkBar{display:grid;grid-template-columns:1fr auto;gap:14px}
+ .walkBar>div:first-child{width:auto}
+ #stepCopy{grid-row:2;grid-column:1/-1;min-height:3.4em}
+}
+@media(max-width:680px){
+ .flowDiagram{--orb:16vw}
+ #journeys{width:100%;justify-content:space-between}
+ #flowNodes small{font:10px var(--grotesk)}
+ #flowNodes b{font-size:12px}
+ #directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5%}
+ #directory section:nth-child(n+3){border-top:1px solid var(--line)}
+ #directory h3{font-size:14px;padding:12px 0}
+ #directory button{min-height:70px}
+ .advance{gap:4px}
+ .advance button{padding:9px;font-size:12px}
+ .walkBar{gap:12px 6px;padding:18px 4%}
+ #stepSkill{font-size:14px}
+ .mapHead .cap{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #architecture *{animation:none!important;transition:none!important}
+}
+#directory{position:relative;isolation:isolate}
+#directory section{transition:opacity .24s}
+#directory button{transition:opacity .2s}
+#directory .mutedNode{color:#898980}
+#directory .mutedNode small{color:inherit}
+#directory .related b,#directory .related small{color:var(--red)}
+#directory .related:before{border-color:currentColor}
+#mapWires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:-1;fill:none;stroke:var(--red);stroke-width:1.4}
+#mapWires path{stroke-dasharray:1;animation:wireIn .4s ease-out}
+#mapWires circle{fill:var(--red)}
+@keyframes wireIn{from{stroke-dashoffset:1}}
+#directory button b,#directory button small{width:fit-content;background:var(--paper);padding-right:3px}
+#flowNodes button{position:relative}
+#flowNodes button:not(:last-child):after{content:'';position:absolute;left:99%;top:calc(var(--orb)/2 - 3px);width:6px;height:6px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);color:#918f87}
+#flowNodes button[aria-pressed=true]:after{color:var(--red)}
+#flowNodes button.bypass:after{display:none}
+#flowNodes .returning:after{display:none}
+@media(max-width:680px){
+ #flowNodes button:not(:last-child):after{width:4px;height:4px}
+ #directory button small{font-size:10.5px}
+}

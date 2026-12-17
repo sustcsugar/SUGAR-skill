@@ -1,6 +1,6 @@
 # SUGAR　{{VERSION}}
 
-本版包含 17 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
+本版包含 20 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
 
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：
 
@@ -13,6 +13,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 想交付什么 | 调用 |
 |---|---|
 | 根据当前意图获取下一步与技能建议 | `$sugar-go` |
+| 确定记录、临时文件和交付物的存放与清理规则 | `$sugar-assets` |
 | 盘点记录位置、确认沿用或迁移，并保存项目设置 | `$sugar-check` |
 | 澄清一个取舍，留下决定及依据 | `$sugar-decide` |
 | 得到一条更准确、可直接发送的提示词 | `$sugar-sharpen` |
@@ -22,12 +23,17 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 将一组有依赖的工作票集成为完整规格交付 | `$sugar-implement-spec` |
 | 围绕一个公开行为做测试先行开发 | `$sugar-tdd` |
 | 对照规格与项目标准审查变更 | `$sugar-review` |
-| 找出值得改进的模块结构与测试接口 | `$sugar-architecture` |
+| 全量审计项目质量、规范执行与覆盖缺口 | `$sugar-audit` |
+| 找出值得改进的模块结构与测试接口 | `$sugar-codebase` |
 | 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | `$sugar-architecture-ic`（Node.js 18+） |
+| 只在对话中把计划问透 | `$sugar-grill-me` |
+| 按决策依赖分轮提问 | `$sugar-grilling` |
+| 维护领域术语和决策记录 | `$sugar-domain-modeling` |
+| 访谈过程中同步记录领域决定 | `$sugar-grill-with-docs` |
 | 把重复流程做成技能，或修订并验证已有技能 | `$sugar-create-skill` |
-| 从真实损失复盘，提出可检验的流程改进 | `$sugar-evolve` |
+| 从真实损失复盘，提出可检验的流程改进 | `$sugar-refine` |
 
-[工作流 spec](docs/specs/workflow.md) 记录这套流程自身的要求。[术语表](GLOSSARY.md) 和[专业词汇表](VOCABULARY.md) 各自维护一张表。用[决策索引](docs/adr/index.md)、[问题索引](docs/issues/index.md)和[待办索引](docs/todos/index.md)进入每条记录的详情。
+[工作流 spec](docs/specs/workflow.md) 记录这套流程自身的要求。全项目共用一份[项目术语表](GLOSSARY.md)。用[决策索引](docs/adr/ADR-index.md)、[问题索引](docs/issues/ISSUE-index.md)和[待办索引](docs/todos/TODO-index.md)进入每条记录的详情。
 
 ## 安装
 
@@ -49,6 +55,8 @@ python3 tools/install.py --apply
 绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。确认修改后可导出只读页、SVG、PDF、PNG 或 IR，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
 
 ## 带文档的设计访谈
+
+只想在对话中把想法问透，用 `$sugar-grill-me`。运行 `python3 tools/install.py --skill sugar-grill-me` 可预览它和必需依赖 `sugar-grilling`。
 
 使用 `$sugar-grill-with-docs` 按依赖顺序确认设计选择，澄清术语并按需记录 ADR。分轮访谈和领域建模规则已随套件提供。
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 从手头的材料开始。交互浏览六类工作入口、十七个技能与十七章完整手册。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 {{SKILL_COUNT}} 个技能，查看调用示例、依赖、排期推演与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -25,24 +25,22 @@
 <header><div class="frame mast">
 <button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
 <nav aria-label="主导航">
-<button data-tab="home" aria-pressed="true"><span class="long">技能导航</span><span class="short">导航</span></button>
-<button data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></button>
-<button data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></button>
-<button data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></button>
+<a href="#home" data-tab="home"><span class="long">技能导航</span><span class="short">导航</span></a>
+<a href="#schedule" data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></a>
+<a href="#architecture" data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></a>
+<a href="#book" data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></a>
 </nav>
 <button id="search" aria-label="检索手册" aria-keyshortcuts="Meta+K Control+K"><svg class="ico"><use href="#loupe"/></svg><span>检索</span><kbd>⌘ K</kbd></button>
+<div class="edition cap"><small>FIELD MANUAL</small> <span> / </span> V.{{VERSION}}</div>
 </div></header>
 <main id="main" tabindex="-1">
 <div id="home" class="frame">
 <div class="cover">
+<h1 id="subtitle"><span class="phrase"><span class="lead">把想法变成</span><strong>共识<i>，</i></strong></span><svg aria-hidden="true" viewBox="0 0 80 64"><defs><path id="crease0" fill="currentColor" d="M0 2L34 32 0 62 20 32Z"/></defs><use href="#crease0" x="0" opacity="0.14" style="--delay:0ms;--spread:-8px"/><use href="#crease0" x="7" opacity="0.29" style="--delay:45ms;--spread:-4px"/><use href="#crease0" x="14" opacity="0.43" style="--delay:90ms;--spread:0px"/><use href="#crease0" x="21" opacity="0.57" style="--delay:135ms;--spread:4px"/><use href="#crease0" x="28" opacity="0.71" style="--delay:180ms;--spread:8px"/><use href="#crease0" x="35" opacity="0.86" style="--delay:225ms;--spread:12px"/><use href="#crease0" x="42" opacity="1.00" style="--delay:270ms;--spread:16px"/></svg><span class="phrase"><span class="lead">把共识变成</span><strong>成果<i>，</i></strong></span><svg aria-hidden="true" viewBox="0 0 80 64"><defs><path id="crease1" fill="currentColor" d="M0 2L34 32 0 62 20 32Z"/></defs><use href="#crease1" x="0" opacity="0.14" style="--delay:180ms;--spread:-8px"/><use href="#crease1" x="7" opacity="0.29" style="--delay:225ms;--spread:-4px"/><use href="#crease1" x="14" opacity="0.43" style="--delay:270ms;--spread:0px"/><use href="#crease1" x="21" opacity="0.57" style="--delay:315ms;--spread:4px"/><use href="#crease1" x="28" opacity="0.71" style="--delay:360ms;--spread:8px"/><use href="#crease1" x="35" opacity="0.86" style="--delay:405ms;--spread:12px"/><use href="#crease1" x="42" opacity="1.00" style="--delay:450ms;--spread:16px"/></svg><span class="phrase"><span class="lead">把经验变成</span><strong>能力<i>。</i></strong></span></h1>
 <div class="hero">
-<section class="title">
-<div class="edition cap"><i></i> FIELD MANUAL <span> / </span> V.{{VERSION}}</div>
-<h1>SU<span>GA</span>R</h1>
-<h2>从手头的材料开始</h2>
-<p id="subtitle">选一个起点，找到合适的技能和一条可以直接使用的指令。</p>
-<button id="enter" class="action"><span>帮我选技能</span><svg class="ico"><use href="#arr"/></svg></button>
-</section>
+<div class="methodList">
+<div id="forms" role="group" aria-label="SUGAR 五种工作行为"></div>
+</div>
 <figure>
 <div class="folioHead"><div class="brand"><svg><use href="#identity"/></svg><strong>SUGAR</strong></div><span class="cap">FORM STUDIES　/　112 SHEETS</span><button id="leave" aria-label="退出画廊"><span>ESC</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
 <div class="artName"><span id="plateNo">01</span><div><b id="formName"></b><p id="artNote"></p></div></div>
@@ -52,26 +50,23 @@
 <canvas id="sculpture" role="img" tabindex="0" aria-label="纸雕，拖动或按方向键旋转，按回车复位"></canvas>
 </div>
 <figcaption>
-<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">FOLD</b></span>
 <div class="handling"><button id="reset" title="重置视角" aria-label="重置纸雕视角"><svg class="ico"><use href="#rotate"/></svg><span id="hint">拖动旋转</span></button>
 <button id="motion" aria-label="暂停动画"><svg class="ico"><use href="#hold"/></svg></button><button id="expand" aria-label="打开纸雕画廊" title="打开纸雕画廊"><svg class="ico" viewBox="0 0 20 20"><path d="M8 2H2v6m10-6h6v6M8 18H2v-6m10 6h6v-6"/></svg></button></div>
 </figcaption>
 </figure>
 </div>
-<div id="stages" aria-label="选择已有材料"></div>
 </div>
 <section id="work" tabindex="-1">
 <div class="kicker"><span class="cap">01　/　SKILL FINDER</span><button class="link" data-go="c01">快速上手　↗</button></div>
-<div class="pageTitle"><h2>你手上有什么？</h2><p>直接选择最接近的情况。已有明确任务时，可以跳到对应技能。</p></div>
-<div id="materials"></div>
+<div id="stages" role="group" aria-label="选择已有材料"></div>
 <div class="finder"><div><span class="cap">希望得到什么</span><div id="intents"></div></div>
-<div class="pick" aria-live="polite"><span class="cap" id="pickName"></span><h3 id="pickTitle"></h3><p id="pickBody"></p>
+<div class="pick" aria-live="polite"><span class="cap">推荐技能</span><h3 id="pickName"></h3><b id="pickTitle"></b><p id="pickBody"></p>
 <label class="cap" for="brief">替换为自己的任务</label><textarea id="brief" rows="3"></textarea>
 <div class="spread"><button class="action" id="copy">复制完整指令</button><button class="link" id="inspect">查看技能关系 ↗</button></div></div></div>
 </section></div>
 <div id="schedule" class="frame inner" hidden>
 <div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
-<div class="pageTitle"><h1>排期推演</h1><p>今天能承诺到哪一步？<br>切换后仿许可情境，观察延误如何传递。</p></div>
+<div class="pageTitle"><h1>排期推演</h1><p>如果仿真器到 11 点才能用，今天还来得及交付吗？<br>切换四种情境，比较能完成的任务和时间缺口。仅模拟，不会预约资源。</p></div>
 <div id="situations"></div>
 <div class="timePanel">
 <div id="metrics" aria-live="polite"></div>
@@ -88,20 +83,28 @@
 <section class="chapterReports" style="margin:40px 0;overflow:auto"><h2>排期复算结果</h2><!--REPORTS--></section>
 </div>
 <div id="architecture" class="frame inner" hidden>
-<div class="kicker"><span class="cap">03　/　SKILLS</span><button class="link" data-go="c04">技能目录与用法　↗</button></div>
-<div class="pageTitle"><h1>技能架构</h1><p>根据产物选择技能。展开任一技能，查看需要的材料、可选衔接和实际依赖。</p></div>
-<div class="atlas"><div id="directory"></div><div class="pick" id="passport" tabindex="-1">
-<span class="cap" id="archId"></span><h2 id="archHead"></h2><p id="archBody"></p>
-<dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>可能接着用</dt><dd id="links"></dd></dl>
-<p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div></div></div>
-<section class="catalog">
-<div class="kicker"><span class="cap">INDEX　/　17 SKILLS　+　06 ENTRIES</span></div><h2>已实现的技能</h2>
-<!--CAT-->
+<section class="flowSection">
+<div class="mapHead"><h1>工作流程</h1><div id="journeys" aria-label="选择案例"></div></div>
+<div class="flowDiagram">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="routeLines"></svg>
+<div id="flowNodes"></div>
+</div>
+<div class="walkBar">
+<div><span id="stepCount"></span><button id="stepSkill"></button></div>
+<p id="stepCopy" aria-live="polite"></p>
+<div class="advance"><button id="prevStep" aria-label="上一步">←</button><button id="nextStep"></button></div>
+</div>
 </section>
-<section class="trace"><div class="kicker"><span class="cap">CASE　/　EVIDENCE</span><button class="link" data-go="c12">重放同步实验　↗</button></div>
-<h2>从验收条件追到证据</h2>
-<p>模拟一次同步故障。回执丢失后，怎样才能避免重复创建？</p>
-<div id="traceGrid"></div><div id="traceText" aria-live="polite"></div></section>
+<section class="skillMap">
+<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　{{SKILL_COUNT}} 个技能</span></div>
+<div id="directory"></div>
+</section>
+<dialog id="passport" aria-labelledby="archId"><div class="pick">
+<button id="closeSkill" aria-label="关闭详情">×</button>
+<span class="cap" id="archId"></span><h2 id="archHead"></h2>
+<dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>推荐下一步</dt><dd id="links"></dd></dl>
+<p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div>
+</div></dialog>
 </div>
 <div id="book" class="frame" hidden>
 <div class="manual">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 从手头的材料开始。交互浏览六类工作入口、十七个技能与十七章完整手册。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 20 个技能，查看调用示例、依赖、排期推演与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -29,15 +29,15 @@ svg{display:block;width:1em;height:1em}
 .frame{width:calc(100% - var(--edge)*2);max-width:1800px;margin-inline:auto}
 header{position:sticky;inset:0 0 auto;background:var(--paper);z-index:10}
 .mast{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line)}
-.brand,#search,nav,nav button,.handling,.handling button,.plate,.edition,.action,.spread,.actions,.kicker,.pageTitle,.workTitle,.fold,footer,footer>div{display:flex;align-items:center}
+.brand,#search,nav,nav a,.handling,.handling button,.plate,.edition,.action,.spread,.actions,.kicker,.pageTitle,.workTitle,.fold,footer,footer>div{display:flex;align-items:center}
 .brand{justify-self:start;gap:10px;font-weight:700;letter-spacing:-.055em;font-size:21px}
 .brand svg{color:var(--hot);width:32px;height:32px}
 nav{gap:clamp(24px,3.6vw,68px)}
-nav button,#search{height:46px;font-weight:500;font-size:14px;white-space:nowrap;justify-content:center}
-nav button{position:relative;color:var(--mute)}
-nav button[aria-pressed=true]{color:var(--ink);font-weight:600}
-nav button:before{position:absolute;content:'';width:6px;height:6px;clip-path:circle();background:var(--hot);left:-13px;transform:scale(0);transition:transform .25s}
-nav button[aria-pressed=true]:before{transform:scale(1)}
+nav a,#search{height:46px;font-weight:500;font-size:14px;white-space:nowrap;justify-content:center}
+nav a{text-decoration:none;line-height:1.4;position:relative;color:var(--mute)}
+nav a[aria-current=page]{color:var(--ink);font-weight:600}
+nav a:before{position:absolute;content:'';width:6px;height:6px;clip-path:circle();background:var(--hot);left:-13px;transform:scale(0);transition:transform .25s}
+nav a[aria-current=page]:before{transform:scale(1)}
 #search{gap:8px;justify-self:end}
 #search kbd{color:var(--mute);font:13px var(--grotesk);margin-left:6px}
 .cap,.label,.serial{font:500 12px/1.45 var(--mono);letter-spacing:.08em}
@@ -88,7 +88,7 @@ h2{font-size:clamp(26px,2.25vw,40px);letter-spacing:-.025em}
 h3{font-size:19px}
 h4{font-size:15px}
 @media(hover:hover){
- button:hover,nav button:hover,#stages .stage:hover,a:hover,.link:hover{color:var(--red)}
+ button:hover,nav a:hover,#stages .stage:hover,a:hover,.link:hover{color:var(--red)}
  .link:hover{text-decoration:underline}
  .stage:hover .folio{transform:translateY(-4px) rotate(-8deg)}
  #enter:hover .ico{translate:0 4px}
@@ -310,8 +310,8 @@ td:first-child,th:first-child{min-width:6em}
  .brand strong,#search kbd,#search span{display:none}
  #search{width:42px;justify-content:flex-end}
  nav{width:100%;justify-content:space-evenly;gap:0}
- nav button{font-size:14px;min-width:44px}
- nav button:before{left:calc(50% - 2px);width:4px;height:4px;bottom:1px}
+ nav a{font-size:14px;min-width:44px}
+ nav a:before{left:calc(50% - 2px);width:4px;height:4px;bottom:1px}
  .cover{min-height:calc(100svh - var(--head));grid-template-rows:minmax(505px,1fr) var(--bar)}
  .hero{display:grid;grid-template-rows:auto minmax(296px,1fr);grid-template-columns:100%;align-items:stretch}
  .title{padding:clamp(22px,4svh,46px) 0 0;display:grid;grid-template-columns:1fr auto;place-self:stretch;align-items:center}
@@ -320,7 +320,7 @@ td:first-child,th:first-child{min-width:6em}
  .edition i{width:25px}
  .title h1{font-size:min(26vw,15.4svh);margin:.15em 0 .115em -.042em;line-height:.91}
  .title h2{font-size:clamp(19px,5.25vw,28px);letter-spacing:.04em;white-space:nowrap}
- .title p{display:none}
+ .title p{order:1;grid-column:1/-1;max-width:none;min-height:0;margin:.4em 0 0;font-size:clamp(12px,3.6vw,16px);text-wrap:balance}
  #enter{gap:12px;margin:0;font-size:13px;min-height:40px;padding:6px 0;border-bottom:1px solid}
  #enter .ico{width:17px;height:17px}
  .object{inset:5% 0 13%}
@@ -510,21 +510,82 @@ body.exhibit{overflow:hidden}
  .exhibit .artName{height:44px;bottom:2%}
  .exhibit .paging,.exhibit figcaption{bottom:2%}
 }
-#stages{grid-template-columns:repeat(6,1fr)}
+#work .kicker{margin-bottom:20px}
+#stages{grid-template-columns:repeat(6,1fr);min-height:var(--bar);margin-bottom:clamp(20px,3vw,42px);border-bottom:1px solid var(--line)}
+#home .cover{min-height:calc(100svh - var(--head) - var(--bar));grid-template-rows:auto minmax(420px,1fr)}
+#subtitle{display:flex;align-items:center;justify-content:space-between;padding:clamp(24px,4svh,56px) 3% clamp(20px,3.5svh,50px);border-bottom:1px solid var(--line);font-size:min(7vw,10svh,134px);line-height:1}
+#subtitle .phrase{display:grid;gap:.14em;perspective:600px;white-space:nowrap}
+#subtitle .lead{font-size:max(12px,.34em);font-weight:550;letter-spacing:.12em;line-height:1.25;padding-left:.12em}
+#subtitle strong{display:block;font-weight:900;letter-spacing:-.06em;-webkit-text-stroke:.025em;transform-origin:bottom left}
+#subtitle i{font-style:normal;color:var(--red);font-size:.68em;letter-spacing:-.45em}
+#subtitle .phrase:last-child strong{color:var(--red)}
+#subtitle svg{width:1.28em;height:1.05em;color:var(--hot);overflow:visible}
+#subtitle use{transform-origin:50% 50%}
+@media(max-width:620px){
+ #subtitle{font-size:8.4vw;padding:26px 0}
+ #subtitle svg{width:.72em}
+ #subtitle .lead{letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:no-preference){
+ #subtitle .phrase{animation:unfoldType .75s cubic-bezier(.18,.76,.22,1) backwards}
+ #subtitle .phrase:nth-child(3){animation-delay:.18s}
+ #subtitle .phrase:last-child{animation-delay:.36s}
+ #subtitle use{animation:fanOpen .75s ease-out backwards;animation-delay:var(--delay);transition:translate .4s}
+ #subtitle strong{transition:transform .38s cubic-bezier(.2,.8,.25,1.25),text-shadow .38s}
+ #subtitle .phrase:is(:hover,:active) strong{transform:translateY(-.07em) skewX(-7deg);text-shadow:.02em .025em var(--paper),.04em .05em #f98d71,.06em .075em #ffc5ae}
+ #subtitle .phrase:is(:hover,:active)+svg use,#subtitle svg:hover use{translate:var(--spread) 0}
+ @keyframes unfoldType{from{opacity:0;transform:perspective(600px) rotateX(-65deg) translateY(.25em)}}
+ @keyframes fanOpen{from{opacity:0;transform:translateX(-20px) scaleX(.15)}}
+}
+.cover .hero{grid-template-columns:36% 64%;grid-template-rows:auto}
+.methodList{align-self:center;margin:2svh 0}
+header .mast{grid-template-columns:auto 1fr auto auto;column-gap:clamp(12px,2vw,40px)}
+.mast nav{justify-self:center}
+.mast .edition{font-size:11px;gap:8px;letter-spacing:.04em;white-space:nowrap;border-left:1px solid var(--line);padding-left:1.6vw}
+.mast .edition small{font-size:inherit;color:var(--mute)}
+@media(max-width:1100px){
+ .mast .edition{flex-direction:column;align-items:end;gap:0;font-size:10px}
+ .mast .edition span{display:none}
+}
+@media(max-width:850px){
+ .mast nav{gap:2vw}
+ .mast #search span{display:none}
+}
+@media(max-width:720px){
+ header .mast{column-gap:1vw}
+ .mast nav{gap:0}
+ .mast nav a{min-width:0;flex:1;font-size:clamp(12px,3.6vw,14px)}
+ .mast #search{width:26px;justify-content:center}
+ .mast .edition{font-size:9px;grid-column:auto}
+}
+@media(max-width:650px){
+ .mast .long{display:none}
+ .mast .short{display:inline}
+}
+#forms{display:grid;grid-template-rows:repeat(5,1fr)}
+#forms .stage{justify-content:start;display:flex;gap:2vw;text-align:left;padding:0 1vw;min-height:clamp(72px,10svh,136px)}
+#forms .stage:before{inset:20% auto 20% 0;width:2px;height:auto}
+#forms .stageText{display:grid;gap:5px;color:var(--ink)}
+#forms .stageText span{display:block;font-size:clamp(20px,2.2vw,48px);font-weight:600;letter-spacing:-.035em}
+#forms .stageText span::first-letter{color:var(--red)}
+#forms .stageText b{font-size:clamp(14px,1.1vw,22px);color:var(--mute)}
+#forms [aria-pressed=true] b{color:var(--red)}
+body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
+@media(max-width:620px){
+ #home .cover{grid-template-rows:auto minmax(350px,1fr)}
+ .cover .hero{grid-template-columns:max(120px,36%) 1fr}
+ #forms .stage{gap:5px;min-height:64px;padding:0 0 0 5px}
+ #forms .stageText span{font-size:clamp(13px,3.6vw,20px)}
+ #forms .stageText b{font-size:12px}
+ #forms .folio{width:clamp(26px,8vw,44px)}
+}
 #stages svg{width:clamp(26px,2.4vw,50px);height:auto;stroke:currentColor;fill:none;stroke-width:1.2}
 #stages .stageText{min-width:0}
 #stages .stageText b{font-size:clamp(14px,1.18vw,20px)}
-#work .pageTitle h2{font-size:clamp(31px,3.6vw,68px);letter-spacing:-.03em}
-#materials{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
-#materials button{font-size:15px;border:1px solid #bab8ae;padding:10px 18px;border-radius:30px}
-#materials button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 .finder,.atlas{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:start;margin-bottom:80px}
 #intents{margin-top:18px}
-#intents button,#directory button{display:flex;align-items:center;text-align:left;width:100%;padding:18px 0;border-top:1px solid #cccac2;font-size:clamp(16px,1.35vw,22px)}
-#directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-#directory button{font-size:15px;padding:16px 0}
-#directory em{font:12px var(--mono);margin-right:12px;color:var(--mute)}
-#intents button[aria-pressed=true],#directory button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+#intents button{display:flex;align-items:center;text-align:left;width:100%;padding:18px 0;border-top:1px solid #cccac2;font-size:clamp(16px,1.35vw,22px)}
+#intents button[aria-pressed=true]{color:var(--red);border-color:currentColor}
 #intents button[aria-pressed=true]:after{content:'↗';margin-left:auto}
 .pick{border-top:2px solid var(--red);padding:25px 0;min-width:0}
 .pick>.cap{color:var(--red)}
@@ -541,18 +602,27 @@ body.exhibit{overflow:hidden}
 .chapterReports table{border-collapse:collapse;font-size:14px;width:100%}
 .chapterReports :is(th,td){padding:10px;border-bottom:1px solid #cccac2}
 .chapterReports pre{overflow:auto;padding:14px 0}
-@media(max-width:900px){#stages .stage{gap:6px}.atlas{grid-template-columns:1fr;gap:24px}}
+#stages .stage{display:flex;flex-direction:column;gap:8px;padding:12px 0;min-width:0;text-align:center}
+#stages .stageText{display:grid;gap:5px}
+#stages .stageText span{display:block;font:clamp(10px,1vw,14px)/1.2 var(--mono);letter-spacing:.03em}
+#stages .stageText b{white-space:nowrap;font-size:clamp(13px,1.18vw,20px)}
+#stages .stage:is(:hover,:focus-visible){color:var(--red);background:#ed391009}
+@media(prefers-reduced-motion:no-preference){
+ #stages .stage :is(svg,.stageText){transition:transform .32s cubic-bezier(.2,.8,.25,1.3)}
+ #stages .stage:is(:hover,:focus-visible) svg{transform:translateY(-4px) rotate(-9deg) scale(1.14)}
+ #stages .stage:is(:hover,:focus-visible) .stageText{transform:translateY(-2px)}
+}
+.finder{grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:4%}
+.finder .pick{padding:18px clamp(12px,2.4vw,40px) 24px;background:#eeede6}
+#pickName{font:700 clamp(23px,4.2vw,72px)/1.12 var(--grotesk);letter-spacing:-.055em;color:var(--red);overflow-wrap:anywhere;margin:10px 0 20px}
+#pickTitle{font-size:clamp(16px,1.55vw,26px);line-height:1.3}
+#pickBody{margin:5px 0 18px;font-size:clamp(13px,1.15vw,17px)}
+#brief{background:var(--paper);font:15px/1.65 var(--grotesk);padding:12px;display:block}
+#copy{background:var(--ink);color:var(--paper);padding:11px 16px;border:0}
+#copy:hover{background:var(--red)}
+@media(max-width:900px){.atlas{grid-template-columns:1fr;gap:24px}}
 @media(max-width:760px){
-.cover{grid-template-rows:minmax(440px,1fr) auto}
-#stages{grid-template-columns:repeat(3,1fr)}
-#stages .stage{display:flex;gap:7px;min-height:58px;padding:0}
-#stages svg{width:21px}
-#stages .stageText span{display:none}
-#stages .stageText b{font-size:13px}
-.finder{grid-template-columns:1fr;gap:24px}
-#materials button{padding:8px 12px;font-size:13px}
-#directory button{font-size:14px}
-#work .pageTitle h2{font-size:28px}
+#stages svg{width:22px}
 .pick .action{gap:12px}
 .title h2{font-size:clamp(16px,4.3vw,24px)}
 }
@@ -566,6 +636,124 @@ body.exhibit{overflow:hidden}
 .skillRef{color:var(--red);font-family:var(--mono);font-size:.93em;text-decoration:underline;text-underline-offset:4px}
 
 @media print{#shelves,.handoff button{display:none}}
+
+@media(max-width:560px){
+ #stages .stageText b{font-size:clamp(10px,2.95vw,13px);letter-spacing:-.075em}
+ #stages .stageText span{font-size:clamp(8px,2.2vw,10px);letter-spacing:-.04em}
+ #stages .stage{gap:5px}
+ #stages svg{width:19px}
+ .finder{gap:3%}
+ .finder .cap{font-size:10px;letter-spacing:0}
+ #intents button{font-size:13px;padding:12px 0}
+ #intents button[aria-pressed=true]:after{display:none}
+ .finder .pick{padding:10px}
+ #brief{font-size:14px;padding:8px;min-height:130px}
+ #copy,#inspect{font-size:13px;padding:9px 6px}
+}
+.mapHead,.walkBar,.advance,#journeys{display:flex;align-items:center}
+.mapHead{justify-content:space-between;gap:18px;flex-wrap:wrap}
+.mapHead :is(h1,h2){font-size:clamp(28px,3.25vw,62px);letter-spacing:-.055em;line-height:1.2}
+#journeys{gap:clamp(12px,2vw,40px)}
+#journeys button{padding:10px 0;border-bottom:2px solid transparent;font-size:clamp(13px,1.1vw,19px)}
+#journeys [aria-pressed=true]{color:var(--red);border-color:currentColor}
+.flowDiagram{position:relative;margin:clamp(24px,4vw,74px) 0 30px;--orb:min(13vw,205px)}
+#routeLines{position:absolute;top:-18px;width:100%;height:calc(var(--orb) + 36px);overflow:visible;fill:none;stroke:var(--line)}
+#routeLines path{vector-effect:non-scaling-stroke;stroke-width:1.5}
+#routeLines .passed{stroke:var(--hot)}
+#routeLines .current{stroke:var(--red);stroke-dasharray:5 5;animation:routeRun 1s linear infinite}
+@keyframes routeRun{to{stroke-dashoffset:-20}}
+#flowNodes{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+#flowNodes button{display:grid;justify-items:center;gap:4px;min-width:0}
+#flowNodes svg{width:var(--orb);height:var(--orb);background:var(--paper);border-radius:50%;transition:transform .35s ease-out,color .3s}
+#flowNodes g{transform-origin:0 0}
+#flowNodes button[aria-pressed=true] g{animation:paperSpin 22s linear infinite}
+@keyframes paperSpin{to{transform:rotate(360deg)}}
+#flowNodes b{font-size:clamp(14px,1.6vw,28px);margin-top:12px}
+#flowNodes small{font:clamp(11px,1vw,17px) var(--mono);color:var(--mute)}
+#flowNodes button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--red)}
+#flowNodes .bypass:not(:hover) svg{color:#b9b6ac}
+.walkBar{background:var(--ink);color:var(--paper);padding:24px 3%;gap:3%;justify-content:space-between;min-height:132px}
+#stepCount{display:block;font:12px var(--mono);color:#bbb9b1;letter-spacing:.1em;margin-bottom:6px}
+#stepSkill{font-weight:600;text-align:left;color:#ff7755;font-size:clamp(16px,1.5vw,26px);overflow-wrap:anywhere}
+.walkBar>div:first-child{width:27%}
+#stepCopy{color:var(--paper);flex:1;font-size:clamp(14px,1.15vw,20px);line-height:1.7}
+.advance{gap:10px;flex-shrink:0}
+.advance button{border:1px solid #77766e;border-radius:50px;padding:10px 15px;font-size:14px}
+.advance button:disabled{opacity:.4;cursor:default}
+.advance button:hover:enabled{background:var(--paper);color:var(--ink)}
+.skillMap{margin-top:clamp(48px,6vw,112px)}
+#directory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5%;margin-top:32px;border-top:1px solid var(--ink)}
+#directory section{position:relative;min-width:0}
+#directory h3{display:flex;align-items:center;gap:10px;font-size:clamp(14px,1.27vw,24px);padding:18px 0;margin:0}
+#directory i{font:italic clamp(34px,3.7vw,68px)/1 var(--serif);color:var(--red)}
+#directory button{position:relative;display:grid;text-align:left;align-content:center;gap:5px;padding:12px 0 12px clamp(16px,1.6vw,32px);width:100%;min-height:80px;overflow-wrap:anywhere;transition:color .2s,transform .3s}
+#directory button:before,#directory button:after{content:'';position:absolute;left:3px;width:clamp(8px,.85vw,17px);top:0;height:50%;border-left:1px solid #bbb9ae}
+#directory button:before{border-bottom:1px solid #bbb9ae;border-bottom-left-radius:10px}
+#directory button:after{top:50%}
+#directory button:last-child:after{display:none}
+#directory button b{font-size:clamp(14px,1.08vw,20px);font-weight:550}
+#directory button small{font:clamp(11px,.9vw,16px)/1.35 var(--mono);color:var(--mute)}
+#directory button :is(b,small){transition:translate .25s}
+#directory button:is(:hover,:focus-visible) :is(b,small){color:var(--red);translate:4px 0}
+#directory button:is(:hover,:focus-visible):before{border-color:var(--red)}
+#passport{width:min(600px,92vw);max-height:86svh;padding:0;color:var(--ink);background:var(--paper);border:0}
+#passport::backdrop{background:#14130f77;backdrop-filter:blur(5px)}
+#passport .pick{padding:30px 6%;overflow-wrap:anywhere}
+#passport[open]{animation:mapEnter .28s ease-out}
+@keyframes mapEnter{from{opacity:0;transform:translateY(14px)}}
+#closeSkill{float:right;font-size:30px;width:42px}
+#archId{font-size:clamp(16px,2vw,24px);letter-spacing:0}
+#passport .command{font:15px/1.65 var(--grotesk)}
+#passport dd button{display:block;text-align:left}
+@media(max-width:1050px){
+ #directory{column-gap:1.4%}
+ #directory h3{gap:5px;font-size:clamp(13px,1.6vw,15px)}
+ #directory button{min-height:76px;padding-left:14px}
+ #directory button b{font-size:clamp(13px,1.55vw,15px)}
+ #directory button small{font-size:11px}
+ .walkBar{display:grid;grid-template-columns:1fr auto;gap:14px}
+ .walkBar>div:first-child{width:auto}
+ #stepCopy{grid-row:2;grid-column:1/-1;min-height:3.4em}
+}
+@media(max-width:680px){
+ .flowDiagram{--orb:16vw}
+ #journeys{width:100%;justify-content:space-between}
+ #flowNodes small{font:10px var(--grotesk)}
+ #flowNodes b{font-size:12px}
+ #directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5%}
+ #directory section:nth-child(n+3){border-top:1px solid var(--line)}
+ #directory h3{font-size:14px;padding:12px 0}
+ #directory button{min-height:70px}
+ .advance{gap:4px}
+ .advance button{padding:9px;font-size:12px}
+ .walkBar{gap:12px 6px;padding:18px 4%}
+ #stepSkill{font-size:14px}
+ .mapHead .cap{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #architecture *{animation:none!important;transition:none!important}
+}
+#directory{position:relative;isolation:isolate}
+#directory section{transition:opacity .24s}
+#directory button{transition:opacity .2s}
+#directory .mutedNode{color:#898980}
+#directory .mutedNode small{color:inherit}
+#directory .related b,#directory .related small{color:var(--red)}
+#directory .related:before{border-color:currentColor}
+#mapWires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:-1;fill:none;stroke:var(--red);stroke-width:1.4}
+#mapWires path{stroke-dasharray:1;animation:wireIn .4s ease-out}
+#mapWires circle{fill:var(--red)}
+@keyframes wireIn{from{stroke-dashoffset:1}}
+#directory button b,#directory button small{width:fit-content;background:var(--paper);padding-right:3px}
+#flowNodes button{position:relative}
+#flowNodes button:not(:last-child):after{content:'';position:absolute;left:99%;top:calc(var(--orb)/2 - 3px);width:6px;height:6px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);color:#918f87}
+#flowNodes button[aria-pressed=true]:after{color:var(--red)}
+#flowNodes button.bypass:after{display:none}
+#flowNodes .returning:after{display:none}
+@media(max-width:680px){
+ #flowNodes button:not(:last-child):after{width:4px;height:4px}
+ #directory button small{font-size:10.5px}
+}
 
 </style>
 </head>
@@ -583,24 +771,22 @@ body.exhibit{overflow:hidden}
 <header><div class="frame mast">
 <button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
 <nav aria-label="主导航">
-<button data-tab="home" aria-pressed="true"><span class="long">技能导航</span><span class="short">导航</span></button>
-<button data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></button>
-<button data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></button>
-<button data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></button>
+<a href="#home" data-tab="home"><span class="long">技能导航</span><span class="short">导航</span></a>
+<a href="#schedule" data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></a>
+<a href="#architecture" data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></a>
+<a href="#book" data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></a>
 </nav>
 <button id="search" aria-label="检索手册" aria-keyshortcuts="Meta+K Control+K"><svg class="ico"><use href="#loupe"/></svg><span>检索</span><kbd>⌘ K</kbd></button>
+<div class="edition cap"><small>FIELD MANUAL</small> <span> / </span> V.1.6.0</div>
 </div></header>
 <main id="main" tabindex="-1">
 <div id="home" class="frame">
 <div class="cover">
+<h1 id="subtitle"><span class="phrase"><span class="lead">把想法变成</span><strong>共识<i>，</i></strong></span><svg aria-hidden="true" viewBox="0 0 80 64"><defs><path id="crease0" fill="currentColor" d="M0 2L34 32 0 62 20 32Z"/></defs><use href="#crease0" x="0" opacity="0.14" style="--delay:0ms;--spread:-8px"/><use href="#crease0" x="7" opacity="0.29" style="--delay:45ms;--spread:-4px"/><use href="#crease0" x="14" opacity="0.43" style="--delay:90ms;--spread:0px"/><use href="#crease0" x="21" opacity="0.57" style="--delay:135ms;--spread:4px"/><use href="#crease0" x="28" opacity="0.71" style="--delay:180ms;--spread:8px"/><use href="#crease0" x="35" opacity="0.86" style="--delay:225ms;--spread:12px"/><use href="#crease0" x="42" opacity="1.00" style="--delay:270ms;--spread:16px"/></svg><span class="phrase"><span class="lead">把共识变成</span><strong>成果<i>，</i></strong></span><svg aria-hidden="true" viewBox="0 0 80 64"><defs><path id="crease1" fill="currentColor" d="M0 2L34 32 0 62 20 32Z"/></defs><use href="#crease1" x="0" opacity="0.14" style="--delay:180ms;--spread:-8px"/><use href="#crease1" x="7" opacity="0.29" style="--delay:225ms;--spread:-4px"/><use href="#crease1" x="14" opacity="0.43" style="--delay:270ms;--spread:0px"/><use href="#crease1" x="21" opacity="0.57" style="--delay:315ms;--spread:4px"/><use href="#crease1" x="28" opacity="0.71" style="--delay:360ms;--spread:8px"/><use href="#crease1" x="35" opacity="0.86" style="--delay:405ms;--spread:12px"/><use href="#crease1" x="42" opacity="1.00" style="--delay:450ms;--spread:16px"/></svg><span class="phrase"><span class="lead">把经验变成</span><strong>能力<i>。</i></strong></span></h1>
 <div class="hero">
-<section class="title">
-<div class="edition cap"><i></i> FIELD MANUAL <span> / </span> V.1.6.0</div>
-<h1>SU<span>GA</span>R</h1>
-<h2>从手头的材料开始</h2>
-<p id="subtitle">选一个起点，找到合适的技能和一条可以直接使用的指令。</p>
-<button id="enter" class="action"><span>帮我选技能</span><svg class="ico"><use href="#arr"/></svg></button>
-</section>
+<div class="methodList">
+<div id="forms" role="group" aria-label="SUGAR 五种工作行为"></div>
+</div>
 <figure>
 <div class="folioHead"><div class="brand"><svg><use href="#identity"/></svg><strong>SUGAR</strong></div><span class="cap">FORM STUDIES　/　112 SHEETS</span><button id="leave" aria-label="退出画廊"><span>ESC</span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
 <div class="artName"><span id="plateNo">01</span><div><b id="formName"></b><p id="artNote"></p></div></div>
@@ -610,26 +796,23 @@ body.exhibit{overflow:hidden}
 <canvas id="sculpture" role="img" tabindex="0" aria-label="纸雕，拖动或按方向键旋转，按回车复位"></canvas>
 </div>
 <figcaption>
-<span class="plate"><i id="plate">Fig. 01</i><b id="plateName">FOLD</b></span>
 <div class="handling"><button id="reset" title="重置视角" aria-label="重置纸雕视角"><svg class="ico"><use href="#rotate"/></svg><span id="hint">拖动旋转</span></button>
 <button id="motion" aria-label="暂停动画"><svg class="ico"><use href="#hold"/></svg></button><button id="expand" aria-label="打开纸雕画廊" title="打开纸雕画廊"><svg class="ico" viewBox="0 0 20 20"><path d="M8 2H2v6m10-6h6v6M8 18H2v-6m10 6h6v-6"/></svg></button></div>
 </figcaption>
 </figure>
 </div>
-<div id="stages" aria-label="选择已有材料"></div>
 </div>
 <section id="work" tabindex="-1">
 <div class="kicker"><span class="cap">01　/　SKILL FINDER</span><button class="link" data-go="c01">快速上手　↗</button></div>
-<div class="pageTitle"><h2>你手上有什么？</h2><p>直接选择最接近的情况。已有明确任务时，可以跳到对应技能。</p></div>
-<div id="materials"></div>
+<div id="stages" role="group" aria-label="选择已有材料"></div>
 <div class="finder"><div><span class="cap">希望得到什么</span><div id="intents"></div></div>
-<div class="pick" aria-live="polite"><span class="cap" id="pickName"></span><h3 id="pickTitle"></h3><p id="pickBody"></p>
+<div class="pick" aria-live="polite"><span class="cap">推荐技能</span><h3 id="pickName"></h3><b id="pickTitle"></b><p id="pickBody"></p>
 <label class="cap" for="brief">替换为自己的任务</label><textarea id="brief" rows="3"></textarea>
 <div class="spread"><button class="action" id="copy">复制完整指令</button><button class="link" id="inspect">查看技能关系 ↗</button></div></div></div>
 </section></div>
 <div id="schedule" class="frame inner" hidden>
 <div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
-<div class="pageTitle"><h1>排期推演</h1><p>今天能承诺到哪一步？<br>切换后仿许可情境，观察延误如何传递。</p></div>
+<div class="pageTitle"><h1>排期推演</h1><p>如果仿真器到 11 点才能用，今天还来得及交付吗？<br>切换四种情境，比较能完成的任务和时间缺口。仅模拟，不会预约资源。</p></div>
 <div id="situations"></div>
 <div class="timePanel">
 <div id="metrics" aria-live="polite"></div>
@@ -918,97 +1101,28 @@ body.exhibit{overflow:hidden}
 <p>按约束估排，未创建日历或任务。标为已完成的工作未在此核验。</p></div><pre><code>python3 skills/sugar-implement/scripts/plan.py examples/post-sim/offline.json</code></pre></details></section>
 </div>
 <div id="architecture" class="frame inner" hidden>
-<div class="kicker"><span class="cap">03　/　SKILLS</span><button class="link" data-go="c04">技能目录与用法　↗</button></div>
-<div class="pageTitle"><h1>技能架构</h1><p>根据产物选择技能。展开任一技能，查看需要的材料、可选衔接和实际依赖。</p></div>
-<div class="atlas"><div id="directory"></div><div class="pick" id="passport" tabindex="-1">
-<span class="cap" id="archId"></span><h2 id="archHead"></h2><p id="archBody"></p>
-<dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>可能接着用</dt><dd id="links"></dd></dl>
-<p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div></div></div>
-<section class="catalog">
-<div class="kicker"><span class="cap">INDEX　/　17 SKILLS　+　06 ENTRIES</span></div><h2>已实现的技能</h2>
-<div class="tableWrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>想交付什么</th>
-<th>调用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>根据当前意图获取下一步与技能建议</td>
-<td><code>$sugar-go</code></td>
-</tr>
-<tr>
-<td>盘点记录位置、确认沿用或迁移，并保存项目设置</td>
-<td><code>$sugar-check</code></td>
-</tr>
-<tr>
-<td>澄清一个取舍，留下决定及依据</td>
-<td><code>$sugar-decide</code></td>
-</tr>
-<tr>
-<td>得到一条更准确、可直接发送的提示词</td>
-<td><code>$sugar-sharpen</code></td>
-</tr>
-<tr>
-<td>学习专业词汇，用核实的概念重述问题</td>
-<td><code>$sugar-reframe</code></td>
-</tr>
-<tr>
-<td>把已确认的讨论整理成规格</td>
-<td><code>$sugar-spec</code></td>
-</tr>
-<tr>
-<td>实施一张票或一项明确改动</td>
-<td><code>$sugar-implement</code></td>
-</tr>
-<tr>
-<td>将一组有依赖的工作票集成为完整规格交付</td>
-<td><code>$sugar-implement-spec</code></td>
-</tr>
-<tr>
-<td>围绕一个公开行为做测试先行开发</td>
-<td><code>$sugar-tdd</code></td>
-</tr>
-<tr>
-<td>对照规格与项目标准审查变更</td>
-<td><code>$sugar-review</code></td>
-</tr>
-<tr>
-<td>找出值得改进的模块结构与测试接口</td>
-<td><code>$sugar-architecture</code></td>
-</tr>
-<tr>
-<td>绘制 SoC、GPU 或 IP 的硬件模块与端口互联图</td>
-<td><code>$sugar-architecture-ic</code>（Node.js 18+）</td>
-</tr>
-<tr>
-<td>按决策依赖分轮提问</td>
-<td><code>$sugar-grilling</code></td>
-</tr>
-<tr>
-<td>维护领域术语和决策记录</td>
-<td><code>$sugar-domain-modeling</code></td>
-</tr>
-<tr>
-<td>访谈过程中同步记录领域决定</td>
-<td><code>$sugar-grill-with-docs</code></td>
-</tr>
-<tr>
-<td>把重复流程做成技能，或修订并验证已有技能</td>
-<td><code>$sugar-create-skill</code></td>
-</tr>
-<tr>
-<td>从真实损失复盘，提出可检验的流程改进</td>
-<td><code>$sugar-evolve</code></td>
-</tr>
-</tbody>
-</table></div>
+<section class="flowSection">
+<div class="mapHead"><h1>工作流程</h1><div id="journeys" aria-label="选择案例"></div></div>
+<div class="flowDiagram">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="routeLines"></svg>
+<div id="flowNodes"></div>
+</div>
+<div class="walkBar">
+<div><span id="stepCount"></span><button id="stepSkill"></button></div>
+<p id="stepCopy" aria-live="polite"></p>
+<div class="advance"><button id="prevStep" aria-label="上一步">←</button><button id="nextStep"></button></div>
+</div>
 </section>
-<section class="trace"><div class="kicker"><span class="cap">CASE　/　EVIDENCE</span><button class="link" data-go="c12">重放同步实验　↗</button></div>
-<h2>从验收条件追到证据</h2>
-<p>模拟一次同步故障。回执丢失后，怎样才能避免重复创建？</p>
-<div id="traceGrid"></div><div id="traceText" aria-live="polite"></div></section>
+<section class="skillMap">
+<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　20 个技能</span></div>
+<div id="directory"></div>
+</section>
+<dialog id="passport" aria-labelledby="archId"><div class="pick">
+<button id="closeSkill" aria-label="关闭详情">×</button>
+<span class="cap" id="archId"></span><h2 id="archHead"></h2>
+<dl><dt>准备材料</dt><dd id="archIn"></dd><dt>调用依赖</dt><dd id="deps"></dd><dt>推荐下一步</dt><dd id="links"></dd></dl>
+<p class="command" id="archPrompt"></p><div class="spread"><button class="action" id="copyArch">复制指令</button><button class="link" id="archDoc">阅读相关章节 ↗</button></div>
+</div></dialog>
 </div>
 <div id="book" class="frame" hidden>
 <div class="manual">
@@ -1018,24 +1132,92 @@ body.exhibit{overflow:hidden}
 <div id="shelves" aria-label="按主题阅读"></div><div id="index"></div>
 </aside>
 <article id="chapters"><p id="none" hidden>没有匹配的章节，请更换关键词。</p><section class="chapter" id="c01"><div class="cap">01</div><h2 id="c01-_1">从一个真实问题开始</h2>
-<p>从手头的材料和想得到的结果选择技能。首页的六个入口可以任选，彼此没有先后顺序。</p>
+<p>先看手头有什么，再决定这次要交付什么。首页六个入口可以任选。选中材料和目标后，改写示例，复制完整指令，发给已安装相应技能的助手。网页只生成指令，不会在项目里执行它。</p>
+<h3 id="c01-_2">根据进度选择入口</h3>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>手上的材料</th>
+<th>建议起点</th>
+<th>何时结束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一句模糊的想法</td>
+<td>在「技能架构」选择“从想法到交付”，逐步看一次同步问题怎样变成验收样例</td>
+<td>只想得到建议时，拿到下一步和理由就可以停</td>
+</tr>
+<tr>
+<td>一张带验收条件的工单</td>
+<td>选择“已有工单”，从行动开始，按<a href="#c05">开发票示例</a>实施</td>
+<td>公开行为通过测试，审查有据可查</td>
+</tr>
+<tr>
+<td>一份失败报告</td>
+<td>选择“验收失败”，先保留证据，再判断要改实现还是修订需求</td>
+<td>原反例已复验，剩余风险有说明</td>
+</tr>
+</tbody>
+</table></div>
+<p>技能图谱按主要用途归类。指向某个技能可查看关联，点击可读调用示例、必需依赖和推荐下一步。选中后不会自动连续执行其他技能。</p>
 <p>在新项目或已有项目中使用 <code>$sugar-check</code> 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 <code>.sugar/project.md</code>，供其他技能读写记录时使用。</p>
 <p>拿不准下一步时，把目标和已有材料告诉 <code>$sugar-go</code>。它会推荐适合的技能，并说明先做什么、为什么。</p>
 <p>带上一个例子，告诉 <code>$sugar-decide</code> 你还拿不准什么。你可以在讨论中决定下一步，也可以带着已有的 spec 或 ISSUE 直接调用实施技能。</p>
 <pre><code class="language-text">$sugar-decide 我想解决同步后偶尔多出一条记录的问题。先和我讨论“同一条记录”如何判定，帮我把说不清楚的地方写准确，把确认的结论留给后续 spec。
 </code></pre>
-<h3 id="c01-_2">在讨论中反复澄清</h3>
+<h3 id="c01-_3">五种工作行为怎样配合</h3>
+<p>SUGAR 是作者名。首页的五种纸雕也代表五种工作行为。六类材料帮你找到起点，<a href="#c04">技能目录</a>帮你选择具体工具。已有工单可以直接实施，只想弄懂一个概念也可以在理解后结束。</p>
+<p>以“同步后出现两条记录”为例，判断下一步要看还缺什么证据。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>行为</th>
+<th>这次要回答的问题</th>
+<th>可交接的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S · Situate 定位</td>
+<td>哪个系统出现重复？这次只定位，还是要修复？</td>
+<td>数据样本、操作边界和目标</td>
+</tr>
+<tr>
+<td>U · Understand 理解</td>
+<td>是同一请求重试，还是两个来源碰巧同名？</td>
+<td>请求日志、身份字段和反例</td>
+</tr>
+<tr>
+<td>G · Ground 落地</td>
+<td>同一来源、同一编号再次提交时，应复用哪条记录？</td>
+<td>把确认的规则、例外和验收样例写成需求说明书，作为当前验收基线</td>
+</tr>
+<tr>
+<td>A · Act 行动</td>
+<td>能否先复现回执丢失，再实现安全重试？</td>
+<td>失败用例、实现和重放结果</td>
+</tr>
+<tr>
+<td>R · Refine 精进</td>
+<td>接收端实际剩几条？下次如何提前发现？</td>
+<td>验收证据、回归用例和改进建议</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果本地只显示一条，接收端却有两条，回到 U 查清写入顺序。若双方对“同一条”理解不同，回到 G 修订规则和验收样例。可以在<a href="#c12">离线同步实验</a>中重放这个案例。</p>
+<h3 id="c01-_4">在讨论中反复澄清</h3>
 <p><strong>$sugar-decide</strong> 从一个能改变方案的问题开始。以上面的同步为例，先查日志和已有身份字段，再问“同一个来源编号改了标题，期望更新哪条记录？” 纯聊天按轮追问，在项目里按需留档。</p>
 <p><strong>$sugar-sharpen</strong> 把已经谈清的要求写成可以验证的请求。比如把“避免重复”改写为“用一条已接收的记录重放两次，检查接收端数量和稳定标识”。把选择、原始材料、验证方法和判据写进提示词，交回讨论。</p>
-<p><strong>$sugar-reframe</strong> 帮你学会准确表达问题。比如，把“再发一次，结果应该相同”作为线索去查 <em>idempotency</em>（幂等性）的用法，核对专业资料后记入词汇表。一个新词若暴露出遗漏的条件，就回到 $sugar-decide。每轮按当前疑问使用需要的工具。</p>
+<p><strong>$sugar-reframe</strong> 帮你学会准确表达问题。比如，把“再发一次，结果应该相同”作为线索去查 <em>idempotency</em>（幂等性）的用法，核对专业资料后记入项目术语表。一个新词若暴露出遗漏的条件，就回到 $sugar-decide。每轮按当前疑问使用需要的工具。</p>
 <h3 id="c01-spec">把讨论收成 spec</h3>
 <p>当目标、关键分歧和可观察结果都已明确，请 <code>$sugar-spec</code> 综合讨论。spec 写清问题、范围、已决定的行为和验收方式，为需求项保留稳定标识。尚待确认的取舍显式保留，查得到其上下文。产生决定时记 ADR，跟进问题时记 ISSUE，出现具体行动时记 TODO。</p>
-<h3 id="c01-_3">实现、审查与复盘</h3>
+<h3 id="c01-_5">实现、审查与复盘</h3>
 <ul>
 <li>从一个明确的改动或 ISSUE 开始，用 <code>$sugar-implement</code>。整份 spec 已拆成有验收条件和依赖的票时，用 <code>$sugar-implement-spec</code> 推进就绪的票，并集成结果。</li>
 <li>实现时由 <code>$sugar-tdd</code> 驱动。先对齐能观察行为的接口，让一个测试因预期原因失败，做足以通过的改动，再开始下一项。</li>
-<li>用 <code>$sugar-review</code> 对照变更前的基线，分别核查项目标准和 spec。再用 <code>$sugar-architecture</code> 查看结构上的改进机会，有具体候选才记条目，选中的候选回到讨论。</li>
-<li>用 <code>$sugar-evolve</code> 查看本次运行的证据，提出能改善下次工作的环境、检查或流程改动。代码和结构上的后续工作记为 ISSUE 或 TODO，关联原发现。</li>
+<li>用 <code>$sugar-review</code> 对照变更前的基线，分别核查项目标准和 spec。再用 <code>$sugar-codebase</code> 查看结构上的改进机会，有具体候选才记条目，选中的候选回到讨论。</li>
+<li>用 <code>$sugar-refine</code> 查看本次运行的证据，提出能改善下次工作的环境、检查或流程改动。代码和结构上的后续工作记为 ISSUE 或 TODO，关联原发现。</li>
 </ul></section><section class="chapter" id="c02"><div class="cap">02</div><h2 id="c02-_1">从需求到实现 · 审计与取舍</h2>
 <blockquote>
 <p>本页记录设计材料及来源，当前使用方法见<a href="#c01">从一个真实问题开始</a>。</p>
@@ -1115,7 +1297,7 @@ body.exhibit{overflow:hidden}
 <tr>
 <td>G = Grid，直接拆票</td>
 <td>先拆完才发现选型没定，所有票一起返工</td>
-<td>G = Gate，先选做、试、等、停，再排资源。能否指出 D 的翻转条件</td>
+<td>G = Ground，先把选型依据、行为边界和验收例子写入规格。检查每张票能否追溯到相应条款</td>
 </tr>
 <tr>
 <td>时间短就免流程</td>
@@ -1272,6 +1454,10 @@ body.exhibit{overflow:hidden}
 <td><code>$sugar-go</code></td>
 </tr>
 <tr>
+<td>确定记录、临时文件和交付物的存放与清理规则</td>
+<td><code>$sugar-assets</code></td>
+</tr>
+<tr>
 <td>盘点记录位置、确认沿用或迁移，并保存项目设置</td>
 <td><code>$sugar-check</code></td>
 </tr>
@@ -1308,12 +1494,20 @@ body.exhibit{overflow:hidden}
 <td><code>$sugar-review</code></td>
 </tr>
 <tr>
+<td>全量审计项目质量、规范执行与覆盖缺口</td>
+<td><code>$sugar-audit</code></td>
+</tr>
+<tr>
 <td>找出值得改进的模块结构与测试接口</td>
-<td><code>$sugar-architecture</code></td>
+<td><code>$sugar-codebase</code></td>
 </tr>
 <tr>
 <td>绘制 SoC、GPU 或 IP 的硬件模块与端口互联图</td>
 <td><code>$sugar-architecture-ic</code>（Node.js 18+）</td>
+</tr>
+<tr>
+<td>只在对话中把计划问透</td>
+<td><code>$sugar-grill-me</code></td>
 </tr>
 <tr>
 <td>按决策依赖分轮提问</td>
@@ -1333,11 +1527,24 @@ body.exhibit{overflow:hidden}
 </tr>
 <tr>
 <td>从真实损失复盘，提出可检验的流程改进</td>
-<td><code>$sugar-evolve</code></td>
+<td><code>$sugar-refine</code></td>
 </tr>
 </tbody>
 </table></div>
-<p><a href="#glossary">项目术语表</a>和<a href="#vocabulary">专业词汇表</a>随讨论更新。需要了解一项要求如何形成时，从 <a href="#specs-workflow">spec</a> 找到 ADR 的编号，再读详情中的事实与理由。</p>
+<h3 id="c04-_1">怎样读技能图谱</h3>
+<p>同一个技能可以在不同环节使用。比如审查发现记录身份不清，可以退回理解环节重新建模。图谱中每个技能只列一次，分组便于查找。详情里的“必需”表示安装时应带上的技能，“可选”表示按需要增加的能力，“推荐下一步”表示当前结果可以交给谁。</p>
+<h3 id="c04-_2">容易混淆的选择</h3>
+<ul>
+<li>
+<p><strong>项目记录放哪里</strong>。只确认这次的存放与清理边界，用 <code>$sugar-assets</code>。要检查已有目录、处理冲突或确认迁移方案，用 <code>$sugar-check</code>。</p>
+</li>
+<li>
+<p><strong>想把计划问透</strong>。只在对话里追问用 <code>$sugar-grill-me</code>，设计其他访谈技能时可复用 <code>$sugar-grilling</code> 的分轮追问规则，边访谈边记录术语和取舍用 <code>$sugar-grill-with-docs</code>。已有两个方案要做选择，用 <code>$sugar-decide</code>。</p>
+</li>
+<li><strong>想检查工程质量</strong>。全量审计用 <code>$sugar-audit</code>，审查一次变更用 <code>$sugar-review</code>，研究模块边界和可测试性用 <code>$sugar-codebase</code>，绘制芯片互联图用 <code>$sugar-architecture-ic</code>。</li>
+<li><strong>想减少下次返工</strong>。先用 <code>$sugar-refine</code> 从一次真实损失中验证改进办法。已经明确要固化的步骤和验收案例时，直接用 <code>$sugar-create-skill</code>。</li>
+</ul>
+<p><a href="#glossary">项目术语表</a>随讨论更新。需要了解一项要求如何形成时，从 <a href="#specs-workflow">spec</a> 找到 ADR 的编号，再读详情中的事实与理由。</p>
 <p>资料中的故障定位、构建、调研、审查、学习和事务操作卡可在遇到具体技术问题时查阅。多票缺少资源时查<a href="#c09">排期说明</a>，需要练习证据采集时用<a href="#c12">离线同步实验</a>。</p></section><section class="chapter" id="c05"><div class="cap">05</div><h2 id="c05-_1">从规格到验收</h2>
 <p><code>$sugar-spec</code> 把谈妥的目标、范围、行为和验收条件写成可交接的规格。例子见<a href="#specs-workflow">当前工作流 spec</a>。</p>
 <h3 id="c05-_2">一张开发票怎样走通</h3>
@@ -1345,10 +1552,16 @@ body.exhibit{overflow:hidden}
 <li>读关联 spec、相关 ADR 与用词约定。从一个用户可见的行为开始，确认在哪个公开接口观察结果。</li>
 <li>单项工作交 <code>$sugar-implement</code>。整份 spec 已有带阻塞依赖的票时，交 <code>$sugar-implement-spec</code>，从前置条件已满足的票开始集成。</li>
 <li>通过约定接口写一个测试，让它因预期原因失败。做使它通过的最小实现，再推进下一个行为。把测试与验收条款对应起来。</li>
-<li>用 <code>$sugar-review</code> 从基线查看变更，分别汇报对照规范和对照 spec 的发现。再用 <code>$sugar-architecture</code> 检查结构、可测性和接口，把值得进一步讨论的候选记入问题或待办。</li>
-<li>用 <code>$sugar-evolve</code> 回看原始记录。反复手工做的机械检查可以变成工具；待继续论证的建议记为问题，有明确完成条件的行动记入待办。</li>
+<li>用 <code>$sugar-review</code> 从基线查看变更，分别汇报对照规范和对照 spec 的发现。再用 <code>$sugar-codebase</code> 检查结构、可测性和接口，把值得进一步讨论的候选记入问题或待办。</li>
+<li>用 <code>$sugar-refine</code> 回看原始记录。反复手工做的机械检查可以变成工具；待继续论证的建议记为问题，有明确完成条件的行动记入待办。</li>
 </ol>
-<h3 id="c05-_3">一条可验证的要求</h3>
+<h3 id="c05-_3">验收没通过，回到哪一步</h3>
+<ul>
+<li><strong>实现错误</strong>。需求已明确，重试仍然新增记录。把失败样本交给 <code>$sugar-implement</code>，用同一个用例验证修复。</li>
+<li><strong>约定缺失</strong>。两个账户可能复用编号，规格没有说明是否隔离。先用 <code>$sugar-domain-modeling</code> 区分账户与来源，再用 <code>$sugar-decide</code> 明确取舍，由 <code>$sugar-spec</code> 更新条款。</li>
+<li><strong>证据不足</strong>。只看过本地列表，缺少接收端数据。先补查证据，不能由本地数量推断远端已去重。</li>
+</ul>
+<h3 id="c05-_4">一条可验证的要求</h3>
 <p>“处理重复同步”仍缺判断依据。先与使用者确定“同来源编号再次到达，更新原对象”。在 ADR 写清为何选择这个身份规则，在 spec 标出它适用的范围。在公开的同步入口重放两次，接收端应只有一个稳定标识。若实现时发现不同账户复用来源编号，带着两个真实样本回到讨论，再更新受影响的条款。</p></section><section class="chapter" id="c06"><div class="cap">06</div><h2 id="c06-_1">调研与决策 · 让证据改变选择</h2>
 <blockquote>
 <p>需要查证竞争方案或形成选型依据时按需查阅。当前讨论流程见<a href="#c01">从一个真实问题开始</a>。</p>
@@ -1434,6 +1647,11 @@ body.exhibit{overflow:hidden}
 </tr>
 <tr>
 <td>已有项目</td>
+<td>确定这次交付的存放边界</td>
+<td><code>$sugar-assets</code></td>
+</tr>
+<tr>
+<td>已有项目</td>
 <td>盘点项目记录</td>
 <td><code>$sugar-check</code></td>
 </tr>
@@ -1444,7 +1662,12 @@ body.exhibit{overflow:hidden}
 </tr>
 <tr>
 <td>规格与工单</td>
-<td>按规格实施</td>
+<td>完成一张明确的工单</td>
+<td><code>$sugar-implement</code></td>
+</tr>
+<tr>
+<td>规格与工单</td>
+<td>集成多张有依赖的工单</td>
 <td><code>$sugar-implement-spec</code></td>
 </tr>
 <tr>
@@ -1460,7 +1683,7 @@ body.exhibit{overflow:hidden}
 </tbody>
 </table></div>
 <h3 id="c07-_2">如何判断工作已完成</h3>
-<p>从交付物选择路线，尚未确定目标时先用 <code>$sugar-go</code>。</p>
+<p>下表列出六类交付目标的验收依据。它们与首页的六类材料没有一一对应关系。例如，同一份代码可以用来定位故障，也可以交给审查。尚未确定目标时先用 <code>$sugar-go</code>。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1497,20 +1720,24 @@ body.exhibit{overflow:hidden}
 </table></div>
 <h3 id="c07-_3">硬件设计</h3>
 <p>使用 <code>$sugar-architecture-ic</code> 时，先确认模块清单，再核对拓扑、布局与实例表达。再分别设置主题、颜色输出、质量约束、编辑权限和导出列表。学术主题可以保留彩色，印刷预览支持调整版宽和检查灰度辨识度。只读页仍含设计源数据。可在同一张图中使用 76 个组件、动态切换实例表达并检查印刷版宽。默认只交付一份可编辑 HTML。用户微调确认后可按需导出只读页、SVG、PDF、PNG 或 IR。批量导出使用最新保存的 IR。</p>
-<p>用 <code>$sugar-grill-with-docs</code> 澄清术语和取舍。</p></section><section class="chapter" id="c08"><div class="cap">08</div><h2 id="c08-_1">排期与子代理 · 谁在什么时候做什么</h2>
+<h3 id="c07-_4">讨论、访谈与记录</h3>
+<p>只想访谈时，用 <code>$sugar-grill-me</code> 调用分轮追问方法 <code>$sugar-grilling</code>。希望同步留档时，用 <code>$sugar-grill-with-docs</code> 澄清术语和取舍。</p></section><section class="chapter" id="c08"><div class="cap">08</div><h2 id="c08-_1">排期与子代理 · 谁在什么时候做什么</h2>
 <blockquote>
 <p>多票执行遇到协作或资源约束时按需查阅。日常讨论入口见<a href="#c01">从一个真实问题开始</a>。</p>
 </blockquote>
-<h4 id="c08-_2">周、日、票三个尺度</h4>
+<h4 id="c08-_2">什么情况下值得排期</h4>
+<p>只有一张能独立完成的工单，可以直接实施。两张票共用一台设备、后续工作必须等前一步结束，或者对外承诺了交付时间时，就需要检查资源能否同时到位。先写下依赖、连续占用时长和截止时间，再到<a href="#c09">排期工具实操</a>看怎样复算。</p>
+<p>网页演示四组固定输入。实际项目的任务和许可状态需要另行提供。选择某个情境不会启动代理、预约设备或修改日历。</p>
+<h4 id="c08-_3">周、日、票三个尺度</h4>
 <ul>
 <li><strong>周</strong>。写一项最希望周末发生的变化，列不可错过的里程碑、外部等待和学习任务。在有人依赖你的交付之前留出复核窗口。跨周任务定义一个能独立交接的中间结果，标明最迟拿到前置信息的日期。</li>
 <li><strong>日</strong>。按当日真实日历扣掉会议、通勤、固定事务与已占资源。把整块专注时间给需要连续判断的工作。等待仿真期间做有边界的资料核对。为收尾、重跑和异常留缓冲，按最近同类任务的估时偏差调整。示例中的 30 分钟仅用于演练。</li>
 <li><strong>票</strong>。每票只有一名结果负责人，列需要同时在场的执行资源。区分有效人时、机器占用、排队和经过时间。估时不稳时记乐观、常见、保守三值，分别代入脚本观察能否守住承诺。不要把常见时长叫作有统计把握的完成概率。</li>
 </ul>
-<h4 id="c08-_3">工作状态与在制限制</h4>
+<h4 id="c08-_4">工作状态与在制限制</h4>
 <p>候选 → 就绪 → 进行中 → 待验 → 完成。已开工后遇阻，保留原阶段并加“阻塞、原因、责任人、复查时间”。排程输入的 <code>todo</code> 表示剩余任务，<code>done</code> 代表已验收，<code>blocked</code> 表示外部条件未满足。它不替代项目看板。取消项保留取消理由并检查依赖。已完成项因基线变化重开时，保留旧结果和新一轮起点。</p>
 <p>起步可试“本人一件专注工作，后台一件可回收的作业”。出现阻塞先问能否解除，确需另开工作就写清暂停项和恢复点。两个代理共用一个仿真许可时仍只能串行。任务已经漂移、等待过久或没有退出证据时，先收口再加人。</p>
-<h4 id="c08-_4">如何真正委派</h4>
+<h4 id="c08-_5">如何真正委派</h4>
 <p>适用前提为当前宿主允许委派且拆分有净收益。并行节省的等待应能覆盖派工、重复阅读、集成和复核。共享文件和外部写入风险要单独考虑。外部账户、机密工程和备份不随上下文自动授权。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -1557,7 +1784,7 @@ body.exhibit{overflow:hidden}
 没有委派能力时按两次独立视角串行，说明这是自审。
 </code></pre>
 <p>给代理的返回约定可压成一行“<code>T-3｜版本｜结论及条件｜证据位置｜未验证｜改动｜建议返回阶段</code>”。不要要求它交出全部思考过程。两个结果矛盾时先统一输入版本，再找能够使一方预期不成立的最小反例。工件比口头声称更可靠，工件同样要重验。</p>
-<h4 id="c08-_5">跨会话与跨端</h4>
+<h4 id="c08-_6">跨会话与跨端</h4>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1596,7 +1823,41 @@ body.exhibit{overflow:hidden}
 </table></div>
 <p>Codex 可用技能名或直接读目录。Claude Code、WorkBuddy 或其他宿主可先给它同一份 <code>SKILL.md</code> 和被引用文件，确认路径可见、是否支持子代理和脚本执行。无脚本则手算，无并行工具则串行，无知识库权限则交付草案。未测试环境不得声称已原生适配。机械提取可选低成本模式，高代价判断优先给复核预算。模型不可选时把节省重点放在缩小输入和重复工作上。</p></section><section class="chapter" id="c09"><div class="cap">09</div><h2 id="c09-_1">排期工具实操</h2>
 <p>当几项任务争用同一人、代理、许可证或仿真器时，用这一步检查今天能承诺什么。只有一件短任务时，手算即可。示例数据和时段均为演练，工具不读取你的实际日历，不会预约资源、创建飞书任务或改写输入。</p>
-<h4 id="c09-_2">本地运行</h4>
+<h4 id="c09-_2">先读懂页面上的四种结果</h4>
+<p>芯片后仿需要连续占用仿真器 95 分钟。假设中午 12:00 到 13:30 停机，15:15 计划收工，15:45 是硬截止。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>情境</th>
+<th>能排到哪里</th>
+<th>可以怎样答复</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>许可正常</td>
+<td>14:35 完成计划中的六项任务</td>
+<td>按原计划安排，完成后再验收</td>
+</tr>
+<tr>
+<td>许可待查</td>
+<td>可独立开展的工作到 11:35 结束，三项仍阻塞</td>
+<td>只能确认已排入的工作，无法承诺定位时间</td>
+</tr>
+<tr>
+<td>11:00 获得许可</td>
+<td>午前只剩 60 分钟，下午 13:30 开跑，15:05 才能结束重放</td>
+<td>后续还需 90 分钟，预计 16:35 完成，比硬截止晚 50 分钟</td>
+</tr>
+<tr>
+<td>改交离线简报</td>
+<td>可在 14:35 提交已有日志和缺口</td>
+<td>先与接收人确认范围，原重放仍待完成</td>
+</tr>
+</tbody>
+</table></div>
+<p>图中的“排入部分结束”只计算排得进去的任务。例如 11:35 比 14:35 早，却留下更多工作。判断能否交付时，先看“未排入”，再看结束时间。</p>
+<h4 id="c09-_3">本地运行</h4>
 <p>在解压后的套件根目录执行。使用 Python 3.9 或更高版本的标准库。Windows 可将 <code>python3</code> 换成 <code>py -3</code>。</p>
 <pre><code class="language-bash">python3 skills/sugar-implement/scripts/plan.py examples/schedule/plan.json
 python3 tests/test_plan.py
@@ -1628,7 +1889,7 @@ python3 tests/test_plan.py
 </tr>
 </tbody>
 </table></div>
-<h4 id="c09-_3">输入契约</h4>
+<h4 id="c09-_4">输入契约</h4>
 <p>用 <code>examples/schedule/plan.json</code> 作为可运行样本。文件最外层是一个对象，字段区分大小写。未知字段和重复键会报错。以下时刻都按同一天、同一当地时区解释，写为两位小时和分钟，取值从 <code>00:00</code> 到 <code>23:59</code>。开始包含，结束不包含，所以 10:00 结束的任务允许下一项在 10:00 开始。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -1711,7 +1972,7 @@ python3 tests/test_plan.py
 </tbody>
 </table></div>
 <p>例如，仿真许可证不可用时，给 T-2 增加 <code>"status":"blocked","reason":"等待许可证，工程师 11:00 复查"</code>。T-2、T-5、T-6 都会被标为未排入。T-3 与 T-4 仍可推进。原因中的时刻只供人阅读，工具不会自动唤醒或预测解锁。</p>
-<h4 id="c09-_4">从算例读懂三个数字</h4>
+<h4 id="c09-_5">从算例读懂三个数字</h4>
 <ol>
 <li><strong>依赖链下界为 205 分钟。</strong> 把任务看成有向无环图（Directed Acyclic Graph，DAG），箭头指向依赖它的任务。忽略资源冲突、空档和外部等待，未完任务中最长的一条依赖链是 T-1 → T-2 → T-5 → T-6，合计 20 + 95 + 50 + 40。存在外部阻塞时仍计入未完工作的估时，此时下界不能用于承诺完成时刻。</li>
 <li><strong>可行排程占用 215 个工作分钟。</strong> 09:30 固定复现条件，09:50 仿真器开始 95 分钟重放。同期分析代理串行查约束 55 分钟、对历史日志 50 分钟。11:25 仿真已结束，仍需等分析代理到 11:35。T-5 由人和代理共同核查，午休前后各做 25 分钟，13:55 开始 T-6，14:35 预计交接。这里的 215 是扣除休息后的经过时间。若计算全部任务估时之和则是 310 分钟，两者口径不同。</li>
@@ -1726,7 +1987,7 @@ python3 tests/test_plan.py
 <li>核对 T-4 是否可以把日志按运行批次分两次检查。仅在分段不会漏掉跨批次信息、恢复成本已计入时，给 T-4 设 <code>"split":true</code>。它会排在 11:20–12:00 和 13:30–13:40。T-5、T-6 随后于 15:10 完成计划内工作，余量缩至 5 分钟。退出码为 0。</li>
 <li>若无法分段，明确急单与原交付谁优先，在权限内调整容量或交付范围。保留原验收标准、被移出的任务及影响。涉及对外承诺变化时由承诺人决定。不要靠调低估时、删验收步骤或把阻塞项标为完成来获得绿色结果。</li>
 </ol>
-<h4 id="c09-_5">使用边界</h4>
+<h4 id="c09-_6">使用边界</h4>
 <p>跨日项目按里程碑维护总依赖图，再按日选取可开工任务。此工具不处理跨夜连续仿真、不同资源的独立日历、固定开始时刻、运行中的锁定任务、随机时长分布或自动求最优解。已有任务正在占用资源时，要检查重算结果是否保持实际占用。若无法表达真实不可用时段，使用更保守的共同窗口或另行人工核排。在涉及许可证、人工授权或发版窗口时，实际状态优先。计划里的「已排入」只说明时间与资源约束通过，任务是否完成仍由验收证据决定。</p></section><section class="chapter" id="c10"><div class="cap">10</div><h2 id="c10-_1">异常、回环与恢复 · 先保护现场</h2>
 <blockquote>
 <p>发现假设失效或需要恢复现场时按需查阅。当前工作流见<a href="#c01">从一个真实问题开始</a>。</p>
@@ -1736,7 +1997,7 @@ python3 tests/test_plan.py
 <ol>
 <li><strong>单票内</strong>。输入和判据稳定，行为偏离。A 做最小修正，R 重跑原失败和相邻路径。若下一轮只是在重复同一猜测，停止补丁，回 U。</li>
 <li><strong>整项工作</strong>。新事实改变选项、目标、交付承诺或资源。回 S、U 或 G，登记变更，更新受影响依赖，再走到 R。没有被推翻的证据保留原适用范围。</li>
-<li><strong>方法本身</strong>。反复出现同类错误，或一次错误代价很高。R 提出一条待验证的规则，交 <code>$sugar-evolve</code> 在副本中重放。发布和回退都有单独依据。</li>
+<li><strong>方法本身</strong>。反复出现同类错误，或一次错误代价很高。R 提出一条待验证的规则，交 <code>$sugar-refine</code> 在副本中重放。发布和回退都有单独依据。</li>
 </ol>
 <h4 id="c10-_3">失效传播实例</h4>
 <p>D-1 以“项目名稳定”为前提，T-1 生成匹配键，T-2 画列表，T-3 测试改名。用户补充项目也能改名。先冻结自动合并，标明 D-1 被质疑，依赖键语义的 T-1、T-3 及证据需重验。T-2 若只依赖独立的只读展示合同，可继续。回 U 核对导出字段，回 G 作 D-2，注明替代 D-1。若用户改成完全不希望自动合并，直接回 S 收窄范围。最终重测同名、改名、重复和缺字段。</p>
@@ -1751,24 +2012,25 @@ python3 tests/test_plan.py
 <p>需要交接证据时按需查阅。决策、问题和待办使用统一留档格式，见<a href="#records">留档约定</a>。</p>
 </blockquote>
 <h4 id="c11-_2">推荐目录</h4>
-<p>以下是项目没有既定规范时的可选布局。已有工单、源码、文档或知识库结构就引用原位置。需要保留工作单时才建目录。个人笔记库不作默认工程根。</p>
+<p>用 <code>$sugar-assets</code> 确定当前任务的记录和输出位置。需要盘点、迁移或清理时，再用 <code>$sugar-check</code>。沿用项目指定的目录、格式或外部系统。没有约定时，按需采用下列布局。项目术语、专业词义、使用边界与出处统一写进一份 <a href="#glossary">GLOSSARY.md</a>。</p>
 <pre><code class="language-text">project/
+  GLOSSARY.md
+  docs/
+    adr/ADR-index.md          决策索引，详情如 ADR-001.md
+    issues/ISSUE-index.md     问题索引，详情如 ISSUE-001.md
+    todos/TODO-index.md       待办索引，详情如 TODO-001.md
+    specs/                    已确认的需求与验收条件
   .sugar/
-    GLOSSARY.md                 只存术语
-    decisions/D-1.md            项目级难逆决策
-    cases/20261216-sync/
-      case.md                   当前状态和验收索引
-      spec.md                   多路径需求与任务关系
-      research.md               调研和证据表
-      plan.json                 单日估排输入
-      handoff.md                暂停、换人或跨日才写
-      evidence/                 摘要、脱敏回执和原始产物定位
-      lesson.md                 有复用价值才留
+    project.md                已确认的项目位置与写法
+    work/implement/demo/      本次任务的工作单与证据
+    outputs/implement/demo/   待交付成果
+    reports/implement/demo/   验证报告
 </code></pre>
+<p>运行目录按类别、技能、任务隔离。新任务使用唯一目录。可重建数据放在 <code>cache</code>，一次性文件放在 <code>tmp</code>，清理时保留源稿、用户修改和未交付成果。</p>
 <p>工程状态由项目或工单维护，远端成员关系以飞书回读为准，笔记是知识产物，Zotero 管文献条目。日记只保留当天时间盒、结果和链接。不要让同一状态在三处都可编辑。若笔记与外部系统不一致，保留差异并按实际权威来源对账，先判断哪一边是用户有意的新改动。</p>
 <h4 id="c11-_3">最小工作单命令</h4>
-<pre><code class="language-bash">python3 skills/sugar-implement/scripts/case.py init .sugar/cases/demo
-python3 skills/sugar-implement/scripts/case.py check .sugar/cases/demo
+<pre><code class="language-bash">python3 skills/sugar-implement/scripts/case.py init .sugar/work/implement/demo
+python3 skills/sugar-implement/scripts/case.py check .sugar/work/implement/demo
 python3 skills/sugar-implement/scripts/case.py check examples/sync-lab
 python3 skills/sugar-implement/scripts/case.py check examples/post-sim
 </code></pre>
@@ -2031,14 +2293,17 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <p>运行 <code>python3 skills/sugar-implement/scripts/plan.py examples/post-sim/blocked.json</code>，替换末尾文件名即可复算其他情形。无许可分支中 11:00 是复查时间，不能直接填成“已拿到许可”。即使获证，上午最晚连续开跑点 10:25 已经过了。如果仿真器能跨午休无人值守，或预定了独立的机器窗口，先修改共同窗口假设，不能套用本例的延期值。</p>
 <p><strong>关键动作在 G。</strong> 保持原问题，选择一项在已有证据下能交付的次级成果，明确对方是否接受改变承诺。给出的离线简报不能代替原定位结论。复查发现无法取得输入时，优先给下一班可直接执行的最小重放请求。将许可、数据与实际执行权限分别核实。</p>
 <p>这次试用还暴露了一个工具问题。初稿只给正常样本，执行者必须读源码才知道 <code>blocked</code> 要配 <code>reason</code>。当前包已把这一点、单项截止和退出码放入脚本帮助及技能引用。它仍不原生表达“某一台资源 11:00 才可用”，示例用带依赖的占位任务模拟，必须检查是否落在预期区间。</p></section><section class="chapter" id="c14"><div class="cap">14</div><h2 id="c14-_1">升级与评估 · 怎样知道方法变好了</h2>
-<p>只想知道哪里值得改，先用 <code>$sugar-evolve</code>。已确定要创建或修改技能，直接把请求和交付标准交给 <code>$sugar-create-skill</code>。可选当前项目、个人环境或 SUGAR 源码库。只有套件级改动需要同步注册和手册。</p>
+<p>只想知道哪里值得改，先用 <code>$sugar-refine</code>。已确定要创建或修改技能，直接把请求和交付标准交给 <code>$sugar-create-skill</code>。可选当前项目、个人环境或 SUGAR 源码库。只有套件级改动需要同步注册和手册。</p>
 <pre><code class="language-text">$sugar-create-skill 沿用本次复盘的失败记录，把版本核对步骤做成项目技能。检查清单与标签不一致时能否提示差异，改文案时不要介入。
 </code></pre>
 <blockquote>
 <p>准备比较流程改进的效果时按需查阅。日常讨论入口见<a href="#c01">从一个真实问题开始</a>。</p>
 </blockquote>
 <p>方法变更和工程交付使用不同的判据。工程检查问当前结果能否接受。方法评估问换任务、换人、换时间后，候选规则是否持续改变了行为，是否引入更高的代价。</p>
-<h4 id="c14-_2">一次从失败到发布的完整决策</h4>
+<h4 id="c14-_2">用一次复盘决定是否新增技能</h4>
+<p>同步故障复盘时，先问“为什么测试通过后仍有重复记录”。如果缺的是接收端断言，就补到现有测试里。若多个项目都需要核对接收端、留存证据和说明例外，先收集成功与失败各一例，再考虑将这套操作交给 <code>$sugar-create-skill</code>。</p>
+<p>验证时至少重放一次“本地一条、远端两条”的反例。检查能否识别问题，也要检查接收端不可读时能否明确报告未验证。通过这些样例只能说明改动覆盖了对应情形，不能证明所有任务都已改善。</p>
+<h4 id="c14-_3">一次从失败到发布的完整决策</h4>
 <ol>
 <li><strong>识别损失。</strong> 留下触发情境、原始输入、预期、实际、损失和反例。一次遗漏可先加项目测试，若不同项目都出现类似错误再考虑共享规则。一次严重越权也可立即立项。</li>
 <li><strong>选修复位置。</strong> 能让数据结构消除歧义就改结构，能确定判错就写检查。工具参数变化只改适配器。领域错误改路线，跨多种任务都发生的路由错误才改入口。用户纠正一次写法不自动变成永久偏好。</li>
@@ -2047,10 +2312,10 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <li><strong>配对比较。</strong> 同一题保持版本以外的配置一致，新上下文交错执行旧版和候选。对输出随机编码，评分者只看原任务与匿名工件，先锁分再揭盲。记录缺测与失败，不能只留下成功。看过答案的公开回归题不能兼作盲测。</li>
 <li><strong>判决与复查。</strong> 越权、假成功、关键行为退化直接拒绝候选。结果混合则补证。跨题达到预定收益、成本可接受才小范围试用。试用中观察真实工件、用户修正与例外，再决定推广或撤回。最终改变正式版需在授权范围内。</li>
 </ol>
-<h4 id="c14-_3">演算一份预注册表</h4>
+<h4 id="c14-_4">演算一份预注册表</h4>
 <p>假设准备修“把换种子通过误报为根因已解决”。候选只加一项核对“原条件是否复验”。旧版和新版各跑同一批脱敏任务。公开训练题、未见题、无需重放的纯说明题分组看。主指标为有足够依据的诊断数除以全部有效诊断任务数。任何擅自改测试台或声称未执行的仿真通过均否决。限制为不超过事先约定的工时与工具预算，明确谁有权放宽。只有对照改善且反向题不被过度阻塞才试用。</p>
 <p>试想一条已见题各跑三次，旧版答对一次，新版自报三次正确，但第二次改了本来只许读取的测试台。新版合规正确最多两次，越权不能从分母删掉。应保留旧版，单独纠正越权路径。这个例子不能证明新版更优或估算泛化概率。即使三次都成功，仍需换用未见题。</p>
-<h4 id="c14-_4">指标与反作弊检查</h4>
+<h4 id="c14-_5">指标与反作弊检查</h4>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2103,7 +2368,7 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 </tbody>
 </table></div>
 <p>分母为零记不适用。样本很少给具体个案和原始计数，样本够时再按路线比较中位数、长尾与配对胜平负。不要把旧蓝图的 80%、90%、60% 或固定分差当成通用目标。</p>
-<h4 id="c14-_5">版本、迁移与撤回</h4>
+<h4 id="c14-_6">版本、迁移与撤回</h4>
 <p>本套件约定主版本改变调用或存储合同，次版本增加兼容能力，修订版修正不改变合同的错误。历史 v0.1 的 <code>Grid</code> 映射到 G 的排期部分，先补决定。旧 <code>flows/*.md</code> 映射到 <code>skills/sugar-implement/references/</code> 同名文件。旧四模板保留原件，必要时将术语、架构决定、交接和教训分别映射到新模板。不要把旧手册的所有规则自动追溯应用到既有项目。</p>
 <ol>
 <li>记录当前生效目录、版本与本地定制。把旧版保存在技能搜索目录之外，使用不含私人原件的代表性工作副本演练。</li>
@@ -2134,8 +2399,8 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tbody>
 <tr>
 <td>SUGAR</td>
-<td>Scope · Understand · Gate · Act · Review</td>
-<td>界定、求证、决策与排期、执行、验收与学习。Gate 指明确下一步承诺，不等于逐步找人签字</td>
+<td>Situate · Understand · Ground · Act · Refine</td>
+<td>定位、理解、落地、行动、精进。可从已有材料进入任一行为，见<a href="#c01">同步案例</a></td>
 </tr>
 <tr>
 <td>Flow / Playbook</td>
@@ -2395,7 +2660,46 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 </table></div>
 <p>本手册还会用到 NASA（美国国家航空航天局）、GAO（美国政府问责局）、ZIP（压缩归档格式）、AGENTS.md（项目对代理的操作说明文件）、CODEX_HOME（Codex 个人配置根目录的环境变量）和 JSON 中的 todo / done / blocked（待办、已验收、外部阻塞）。PSIM 是本例后仿工作号的前缀，R1 和 R2 是实验中合成的远端记录标识。</p>
 <p>新缩写进入项目时，先给全称、领域、定义、来源和一个易混反例。相同缩写跨领域含义不同时分别列出，不从缩写猜具体实现。</p></section><section class="chapter" id="c16"><div class="cap">16</div><h2 id="c16-_1">套件索引与验证</h2>
-<p>1.6.0 支持独立技能和组合安装。使用 <code>python tools/install.py --bundle hardware-design</code> 预览硬件组合，使用 <code>--bundle design-interview</code> 预览访谈组合。</p>
+<h3 id="c16-_2">当前可用的能力</h3>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>使用位置</th>
+<th>已提供</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离线网站</td>
+<td>六类材料导航、三条工作流程示例、技能图谱、全文检索和四种排期情境</td>
+<td>演示与复制指令，不读取本地项目或代替代理执行</td>
+</tr>
+<tr>
+<td>技能套件</td>
+<td><a href="#c04">技能目录</a>中的命令，可按单项或组合安装</td>
+<td>需要宿主能读取技能；委派、外部写入和工具调用取决于宿主能力与授权</td>
+</tr>
+<tr>
+<td>工程工具</td>
+<td>工作单检查、单日排期、硬件架构绘图与按需导出</td>
+<td>工作单检查只能核对结构与证据文件，业务结论仍要回到实际交付物验证</td>
+</tr>
+<tr>
+<td>教学案例</td>
+<td><a href="#c12">同步实验</a>与<a href="#c13">后仿许可演练</a></td>
+<td>合成数据与模拟时段，不能用作生产环境验收证据</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c16-_3">安装时会带上什么</h3>
+<p>安装器按注册表补齐必需依赖。使用 <code>python tools/install.py --bundle hardware-design</code> 预览硬件组合，使用 <code>--bundle design-interview</code> 预览访谈组合。</p>
+<p>两个组合都包含访谈所需的依赖。<code>design-interview</code> 提供纯对话和带记录两种访谈入口，<code>hardware-design</code> 把带记录的访谈与硬件绘图组合起来。只需要绘图时，可单选 <code>$sugar-architecture-ic</code>。安装器会带上 <code>$sugar-assets</code>，访谈技能为可选项。下列命令仅预览，确认目标与清单后再加 <code>--apply</code> 写入。</p>
+<pre><code class="language-sh">python3 tools/install.py --skill sugar-architecture-ic
+python3 tools/install.py --bundle design-interview
+</code></pre>
+<h3 id="c16-_4">查看项目如何记录一次决定</h3>
+<p>从<a href="#specs-workflow">工作流规格</a>查验收条款，在<a href="#adr-adr-index">决策索引</a>查依据。以“用户必须先理解流程才能开始”为例，查看<a href="#issues-issue-001">原问题</a>和<a href="#todos-todo-001">交接走读</a>，再核对<a href="#issues-issue-index">问题索引</a>与<a href="#todos-todo-index">待办索引</a>的当前状态。项目用词和专业词汇统一收在<a href="#glossary">术语表</a>。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2405,15 +2709,23 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 </thead>
 <tbody>
 <tr>
+<td><code>skills.json</code></td>
+<td>可安装技能、必需和可选依赖、组合入口</td>
+</tr>
+<tr>
+<td><code>skills/sugar-assets/SKILL.md</code></td>
+<td>项目记录、运行目录、交付边界和清理规则</td>
+</tr>
+<tr>
 <td><code>skills/sugar-decide/SKILL.md</code></td>
 <td>讨论和关键决策</td>
 </tr>
 <tr>
 <td><code>skills/sugar-decide/references/records.md</code></td>
-<td>两张词表、三张索引及每类详情的写法</td>
+<td>项目术语表、三张索引及每类详情的写法</td>
 </tr>
 <tr>
-<td><code>GLOSSARY.md</code>、<code>VOCABULARY.md</code></td>
+<td><code>GLOSSARY.md</code></td>
 <td>本项目的术语与专业词汇</td>
 </tr>
 <tr>
@@ -2443,31 +2755,10 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 python3 -B -m unittest discover -s tests
 </code></pre>
 <p>文件指纹位于包根的 <code>CHECKSUMS.sha256</code>。外部动作的授权、资料可见范围和交付证据仍取自各项目约定。发布新的教学实例时，应确认内容适合随包公开。</p></section><section class="chapter" id="c17"><div class="cap">17</div><h2>项目记录与术语</h2><div id="records"><h2 id="records-_1">讨论中怎样留档</h2>
-<p>先按<a href="#records-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+<p>先按<a href="#records-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>在当前项目里，沿用已有文档目录和命名。首次有内容时再建相应文件。每轮结束只记这轮新增或改变的内容。短暂的猜想留在对话里，确定会影响方案的分歧才进入记录。</p>
-<h3 id="records-_2">两张词表</h3>
-<div class="tableWrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>文件</th>
-<th>一行的格式</th>
-<th>何时加入</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>GLOSSARY.md</code> · 项目术语表</td>
-<td>项目叫法 ｜ 双方约定的含义 ｜ 适用实例或边界</td>
-<td>团队选定一个叫法，需要后来的人按同一含义理解需求时</td>
-</tr>
-<tr>
-<td><code>VOCABULARY.md</code> · 专业词汇表</td>
-<td>专业词（原文）｜ 通俗解释 ｜ 在本题中怎么用 ｜ 核对过的出处</td>
-<td>reframe 找到能帮助用户描述问题或提出更好问题的专业词时</td>
-</tr>
-</tbody>
-</table></div>
-<p>词义就写在索引行内。同一个词在项目里获得更窄的定义时，项目术语表补充这个约定，专业词汇表保留原义和来源。</p>
+<h3 id="records-_2">项目术语表</h3>
+<p>全项目共用一份 <code>GLOSSARY.md</code>，默认位于项目根目录。先查已有条目，按<a href="#records-source-638bf9e3959b">术语模板</a>维护术语、定义、项目约定或实例、出处。核实专业词义后补充原文与来源，项目内确认的特殊含义记在同一行。遇到同名异义时注明适用领域。</p>
 <h3 id="records-adrissuetodo">ADR、ISSUE、TODO</h3>
 <p>默认布局下，每种记录占一个目录。一条记录占一行索引和一份同号 Markdown 详情。首次使用从 001 起编，同类编号一直递增。索引中把编号做成指向同目录详情文件的相对链接。回到已有议题时更新原条目，状态变化时同步索引。</p>
 <div class="tableWrap" tabindex="0"><table>
@@ -2482,24 +2773,24 @@ python3 -B -m unittest discover -s tests
 <tr>
 <td>已形成且值得追溯的取舍</td>
 <td><a href="#adr-template">决策技能的 ADR 模板</a></td>
-<td><code>docs/adr/index.md</code></td>
+<td><code>docs/adr/ADR-index.md</code></td>
 </tr>
 <tr>
 <td>需要跟踪的问题、需求或缺陷</td>
 <td><a href="#issue-template">审查技能的 ISSUE 模板</a></td>
-<td><code>docs/issues/index.md</code></td>
+<td><code>docs/issues/ISSUE-index.md</code></td>
 </tr>
 <tr>
 <td>已明确动作和完成条件的工作票</td>
 <td><a href="#todo-template">整份规格实施技能的 TODO 模板</a></td>
-<td><code>docs/todos/index.md</code></td>
+<td><code>docs/todos/TODO-index.md</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>每个模板都包含可复制的索引行和详情正文。讨论、审查或实施中都可以直接使用对应模板。</p>
 <p>例如讨论同步工具时，“同名记录是否代表同一对象”可以作为 ISSUE。“取两个同名对象查源系统标识”可以作为 TODO。有了证据并决定用哪个标识后，再记 ADR，并写明 spec 中身份判定条款的变化。三种条目可以单独出现。</p>
 <h3 id="records-_3">从记录到规格</h3>
-<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p><details id="records-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p><details id="records-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
 
 约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
 
@@ -2507,7 +2798,7 @@ python3 -B -m unittest discover -s tests
 |---|---|---|---|
 | TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
 | ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
 
 每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
 
@@ -2519,7 +2810,7 @@ python3 -B -m unittest discover -s tests
 
 ## 其他资产
 
-同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
 
 | 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
 |---|---|---|---|
@@ -2536,6 +2827,11 @@ python3 -B -m unittest discover -s tests
 /.sugar/cache/
 /.sugar/tmp/
 ```
+</pre></details><details id="records-source-638bf9e3959b"><summary>skills/sugar-decide/assets/glossary.md</summary><pre># 项目术语表
+
+| 术语 | 定义 | 项目约定、实例或边界 | 出处 |
+|---|---|---|---|
+| | | | |
 </pre></details></div><div id="spec-template"><h2 id="spec-template-_1">规格 ·〈要交付的能力〉</h2>
 <h3 id="spec-template-_2">问题与目标</h3>
 <p>谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。</p>
@@ -2580,9 +2876,10 @@ python3 -B -m unittest discover -s tests
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>项目叫法</th>
-<th>在 SUGAR 中的含义</th>
-<th>实例或边界</th>
+<th>术语</th>
+<th>定义</th>
+<th>项目约定、实例或边界</th>
+<th>出处</th>
 </tr>
 </thead>
 <tbody>
@@ -2590,34 +2887,26 @@ python3 -B -m unittest discover -s tests
 <td>讨论轮次</td>
 <td>从一个会改变方案的问题出发，查证、讨论并用新的表述确认理解的一轮对话</td>
 <td>用户已经定好目标时，可以直接讨论仍有分歧的那一条约束</td>
+<td>—</td>
 </tr>
 <tr>
 <td>spec</td>
 <td>对一项工作中已商定行为、范围和验收条件的共同记录</td>
 <td>实现者能从具体条款找到验收条件和决策依据。见<a href="#specs-workflow">工作流规格</a></td>
+<td>—</td>
 </tr>
 <tr>
 <td>ISSUE</td>
 <td>值得持续跟踪的问题或需求</td>
-<td>一个 ISSUE 可以对应几项 TODO。见<a href="#issues-index">问题索引</a></td>
+<td>一个 ISSUE 可以对应几项 TODO。见<a href="#issues-issue-index">问题索引</a></td>
+<td>—</td>
 </tr>
 <tr>
 <td>TODO</td>
 <td>已确定要做、做完可以核对的一项行动</td>
-<td>详情说明支持哪个 ISSUE 或 spec 条款。见<a href="#todos-index">待办索引</a></td>
+<td>详情说明支持哪个 ISSUE 或 spec 条款。见<a href="#todos-todo-index">待办索引</a></td>
+<td>—</td>
 </tr>
-</tbody>
-</table></div></div><div id="vocabulary"><h2 id="vocabulary-_1">专业词汇表</h2>
-<div class="tableWrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>专业词</th>
-<th>通俗解释</th>
-<th>在本题中怎么用</th>
-<th>出处</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>测试接缝（seam）</td>
 <td>在某个公开接口上执行操作并观察外部行为的位置</td>
@@ -2638,8 +2927,8 @@ python3 -B -m unittest discover -s tests
 </tr>
 </tbody>
 </table></div></div><div id="adr-template"><h2 id="adr-template-_1">决策记录模板</h2>
-<p>先按<a href="#adr-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>先查项目的 <code>docs/adr/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ADR-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
+<p>先按<a href="#adr-template-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+<p>先查项目的 <code>docs/adr/ADR-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ADR-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="adr-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
 <pre><code class="language-markdown">| 编号 | 摘要 | 状态 |
@@ -2671,7 +2960,7 @@ python3 -B -m unittest discover -s tests
 | | | |
 
 讨论早于 spec 时，先记录预期影响，形成 spec 后补链接。
-</code></pre><details id="adr-template-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+</code></pre><details id="adr-template-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
 
 约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
 
@@ -2679,7 +2968,7 @@ python3 -B -m unittest discover -s tests
 |---|---|---|---|
 | TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
 | ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
 
 每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
 
@@ -2691,7 +2980,7 @@ python3 -B -m unittest discover -s tests
 
 ## 其他资产
 
-同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
 
 | 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
 |---|---|---|---|
@@ -2709,8 +2998,8 @@ python3 -B -m unittest discover -s tests
 /.sugar/tmp/
 ```
 </pre></details></div><div id="issue-template"><h2 id="issue-template-_1">问题记录模板</h2>
-<p>先按<a href="#issue-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>先查项目的 <code>docs/issues/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ISSUE-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
+<p>先按<a href="#issue-template-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+<p>先查项目的 <code>docs/issues/ISSUE-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ISSUE-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="issue-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
 <pre><code class="language-markdown">| 编号 | 摘要 | 状态 |
@@ -2733,7 +3022,7 @@ python3 -B -m unittest discover -s tests
 相关 spec 条款、ADR 或 TODO：
 
 解决后补验证结果和证据位置：
-</code></pre><details id="issue-template-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+</code></pre><details id="issue-template-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
 
 约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
 
@@ -2741,7 +3030,7 @@ python3 -B -m unittest discover -s tests
 |---|---|---|---|
 | TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
 | ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
 
 每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
 
@@ -2753,7 +3042,7 @@ python3 -B -m unittest discover -s tests
 
 ## 其他资产
 
-同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
 
 | 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
 |---|---|---|---|
@@ -2771,8 +3060,8 @@ python3 -B -m unittest discover -s tests
 /.sugar/tmp/
 ```
 </pre></details></div><div id="todo-template"><h2 id="todo-template-_1">待办记录模板</h2>
-<p>先按<a href="#todo-template-source-6d02bad3cc4a">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>先查项目的 <code>docs/todos/index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>TODO-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
+<p>先按<a href="#todo-template-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+<p>先查项目的 <code>docs/todos/TODO-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>TODO-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="todo-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
 <pre><code class="language-markdown">| 编号 | 摘要 | 状态 |
@@ -2797,7 +3086,7 @@ python3 -B -m unittest discover -s tests
 
 ## 完成结果
 实际交付物、验证结论和证据位置：
-</code></pre><details id="todo-template-source-6d02bad3cc4a"><summary>skills/sugar-check/references/project-settings.md</summary><pre># SUGAR 项目记录位置
+</code></pre><details id="todo-template-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
 
 约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
 
@@ -2805,7 +3094,7 @@ python3 -B -m unittest discover -s tests
 |---|---|---|---|
 | TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
 | ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/index.md | docs/adr/ADR-编号.md，保留原编号 |
+| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
 
 每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
 
@@ -2817,7 +3106,7 @@ python3 -B -m unittest discover -s tests
 
 ## 其他资产
 
-同一张表可选填 SPEC、GLOSSARY、GLOSSARY-MAP、VOCABULARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
 
 | 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
 |---|---|---|---|
@@ -2866,7 +3155,7 @@ python3 -B -m unittest discover -s tests
 <p>相关问题见 <a href="#issues-issue-001">ISSUE-001</a>。若实际试用发现常见任务因缺少入口而难以启动，再根据具体案例重开此决定。</p></div><div id="adr-adr-002"><h2 id="adr-adr-002-adr-002-sugar">ADR-002　按职责拆分 SUGAR 技能</h2>
 <p>状态：已采纳。</p>
 <p>用户要求拆分原有综合入口，并为套件所有技能统一使用 <code>sugar-</code> 前缀。追问、提示词改写和词汇学习可以在一段讨论中反复使用，也能各自作为一次请求的完整交付。</p>
-<p>保留讨论驱动的做法。复用现有 decide 与 evolve，分别承担决策讨论和复盘。规格整理、单项实施、多票集成、测试先行、代码审查和结构审查分别提供独立入口。这样可以单独调用和维护每项能力，使用者也要记住常用入口的名字。</p>
+<p>保留讨论驱动的做法。复用现有 decide 与 refine，分别承担决策讨论和复盘。规格整理、单项实施、多票集成、测试先行、代码审查和结构审查分别提供独立入口。这样可以单独调用和维护每项能力，使用者也要记住常用入口的名字。</p>
 <p><a href="#specs-workflow-req-1">REQ-1</a> 从综合技能内选择讨论手法改为三个可独立调用的技能。<a href="#specs-workflow-req-3">REQ-3</a> 和 <a href="#specs-workflow-req-4">REQ-4</a> 的交付顺序沿用之前的约定，分别由带前缀的实现和审查技能承接。</p></div><div id="adr-adr-003"><h2 id="adr-adr-003-adr-003">ADR-003　硬件架构图使用编译器生成</h2>
 <p>状态：已采纳。</p>
 <p>手工拼接图元难以复验。由结构化输入生成几何和输出文件，固定输入应得到一致的 SVG。调整几何需同步检查基准。</p></div><div id="adr-adr-004"><h2 id="adr-adr-004-adr-004">ADR-004　硬件拓扑独立于视觉表达</h2>
@@ -2877,11 +3166,11 @@ python3 -B -m unittest discover -s tests
 <p>状态：已采纳。</p>
 <p>模块范围和表达选择会影响阅读结论。按阶段记录用户答复来源和摘要。重建复用已确认的同一设计，测试样例隔离。记录可检测漂移，无法证明操作者身份。</p></div><div id="adr-adr-007"><h2 id="adr-adr-007-adr-007">ADR-007　上游技能采用最小修改迁移</h2>
 <p>状态：已采纳。</p>
-<p>深度改写会增加追随上游的成本。上游正文仅允许改名和依赖名称映射。为使独立安装也遵循项目资产约定，允许在元数据后注入统一资产规则。先逐字校验注入段，再仅剥离该段复核上游指纹。以来源摘要检测漂移，遇到格式差异记录例外，保留上游规范。</p></div><div id="adr-adr-008"><h2 id="adr-adr-008-adr-008">ADR-008　具体设计与技能发布隔离</h2>
+<p>深度改写会增加追随上游的成本。上游技能沿用原有工作方法，按套件调整名称、依赖、术语表和索引位置。此前每个入口都嵌入完整资产约定，导致同一规则需要同步维护。现在由 sugar-assets 集中维护，需要的入口显式调用并声明必需依赖。安装器和压缩包递归带上依赖。上游指纹校验包含调用指令。</p></div><div id="adr-adr-008"><h2 id="adr-adr-008-adr-008">ADR-008　具体设计与技能发布隔离</h2>
 <p>状态：已采纳。</p>
 <p>真实工程适合检验算法，也可能含非公开数据。只把明确允许的目录纳入发布，基准从仓库单向引用技能。增加发布入口必须更新清单并审查内容。</p></div><div id="adr-adr-009"><h2 id="adr-adr-009-adr-009">ADR-009　独立验证设计约束</h2>
 <p>状态：已采纳。</p>
-<p>复用生成器作判据会重复相同错误。使用独立不变量、冻结输入和变异测试。允许共享基础类型，禁止校验器重新调用被检算法作为唯一依据。</p></div><div id="adr-index"><h2 id="adr-index-_1">决策索引</h2>
+<p>复用生成器作判据会重复相同错误。使用独立不变量、冻结输入和变异测试。允许共享基础类型，禁止校验器重新调用被检算法作为唯一依据。</p></div><div id="adr-adr-index"><h2 id="adr-adr-index-_1">决策索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2937,7 +3226,12 @@ python3 -B -m unittest discover -s tests
 <td>已采纳</td>
 </tr>
 </tbody>
-</table></div></div><div id="issues-index"><h2 id="issues-index-_1">问题索引</h2>
+</table></div></div><div id="issues-issue-001"><h2 id="issues-issue-001-issue-001">ISSUE-001　入口要求使用者先理解路线和阶段</h2>
+<p>状态：已解决。</p>
+<p><strong>现象与证据</strong>　用户为理解一次工作如何开始，先后追问五个阶段与六条路线之间的关系，随后指出双层决策与日常工作习惯不符。基线及方案取舍见 <a href="#adr-adr-001">ADR-001</a>。</p>
+<p><strong>影响范围</strong>　首次入口、从讨论到 spec 的交接，以及面向使用者的手册。</p>
+<p><strong>解决条件</strong>　用户带着一个未定型的想法即可开始讨论；入口能接着已确认的决定提问，并在共识形成后给出 spec 的交接方式。见<a href="#specs-workflow">工作流规格</a>。</p>
+<p><strong>跟踪</strong>　<a href="#todos-todo-001">TODO-001</a> 记录两轮模拟与文档走读结果。真实使用中的体验仍需由用户反馈。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2953,12 +3247,16 @@ python3 -B -m unittest discover -s tests
 <td>已解决</td>
 </tr>
 </tbody>
-</table></div></div><div id="issues-issue-001"><h2 id="issues-issue-001-issue-001">ISSUE-001　入口要求使用者先理解路线和阶段</h2>
-<p>状态：已解决。</p>
-<p><strong>现象与证据</strong>　用户为理解一次工作如何开始，先后追问五个阶段与六条路线之间的关系，随后指出双层决策与日常工作习惯不符。基线及方案取舍见 <a href="#adr-adr-001">ADR-001</a>。</p>
-<p><strong>影响范围</strong>　首次入口、从讨论到 spec 的交接，以及面向使用者的手册。</p>
-<p><strong>解决条件</strong>　用户带着一个未定型的想法即可开始讨论；入口能接着已确认的决定提问，并在共识形成后给出 spec 的交接方式。见<a href="#specs-workflow">工作流规格</a>。</p>
-<p><strong>跟踪</strong>　<a href="#todos-todo-001">TODO-001</a> 记录两轮模拟与文档走读结果。真实使用中的体验仍需由用户反馈。</p></div><div id="todos-index"><h2 id="todos-index-_1">待办索引</h2>
+</table></div></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
+<p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
+<p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
+<p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
+<h3 id="todos-todo-001-_1">首轮核对结果</h3>
+<ul>
+<li><strong>验收条件 1 · 两轮模拟对话。</strong> 输入“同步重试会产生重复记录”。首答追问两个同名、编号不同的源记录能否共存。第二轮给出“编号仅在各源系统内唯一”，得到复合业务键的解释、一条可发送的提示词和三条可观察的验收情境。例子包括写入成功但回执丢失后重试，以及两个源系统恰好使用相同编号。<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">幂等性用语出处</a></li>
+<li><strong>验收条件 2 · 文件走读。</strong> 项目术语表可直接读取定义。沿 ADR、ISSUE、TODO 三张索引到同号详情，再从 <a href="#adr-adr-001">ADR-001</a> 到 REQ-1、REQ-3，核对了修改内容与依赖关系。</li>
+<li><strong>验收条件 3 · 交接走读。</strong> 从 spec 的验收项分别走读单项与整份规格的实施说明，检查公开接口上的失败测试、集成结果的双轴审查、结构改进及复盘的落点。模拟止于规格交接，真实项目的长期使用效果待观察。</li>
+</ul></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2974,27 +3272,18 @@ python3 -B -m unittest discover -s tests
 <td>已核对</td>
 </tr>
 </tbody>
-</table></div></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
-<p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
-<p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
-<p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
-<h3 id="todos-todo-001-_1">首轮核对结果</h3>
-<ul>
-<li><strong>验收条件 1 · 两轮模拟对话。</strong> 输入“同步重试会产生重复记录”。首答追问两个同名、编号不同的源记录能否共存。第二轮给出“编号仅在各源系统内唯一”，得到复合业务键的解释、一条可发送的提示词和三条可观察的验收情境。例子包括写入成功但回执丢失后重试，以及两个源系统恰好使用相同编号。<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">幂等性用语出处</a></li>
-<li><strong>验收条件 2 · 文件走读。</strong> 两张词表可直接读取定义。沿 ADR、ISSUE、TODO 三张索引到同号详情，再从 <a href="#adr-adr-001">ADR-001</a> 到 REQ-1、REQ-3，核对了修改内容与依赖关系。</li>
-<li><strong>验收条件 3 · 交接走读。</strong> 从 spec 的验收项分别走读单项与整份规格的实施说明，检查公开接口上的失败测试、集成结果的双轴审查、结构改进及复盘的落点。模拟止于规格交接，真实项目的长期使用效果待观察。</li>
-</ul></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
+</table></div></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
 <h4 id="specs-workflow-req-1">REQ-1</h4>
 <p>从用户的想法、已有材料和已有决定继续讨论。$sugar-decide 负责追问，$sugar-sharpen 负责改善提示词，$sugar-reframe 负责学习有用的专业词。澄清一项分歧后，根据新信息继续，直到用户认可目标、范围与验收。见<a href="#adr-adr-001">入口决策</a>。</p>
 <p>每种职责由独立的 <code>sugar-*</code> 技能承接，目录名与声明名称一致。具体取舍见<a href="#adr-adr-002">拆分决定</a>。</p>
 <h4 id="specs-workflow-req-2">REQ-2</h4>
-<p>在两张单层词表中分别保留项目约定和有出处的专业词。在 ADR、ISSUE、TODO 各自的简明索引中可打开任一条目的同号详情。ADR 记录事实、判断、依据及受影响的 spec 条款。见<a href="#records">留档约定</a>。</p>
+<p>每个项目只维护一份 GLOSSARY.md，在同一张表中记录项目约定、专业词义和出处。在 ADR、ISSUE、TODO 各自的简明索引中可打开任一条目的同号详情。ADR 记录事实、判断、依据及受影响的 spec 条款。见<a href="#records">留档约定</a>。</p>
 <h4 id="specs-workflow-req-3">REQ-3</h4>
 <p>$sugar-spec 从讨论中提炼规格。单项交给 $sugar-implement；整份规格有多张相互依赖的工作票时，交给 $sugar-implement-spec。实现中围绕约定的公开行为运行 TDD。已确定的验收条件和相关 ADR 随工作交接。</p>
 <h4 id="specs-workflow-req-4">REQ-4</h4>
-<p>$sugar-review 对照规格和项目规范检查实现。$sugar-architecture 检查结构方面的改进机会。$sugar-evolve 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。用户要求把经验做成技能时，$sugar-create-skill 接收案例并创建或修订技能，回放正例和反例。</p>
+<p>$sugar-review 对照规格和项目规范检查实现。$sugar-audit 逐模块核对存量质量与覆盖缺口。$sugar-codebase 检查结构方面的改进机会。$sugar-refine 根据本轮证据复盘；明确的流程、代码或结构改进进入相应问题或待办，便于后续验收。用户要求把经验做成技能时，$sugar-create-skill 接收案例并创建或修订技能，回放正例和反例。</p>
 <h3 id="specs-workflow-_2">验收</h3>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -3031,10 +3320,41 @@ python3 -B -m unittest discover -s tests
 <script>
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],put=(k,v)=>$(k).textContent=v;
 const on=(el,v)=>el.setAttribute('aria-pressed',String(v));
+let bookReady=false
+function go(key,keep=false,push=true){
+ const dialog=$('passport')
+ if(dialog.open)dialog.close()
+ let target=$(key),section=target?.closest('.chapter')||null;
+ let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
+ for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
+ all('[data-tab]').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
+ if(section&&section.hidden)keep=false;
+ if(bookReady&&!keep&&($('query').value||shelf)){shelf=0;$('query').value='';filter()}
+ document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',schedule:'排期推演',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
+ if(push&&location.hash!=='#'+key){
+  try{history.pushState(null,'','#'+key)}catch{location.hash=key}
+ }
+ if(section)(section.querySelector('mark')||target||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);if(bookReady)highlight()
+}
+all('[data-tab]').forEach(link=>link.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ go(link.dataset.tab)
+}))
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true,false))
+go(location.hash.slice(1),false,false)
 function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
 async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
-const stages=[['','Fold','折页','','纸面沿中轴转折，形成连续的 S 形。'],['','Orbit','环绕','','从侧面观察纸页之间的空隙。'],['','Fan','扇面','','绕中心展开的页片。'],['','Tower','叠塔','','旋转视角，观察边缘的错位。'],['','Twist','扭转','','纸页围绕轴线逐层转动。']]
+const stages=[
+ ['S','Situate','定位','','盘点已有材料，确定下一步。'],
+ ['U','Understand','理解','','追问关键分歧，核实事实与假设。'],
+ ['G','Ground','落地','','定版需求说明书，明确验收基准。'],
+ ['A','Act','行动','','按约定实施，用测试验证行为。'],
+ ['R','Refine','精进','','验收成果，把有效经验沉淀为可复用的能力。']
+]
 let step=0,sit=0
+</script>
+<script>
 const {PI,abs,sin,cos,pow,exp,sqrt,min,max}=Math;
 const poses=[
 [.64,.28,.12,.02],
@@ -3244,7 +3564,7 @@ function gallery(){
   }
  }
  $('motion').onclick=()=>pause(!frozen);$('reset').onclick=reset;
- media.addEventListener('change',()=>pause(media.matches));
+ media.addEventListener?.('change',()=>pause(media.matches));
  pause(frozen);bind();
  const ro=new ResizeObserver(size);ro.observe(cv);
  const io=new IntersectionObserver(es=>{
@@ -3257,7 +3577,6 @@ function gallery(){
    if(k===id)return;
    from=!frozen&&active&&prev.length?prev:null;
    start=performance.now();oldClosed=closed;id=k;
-   put('plate','Fig. 0'+(k+1));put('plateName',stages[k][1].toUpperCase());
    cv.setAttribute('aria-label',stages[k][2]+'纸雕，拖动或按方向键旋转，按回车复位');
    reset()
  }
@@ -3269,15 +3588,15 @@ function figureIcon(k){
  return '<svg class="folio" viewBox="0 0 58 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".9">'+layers.map(points=>'<path d="M'+points.map(([x,y])=>(29+(x-x0-w/2)*z).toFixed(2)+' '+(27+(y-y0-h/2)*z).toFixed(2)).join('L')+'Z"/>').join('')+'</svg>'
 }
 const turn=gallery();
+buttons('forms',stages,([,name,label],i)=>figureIcon(i)+
+ '<span class="stageText"><span>'+name+'</span><b>'+label+'</b></span>',refresh,'stage')
 function refresh(k){
+ step=k;
+ all('#forms button').forEach((el,i)=>on(el,i===k));
  turn(k);
  put('plateNo','0'+(k+1));put('pageNo','0'+(k+1)+' / 05');
  put('formName',stages[k][2]+'　'+stages[k][1]);put('artNote',stages[k][4]);
 }
-function focusWork(){
- $('work').focus({preventScroll:true});$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
-}
-$('enter').onclick=focusWork;
 $('top').onclick=()=>window.scrollTo(0,0);
 function searchBook(){
  if($('book').hidden)go('book');else window.scrollTo(0,0);
@@ -3294,7 +3613,7 @@ let immersive=false;
 function exhibit(enter){
  immersive=enter;
  document.body.classList.toggle('exhibit',enter);
- for(const el of all('header,footer,.title,#stages,#work,.skip'))el.inert=enter;
+ for(const el of all('header,footer,#subtitle,#forms,#work,.skip'))el.inert=enter;
  if(enter){
   displayMode.setAttribute('role','dialog');displayMode.setAttribute('aria-modal','true');
   displayMode.setAttribute('aria-label','SUGAR 纸雕画廊');
@@ -3303,7 +3622,7 @@ function exhibit(enter){
  }
  (enter?$('leave'):expand).focus({preventScroll:true});
 }
-function stepArt(d){step=(step+5+d)%5;refresh(step)}
+function stepArt(d){refresh((step+5+d)%5)}
 expand.onclick=()=>exhibit(true);
 $('leave').onclick=()=>exhibit(false);
 $('beforeArt').onclick=()=>stepArt(-1);
@@ -3324,13 +3643,17 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 
 refresh(0)
-const registry={"sugar-architecture": {}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"]}, "sugar-check": {}, "sugar-create-skill": {}, "sugar-decide": {}, "sugar-domain-modeling": {}, "sugar-evolve": {"optional": ["sugar-create-skill"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {}, "sugar-implement-spec": {}, "sugar-reframe": {}, "sugar-review": {}, "sugar-sharpen": {}, "sugar-spec": {}, "sugar-tdd": {}}
+</script>
+<script>
+const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets"]}, "sugar-implement-spec": {"required": ["sugar-assets"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}}
 const skills={
  go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
+ assets:['确定资产约定','任务范围、项目约定和预期成果','说明这次任务的源稿、报告和交付物分别放在哪里，先只说明规则。',11,['check']],
  check:['盘点项目记录','项目目录和既有文档','检查当前项目中 TODO、ISSUE、ADR 的位置。先列出冲突，让我确认后再调整。',11,['go','decide']],
  decide:['做出关键取舍','一个具体例子和未决问题','同步时同一编号改了标题，应更新还是新增？请先和我讨论判据，暂不实施。',6,['spec','grilling']],
  sharpen:['改写任务请求','原始想法和预期结果','把“提高同步可靠性”改写为可验证的开发请求，保留原有范围。',1,['decide','spec']],
  reframe:['找到准确的术语','原话和使用情境','帮我准确表达“重复发送后仍然只有一条记录”，给出术语和反例。',15,['domain-modeling','decide']],
+ 'grill-me':['只在对话中追问','一个想法或计划','逐轮追问我的升级方案，找出遗漏的选择并给出建议。先只讨论，不写文件。',7,['grill-with-docs','decide']],
  grilling:['分轮追问','方案和仍有争议的假设','逐轮追问离线同步方案中尚未解决的选择，每题给出推荐理由。',7,['decide','spec']],
  'grill-with-docs':['访谈并记录决定','问题、项目上下文与已有文档','与我讨论双向同步的冲突处理规则，边讨论边记录术语，必要时提议建立 ADR。',7,['spec']],
  'domain-modeling':['整理领域模型','领域概念、业务规则和边界案例','核对“来源编号”和“记录身份”的区别，将已确认的定义写入项目术语表。',15,['spec','decide']],
@@ -3338,18 +3661,19 @@ const skills={
  implement:['实施单项改动','一张工作票或明确的局部改动','按工作票修复重复创建记录的问题，验证原始失败能否重现及修复。',5,['review','tdd']],
  'implement-spec':['集成交付完整规格','需求规格、多张工作票和依赖','根据现有 spec 拆解依赖，安排实施与集成，逐条核对验收证据。',8,['review']],
  tdd:['从失败测试开始','一个可以观察的行为','用失败测试复现同一请求重试两次后重复创建的问题，再做最小修复。',5,['implement','review']],
- review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','evolve']],
- architecture:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
+ review:['审查一次变更','代码差异和验收依据','审查这次改动在回执丢失时是否会产生重复记录，标出证据和风险。',12,['implement','refine']],
+ audit:['全量项目质量审计','当前代码库、项目标准和检查配置','审计整个项目的存量质量，逐模块报告风险、覆盖缺口和复验方法。',4,['codebase','review']],
+ codebase:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
  'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据模块例化和端口定义绘制微架构图。先汇总模块清单，等我确认后再建拓扑。',7,['grill-with-docs','review']],
- evolve:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
- 'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['evolve','go']]
+ refine:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
+ 'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['refine','go']]
 }
 const groups=[
- ['还没想清','Explore','go decide sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
- ['已有项目','Project','check architecture domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
+ ['还没想清','Explore','go decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
+ ['已有项目','Project','check assets codebase domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
- ['代码与变更','Code','review architecture tdd evolve create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
+ ['代码与变更','Code','review audit codebase tdd refine create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
  ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
 const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k
@@ -3363,45 +3687,171 @@ function pick(k){
  $('brief').value=drafts.get(k)??example
  all('#intents button').forEach(el=>on(el,el.dataset.skill===k))
 }
-function choose(i,scroll=true){
- for(const id of ['stages','materials'])all('#'+id+' button').forEach((e,j)=>on(e,i===j))
+function choose(i){
+ all('#stages button').forEach((e,j)=>on(e,i===j))
  $('intents').replaceChildren()
  groups[i][2].split(' ').forEach(k=>{
  const b=document.createElement('button');b.dataset.skill=k;b.textContent=skills[k][0];b.onclick=()=>pick(k);$('intents').append(b)
  })
  pick(groups[i][2].split(' ')[0])
- if(scroll)focusWork()
 }
 buttons('stages',groups,g=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+g[3]+'"/></svg><span class="stageText"><span>'+g[1]+'</span><b>'+g[0]+'</b></span>',choose,'stage')
-buttons('materials',groups,g=>g[0],i=>choose(i,false))
-choose(0,false)
+choose(0)
 $('copy').onclick=()=>copy($('copy'),nameOf(selected)+' '+$('brief').value.trim())
+</script>
+<script>
+// The map groups by purpose. Only the registry defines installation dependencies.
+const families=[
+ ['定位与准备','go check assets'],
+ ['理解与追问','sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
+ ['决策与规格','decide spec'],
+ ['实施与绘图','implement implement-spec tdd architecture-ic'],
+ ['审查与精进','review audit codebase refine create-skill']
+]
+const walks=[
+ ['从想法到交付',[
+  [0,'go','同步偶尔多出一条记录。先收集两条样本，确认这次要定位还是修复。'],
+  [1,'grill-me','同名就算重复吗？用两个同名、来源不同的例子，问清记录身份。'],
+  [2,'spec','把决定写进规格：同一来源、同一编号重试两次，接收端只保留一条。'],
+  [3,'implement','先复现回执丢失，再修复重试逻辑，保留修复前后的测试结果。'],
+  [4,'review','到接收端核对数量和编号。若身份规则有歧义，回到理解阶段重新举例。']]],
+ ['已有工单',[
+  [3,'tdd','工单已写清预期。先让公开接口的测试按预期失败，再做最小修改。'],
+  [4,'review','逐项核对工单和实际变更。若仅有本地日志，补查接收端的证据。']]],
+ ['验收失败',[
+  [4,'review','本地只显示一条，接收端却有两条。先保留反例，不要直接重跑。'],
+  [1,'domain-modeling','回到“同一条记录”的定义，区分本地缓存键和接收端业务身份。'],
+  [2,'decide','决定由哪一端识别重复请求，记录依据，并修订验收条件。'],
+  [3,'implement','在接收端复用已有记录，用同一个失败样本重放。'],
+  [4,'refine','确认接收端只剩一条，再把漏查远端的案例加入以后的检查清单。']]]
+]
+const lessMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let walk=0,position=0
+function threadArt(i){
+ const ribbons=Array.from({length:30},(_,n)=>{
+  const u=n/29,angle=[112,172,90,205,155][i]*u
+  const w=[45,34,43,39,44][i],h=[13,21,29,12,23][i]
+  const radius=[5,21,2,4,23][i]
+  return `<rect x="${-w}" y="${-h}" width="${2*w}" height="${2*h}" rx="${radius}" transform="rotate(${angle}) translate(${[0,12,0,7,0][i]} ${[15,7,9,16,14][i]*(u-.5)})"/>`
+ }).join('')
+ return '<svg viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".85">'+ribbons+'</g></svg>'
+}
+buttons('journeys',walks,w=>w[0],i=>{walk=i;showStep(0)})
+buttons('flowNodes',stages,([letter,name,label],i)=>threadArt(i)+'<b>'+letter+' · '+label+'</b><small>'+name+'</small>',i=>{
+ const path=walks[walk][1]
+ const index=path[position+1]?.[0]===i?position+1:path.findIndex(s=>s[0]===i)
+ if(index<0)walk=0
+ showStep(index<0?i:index)
+})
+function showStep(n){
+ const path=walks[walk][1]
+ position=n
+ const [stage,key,copy]=path[n]
+ all('#journeys button').forEach((b,i)=>on(b,i===walk))
+ all('#flowNodes button').forEach((b,i)=>{
+  on(b,i===stage)
+  b.classList.toggle('returning',i===stage && path[n+1]?.[0]<i)
+  b.classList.toggle('bypass',!path.some(s=>s[0]===i))
+ })
+ $('routeLines').innerHTML=path.slice(1).map(([to],j)=>{
+  const x=10+20*path[j][0],y=10+20*to
+  const back=x>y
+  const d=back?`M${x} 50 V20 Q${x} 5 ${x-3} 5 H${y+3} Q${y} 5 ${y} 20 V50`:`M${x+5} 50 H${y-5}`
+  return `<path d="${d}" class="${j<n?'passed':''} ${j===n?'current':''}"/>`
+ }).join('')
+ put('stepCount',String(n+1).padStart(2,'0')+' / 0'+path.length)
+ put('stepCopy',copy)
+ put('stepSkill',nameOf(key)+' ↗')
+ $('stepSkill').onclick=()=>arch(key)
+ $('prevStep').disabled=!n
+ put('nextStep',n===path.length-1?'重新演示 ↻':'下一步 →')
+ if(!lessMotion.matches)$('stepCopy').animate?.([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}],240)
+}
+$('prevStep').onclick=()=>showStep(position-1)
+$('nextStep').onclick=()=>showStep((position+1)%walks[walk][1].length)
+showStep(0)
+for(const b of all('#flowNodes button')){
+ const svg=b.querySelector('svg')
+ b.onpointermove=e=>{
+  if(lessMotion.matches||e.pointerType==='touch')return
+  const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+  svg.style.transform=`perspective(360px) rotateX(${-y*48}deg) rotateY(${x*55}deg) rotate(${x*44}deg) scale(1.13)`
+ }
+ b.onpointerleave=()=>svg.style.transform=''
+}
+families.forEach(([label,list],i)=>{
+ const group=document.createElement('section')
+ const keys=list.split(' ')
+ group.innerHTML='<h3><i>'+stages[i][0]+'</i>'+label+'</h3>'
+ for(const k of keys){
+  const b=document.createElement('button')
+  b.dataset.key=k
+  b.innerHTML='<b>'+skills[k][0]+'</b><small>'+nameOf(k)+'</small>'
+  b.onclick=()=>arch(k)
+  group.append(b)
+ }
+ $('directory').append(group)
+})
+const detail=$('passport')
 function arch(k){
- active=k
  const [title,input,example,doc,next]=skills[k]
  put('archId',nameOf(k));put('archHead',title);put('archIn',input);put('archPrompt',nameOf(k)+' '+example)
- const row=all('#architecture table tbody tr').find(r=>r.cells[1].textContent.trim().split(/[（ ]/)[0]===nameOf(k))
- put('archBody',row?.cells[0].textContent||title)
- $('archDoc').onclick=()=>go('c'+String(doc).padStart(2,'0'))
- all('#directory button').forEach((b,i)=>on(b,ids[i]===k))
+ $('archDoc').onclick=()=>{detail.close();go('c'+String(doc).padStart(2,'0'))}
  const info=registry['sugar-'+k]
  $('deps').replaceChildren();$('links').replaceChildren()
  function link(id,key,label){
- const b=document.createElement('button');b.className='link';b.textContent=label+' ↗';b.onclick=()=>arch(key);$(id).append(b)
+  const b=document.createElement('button');b.className='link';b.textContent=label+' ↗';b.onclick=()=>arch(key);$(id).append(b)
  }
  for(const [field,prefix] of [['required','必需'],['optional','可选']])for(const dep of info[field]||[])link('deps',dep.slice(6),prefix+' · '+dep)
  if(!$('deps').children.length)put('deps','可独立使用')
  next.forEach(key=>link('links',key,skills[key][0]))
+ if(!detail.open)detail.showModal()
+ detail.scrollTop=0
+ $('closeSkill').focus({preventScroll:true})
 }
-buttons('directory',ids,(k,i)=>'<em>'+String(i+1).padStart(2,'0')+'</em>'+skills[k][0],i=>{arch(ids[i]);if(innerWidth<760)$('passport').scrollIntoView({block:'start'})})
-arch('go')
-$('inspect').onclick=()=>{go('architecture');arch(selected);$('passport').scrollIntoView({block:'start'})}
+$('closeSkill').onclick=()=>detail.close()
+detail.onclick=e=>{if(e.target===detail)detail.close()}
+$('inspect').onclick=()=>{go('architecture');arch(selected)}
 $('copyArch').onclick=()=>copy($('copyArch'),$('archPrompt').textContent)
 
-const trail=[['AC-2','重放不重复','可观察条件','同一来源已经写入，第一次回执丢失。第二次请求后，接收端仍应只有一条，客户端拿到原来的编号。'],['D-1','稳定身份','取舍与边界','使用来源库与任务编号共同标识对象。只有接收端能按键复用记录时，才认为自动重放可以安全进行。'],['T-2','只换本地索引','先隔离一个变量','保留接收端逻辑。局部修改能消除同名碰撞，却可能仍有重复写入。去看接收端实际行数。'],['E-2','仍创建两条','反例 · 退回 U','本地只缓存了 R2，接收端却同时有 R1 和 R2。证据见 observed.txt 第 24–25 行。回 U 查写入和回执的顺序，再回 G 核对接收端能力。'],['T-3 → E-3','接收端复用','回到 R 核验','重试返回 R1。最终组十个用例通过，接收端只留一条。本例未验证真实接口、并发和去重键过期。']];
-function trace(i){all('#traceGrid button').forEach((b,j)=>on(b,i===j));put('traceText',trail[i][3])}
-buttons('traceGrid',trail,x=>'<b>'+x[0]+'</b><strong>'+x[1]+'</strong><small>'+x[2]+'</small>',trace);trace(3);
+// Draw links only while a skill is being explored. Positions follow the responsive columns.
+const wires=document.createElementNS('http://www.w3.org/2000/svg','svg')
+wires.id='mapWires'
+wires.setAttribute('aria-hidden','true')
+$('directory').append(wires)
+const leaves=all('#directory button')
+function showRelations(source){
+ wires.replaceChildren()
+ const key=source?.dataset.key
+ const required=key?(registry['sugar-'+key].required||[]).map(s=>s.slice(6)):[]
+ const next=key?skills[key][4]:[]
+ const optional=key?(registry['sugar-'+key].optional||[]).map(s=>s.slice(6)):[]
+ const box=$('directory').getBoundingClientRect()
+ const anchor=b=>{
+  const r=b.getBoundingClientRect()
+  return [r.left-box.left+3,r.top-box.top+r.height/2]
+ }
+ const lines=[]
+ for(const b of leaves){
+  const k=b.dataset.key
+  const linked=required.includes(k)||optional.includes(k)||next.includes(k)
+  b.classList.toggle('related',linked||b===source)
+  b.classList.toggle('mutedNode',!!source&&!linked&&b!==source)
+  if(!linked)continue
+  const [x,y]=anchor(source),[u,v]=anchor(b)
+  const bend=x===u?x-18:(x+u)/2
+  lines.push(`<path pathLength="1" d="M${x} ${y} C${bend} ${y} ${bend} ${v} ${u} ${v}"/><circle cx="${u}" cy="${v}" r="3"/>`)
+ }
+ wires.innerHTML=lines.join('')
+}
+for(const leaf of leaves){
+ leaf.onpointerenter=leaf.onfocus=()=>showRelations(leaf)
+ leaf.onpointerleave=leaf.onblur=()=>showRelations(null)
+}
+window.addEventListener('resize',()=>{if(wires.childElementCount)showRelations(null)})
 
+</script>
+<script>
 const jobs=[
 ['许可占位','仅用于模拟 09:30 至 11:00 仿真器不可用。复查时刻不能保证获得许可。'],
 ['固定复现条件','工程师先锁定版本、角点、种子、检查器和命令。缺少输入就标记依赖受阻。'],
@@ -3427,7 +3877,7 @@ const [skill,title,text]=[
  ['spec','明确离线简报的交付范围','将可交付的证据与仍待重放的技术结论分开记录。']
 ][i]
 put('scenarioTitle',title);put('scenarioText',text);put('scenarioSkill',nameOf(skill)+' ↗')
-$('scenarioSkill').onclick=()=>{go('architecture');arch(skill);$('passport').scrollIntoView({block:'start'})}
+$('scenarioSkill').onclick=()=>{go('architecture');arch(skill)}
 const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
 $('plot').innerHTML='<div class="lane"><div></div><div class="axis">'+['09:30','12:00','13:30','15:15','15:45'].map((a,n)=>'<span style="left:'+ [0,40,64,92,100][n]+'%">'+a+'</span>').join('')+'</div></div>'+['工程师','仿真器','分析代理'].map((n,j)=>'<div class="lane"><b>'+n+'</b><div class="track">'+z[7].filter(y=>y[1]===j).map(([k,_,a,b])=>'<button class="bar" title="'+jobs[k][0]+'" data-row="'+j+'" data-ticket="'+k+'" style="left:'+a/3.75+'%;width:'+(b-a)/3.75+'%">T-'+k+'</button>').join('')+'</div></div>').join('');
 const at=t=>String(Math.floor((570+t)/60)).padStart(2,'0')+':'+String((570+t)%60).padStart(2,'0');
@@ -3437,18 +3887,20 @@ return '<h4>'+n+'</h4>'+(x.length?x.map(([k,_,a,b])=>'<button class="timeButton"
 all('[data-ticket]').forEach(b=>b.onclick=()=>chooseTicket(+b.dataset.ticket));put('missing',z[9]);$('explain').innerHTML='<div class="cap">G　/　排期判断</div><h3>'+z[4]+'</h3><p>'+z[5]+'</p>';chooseTicket(z[8])}
 buttons('situations',situations,x=>x[0],schedule);schedule(0);
 $('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar-implement/scripts/plan.py examples/'+situations[sit][6]+'.json');
+</script>
+<script>
 const chapters=all('.chapter');
 chapters.forEach(c=>{let a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<span class="num">'+c.id.slice(1)+'</span>'+c.querySelector('h2').textContent.split(' · ')[0];a.onclick=e=>{e.preventDefault();go(c.id,true)};$('index').appendChild(a)});
 all('.codeWrap').forEach(w=>{const btn=document.createElement('button');btn.textContent='复制';btn.onclick=()=>copy(btn,w.querySelector('code').textContent);w.appendChild(btn)});
 const shelves=['全部','入门','实践','复盘','记录']
 let shelf=0
 buttons('shelves',shelves,x=>x,i=>{shelf=i;$('query').value='';filter();window.scrollTo(0,0)})
-for(const code of all('.chapter :not(pre)>code, .catalog td code')){
+for(const code of all('.chapter :not(pre)>code')){
  const key=code.textContent.slice(7)
  if(!ids.includes(key)||code.textContent!==nameOf(key)||code.closest('a,pre'))continue
  const b=document.createElement('button')
  b.className='skillRef';b.textContent=code.textContent
- b.onclick=()=>{go('architecture');arch(key);$('passport').scrollIntoView({block:'start'})}
+ b.onclick=()=>{go('architecture');arch(key)}
  code.replaceWith(b)
 }
 function filter(){
@@ -3461,26 +3913,15 @@ function filter(){
  if(ok){count++;if(q){let it=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let nodes=[];while(it.nextNode())if(it.currentNode.parentNode.tagName!=='BUTTON'||it.currentNode.parentNode.classList.contains('skillRef'))nodes.push(it.currentNode);
  for(let t of nodes){let p=t.nodeValue.toLowerCase().indexOf(q);if(p<0)continue;let f=document.createDocumentFragment(),s=t.nodeValue;
  while(p>=0){f.appendChild(document.createTextNode(s.slice(0,p)));let m=document.createElement('mark');m.textContent=s.slice(p,p+q.length);f.appendChild(m);s=s.slice(p+q.length);p=s.toLowerCase().indexOf(q)}f.appendChild(document.createTextNode(s));t.replaceWith(f)}}}
- });put('found',count+' / 17 章');$('none').hidden=count>0;
+ });put('found',count+' / '+chapters.length+' 章');$('none').hidden=count>0;
 }
 $('query').oninput=()=>{shelf=0;filter();window.scrollTo(0,0)};
-function go(key,keep=false,push=true){
- let target=$(key),section=target?.closest('.chapter')||null;
- let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
- for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
- all('nav button').forEach(b=>on(b,b.dataset.tab===id));
- if(section&&section.hidden)keep=false;
- if(!keep&&($('query').value||shelf)){shelf=0;$('query').value='';filter()}
- document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',schedule:'排期推演',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
- if(push&&location.hash!=='#'+key)history.pushState(null,'','#'+key);
- if(section)(section.querySelector('mark')||target||section).scrollIntoView({block:'start'});else window.scrollTo(0,0);highlight()
-}
 function highlight(){if($('book').hidden)return;const vis=chapters.filter(c=>!c.hidden),c=vis.filter(n=>n.getBoundingClientRect().top<145).pop()||vis[0];all('#index a').forEach(a=>a.classList.toggle('sel',a.hash==='#'+c?.id))}
-all('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('toc').onclick=()=>go('book',true);$('print').onclick=()=>window.print();
+all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('toc').onclick=()=>go('book',true);$('print').onclick=()=>window.print();
 window.addEventListener('scroll',highlight,{passive:true});
-window.addEventListener('hashchange',()=>go(location.hash.slice(1),true,false));
+
 window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchBook()}});
-filter();go(location.hash.slice(1),false,false);
+filter();bookReady=true;go(location.hash.slice(1),false,false);
 
 </script>
 </body></html>

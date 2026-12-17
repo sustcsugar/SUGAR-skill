@@ -72,7 +72,7 @@ function gallery(){
   }
  }
  $('motion').onclick=()=>pause(!frozen);$('reset').onclick=reset;
- media.addEventListener('change',()=>pause(media.matches));
+ media.addEventListener?.('change',()=>pause(media.matches));
  pause(frozen);bind();
  const ro=new ResizeObserver(size);ro.observe(cv);
  const io=new IntersectionObserver(es=>{
@@ -85,7 +85,6 @@ function gallery(){
    if(k===id)return;
    from=!frozen&&active&&prev.length?prev:null;
    start=performance.now();oldClosed=closed;id=k;
-   put('plate','Fig. 0'+(k+1));put('plateName',stages[k][1].toUpperCase());
    cv.setAttribute('aria-label',stages[k][2]+'纸雕，拖动或按方向键旋转，按回车复位');
    reset()
  }
@@ -97,15 +96,15 @@ function figureIcon(k){
  return '<svg class="folio" viewBox="0 0 58 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".9">'+layers.map(points=>'<path d="M'+points.map(([x,y])=>(29+(x-x0-w/2)*z).toFixed(2)+' '+(27+(y-y0-h/2)*z).toFixed(2)).join('L')+'Z"/>').join('')+'</svg>'
 }
 const turn=gallery();
+buttons('forms',stages,([,name,label],i)=>figureIcon(i)+
+ '<span class="stageText"><span>'+name+'</span><b>'+label+'</b></span>',refresh,'stage')
 function refresh(k){
+ step=k;
+ all('#forms button').forEach((el,i)=>on(el,i===k));
  turn(k);
  put('plateNo','0'+(k+1));put('pageNo','0'+(k+1)+' / 05');
  put('formName',stages[k][2]+'　'+stages[k][1]);put('artNote',stages[k][4]);
 }
-function focusWork(){
- $('work').focus({preventScroll:true});$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
-}
-$('enter').onclick=focusWork;
 $('top').onclick=()=>window.scrollTo(0,0);
 function searchBook(){
  if($('book').hidden)go('book');else window.scrollTo(0,0);
@@ -122,7 +121,7 @@ let immersive=false;
 function exhibit(enter){
  immersive=enter;
  document.body.classList.toggle('exhibit',enter);
- for(const el of all('header,footer,.title,#stages,#work,.skip'))el.inert=enter;
+ for(const el of all('header,footer,#subtitle,#forms,#work,.skip'))el.inert=enter;
  if(enter){
   displayMode.setAttribute('role','dialog');displayMode.setAttribute('aria-modal','true');
   displayMode.setAttribute('aria-label','SUGAR 纸雕画廊');
@@ -131,7 +130,7 @@ function exhibit(enter){
  }
  (enter?$('leave'):expand).focus({preventScroll:true});
 }
-function stepArt(d){step=(step+5+d)%5;refresh(step)}
+function stepArt(d){refresh((step+5+d)%5)}
 expand.onclick=()=>exhibit(true);
 $('leave').onclick=()=>exhibit(false);
 $('beforeArt').onclick=()=>stepArt(-1);

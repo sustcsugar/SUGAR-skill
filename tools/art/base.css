@@ -19,15 +19,15 @@ svg{display:block;width:1em;height:1em}
 .frame{width:calc(100% - var(--edge)*2);max-width:1800px;margin-inline:auto}
 header{position:sticky;inset:0 0 auto;background:var(--paper);z-index:10}
 .mast{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line)}
-.brand,#search,nav,nav button,.handling,.handling button,.plate,.edition,.action,.spread,.actions,.kicker,.pageTitle,.workTitle,.fold,footer,footer>div{display:flex;align-items:center}
+.brand,#search,nav,nav a,.handling,.handling button,.plate,.edition,.action,.spread,.actions,.kicker,.pageTitle,.workTitle,.fold,footer,footer>div{display:flex;align-items:center}
 .brand{justify-self:start;gap:10px;font-weight:700;letter-spacing:-.055em;font-size:21px}
 .brand svg{color:var(--hot);width:32px;height:32px}
 nav{gap:clamp(24px,3.6vw,68px)}
-nav button,#search{height:46px;font-weight:500;font-size:14px;white-space:nowrap;justify-content:center}
-nav button{position:relative;color:var(--mute)}
-nav button[aria-pressed=true]{color:var(--ink);font-weight:600}
-nav button:before{position:absolute;content:'';width:6px;height:6px;clip-path:circle();background:var(--hot);left:-13px;transform:scale(0);transition:transform .25s}
-nav button[aria-pressed=true]:before{transform:scale(1)}
+nav a,#search{height:46px;font-weight:500;font-size:14px;white-space:nowrap;justify-content:center}
+nav a{text-decoration:none;line-height:1.4;position:relative;color:var(--mute)}
+nav a[aria-current=page]{color:var(--ink);font-weight:600}
+nav a:before{position:absolute;content:'';width:6px;height:6px;clip-path:circle();background:var(--hot);left:-13px;transform:scale(0);transition:transform .25s}
+nav a[aria-current=page]:before{transform:scale(1)}
 #search{gap:8px;justify-self:end}
 #search kbd{color:var(--mute);font:13px var(--grotesk);margin-left:6px}
 .cap,.label,.serial{font:500 12px/1.45 var(--mono);letter-spacing:.08em}
@@ -78,7 +78,7 @@ h2{font-size:clamp(26px,2.25vw,40px);letter-spacing:-.025em}
 h3{font-size:19px}
 h4{font-size:15px}
 @media(hover:hover){
- button:hover,nav button:hover,#stages .stage:hover,a:hover,.link:hover{color:var(--red)}
+ button:hover,nav a:hover,#stages .stage:hover,a:hover,.link:hover{color:var(--red)}
  .link:hover{text-decoration:underline}
  .stage:hover .folio{transform:translateY(-4px) rotate(-8deg)}
  #enter:hover .ico{translate:0 4px}
