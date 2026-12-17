@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
+sys.path.insert(0, str(ROOT / 'skills/sugar-create-skill/scripts'))
+from suite_dependencies import resolve_skills
 
 def fingerprints(base):
     result = {}
@@ -24,24 +24,6 @@ def fingerprints(base):
     if 'SKILL.md' not in result:
         raise ValueError(f'缺少 SKILL.md {base}')
     return result
-
-
-def resolve_skills(graph, roots, optional=False):
-    done, active = [], set()
-    def visit(name):
-        if name not in graph or name in active:
-            raise ValueError(f'Missing or cyclic dependency: {name}')
-        if name in done:
-            return
-        active.add(name)
-        for key in (['required','optional'] if optional else ['required']):
-            for dep in graph[name].get(key, []):
-                visit(dep)
-        active.remove(name)
-        done.append(name)
-    for name in roots:
-        visit(name)
-    return done
 
 
 def registry(root):

@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1]/'skills/sugar-create-skill/scripts/scope.py'
+sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location('scope', SCRIPT)
 scope = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scope)
@@ -95,6 +96,33 @@ class ScopeTest(unittest.TestCase):
         text = (self.suite/'skills/sugar-audit/SKILL.md').read_text(encoding='utf8')
         self.assertNotIn('约定正文', text)
         self.assertIn(call, text)
+
+    def test_copy_suite_dependencies(self):
+        for name in ('base', 'mid', 'task'):
+            self.cli('create', name, '--scope', 'suite', '--description', name,
+                     '--body', name, '--apply')
+        data = json.loads(self.registry.read_text())
+        data['skills']['sugar-mid']['required'] = ['sugar-base']
+        data['skills']['sugar-task']['required'] = ['sugar-mid', 'sugar-base']
+        self.registry.write_text(json.dumps(data))
+        args = ('migrate', 'sugar-task', '--from', 'suite', '--to', 'personal')
+        self.assertIn('sugar-base', self.cli(*args))
+        self.assertFalse(self.personal.exists())
+        self.cli(*args, '--rename', 'sugar-mid', '--apply', fail=True)
+        self.cli('migrate', 'sugar-mid', '--from', 'suite', '--to', 'personal',
+                 '--move', '--apply', fail=True)
+        self.assertFalse(self.personal.exists())
+        self.cli('migrate', 'sugar-mid', '--from', 'suite', '--to', 'personal', '--apply')
+        mid = self.personal/'sugar-mid/SKILL.md'
+        original = mid.read_bytes()
+        mid.write_bytes(b'private')
+        self.cli(*args, '--apply', fail=True)
+        self.assertFalse((self.personal/'sugar-task').exists())
+        self.assertEqual(mid.read_bytes(), b'private')
+        mid.write_bytes(original)
+        self.cli(*args, '--apply')
+        self.assertEqual({p.name for p in self.personal.iterdir()}, set(data['skills']))
+        self.assertTrue((self.suite/'skills/sugar-task').exists())
 
     def test_bound_suite_and_references(self):
         with patch.dict(os.environ, {'SUGAR_ROOT': ''}), patch.object(Path, 'home', return_value=self.root):

@@ -3,6 +3,7 @@ import json
 import re
 from install import registry, resolve_skills
 from release import ROOT, package_files
+from suite_dependencies import calls_assets
 
 def verify():
     data=registry(ROOT)
@@ -24,8 +25,7 @@ def verify():
                     raise ValueError('External implementation '+name)
     for name, config in data['skills'].items():
         text = (ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
-        calls_assets = 'Call the Skill tool for "sugar-assets".' in text.splitlines()
-        if '<!-- SUGAR assets -->' in text or calls_assets != ('sugar-assets' in config.get('required', [])):
+        if '<!-- SUGAR assets -->' in text or calls_assets(text) != ('sugar-assets' in config.get('required', [])):
             raise ValueError('Check sugar-assets dependency: '+name)
     manifest=json.loads((ROOT/'vendor/manifest.json').read_text(encoding='utf8'))
     for name,record in manifest.items():

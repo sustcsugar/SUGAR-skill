@@ -1,10 +1,10 @@
 # ISSUE-003 · 资产依赖阻断套件技能复制
 
-状态：已复现。
+状态：已解决。
 
 ## 现象与证据
 
-以空的个人目录运行 `python3 skills/sugar-create-skill/scripts/scope.py migrate sugar-review --from suite --to personal`。基线 3b59a5e 预览成功，当前工作区因必需依赖退出 2。对照 sugar-go 在两版都成功。
+以空的个人目录运行 `python3 skills/sugar-create-skill/scripts/scope.py migrate sugar-review --from suite --to personal`。基线 3b59a5e 预览成功，修复前因必需依赖退出 2。对照 sugar-go 在两版都成功。
 
 ## 影响与解决条件
 
@@ -12,4 +12,4 @@
 
 ## 关联与结果
 
-关联 [范围管理说明](../../skills/sugar-create-skill/references/scopes.md)。待修复后回验。
+关联 [范围管理说明](../../skills/sugar-create-skill/references/scopes.md)。安装与迁移共用依赖解析。20 个技能分别复制到空目录，结果与按需安装一致。回归测试覆盖依赖复用、冲突、重命名冲突和保护被引用的源技能。

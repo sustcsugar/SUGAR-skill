@@ -10,6 +10,8 @@ import stat
 import sys
 import tempfile
 
+from suite_dependencies import calls_assets, resolve_skills
+
 SCOPES = ('project', 'personal', 'suite')
 DEFAULTS = dict(default_scope='ask', project_path='.agents/skills',
                 personal_path='skills', suite_root='auto')
@@ -213,6 +215,27 @@ def document(args, name, source):
     return header+sep+content
 
 
+def plan_dependencies(graph, source, dest, scope, project, settings):
+    pending = []
+    for name in resolve_skills(graph, [source.name])[:-1]:
+        origin = source.parent / skill_name(name)
+        guard(origin)
+        target = folder(scope, name, project, settings)
+        if target == dest or origin in target.parents:
+            raise ValueError(f'依赖目录冲突 {name}')
+        expected = snapshot(origin)
+        if Path('SKILL.md') not in expected:
+            raise ValueError(f'依赖缺少 SKILL.md {name}')
+        if target.exists():
+            if snapshot(target) != expected:
+                raise ValueError(f'已有不同内容的依赖 {name}')
+            print('复用依赖', name)
+        else:
+            print('准备复制依赖', name)
+            pending.append((origin, target, expected))
+    return pending
+
+
 def run(args):
     path = config_path()
     guard(path)
@@ -246,6 +269,7 @@ def run(args):
         raise ValueError('目标已存在或目录嵌套，禁止覆盖')
     text = document(args, name, source)
     registry = None
+    pending = []
     if scope == 'suite':
         if '<!-- SUGAR assets -->' in text:
             raise ValueError('请先将旧版内嵌约定改为按需调用 sugar-assets')
@@ -253,16 +277,14 @@ def run(args):
         manifest = read_json(registry)
         if name in manifest['skills']:
             raise ValueError('技能已注册')
-        required = 'Call the Skill tool for "sugar-assets".' in text.splitlines()
+        required = calls_assets(text)
         if required and 'sugar-assets' not in manifest['skills']:
             raise ValueError('套件缺少 sugar-assets')
         manifest['skills'][name] = {'required': ['sugar-assets']} if required else {}
     if source and args.origin == 'suite':
         registry_path = source.parents[1]/'skills.json'
         manifest = read_json(registry_path)
-        record = manifest['skills'][args.name]
-        if record.get('required'):
-            raise ValueError('请先处理套件必需依赖，再迁出独立技能')
+        pending = plan_dependencies(manifest['skills'], source, dest, scope, project, settings)
         if args.move:
             del manifest['skills'][args.name]
             vendor = source.parents[1]/'vendor/manifest.json'
@@ -284,8 +306,16 @@ def run(args):
         print('同步 skills.json；请继续核对导航、文档、依赖和测试')
     if not args.apply:
         return
-    dest.mkdir(parents=True, exist_ok=False)
+    created = []
     try:
+        for origin, target, expected in pending:
+            target.mkdir(parents=True, exist_ok=False)
+            created.append(target)
+            shutil.copytree(origin, target, dirs_exist_ok=True, symlinks=True)
+            if snapshot(target) != expected or snapshot(origin) != expected:
+                raise ValueError(f'依赖校验失败 {target.name}')
+        dest.mkdir(parents=True, exist_ok=False)
+        created.append(dest)
         if source:
             shutil.copytree(source, dest, dirs_exist_ok=True, symlinks=True)
             if snapshot(dest) != files:
@@ -301,7 +331,8 @@ def run(args):
         if registry:
             save_json(registry, manifest)
     except Exception:
-        shutil.rmtree(dest)
+        for target in reversed(created):
+            shutil.rmtree(target)
         raise
     if source and args.move:
         if snapshot(source) != files:
