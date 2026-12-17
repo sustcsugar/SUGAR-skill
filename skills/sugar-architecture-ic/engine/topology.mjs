@@ -1,3 +1,4 @@
+import {design,resolveDesign} from './model/design.mjs'
 import {instancePlans} from './representation/scene.mjs'
 import {canonical} from './representation/layouts.mjs'
 import {isDeepStrictEqual as equal} from 'node:util'
@@ -31,6 +32,11 @@ export function analyze(m,t){
   return m.modules.filter(g=>g.instances.length>1)
 }
 export function checkView(m,t,ir){
+  const original=ir
+  if(ir.version===3){
+    const {graph,panels,nets}=resolveDesign(design(ir))
+    ir={...graph,modules:graph.modules.length?graph.modules:undefined,panels,connections:original.connections}
+  }
   const repeated=analyze(m,t)
   const v=t.views?.[ir.viewId]
   requireThat(v?.drawing&&v.layout,'choose drawing and layout')
@@ -75,6 +81,7 @@ export function checkView(m,t,ir){
     const inside=id=>children.some(n=>n.id===id.split('.')[0])
     const links=t.edges.filter(e=>[].concat(e.from).some(inside)&&[].concat(e.to).some(inside))
     requireThat(nodes.length&&nodes.every(n=>n.label),'R009 missing child labels')
+    if(original.version===3)original.modules.find(n=>n.id===b.id).detail=d
     d.nodes=nodes
     d.links=links
     d.edges=links.map(e=>e.id)

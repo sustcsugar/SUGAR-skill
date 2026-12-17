@@ -1,6 +1,6 @@
-# IR v1
+# 自动布局与端口
 
-顶层必填 version 取 1、title、modules、connections。theme 选 paper（默认）、night、mono。columns 为每行最多模块数，默认 1。按结构层次排布，行内按输入顺序等宽，末行占满。横向流水线选单行，阵列设列数，分层存储用单列。full 为 true 独占一行。bus 自动占满一行，竖向互联可用普通多端口模块配 alignPorts 和左右端口。
+顶层必填 version 取 3、title、modules、connections。六维配置见 [统一 IR](unified.md)。layout.columns 为每行最多模块数，默认 1。按结构层次排布，行内按输入顺序等宽，末行占满。横向流水线选单行，阵列设列数，分层存储用单列。full 为 true 独占一行。bus 自动占满一行，竖向互联可用普通多端口模块配 alignPorts 和左右端口。
 
 ## 模块
 

@@ -24,7 +24,7 @@ export function session(dir){
     const v=views?.[id]
     if(!Object.hasOwn(views||{},id)||!v.drawing||!v.layout||['__proto__','constructor','prototype'].includes(id))throw Error('Missing view')
     const {repeat,...view}=v
-    return {view:hash([digest,graph,view]),repeat:hash(repeat||{}),layout:v.layout,needsRepeat:repeated.some(g=>g.instances.some(x=>v.nodes?.includes(x)))}
+    return {view:hash([digest,graph,view]),repeat:hash(repeat||{}),layout:v.layout,drawing:v.drawing,needsRepeat:repeated.some(g=>g.instances.some(x=>v.nodes?.includes(x)))}
   }
   function confirm(step,id,source,answer){
     if(!source?.trim()||!answer?.trim())throw Error('Supply user reply and its source')
@@ -57,7 +57,8 @@ export function session(dir){
     const id=ir.viewId,d=topology(id),v=s.views[id]
     if(v?.view?.digest!==d.view||!v.view.source||v.repeat?.digest!==d.repeat||!v.repeat.source)throw Error('Missing or expired view decisions')
     if(ir.panels&&!ir.panels.some(p=>p.layout===d.layout))throw Error('Layout differs from confirmed choice')
-    if(!ir.panels&&d.layout!=='grid')throw Error('Engineering view requires grid layout')
+    if(!ir.panels&&(ir.layout?.type||ir.layout||'grid')!==d.layout)throw Error('Layout differs from confirmed choice')
+    if(ir.version===3&&(ir.drawing?.type||ir.drawing||'architecture')!==d.drawing)throw Error('Drawing differs from confirmed choice')
     const input=hash(ir)
     if(mode==='rebuild'&&v.last!==input)throw Error('Rebuild requires the previously delivered design')
     return (result,output)=>{

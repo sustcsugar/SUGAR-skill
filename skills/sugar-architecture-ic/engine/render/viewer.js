@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id)
 const template='<!doctype html>\n'+document.documentElement.outerHTML
-const {ir:initial,themes,schema}=JSON.parse($('payload').textContent)
+const {ir:initial,schema,contract}=JSON.parse($('payload').textContent)
 const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),JSON.parse($('payload').textContent).visibility)
 let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1,markup
 const undoStack=[],stage=$('stage'),main=stage.parentElement
@@ -24,7 +24,7 @@ function select(id){
   stage.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('active',g.dataset.id===id))
   $('selection').textContent=n?n.id:'拖动模块或选中后用方向键微调'
   syncInstances(id)
-  $('span').hidden=n?.type!=='bus'||!!n.members
+  $('span').hidden=!canFreeze()||n?.type!=='bus'||!!n.members
   $('span').value=n?.slot?.w||0
   $('rotation').value=n?.rotation||0
   $('mirror').value=n?.mirror||'none'
@@ -34,14 +34,14 @@ function select(id){
   if(n)status(n.label+'  ·  '+(n.symbol||n.type)+'  ·  '+scene.wires.filter(w=>[w.from,w.to].some(s=>s.startsWith(id+'.'))).map(w=>w.key).join('   /   '))
 }
 function draw(next,record=true){
-  const result=compile(next,schema)
+  const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
     status('调整未应用 · '+err.code+' · '+err.subject,true)
     return false
   }
-  const theme=next.theme||'paper',p=themes[theme]
-  const source=svg(result.scene,p)
+  const theme=next.theme||'paper',p=paletteFor(theme)
+  const source=render(result.scene,p,true)
   const previous=stage.innerHTML
   stage.innerHTML=source
   const overflow=[...stage.querySelectorAll('text')].find(t=>t.getBBox().width>Number(t.dataset.limit)+.5)
@@ -55,7 +55,8 @@ function draw(next,record=true){
   ir=next;scene=result.scene;markup=source
   document.title=scene.title
   for(const [k,v] of Object.entries({ink:p.ink,bg:p.bg,muted:p.muted,rule:p.group[1],surface:p.group[0]}))document.body.style.setProperty('--'+k,v)
-  $('theme').value=theme
+  $('theme').value=typeof theme==='object'?'custom':theme
+  for(const id of ['connect','kind','automatic','remove','ungroup','extend','groupMaker','tiles','search','category'])$(id).hidden=!canFreeze()
   $('undo').disabled=!undoStack.length
   size()
   pending=null
@@ -74,7 +75,7 @@ function change(patch){
 }
 function move(dx,dy){
   const group=scene.groups.find(g=>g.id===selected)
-  if(group){
+  if(group&&canFreeze()){
     const next=structuredClone(ir)
     next.edits??={}
     for(const id of group.members){
@@ -110,7 +111,7 @@ stage.onpointermove=e=>{
   drag.dx=Math.round((e.clientX-drag.x)/ratio)
   drag.dy=Math.round((e.clientY-drag.y)/ratio)
   const b=scene.blocks.find(n=>n.id===selected)
-  const [x,y]=vector(inverse(b.matrix),drag.dx,drag.dy)
+  const [x,y]=vector(inverse(b.matrix||identity),drag.dx,drag.dy)
   drag.g.setAttribute('transform','translate('+x+' '+y+')')
 }
 stage.onpointercancel=()=>{if(bend){bend=null;overlay()}drag?.g.removeAttribute('transform');drag=null}
@@ -122,11 +123,11 @@ stage.onpointerup=e=>{
   if(dx||dy)move(dx,dy)
 }
 document.onkeydown=e=>{
-  if(editing&&!['INPUT','SELECT'].includes(e.target.tagName)){
+  if(editing&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){
     if(e.key==='Delete')return removeSelected()
     if(e.key==='Escape'){connecting=false;pending=null;select('');return}
   }
-  if(!editing||!selected||drag||['INPUT','SELECT'].includes(e.target.tagName))return
+  if(!editing||!selected||drag||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
   if(d){e.preventDefault();move(...d.map(x=>x*(e.shiftKey?8:1)))}
 }
@@ -134,8 +135,8 @@ function orientSelected(){
   if(!selected)return
   const before=scene.blocks.find(b=>b.id===selected)
   const rotation=Number($('rotation').value),mirror=$('mirror').value
-  const next=ir.canvas?freeze():structuredClone(ir)
-  if(ir.canvas){
+  const next=ir.canvas&&canFreeze()?freeze():structuredClone(ir)
+  if(ir.canvas&&canFreeze()){
     const mod=allNodes(next.modules).find(m=>m.id===selected)
     const box=mod.box
     if(rotation%180!==before.rotation%180){
@@ -185,7 +186,7 @@ function download(ext,data,type){
 $('vector').onclick=()=>download('svg',layers.exportSvg(markup),'image/svg+xml')
 $('json').onclick=()=>download('json',JSON.stringify(ir,null,2),'application/json')
 $('save').onclick=()=>{
-  const data=JSON.stringify({ir,themes,schema,visibility:layers.state}).replaceAll('<','\\u003c')
+  const data=JSON.stringify({ir,schema,contract,visibility:layers.state}).replaceAll('<','\\u003c')
   download('html',template.replace($('payload').textContent,()=>data),'text/html')
 }
 $('raster').onclick=async()=>{
@@ -198,6 +199,18 @@ $('raster').onclick=async()=>{
     canvas.toBlob(blob=>blob?download('png',blob):status('图片过大，请导出 SVG',true))
   }catch{status('PNG 导出失败，请导出 SVG',true)}
   finally{URL.revokeObjectURL(img.src)}
+}
+$('openIR').onclick=()=>{
+  $('sourceIR').value=JSON.stringify(ir,null,2)
+  $('irError').textContent=''
+  $('sourceDialog').showModal()
+}
+$('closeIR').onclick=()=>$('sourceDialog').close()
+$('applyIR').onclick=()=>{
+  try{
+    if(draw(design(JSON.parse($('sourceIR').value))))$('sourceDialog').close()
+    else $('irError').textContent=$('status').textContent
+  }catch(e){$('irError').textContent=e.message}
 }
 initEditor()
 draw(ir,false)

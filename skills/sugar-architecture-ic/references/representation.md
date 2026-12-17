@@ -7,11 +7,11 @@
 | 堆叠实例 | stack | 前景块标数量，背后错位显示轮廓，无外框 |
 | 首尾实例与省略号 | ellipsis 或 ends | 省略符仍持有所有中间实例 ID，至少三个成员 |
 | 阵列加局部放大 | array-detail | 高亮目标，另画对应详图 |
-| 全部展开 | expanded 或 all | 工程图逐个显示真实模块，论文图在组内逐格列出 |
+| 全部展开 | expanded 或 all | 自动布局逐个显示真实模块，分区布局在组内逐格列出 |
 | 单块聚合 | collapsed | 单块标实际数量 |
 | 阵列 | array | 按有序成员列表填充网格 |
 
-## 工程图与编辑
+## 自动布局与编辑
 
 [四路 PE 示例](../examples/cells/instances.json)用顶层 instanceGroups 引用已定义的同级同类叶节点，保留原始坐标、独立端口与路径。也可在单个模块上用 repeat 或 members 声明同构实例，二者互斥。repeat 产生 pe[0] 等稳定 ID，members 直接使用给定 ID。未指定表达时默认展开。不同实例组不能共用成员。
 
@@ -25,9 +25,9 @@
 
 ## 共享场景
 
-instances 记录真实 ID、当前可见块 owner 和单元索引 cell。visuals.cells[].sources 记录反向映射。connections 逐条保留逻辑端点，paths 字段索引场景中的几何路径。internal 表示组内隐藏连接。折叠只改变可见性，不短接通道。工程模式保留 physical 快照供编辑，论文模式保留出版文字和检查信息。两种 IR 的布局单位、网络定义和详图内容仍有差异。
+instances 记录真实 ID、当前可见块 owner 和单元索引 cell。visuals.cells[].sources 记录反向映射。connections 逐条保留逻辑端点，paths 字段索引场景中的几何路径。internal 表示组内隐藏连接。折叠只改变可见性，不短接通道。场景按需保存物理坐标、文字与检查信息。
 
-## 论文图配置
+## 分区配置
 
 将视图的 repeat 按模块类型填写，在对应块上增加 representation。members 顺序来自清单及设计语义。布局算法在指定外框内分配单元，外部连线终止在组边界。
 

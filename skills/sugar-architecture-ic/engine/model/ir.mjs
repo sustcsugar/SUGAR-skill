@@ -31,7 +31,7 @@ export function normalize(ir,schema){
       case 'boolean':if(typeof v!=='boolean')fail('S_BOOLEAN',path)
     }
   }
-  check(ir,schema,'$')
+  check(ir,schema.$defs.portGraph,'$')
   if(errors.length)return {errors}
   const groups=instancePlans(ir)
   const nodes=[], ports=new Map(), ids=new Set(), used=new Set(), edges=[]
@@ -101,7 +101,8 @@ export function normalize(ir,schema){
         if(used.has(p.key))fail('P_REUSED',p.key)
         used.add(p.key)
       }
-      edges.push({...e,src,dst,key})
+      if(e.bits&&[src,dst].some(p=>p.width&&p.width!==e.bits))fail('P_WIDTH',key)
+      edges.push({...e,src,dst,key,...(e.id&&a.length>1?{id:e.id+'['+i+']'}:{})})
     })
   }
   return {errors,roots,nodes,edges,ports,groups}

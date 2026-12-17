@@ -17,7 +17,7 @@
 ```json
 {"revision":1,"nodes":[{"id":"top","parent":null},{"id":"p0","parent":"top"},{"id":"p1","parent":"top"}],
  "edges":[{"id":"d","from":"p0","to":"p1","kind":"data","bits":32}],
- "views":{"main":{"drawing":"数据通路","layout":"pipeline","nodes":["p0","p1"],"edges":["d"],"repeat":{"PIPE":"all"}}}}
+ "views":{"main":{"drawing":"datapath","layout":"pipeline","nodes":["p0","p1"],"edges":["d"],"repeat":{"PIPE":"all"}}}}
 ```
 
 向用户展示包含树摘要和关键数据流。分别列出适合当前目标的绘图类型、布局选择，各给一个推荐和具体理由，允许组合或自定义。等待选择。用户已经指定的项目标为已选。
@@ -32,7 +32,7 @@
 
 ## 3 分析重复并询问
 
-运行 `node bin/hwdiagram.mjs analyze modules.json topology.json`。按返回类型核实实例是否同构、顺序是否有意义。两种模式都可选择下列表达，V1 可以在编辑布局时切换，V2 交付只读 HTML 与印刷图。逐组列出数量、推荐及理由，询问选择，可一次批量回复。无重复则跳过。以八路计算单元为例：
+运行 `node bin/hwdiagram.mjs analyze modules.json topology.json`。按返回类型核实实例是否同构、顺序是否有意义。逐组确认以下表达，记录在 representation 中。可编辑 HTML 支持切换。逐组列出数量、推荐及理由，询问选择，可一次批量回复。无重复则跳过。以八路计算单元为例：
 
 - 堆叠实例，概览节省空间，标出 ×8。
 - 首尾实例与省略号，保留编号方向及中间实例范围。
@@ -43,7 +43,7 @@
 
 ## 确认凭据
 
-在工作目录运行 CLI，下列命令中的尖括号要替换为真实回复及其上下文来源。每次用户答复后立即记录对应步骤，不预填、不代答。view 在填写视图后记录，repeat 在填入重复实例选择后记录。没有重复实例时自动跳过最后一步。工程模式 layout 取 grid，论文模式取主面板 layout。
+在工作目录运行 CLI，下列命令中的尖括号要替换为真实回复及其上下文来源。每次用户答复后立即记录对应步骤，不预填、不代答。view 在填写视图后记录，repeat 在填入重复实例选择后记录。没有重复实例时自动跳过最后一步。view 中的 drawing 和 layout 分别与 drawing.type 和 layout.type 一致。
 
 ```sh
 node bin/hwdiagram.mjs confirm . inventory --source "<来源>" --answer "<原话>"

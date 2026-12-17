@@ -5,7 +5,7 @@ import {identity} from '../geometry/orientation.mjs'
 import {overlap} from '../geometry/segments.mjs'
 
 // Leave the physical graph intact. Each boundary pin keeps the original endpoint key.
-export function engineeringView(model,ir){
+export function projectGroups(model,ir){
   const nodesById=new Map(model.nodes.map(n=>[n.id,n]))
   const proxies=new Map(),visuals=[],details=[],groups=[]
   for(const plan of model.groups){

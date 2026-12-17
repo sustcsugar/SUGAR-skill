@@ -1,0 +1,228 @@
+{
+  "version": 3,
+  "title": "Parallel compute · 4 lanes",
+  "canvas": {
+    "width": 860,
+    "height": 620
+  },
+  "modules": [
+    {
+      "id": "src",
+      "type": "memory",
+      "label": "Input",
+      "box": {
+        "x": 40,
+        "y": 163,
+        "w": 132,
+        "h": 312
+      },
+      "ports": [
+        {
+          "id": "Q",
+          "side": "right",
+          "direction": "out",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "pe0",
+      "label": "PE 0",
+      "type": "compute",
+      "symbol": "pe",
+      "box": {
+        "x": 328,
+        "y": 90,
+        "w": 204,
+        "h": 80
+      },
+      "ports": [
+        {
+          "id": "D",
+          "side": "left",
+          "direction": "in"
+        },
+        {
+          "id": "Q",
+          "side": "right",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "id": "pe1",
+      "label": "PE 1",
+      "type": "compute",
+      "symbol": "pe",
+      "box": {
+        "x": 328,
+        "y": 216,
+        "w": 204,
+        "h": 80
+      },
+      "ports": [
+        {
+          "id": "D",
+          "side": "left",
+          "direction": "in"
+        },
+        {
+          "id": "Q",
+          "side": "right",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "id": "pe2",
+      "label": "PE 2",
+      "type": "compute",
+      "symbol": "pe",
+      "box": {
+        "x": 328,
+        "y": 342,
+        "w": 204,
+        "h": 80
+      },
+      "ports": [
+        {
+          "id": "D",
+          "side": "left",
+          "direction": "in"
+        },
+        {
+          "id": "Q",
+          "side": "right",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "id": "pe3",
+      "label": "PE 3",
+      "type": "compute",
+      "symbol": "pe",
+      "box": {
+        "x": 328,
+        "y": 468,
+        "w": 204,
+        "h": 80
+      },
+      "ports": [
+        {
+          "id": "D",
+          "side": "left",
+          "direction": "in"
+        },
+        {
+          "id": "Q",
+          "side": "right",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "id": "dst",
+      "type": "memory",
+      "label": "Output",
+      "box": {
+        "x": 688,
+        "y": 163,
+        "w": 132,
+        "h": 312
+      },
+      "ports": [
+        {
+          "id": "D",
+          "side": "left",
+          "direction": "in",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "instanceGroups": [
+    {
+      "id": "cluster",
+      "label": "PE",
+      "members": [
+        "pe0",
+        "pe1",
+        "pe2",
+        "pe3"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "src.Q[0]",
+      "to": "pe0.D",
+      "kind": "data"
+    },
+    {
+      "from": "pe0.Q",
+      "to": "dst.D[0]",
+      "kind": "data"
+    },
+    {
+      "from": "src.Q[1]",
+      "to": "pe1.D",
+      "kind": "data"
+    },
+    {
+      "from": "pe1.Q",
+      "to": "dst.D[1]",
+      "kind": "data"
+    },
+    {
+      "from": "src.Q[2]",
+      "to": "pe2.D",
+      "kind": "data"
+    },
+    {
+      "from": "pe2.Q",
+      "to": "dst.D[2]",
+      "kind": "data"
+    },
+    {
+      "from": "src.Q[3]",
+      "to": "pe3.D",
+      "kind": "data"
+    },
+    {
+      "from": "pe3.Q",
+      "to": "dst.D[3]",
+      "kind": "data"
+    }
+  ],
+  "drawing": {
+    "type": "datapath"
+  },
+  "layout": {
+    "type": "free"
+  },
+  "theme": "academic",
+  "representation": {
+    "cluster": {
+      "mode": "stack"
+    }
+  },
+  "quality": {
+    "publication": true,
+    "printWidthPt": 620,
+    "grayscale": true
+  },
+  "export": [
+    "html",
+    "readonly",
+    "svg",
+    "pdf",
+    "png",
+    "gray",
+    "json",
+    "scene",
+    "report",
+    "coordinates",
+    "visual"
+  ]
+}

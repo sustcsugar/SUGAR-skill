@@ -44,9 +44,9 @@ python3 tools/install.py --apply
 
 ## 硬件架构绘图
 
-[`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。V1 输出可编辑的离线工程图，V2 输出矢量 PDF、SVG 和只读 HTML。两种模式共用组件图形、引脚定位和方向变换。对照 [V1 工程图](skills/sugar-architecture-ic/examples/cells/storage.json)与 [V2 论文图](skills/sugar-architecture-ic/examples/cells/storage-paper.json)可查看同一组存储与移位单元的写法。
+[`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。**统一硬件语义模型，统一绘图编译过程，统一视觉表达能力，按需配置交付形式。**
 
-V1 和 V2 共享实例映射与可见场景。两者均可选择堆叠实例、首尾实例与省略号、阵列、单块聚合及阵列加局部放大。需要动态展开和逐路编辑时选 V1，需要版宽检查和 PDF 时选 V2。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+绘图类型、布局、实例表达、主题、质量约束和导出格式独立配置。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)从同一份 Hardware Architecture IR 生成可编辑 HTML、SVG、PDF 和灰度预览。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
 
 ## 带文档的设计访谈
 

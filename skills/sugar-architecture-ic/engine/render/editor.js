@@ -29,7 +29,7 @@ function toggleInstances(){
   const id=$('instanceList').value
   const g=scene.groups.find(g=>g.id===id)
   if(!g)return
-  const base=g.representation.mode
+  const base=g.representation?.mode||'collapsed'
   const fold=ir.display?.[id]?.fold||(canonical(base)==='expanded'?'stack':base)
   displayGroup(canonical(g.mode)==='expanded'?fold:'expanded')
 }
@@ -37,14 +37,17 @@ function connectionIndex(next){
   return next.connections.findIndex(e=>e.from+' → '+e.to===activeWire)
 }
 function projectedWire(w){
-  return scene.connections.some(c=>c.id===w.key&&(c.source!==c.from.split('.')[0]||c.target!==c.to.split('.')[0]))
+  return scene.connections.some(c=>c.id===(w.id??w.key)&&(c.source!==c.from.split('.')[0]||c.target!==c.to.split('.')[0]))
 }
 let connecting=false,pending=null,activeWire='',bend=null
 
 // Materialize repeated instances and wildcard edges before a topology edit.
 // Coordinates in a group are relative to its frame.
+function canFreeze(){
+  return scene.auto&&scene.paths.every(p=>p.auto)&&!scene.blocks.some(b=>!b.slot&&!b.projected)
+}
 function freeze(){
-  const model=normalize(ir,schema)
+  const model=normalize(resolveDesign(design(ir)).graph,schema)
   const frames=new Map((scene.physical||scene.blocks).map(b=>[b.id,b]))
   function instance(n){
     const raw={...n},b=frames.get(n.id)
@@ -54,8 +57,8 @@ function freeze(){
     if(n.children)raw.modules=n.children.map(instance)
     return raw
   }
-  const next={...ir,canvas:scene.frame||{width:scene.width,height:scene.height},instanceGroups:model.groups,modules:model.roots.map(instance),
-    connections:model.edges.map(({src,dst,key,...e})=>({...e,from:src.key,to:dst.key})),edits:{}}
+  const next={...ir,representation:{},layout:{type:'free'},canvas:scene.frame||{width:scene.width,height:scene.height},instanceGroups:model.groups,modules:model.roots.map(instance),
+    connections:[...model.edges.map(({src,dst,key,...e})=>({...e,from:src.key,to:dst.key})),...resolveDesign(design(ir)).nets],edits:{}}
   for(const b of frames.values())if(b.tint!==b.type)next.edits[b.id]={tint:b.tint}
   return structuredClone(next)
 }
@@ -88,7 +91,7 @@ function insert(k,at){
   if(commit(next,id)&&!at)stage.querySelector('.active')?.scrollIntoView({block:'nearest'})
 }
 function palette(){
-  if(!editing)return
+  if(!editing||!canFreeze())return
   groupingChoices()
   const term=$('search').value.trim().toLowerCase(),group=$('category').value
   const tiles=$('tiles')
@@ -101,14 +104,14 @@ function palette(){
     b.draggable=true
     const block={symbol,type:def.type,tint:def.type,id:'preview',label:symbol.toUpperCase(),
       x:0,y:0,w:Math.max(150,textWidth(symbol.toUpperCase(),16)+76),h:def.pins?104:def.type==='bus'?52:80}
-    b.innerHTML=svg({blocks:[block]},themes[ir.theme||'paper'],true)+escapeText(def.name)
+    b.innerHTML=svg({blocks:[block]},paletteFor(ir.theme),true)+escapeText(def.name)
     b.ondragstart=e=>e.dataTransfer.setData('text/plain',symbol)
     b.onclick=()=>insert(symbol)
     tiles.append(b)
   }
 }
 function removeSelected(){
-  if(!editing||(!activeWire&&!selected))return
+  if(!canFreeze()||!editing||(!activeWire&&!selected))return
   const next=freeze()
   if(activeWire){
     const index=connectionIndex(next)
@@ -167,6 +170,7 @@ function wirePin(pin){
   commit(next)
 }
 function overlay(){
+  if(!canFreeze())return
   $('connect').setAttribute('aria-pressed',connecting)
   $('remove').disabled=!activeWire&&!selected
   $('automatic').disabled=!activeWire||scene.wires.some(w=>w.key===activeWire&&projectedWire(w))
@@ -288,7 +292,7 @@ function initEditor(){
   for(const group of new Set(Object.values(library).map(d=>d.group)))$('category').add(new Option(group,group))
   $('search').oninput=$('category').onchange=palette
   stage.ondragover=e=>{if(editing)e.preventDefault()}
-  stage.ondrop=e=>{e.preventDefault();insert(e.dataTransfer.getData('text/plain'),point(e))}
+  stage.ondrop=e=>{e.preventDefault();if(canFreeze())insert(e.dataTransfer.getData('text/plain'),point(e))}
   $('remove').onclick=removeSelected
   $('automatic').onclick=()=>setBend(null)
   $('connect').onclick=()=>{
@@ -301,5 +305,5 @@ function initEditor(){
     next.canvas.width+=320;next.canvas.height+=240
     commit(next)
   }
-  $('blank').onclick=()=>commit({title:'硬件架构图',version:1,theme:ir.theme||'paper',canvas:{width:1080,height:680},modules:[],connections:[]})
+  $('blank').onclick=()=>commit({title:'硬件架构图',version:3,theme:ir.theme||'paper',canvas:{width:1080,height:680},modules:[],connections:[]})
 }

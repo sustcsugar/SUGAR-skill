@@ -1,0 +1,42 @@
+import {normalize} from '../model/ir.mjs'
+import {layout,anchors} from '../layout/grid.mjs'
+import {audit} from '../validation/drc.mjs'
+import {projectGroups} from '../representation/projection.mjs'
+
+
+function sceneBlock({id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,type,symbol,edit,members,representation}){
+  return {id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,type,symbol,tint:edit.tint||type,members,representation}
+}
+
+// Physical placement and projection. Network geometry is assigned after all placements.
+export function placePorts(ir,schema,gap){
+    const model=normalize(ir,schema)
+    if(model.errors.length)return {ok:false,errors:model.errors}
+    const frame=layout(model,ir,gap)
+    anchors(model)
+    let view
+    try{view=projectGroups(model,ir)}
+    catch(e){return {ok:false,errors:[{code:e.message.split(' ')[0],subject:e.message}]}}
+    if(view.visuals.length)audit({...model,edges:[]},frame)
+
+    const physical=model.nodes.map(sceneBlock)
+    const {visuals,groups,details,internal}=view
+    let height=frame.height,width=frame.width
+    for(const d of details){
+      const original=physical.find(n=>n.id===d.target)
+      const scale=1.5,w=original.w*scale,h=original.h*scale
+      width=Math.max(width,Math.ceil(w+96))
+      Object.assign(d,{x:48,y:height+44,w,h,scale})
+      height+=Math.ceil(h+76)
+    }
+    return {view,model,frame,finish(){
+      const crossings=audit(view,frame)
+      const scene={width,height,title:ir.title,visuals,groups,details,
+      ...(visuals.length?{physical,frame}:{}),
+      ports:view.ports.map(({key,at,direction,side,node})=>({key,at,direction,side,owner:node.id})),
+      blocks:view.nodes.map(sceneBlock),
+      wires:view.edges.map(({key,id,main,src,dst,points,badge,label,kind,via})=>({key,id,main,via,wide:kind==='interface'&&[src.node,dst.node].some(n=>n.type==='bus'&&n.symbol),from:src.key,to:dst.key,points,badge,label,kind}))}
+      const links=model.edges.map(e=>({id:e.id??e.key,bits:e.bits,kind:e.kind,from:e.src.key,to:e.dst.key,internal:internal.includes(e.key)}))
+      return {scene,links,crossings}
+    }}
+}

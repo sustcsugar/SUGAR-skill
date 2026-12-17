@@ -1,19 +1,263 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hardware Architecture IR",
   "type": "object",
+  "required": [
+    "version",
+    "title",
+    "modules",
+    "connections"
+  ],
+  "additionalProperties": false,
   "properties": {
-    "instanceGroups": {
+    "version": {
+      "const": 3
+    },
+    "drawing": {
+      "oneOf": [
+        {
+          "enum": [
+            "system",
+            "architecture",
+            "soc",
+            "ip",
+            "microarchitecture",
+            "datapath",
+            "pipeline",
+            "timing",
+            "memory",
+            "bus",
+            "array",
+            "clock-reset",
+            "interconnect",
+            "gpu",
+            "reduction"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "system",
+                "architecture",
+                "soc",
+                "ip",
+                "microarchitecture",
+                "datapath",
+                "pipeline",
+                "timing",
+                "memory",
+                "bus",
+                "array",
+                "clock-reset",
+                "interconnect",
+                "gpu",
+                "reduction"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "oneOf": [
+        {
+          "enum": [
+            "grid",
+            "free",
+            "hierarchy",
+            "array",
+            "bus",
+            "pipeline",
+            "reduction",
+            "panel",
+            "timing"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "grid",
+                "free",
+                "hierarchy",
+                "array",
+                "bus",
+                "pipeline",
+                "reduction",
+                "panel",
+                "timing"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "theme": {
+      "oneOf": [
+        {
+          "enum": [
+            "night",
+            "paper",
+            "mono",
+            "academic",
+            "manual"
+          ]
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "export": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
-        "$ref": "#/$defs/instanceGroup"
+        "enum": [
+          "html",
+          "readonly",
+          "svg",
+          "pdf",
+          "png",
+          "gray",
+          "json",
+          "scene",
+          "report",
+          "visual",
+          "coordinates"
+        ]
       }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "semantic": {
+          "const": true
+        },
+        "topology": {
+          "const": true
+        },
+        "geometry": {
+          "const": true
+        },
+        "browser": {
+          "type": "boolean"
+        },
+        "grayscale": {
+          "type": "boolean"
+        },
+        "publication": {
+          "type": "boolean"
+        },
+        "maxCrossings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxMainPathCrossings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minFontPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minStrokePt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "printWidthPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxHeightPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "enum": [
+              "expanded",
+              "all",
+              "stack",
+              "ends",
+              "ellipsis",
+              "array",
+              "array-detail",
+              "collapsed"
+            ]
+          }
+        }
+      }
+    },
+    "viewId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^\\x00-\\x1f]+$"
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
     },
     "display": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "fold": {"enum":["stack","collapsed","ellipsis","ends","array","array-detail"]},
+          "fold": {
+            "enum": [
+              "stack",
+              "collapsed",
+              "ellipsis",
+              "ends",
+              "array",
+              "array-detail"
+            ]
+          },
           "mode": {
             "enum": [
               "expanded",
@@ -36,77 +280,173 @@
         "additionalProperties": false
       }
     },
-    "viewId": {"type":"string","minLength":1},
-    "version": {
-      "const": 1
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 120,
-      "pattern": "^[^\\x00-\\x1f]+$"
-    },
-    "theme": {
-      "enum": [
-        "paper",
-        "night",
-        "mono"
-      ]
-    },
-    "columns": {
+    "width": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 128
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
     },
     "modules": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/module"
-      },
-      "minItems": 0
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "instanceGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ]
+      }
     },
     "connections": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/edge"
-      },
-      "minItems": 0
-    },
-    "edits": {
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/edit"
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ]
       }
     },
-    "canvas": {
+    "required": {
+      "type": "array"
+    },
+    "edits": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "portGraph": {
       "type": "object",
       "properties": {
-        "width": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 100000
+        "instanceGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/instanceGroup"
+          }
         },
-        "height": {
-          "type": "number",
+        "display": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "fold": {
+                "enum": [
+                  "stack",
+                  "collapsed",
+                  "ellipsis",
+                  "ends",
+                  "array",
+                  "array-detail"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "expanded",
+                  "collapsed",
+                  "stack",
+                  "ellipsis",
+                  "array",
+                  "all",
+                  "ends",
+                  "array-detail"
+                ]
+              },
+              "target": {
+                "$ref": "#/$defs/instanceId"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "viewId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "enum": [
+            1,
+            3
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "theme": {
+          "enum": [
+            "paper",
+            "night",
+            "mono"
+          ]
+        },
+        "columns": {
+          "type": "integer",
           "minimum": 1,
-          "maximum": 100000
+          "maximum": 128
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/module"
+          },
+          "minItems": 0
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "minItems": 0
+        },
+        "edits": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/edit"
+          }
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "height": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
-        "width",
-        "height"
+        "version",
+        "title",
+        "modules",
+        "connections"
       ],
       "additionalProperties": false
-    }
-  },
-  "required": [
-    "version",
-    "title",
-    "modules",
-    "connections"
-  ],
-  "additionalProperties": false,
-  "$defs": {
+    },
     "instanceId": {
       "type": "string",
       "minLength": 1,
@@ -503,6 +843,17 @@
     "edge": {
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bits": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "main": {
+          "type": "boolean"
+        },
         "from": {
           "type": "string",
           "minLength": 1,

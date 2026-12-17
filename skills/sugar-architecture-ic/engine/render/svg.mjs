@@ -1,3 +1,4 @@
+export {svg} from './diagram.mjs'
 import {paintInstances} from '../representation/scene.mjs'
 import {identity,localSize} from '../geometry/orientation.mjs'
 import {drawSymbol} from './symbols.mjs'
@@ -36,9 +37,9 @@ export function blockRenderer(p,width,observe=()=>{}){
   }
   return {block,text,rect}
 }
-export function svg(scene,p,icon=false){
+export function diagramParts(scene,p,icon=false,observe){
   const {width,height,title,blocks,wires}=scene
-  const {block,text,rect}=blockRenderer(p,width)
+  const {block,text,rect}=blockRenderer(p,width,observe)
   const projections=new Map((scene.visuals||[]).map(v=>[v.id,v]))
   function visible(b){
     const v=projections.get(b.id)
@@ -68,13 +69,10 @@ export function svg(scene,p,icon=false){
     const b=blocks[0]
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${b.w+20}" height="${b.h+20}" viewBox="${b.x-10} ${b.y-10} ${b.w+20} ${b.h+20}" font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">${block(b)}</svg>`
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">
-  <title>${escapeText(title)}</title>
-  <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${p.line}"/></marker></defs>
-  <rect width="100%" height="100%" fill="${p.bg}"/>
-  ${text(48,34,22,title,p.ink,700,'start',width-72,'heading')}
-  ${blocks.map(visible).join('')}
-  ${(scene.details||[]).map(zoomed).join('')}
-  ${wires.map(wire).join('')}
-  </svg>`
+  return {
+    heading:text(48,34,22,title,p.ink,700,'start',width-72,'heading'),
+    blocks:blocks.filter(b=>b.slot||b.projected).map(visible).join(''),
+    details:(scene.details||[]).filter(d=>d.scale).map(zoomed).join(''),
+    wires:wires.map(wire).join('')
+  }
 }

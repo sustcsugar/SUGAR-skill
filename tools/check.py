@@ -18,6 +18,8 @@ def full():
     for f in sorted((IC/'examples').glob('*/*.json')):
         name=f.parent.name if f.stem=='architecture' else f.stem
         run('node','bin/hwdiagram.mjs','finalize',f,OUT/(name+'.html'),cwd=IC)
+    run('node','bin/hwdiagram.mjs','finalize',IC/'examples/cells/storage-paper.json',
+        OUT/'panel-editor.html','--export','html,svg,json,report',cwd=IC)
     run('node','bin/catalog.mjs',OUT/'library',cwd=IC)
     for name in ['browser','library','editor']:
         run('node','tests/'+name+'.cjs',OUT,cwd=IC)
@@ -27,7 +29,7 @@ def full():
     for name,digest in baseline.items():
         if hashlib.sha256((OUT/'gallery'/(name+'.svg')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Review SVG geometry and labels before updating baseline: '+name)
-    pdf_checks([OUT/'overview.pdf', OUT/'storage-paper.pdf'])
+    pdf_checks([OUT/'overview.pdf', OUT/'storage-paper.pdf', OUT/'unified.pdf'])
     pdf_checks(sorted((OUT/'gallery').glob('*.pdf')))
 
 def pdf_checks(paths):

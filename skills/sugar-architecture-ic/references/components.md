@@ -8,7 +8,7 @@
 
 ```json
 {
-  "version": 1, "title": "选择与寄存（局部）", "columns": 2,
+  "version": 3, "title": "选择与寄存（局部）", "columns": 2,
   "modules": [
     {"id":"u_mux","type":"compute","symbol":"mux","label":"MUX"},
     {"id":"u_reg","type":"memory","symbol":"reg","label":"REG"}
@@ -118,7 +118,7 @@ AOI21 输出为 ¬((A ∧ B) ∨ C)，OAI21 输出为 ¬((A ∨ B) ∧ C)。22 �
 
 ## 存储与移位
 
-[V1 工程图](../examples/cells/storage.json)和 [V2 论文图](../examples/cells/storage-paper.json)包含相同的十种符号。符号内部的槽数、箭头和级数只是结构提示，不声明实际深度、占用率、有效周期或网表连接。实际参数写入 V1 的 detail 或 V2 的 lines 首行，端口和连接以设计为准。需要准确展示每级逻辑时，把各级作为独立实例展开。
+[自由布局](../examples/cells/storage.json)和 [分区布局](../examples/cells/storage-paper.json)包含相同的十种符号。符号内部的槽数、箭头和级数只是结构提示，不声明实际深度、占用率、有效周期或网表连接。实际参数写入 自动布局的 detail 或分区布局的 lines 首行，端口和连接以设计为准。需要准确展示每级逻辑时，把各级作为独立实例展开。
 
 | 设计意图 | 画法与选用条件 |
 | --- | --- |
