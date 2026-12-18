@@ -25,7 +25,7 @@ Call the Skill tool for "sugar-assets".
 | 范围 | 默认位置 |
 |---|---|
 | 当前项目 | 项目根下的 `.agents/skills/<name>/` |
-| 个人 Codex | `$CODEX_HOME/skills/<name>/`，未设置时用 `~/.codex/skills/<name>/` |
+| 个人 Codex | `~/.agents/skills/<name>/`，旧版曾用 `~/.codex/skills/<name>/` |
 | SUGAR 套件 | 有 skills.json 和 tools/check.py 的 SUGAR 源码根下 `skills/sugar-<主题>/`，按[套件接入清单](references/sugar.md)完成注册 |
 
 先检查同名目录及链接实际指向。新建遇到冲突时核实是否更新或改名，保留无关文件。只有安装副本时可交付独立草案并说明尚缺源码注册。

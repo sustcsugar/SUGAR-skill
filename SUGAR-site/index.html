@@ -3220,11 +3220,11 @@ Windows、macOS 和 Linux 统一使用 `~/.sugar/` 作为个人数据根目录�
 ```sh
 python skills/sugar-create-skill/scripts/scope.py config
 python skills/sugar-create-skill/scripts/scope.py config --default ask --apply
-python skills/sugar-create-skill/scripts/scope.py config --default project --project-path .agents/skills --personal-path skills
+python skills/sugar-create-skill/scripts/scope.py config --default project --project-path .agents/skills --personal-path .agents/skills
 ```
 
 - default_scope 可选 ask、project、personal、suite。ask 时先向用户确认，脚本不交互，缺少范围会退出。显式 --scope 优先。
-- project_path 相对工作项目根，默认为 .agents/skills。工作项目根默认为当前目录，可通过 --project 传相对目录。personal_path 相对 CODEX_HOME，未设置 CODEX_HOME 时相对主目录下的 .codex。非标准位置需要宿主支持才能自动发现。
+- project_path 相对工作项目根，默认为 .agents/skills。工作项目根默认为当前目录，可通过 --project 传相对目录。personal_path 固定为 .agents/skills，相对用户主目录。CODEX_HOME 不改变个人技能位置。旧配置中的 skills 自动解释为 .agents/skills，config --apply 可保存规范值。其他自定义个人路径需改为 .agents/skills。
 - suite_root 默认 auto，依次从工作目录及其祖先、脚本所在目录及其祖先查找源码。可在源码根用 `config --suite-root . --apply` 绑定，输入相对当前目录，保存为相对用户主目录的位置。跨盘符时保持 auto，在启动环境设置 SUGAR_ROOT 指向源码根。SUGAR_ROOT 优先于绑定。可用 `config --suite-root auto --apply` 取消绑定。
 - 设置路径使用正斜杠。保留未修改字段。配置不控制 tools/install.py 的安装参数。
 
@@ -3242,6 +3242,12 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 **移动会移除源目录。** 优先复制，再验证实际调用。明确要求移动时使用 --move，核实源端没有未保存的工作。移动跨文件系统时先复制和校验，最后删除源目录；如删除中断，以完整目标为准，检查源端剩余文件。撤回时先核对两端差异，必要时反向复制并恢复原名。
 
 进入套件前先审查整个目录，排除私有材料、缓存和凭据。脚本同步 skills.json。从套件复制或移动时自动补齐必需依赖，复用内容相同的目录，遇到不同内容时停止。移动只移除选定技能，依赖保留在源套件。上游技能和仍被注册表引用的技能不能直接移走。按[套件接入清单](sugar.md)同步导航、手册和测试，迁出时清理对应条目。脚本不改用户项目以外的导航，也不发布。
+
+## 个人技能安装与更新
+
+统一使用 ~/.agents/skills。先运行 python tools/install.py 预览，再加 --apply。已有内容不同，用 --update 预览备份替换计划，核对后加 --apply。旧版保存在目标技能父目录旁的 sugar-backups，不进入技能发现目录。CODEX_HOME 不影响默认位置。显式传入旧 ~/.codex/skills 或 CODEX_HOME/skills 时也转到统一目录。
+
+检测到旧目录中的同名副本或联接时，报告路径并停止，先移出技能目录备份。安装不创建目录联接。更新逐技能暂存并校验，旧版备份后整目录替换，失败恢复。不合并已删除文件，拒绝符号链接和目录联接。
 </pre></details></div><div id="issues-issue-004"><h2 id="issues-issue-004-issue-004">ISSUE-004 重复项目记录模板</h2>
 <p>实施技能保留 case、handoff、lesson 等模板及工作单脚本，与 SPEC、TODO、ISSUE、ADR 和唯一术语表重叠。复现为实施正文要求创建额外工作单，refine 要求额外评估及版本表。</p>
 <p>移除重复模板及 case.py，统一已有记录，保留排期计算与原始证据。仓库历史示例保留为回归资料。验证由 TODO-002 跟踪。</p>
@@ -3262,7 +3268,15 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>C 轮独立复测 6 次，深度、任务和阅读路径均匹配。地方史从 deep 调整至 standard。SSD 仍有 372 字符，D 轮单独修正决策备忘后为 324 字符，累计 84608 Token。保留失败记录，不将单次复验解释为长期稳定。</p>
 <h3 id="issues-issue-006-todo-005">模块读取与难题复测 · TODO-005</h3>
 <p>原 B 轮五道材料题累计 270898 Token，旧版往往先读资产与路由，随后分开读方法。以万维网时间线、地方史同源记录为相近正反例，固定 USB、科技史、地方史、持续写入、哈勃张力、行星缺测和伯克利录取七题，两轮逆序，3 路并发、240 秒、350 字符。三道难题另与完整、日常两种提示词各跑两轮。见 benchmarks/research 中的题库、原文链接和配对脚本。</p>
-<p>公开人工回放。工作区 .sugar/reports/research/roundtrip-01 的 before、after、prompts、retest 保存 46 份原回答和实际用量，ratings.json 为事前判据下的评分，comparison.csv、report.md 记录失败与代价。旧→新读取命令 36→14，总 Token 805679→558529，未缓存输入 261330→243529。要点 52/56→54/56。难题新版、完整版、精简版均 22/24。命令数不能当作模型回合数。首次地方史乱码重读，修改后两次专项测试均恢复，行星题尺寸口径仍有遗漏。未对未知领域做盲评。详见 <a href="#todos-todo-005">TODO-005</a>。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
+<p>公开人工回放。工作区 .sugar/reports/research/roundtrip-01 的 before、after、prompts、retest 保存 46 份原回答和实际用量，ratings.json 为事前判据下的评分，comparison.csv、report.md 记录失败与代价。旧→新读取命令 36→14，总 Token 805679→558529，未缓存输入 261330→243529。要点 52/56→54/56。难题新版、完整版、精简版均 22/24。命令数不能当作模型回合数。首次地方史乱码重读，修改后两次专项测试均恢复，行星题尺寸口径仍有遗漏。未对未知领域做盲评。详见 <a href="#todos-todo-005">TODO-005</a>。</p></div><div id="issues-issue-007"><h2 id="issues-issue-007-issue-007">ISSUE-007 · 个人安装路径导致重复技能入口</h2>
+<p>状态：已完成</p>
+<h3 id="issues-issue-007-_1">现象与证据</h3>
+<p>个人 .agents/skills 和 .codex/skills 同时存在 21 个 SUGAR 名称。research 是独立副本，其余 20 个入口经真实权限检查为 Windows 目录联接，原 is_symlink 检查无法识别。原安装器默认 CODEX_HOME/skills，scope 个人路径也相同，重装可再次产生入口。</p>
+<h3 id="issues-issue-007-_2">改进及验证</h3>
+<p>tools/install.py 和 scope 统一到 ~/.agents/skills，旧 personal_path=skills 规范化；CODEX_HOME 不再改变默认目标。明确给旧目标时重定向到统一目录。检测旧同名入口后先停止并报告，不删除用户材料。联接与符号链接在解析路径前检查，包括失效链接。</p>
+<p>新增 --update，预览、暂存校验、备份旧版、整目录替换、失败恢复。备份在目标父目录的 sugar-backups，避免被发现为技能。安装、更新、重装与迁移共享路径约定。保持自定义 --dest 用于独立检查目录。</p>
+<p>隔离测试覆盖默认路径、显式旧路径、CODEX_HOME、旧配置、新旧副本冲突、真实 Windows 联接、更新失败回滚、去除过期文件及重复重装。符号链接创建在本机缺少权限，该单项跳过，目录联接实测通过。快速检查和离线包验证日志在 outputs/install-paths-quick.log、outputs/install-paths-package.log。个人 sugar-create-skill 已备份更新，配置保存 .agents/skills，当前 .agents 有 21 个 SUGAR，.codex 无同名入口。</p>
+<p>追加验证发现 Windows 临时目录重命名会保留受限 ACL。安装器改为在目标位置创建目录并复制已校验内容，保留旧版回滚路径。个人副本重新安装后，普通沙箱读取六个技能文件均通过源码指纹检查。最终快速检查运行 53 项 Python 测试，1 项因本机符号链接权限不可用而跳过，真实目录联接检查通过。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3291,7 +3305,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </table></div>
 <p>| <a href="#issues-issue-004">ISSUE-004</a> | 重复项目记录模板 | 已完成 |</p>
 <p>| <a href="#issues-issue-005">ISSUE-005</a> | 平台工作流与旧阶段残留 | 已完成 |</p>
-<p>| <a href="#issues-issue-006">ISSUE-006</a> | 调研路由、快速检索和同会话计量偏差 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
+<p>| <a href="#issues-issue-006">ISSUE-006</a> | 调研路由、快速检索和同会话计量偏差 | 已完成 |</p>
+<p>| <a href="#issues-issue-007">ISSUE-007</a> | 个人安装路径导致重复技能入口 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
 <p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
 <p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
 <p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
@@ -3321,7 +3336,15 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <h3 id="todos-todo-005-_2">怎样算完成</h3>
 <p>固定材料、预算、会话隔离与评分条件，多轮比较旧版、新版和提示词。命令及实际 Token 总量下降，评分不下降。结合反例检查只读对应领域，记录失败和未决项。</p>
 <h3 id="todos-todo-005-_3">完成结果</h3>
-<p>已同步个人技能并保留独立测试数据。运行方式见 benchmarks/research/README.md，实测及局限见对应 ISSUE。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
+<p>已同步个人技能并保留独立测试数据。运行方式见 benchmarks/research/README.md，实测及局限见对应 ISSUE。</p></div><div id="todos-todo-006"><h2 id="todos-todo-006-todo-006">TODO-006 · 统一个人安装路径并验证更新</h2>
+<p>状态：已完成</p>
+<p>对应 <a href="#issues-issue-007">ISSUE-007</a>。</p>
+<h3 id="todos-todo-006-_1">要交付什么</h3>
+<p>修正安装器、个人创建与迁移及 Benchmark 路径。同步文档和个人安装，防止重装产生新重复入口。</p>
+<h3 id="todos-todo-006-_2">怎样算完成</h3>
+<p>默认及显式旧目标均落到 .agents/skills。更新先备份、失败恢复，重装跳过一致内容。旧副本或联接不会被跟随写入。隔离与离线打包检查通过。</p>
+<h3 id="todos-todo-006-_3">完成结果</h3>
+<p>源码、个人副本及配置已更新。测试与限制见对应 ISSUE。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3341,7 +3364,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>| <a href="#todos-todo-002">TODO-002</a> | 统一技能记录机制 | 已完成 |</p>
 <p>| <a href="#todos-todo-003">TODO-003</a> | 清理平台与旧阶段残留 | 已完成 |</p>
 <p>| <a href="#todos-todo-004">TODO-004</a> | 改进调研分流并回放三组提示词 | 已完成 |
-| <a href="#todos-todo-005">TODO-005</a> | 合并调研模块读取并验证真实冲突题 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
+| <a href="#todos-todo-005">TODO-005</a> | 合并调研模块读取并验证真实冲突题 | 已完成 |</p>
+<p>| <a href="#todos-todo-006">TODO-006</a> | 统一个人安装路径并验证更新 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
 <h4 id="specs-workflow-req-1">REQ-1</h4>

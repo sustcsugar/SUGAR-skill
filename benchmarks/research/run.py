@@ -125,7 +125,7 @@ def main():
     args=a.parse_args()
     if args.rounds<1 or args.timeout<1:
         a.error('positive budget required')
-    personal=Path(os.getenv('CODEX_HOME') or Path.home()/'.codex')/'skills'
+    personal=Path.home()/'.agents/skills'
     for name in ['sugar-research','sugar-assets']:
         src=ROOT/'skills'/name
         for p in src.rglob('*.md'):

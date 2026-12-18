@@ -21,7 +21,7 @@ class ScopeTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.config = self.root/'config'/'config.json'
-        self.personal = self.root/'personal'/'skills'
+        self.personal = self.root/'home'/'.agents/skills'
         self.project = self.root/'.agents'/'skills'
         self.suite = self.root/'套件'
         (self.suite/'tools').mkdir(parents=True)
@@ -32,7 +32,7 @@ class ScopeTest(unittest.TestCase):
 
     def cli(self, *args, fail=False):
         env = dict(os.environ, SUGAR_CONFIG_HOME=str(self.config.parent),
-                   CODEX_HOME=str(self.personal.parent), SUGAR_ROOT=str(self.suite),
+                   HOME=str(self.root/'home'), USERPROFILE=str(self.root/'home'), CODEX_HOME=str(self.root/'unused-codex'), SUGAR_ROOT=str(self.suite),
                    PYTHONUTF8='1')
         result = subprocess.run([sys.executable, '-B', SCRIPT, *args], cwd=self.root,
                                 env=env, capture_output=True, encoding='utf8')
@@ -191,3 +191,21 @@ class ScopeTest(unittest.TestCase):
             self.cli('config', '--project-path', path, '--apply', fail=True)
         self.assertFalse(self.project.exists())
         self.assertFalse(self.config.exists())
+
+    def test_personal_path_legacy_settings(self):
+        with patch.object(Path,'home',return_value=self.root/'home'):
+            old=dict(scope.DEFAULTS,personal_path='skills')
+            scope.validate(old)
+            self.assertEqual(old['personal_path'],'.agents/skills')
+            self.assertEqual(scope.folder('personal','demo',self.root,old),
+                             self.root/'home/.agents/skills/demo')
+            with self.assertRaises(ValueError):
+                scope.validate(dict(scope.DEFAULTS,personal_path='.codex/skills'))
+
+    def test_personal_duplicate_blocks_creation(self):
+        self.personal.parent.mkdir(parents=True)
+        old=self.root/'home/.codex/skills/audit'
+        old.mkdir(parents=True)
+        self.cli('create','audit','--scope','personal','--description','核查',
+                 '--body','正文','--apply',fail=True)
+        self.assertFalse((self.personal/'audit').exists())

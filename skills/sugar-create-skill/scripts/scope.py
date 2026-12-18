@@ -10,11 +10,11 @@ import stat
 import sys
 import tempfile
 
-from suite_dependencies import calls_assets, resolve_skills
+from suite_dependencies import calls_assets, resolve_skills, personal_skills, check_legacy_entry
 
 SCOPES = ('project', 'personal', 'suite')
 DEFAULTS = dict(default_scope='ask', project_path='.agents/skills',
-                personal_path='skills', suite_root='auto')
+                personal_path='.agents/skills', suite_root='auto')
 
 
 def config_path():
@@ -76,7 +76,7 @@ def relative(value, *, parent=False):
 
 def guard(path):
     for entry in [*reversed(path.parents), path]:
-        if entry.is_symlink() or (entry.exists() and
+        if entry.is_symlink() or (os.path.lexists(entry) and
                 getattr(entry.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise ValueError(f'拒绝链接或重解析点 {entry.name}')
 
@@ -145,6 +145,10 @@ def configure(args, path, data, settings):
 
 
 def validate(settings):
+    if settings['personal_path']=='skills':
+        settings['personal_path']='.agents/skills'
+    if settings['personal_path']!='.agents/skills':
+        raise ValueError('个人技能统一使用 .agents/skills，相对用户主目录')
     if settings['default_scope'] not in (*SCOPES, 'ask'):
         raise ValueError('无效的 default_scope')
     for key in ('project_path', 'personal_path'):
@@ -164,8 +168,8 @@ def folder(scope, name, project, settings):
     if scope == 'project':
         root = project/settings['project_path']
     elif scope == 'personal':
-        home = Path(os.getenv('CODEX_HOME') or Path.home()/'.codex').expanduser()
-        root = home/settings['personal_path']
+        root = personal_skills()
+        check_legacy_entry(name,root)
     else:
         root = suite_root(project, settings)/'skills'
     root = Path(os.path.abspath(root))
@@ -296,7 +300,7 @@ def run(args):
                 raise ValueError('上游技能或仍被引用，不能移除。可保留源副本')
             registry = registry_path
     bases = {'project': f"PROJECT/{settings['project_path']}",
-             'personal': f"CODEX_HOME/{settings['personal_path']}", 'suite': 'SUGAR_ROOT/skills'}
+             'personal': f"HOME/{settings['personal_path']}", 'suite': 'SUGAR_ROOT/skills'}
     if source:
         print(f'来源 {bases[args.origin]}/{args.name}')
     print(f'目标 {bases[scope]}/{name}')
