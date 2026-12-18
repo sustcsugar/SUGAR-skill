@@ -10,7 +10,6 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
 SKILLS = BASE / 'skills'
-CASE = SKILLS / 'sugar-implement/scripts/case.py'
 LAB = BASE / 'examples/sync-lab'
 
 
@@ -133,25 +132,15 @@ class Kit(unittest.TestCase):
             run(*cmd, '--apply', expected=2)
             self.assertEqual(file.read_text(encoding='utf8'), 'private')
 
-    def test_case(self):
-        run(CASE, 'check', LAB)
-        with tempfile.TemporaryDirectory() as d:
-            work = Path(d)/'demo'
-            run(CASE, 'init', work)
-            run(CASE, 'init', work, expected=2)
-            run(CASE, 'check', work, expected=2)
-            old = (LAB/'case.md').read_text(encoding='utf8')
-            md = work/'case.md'
-            md.write_text(old, encoding='utf8')
-            run(CASE, 'check', work, expected=2)
-            (work/'observed.txt').write_text('fixture', encoding='utf8')
-            run(CASE, 'check', work)
-            for a, b, code in [('通过', '失败', 1), ('通过', '未验证', 1),
-                              ('AC-2', 'AC-1', 2), ('| D-1 |', '| D-3 |', 2),
-                              ('observed.txt', '../external', 2), ('observed.txt','-',2)]:
-                (Path(d)/'external').write_text('fixture', encoding='utf8')
-                md.write_text(old.replace(a, b), encoding='utf8')
-                run(CASE, 'check', work, expected=code)
+    def test_no_duplicate_records(self):
+        forbidden = {'case.md', 'handoff.md', 'lesson.md', 'glossary.md',
+                     'eval.md', 'release.md', 'worker.md', 'research.md', 'case.py'}
+        for path in SKILLS.rglob('*'):
+            if 'assets' in path.parts or path.suffix == '.py':
+                self.assertNotIn(path.name, forbidden)
+        state = (SKILLS/'sugar-implement/references/state.md').read_text(encoding='utf8')
+        for record in ('SPEC', 'TODO', 'ISSUE', 'ADR', 'GLOSSARY.md'):
+            self.assertIn(record, state)
 
     def test_lab(self):
         script = LAB/'sync_lab.py'
@@ -169,14 +158,10 @@ class Kit(unittest.TestCase):
         for name,code in [('blocked',1), ('at-1100',1), ('offline',0)]:
             out = run(SKILLS / 'sugar-implement/scripts/plan.py', directory / (name+'.json'), expected=code)
             self.assertIn(out.strip(),report)
-        result = run(CASE,'check',directory,expected=1)
-        self.assertEqual(result.count('未验证'),8)
 
     def test_assets(self):
-        for a, path in [('plan.json','examples/schedule/plan.json'),
-                        ('glossary.md','skills/sugar-decide/assets/glossary.md'),
-                        ('lesson.md','skills/sugar-refine/assets/lesson.md')]:
-            self.assertEqual((SKILLS/'sugar-implement/assets'/a).read_bytes(), (BASE/path).read_bytes())
+        self.assertEqual((SKILLS/'sugar-implement/assets/plan.json').read_bytes(),
+                         (BASE/'examples/schedule/plan.json').read_bytes())
 
 
 if __name__ == '__main__':

@@ -62,3 +62,5 @@ python3 tools/check.py --release
 `$sugar-grilling` 可单独用于分轮提问，`$sugar-domain-modeling` 可单独维护术语表和 ADR。使用 `$sugar-grill-with-docs` 时请同时安装这两项依赖。
 
 开发、验证、依赖闭包和发布入口见 [工程指南](docs/engineering.md)。
+
+项目记录统一使用 SPEC、TODO、ISSUE、ADR 和项目唯一 GLOSSARY.md，沿用已有路径与格式。任务交接更新 TODO，缺陷与复验归 ISSUE，重要取舍归 ADR，原始验证证据按任务保存并由记录引用。

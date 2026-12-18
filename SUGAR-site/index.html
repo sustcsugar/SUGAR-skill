@@ -2022,54 +2022,15 @@ python3 tests/test_plan.py
     specs/                    已确认的需求与验收条件
   .sugar/
     project.md                已确认的项目位置与写法
-    work/implement/demo/      本次任务的工作单与证据
+    work/implement/demo/      本次任务的源稿与证据
     outputs/implement/demo/   待交付成果
     reports/implement/demo/   验证报告
 </code></pre>
 <p>运行目录按类别、技能、任务隔离。新任务使用唯一目录。可重建数据放在 <code>cache</code>，一次性文件放在 <code>tmp</code>，清理时保留源稿、用户修改和未交付成果。</p>
 <p>工程状态由项目或工单维护，远端成员关系以飞书回读为准，笔记是知识产物，Zotero 管文献条目。日记只保留当天时间盒、结果和链接。不要让同一状态在三处都可编辑。若笔记与外部系统不一致，保留差异并按实际权威来源对账，先判断哪一边是用户有意的新改动。</p>
-<h4 id="c11-_3">最小工作单命令</h4>
-<pre><code class="language-bash">python3 skills/sugar-implement/scripts/case.py init .sugar/work/implement/demo
-python3 skills/sugar-implement/scripts/case.py check .sugar/work/implement/demo
-python3 skills/sugar-implement/scripts/case.py check examples/sync-lab
-python3 skills/sugar-implement/scripts/case.py check examples/post-sim
-</code></pre>
-<p>第一行新建，只允许目标目录不存在。第二行对刚生成但未填写的模板应报错。第三行是闭合示例。第四行故意保留技术未验证项。<code>check</code> 不写文件。返回 0 只说明已列各行填为通过且引用的本地文件存在、非空，1 表示结构可读但有失败或未验证，2 表示结构或路径有误。<strong>它不检查是否漏列需求、证据是否真实、内容是否与版本匹配、任务和决定是否真的完成。</strong></p>
-<div class="tableWrap" tabindex="0"><table>
-<thead>
-<tr>
-<th>字段</th>
-<th>怎么写</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>头部</td>
-<td>模板的目标、边界、基线、负责人、阶段、下一步各一行，保留全角冒号。阶段填单个 S、U、G、A 或 R</td>
-</tr>
-<tr>
-<td>决定</td>
-<td>每行一个唯一 D-正整数、空格和简短说明。轻量工作可写“D-1 沿用现有规格，限只读定位”</td>
-</tr>
-<tr>
-<td>验收</td>
-<td>保留固定表头和分隔行。每个 AC 一行，单元格不含竖线。编号从正整数开始。每行指向一个主 D、主 T 和主 E。多个依赖放规格或记录区</td>
-</tr>
-<tr>
-<td>证据</td>
-<td>工作单所在目录内以正斜杠书写的相对路径。允许多行共享同一份综合报告，E 编号必须稳定对应同一路径。未验证时可用 <code>-</code>，失败也保留文件</td>
-</tr>
-<tr>
-<td>状态</td>
-<td>通过、失败、未验证。阻塞原因写记录区。每次重验记录原版本、结果、受影响项和新证据</td>
-</tr>
-<tr>
-<td>记录</td>
-<td>自由 Markdown，保留旧决定、运行、等待、补偿与重开线索。章节标题和顺序保留模板形式，复杂项目可不用脚本而沿用既有系统</td>
-</tr>
-</tbody>
-</table></div>
-<p>若原件在外部系统或非常大，放一份脱敏索引文件，内容写访问范围、运行标识、命令、版本、预期和观察、原件定位及校验办法。不要因脚本要求复制原始敏感资料。索引存在不等于原件可访问。</p>
+<h4 id="c11-_3">记录与验证</h4>
+<p>需求与验收条件归 SPEC，任务进展归 TODO，缺陷与复验归 ISSUE，重要决定归 ADR，术语归项目唯一 GLOSSARY.md。所有位置沿用 .sugar/project.md 与既有项目约定。</p>
+<p>验证日志按任务保存，在 TODO 或 ISSUE 中引用命令、版本、输入、预期及实测结果。跨会话更新 TODO 的进展和下一步，引用已有原件。历史示例中的工作单仅保留为回归资料。</p>
 <h4 id="c11-_4">交接前与恢复后</h4>
 <p>结束时留下工作号、当前阶段、日期时区、唯一负责人、必读原件、未决项、正在运行的作业、部分写入和解锁条件。下一步必须可执行，最好给一条只读命令及预期。恢复时先核规则和权限，再核版本与外部回执，最后复跑最小检查。接手者应能在不读旧聊天的情况下说出“不能做什么、已排除什么、现在做哪一件”。</p>
 <div class="tableWrap" tabindex="0"><table>
@@ -2083,7 +2044,7 @@ python3 skills/sugar-implement/scripts/case.py check examples/post-sim
 </thead>
 <tbody>
 <tr>
-<td>工作单、规格、决策</td>
+<td>TODO、SPEC、ADR</td>
 <td>主代理汇总，决定者确认取舍</td>
 <td>范围、基线、验收或依赖变化</td>
 <td>旧决定标被替代，不静默抹掉</td>
@@ -2104,7 +2065,7 @@ python3 skills/sugar-implement/scripts/case.py check examples/post-sim
 <td>交接</td>
 <td>交出者写，接手者核</td>
 <td>暂停、换班、上下文切换</td>
-<td>恢复后指向工作单，避免成为第二套状态</td>
+<td>恢复后指向 TODO，避免成为第二套状态</td>
 </tr>
 <tr>
 <td>方法变更</td>
@@ -2512,7 +2473,7 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tr>
 <td>D-1 / T-1 / E-1</td>
 <td>Decision / Task / Evidence</td>
-<td>决定、工作单元、证据的局部编号。跨案例引用时前置工作号</td>
+<td>历史示例的局部编号。当前项目引用 ADR、TODO 和验证证据</td>
 </tr>
 <tr>
 <td>H1 / H2</td>
@@ -2572,7 +2533,7 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tr>
 <td>Markdown / MD</td>
 <td>轻量文本标记格式</td>
-<td>工作单、技能说明和手册使用的文本格式</td>
+<td>项目记录、技能说明和手册使用的文本格式</td>
 </tr>
 <tr>
 <td>YAML / JSON</td>
@@ -2682,8 +2643,8 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 </tr>
 <tr>
 <td>工程工具</td>
-<td>工作单检查、单日排期、硬件架构绘图与按需导出</td>
-<td>工作单检查只能核对结构与证据文件，业务结论仍要回到实际交付物验证</td>
+<td>单日排期、硬件架构绘图与按需导出</td>
+<td>项目状态沿用 SPEC、TODO、ISSUE、ADR 与唯一术语表，业务结论通过实际交付物验证</td>
 </tr>
 <tr>
 <td>教学案例</td>
@@ -2738,7 +2699,7 @@ python3 tools/install.py --bundle design-interview
 </tr>
 <tr>
 <td><code>skills/sugar-implement/scripts/</code></td>
-<td>可选的排期与工作单工具</td>
+<td>可选的排期计算工具</td>
 </tr>
 <tr>
 <td><code>examples/</code></td>
@@ -2758,7 +2719,7 @@ python3 -B -m unittest discover -s tests
 <p>先按<a href="#records-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>在当前项目里，沿用已有文档目录和命名。首次有内容时再建相应文件。每轮结束只记这轮新增或改变的内容。短暂的猜想留在对话里，确定会影响方案的分歧才进入记录。</p>
 <h3 id="records-_2">项目术语表</h3>
-<p>全项目共用一份 <code>GLOSSARY.md</code>，默认位于项目根目录。先查已有条目，按<a href="#records-source-638bf9e3959b">术语模板</a>维护术语、定义、项目约定或实例、出处。核实专业词义后补充原文与来源，项目内确认的特殊含义记在同一行。遇到同名异义时注明适用领域。</p>
+<p>全项目共用一份 <code>GLOSSARY.md</code>，默认位于项目根目录。先查已有条目，按项目唯一 GLOSSARY.md维护术语、定义、项目约定或实例、出处。核实专业词义后补充原文与来源，项目内确认的特殊含义记在同一行。遇到同名异义时注明适用领域。</p>
 <h3 id="records-adrissuetodo">ADR、ISSUE、TODO</h3>
 <p>默认布局下，每种记录占一个目录。一条记录占一行索引和一份同号 Markdown 详情。首次使用从 001 起编，同类编号一直递增。索引中把编号做成指向同目录详情文件的相对链接。回到已有议题时更新原条目，状态变化时同步索引。</p>
 <div class="tableWrap" tabindex="0"><table>
@@ -2827,11 +2788,6 @@ python3 -B -m unittest discover -s tests
 /.sugar/cache/
 /.sugar/tmp/
 ```
-</pre></details><details id="records-source-638bf9e3959b"><summary>skills/sugar-decide/assets/glossary.md</summary><pre># 项目术语表
-
-| 术语 | 定义 | 项目约定、实例或边界 | 出处 |
-|---|---|---|---|
-| | | | |
 </pre></details></div><div id="spec-template"><h2 id="spec-template-_1">规格 ·〈要交付的能力〉</h2>
 <h3 id="spec-template-_2">问题与目标</h3>
 <p>谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。</p>
@@ -3280,7 +3236,10 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 **移动会移除源目录。** 优先复制，再验证实际调用。明确要求移动时使用 --move，核实源端没有未保存的工作。移动跨文件系统时先复制和校验，最后删除源目录；如删除中断，以完整目标为准，检查源端剩余文件。撤回时先核对两端差异，必要时反向复制并恢复原名。
 
 进入套件前先审查整个目录，排除私有材料、缓存和凭据。脚本同步 skills.json。从套件复制或移动时自动补齐必需依赖，复用内容相同的目录，遇到不同内容时停止。移动只移除选定技能，依赖保留在源套件。上游技能和仍被注册表引用的技能不能直接移走。按[套件接入清单](sugar.md)同步导航、手册和测试，迁出时清理对应条目。脚本不改用户项目以外的导航，也不发布。
-</pre></details></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
+</pre></details></div><div id="issues-issue-004"><h2 id="issues-issue-004-issue-004">ISSUE-004 重复项目记录模板</h2>
+<p>实施技能保留 case、handoff、lesson 等模板及工作单脚本，与 SPEC、TODO、ISSUE、ADR 和唯一术语表重叠。复现为实施正文要求创建额外工作单，refine 要求额外评估及版本表。</p>
+<p>移除重复模板及 case.py，统一已有记录，保留排期计算与原始证据。仓库历史示例保留为回归资料。验证由 TODO-002 跟踪。</p>
+<p>检查20个技能后还发现重复词表模板及写死的个人飞书清单标识，已统一为项目词表和运行时设置。新增回归规则防止重复记录模板和 case.py 回流。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3306,7 +3265,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <td>已解决</td>
 </tr>
 </tbody>
-</table></div></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
+</table></div>
+<p>| <a href="#issues-issue-004">ISSUE-004</a> | 重复项目记录模板 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
 <p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
 <p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
 <p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
@@ -3315,7 +3275,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <li><strong>验收条件 1 · 两轮模拟对话。</strong> 输入“同步重试会产生重复记录”。首答追问两个同名、编号不同的源记录能否共存。第二轮给出“编号仅在各源系统内唯一”，得到复合业务键的解释、一条可发送的提示词和三条可观察的验收情境。例子包括写入成功但回执丢失后重试，以及两个源系统恰好使用相同编号。<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">幂等性用语出处</a></li>
 <li><strong>验收条件 2 · 文件走读。</strong> 项目术语表可直接读取定义。沿 ADR、ISSUE、TODO 三张索引到同号详情，再从 <a href="#adr-adr-001">ADR-001</a> 到 REQ-1、REQ-3，核对了修改内容与依赖关系。</li>
 <li><strong>验收条件 3 · 交接走读。</strong> 从 spec 的验收项分别走读单项与整份规格的实施说明，检查公开接口上的失败测试、集成结果的双轴审查、结构改进及复盘的落点。模拟止于规格交接，真实项目的长期使用效果待观察。</li>
-</ul></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
+</ul></div><div id="todos-todo-002"><h2 id="todos-todo-002-todo-002">TODO-002 统一技能记录机制</h2>
+<p>关联 ISSUE-004。范围为全部20个技能、引用、测试、手册及公共安装。</p>
+<p>验收为重复模板与 case.py 已移除、链接完整、质量检查通过、公共副本与源码一致。源码、依赖链接与公共安装已验证；完整质量与发布检查见 outputs/record-cleanup-release.log。公共20个技能摘要与源码一致，六个应用120个入口可读。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3331,7 +3293,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <td>已核对</td>
 </tr>
 </tbody>
-</table></div></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
+</table></div>
+<p>| <a href="#todos-todo-002">TODO-002</a> | 统一技能记录机制 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
 <h4 id="specs-workflow-req-1">REQ-1</h4>

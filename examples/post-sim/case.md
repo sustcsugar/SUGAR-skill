@@ -42,7 +42,7 @@ D-3 建议离线分支另立 T-7、T-8，沿用 T-5、T-6 的资源与估时上�
 skill=../../skills/sugar-implement
 shasum -a 256 "$skill/assets/plan.json"
 python3 -B "$skill/scripts/plan.py" blocked.json
-python3 -B "$skill/scripts/case.py" check .
+# 历史工作单仅用于回归资料，按 SPEC、TODO、ISSUE、ADR 核对当前记录。
 ```
 
 ### 12 月 16 日 · 上海时间
