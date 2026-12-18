@@ -1,5 +1,7 @@
 # SUGAR 1.6.0
 
+**SUGAR 的五个语义为 Situate（定位）、Understand（理解）、Ground（落地）、Act（行动）、Refine（精进）。它们用于品牌展示与工作语义表达。技能按目标和已有材料灵活选择，可直接进入、往返或跳过，无需依次执行五步。清理旧流程约束时应保留这五个语义及对应的 SUGAR 展示。**
+
 [sugar-assets](skills/sugar-assets/SKILL.md) 统一管理项目资产约定。安装器、单技能包和组合包都会带上必需依赖。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-assets/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
 
 本版恢复交互式纸雕首页，提供 21 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。

@@ -49,11 +49,11 @@ async function checkCover(page,width){
  assert.notEqual((await frame()).hash,still.hash,'animation did not resume')
  await motion.click()
  await page.click('#expand')
- for(const name of ['澄清　Clarify','建模　Model','规格　Specify','实施　Implement','复核　Review']){
+ for(const name of ['定位　Situate','理解　Understand','落地　Ground','行动　Act','精进　Refine']){
   assert.equal(await page.textContent('#formName'),name)
   await page.click('#afterArt')
  }
- assert.equal(await page.textContent('#formName'),'澄清　Clarify')
+ assert.equal(await page.textContent('#formName'),'定位　Situate')
  await page.keyboard.press('Escape')
  assert.ok(await page.locator('#expand:focus').count())
 }
@@ -75,6 +75,10 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.deepEqual(errors,[])
  assert.ok((await page.locator('.edition').innerText()).includes(version))
  assert.equal(await page.locator('#stages .stage').count(),6)
+ assert.deepEqual(await page.locator('#forms .stageText > span').allTextContents(),
+  ['Situate','Understand','Ground','Act','Refine'])
+ assert.equal((await page.locator('#forms .stageText > span').allTextContents()).map(n=>n[0]).join(''),'SUGAR')
+
  assert.doesNotMatch(await page.locator('#flowNodes').innerText(), /[SUGAR] ·/)
  assert.equal(await page.locator('#flowNodes button').count(),5)
  assert.equal(await page.locator('#directory h3 i').count(),0)
@@ -96,6 +100,10 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  await page.click('#intents button:last-child')
  await page.click('#intents button:first-child')
  assert.equal(await page.inputValue('#brief'),'测试保留草稿')
+ await page.locator('#forms button').nth(2).click()
+ assert.equal(await page.inputValue('#brief'),'测试保留草稿')
+ assert.equal(await page.innerText('#pickName'),'$sugar-architecture-ic')
+
  if(width===1440){await page.reload();await page.locator('#work').evaluate(e=>e.scrollIntoView());await page.click('#stages button:last-child');await page.waitForTimeout(1000);await page.screenshot({path:'outputs/site/finder.png'})}
  await page.click('#inspect')
  assert.equal(await page.locator('#directory button').count(),registered.length)

@@ -1167,7 +1167,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <pre><code class="language-text">$sugar-decide 我想解决同步后偶尔多出一条记录的问题。先和我讨论“同一条记录”如何判定，帮我把说不清楚的地方写准确，把确认的结论留给后续 spec。
 </code></pre>
 <h3 id="c01-_3">按目标组合技能</h3>
-<p>SUGAR 是作者名。首页纸雕用于展示独立的技能主题。六类材料帮你找到起点，<a href="#c04">技能目录</a>帮你选择具体工具。已有工单可以直接实施，只想弄懂一个概念也可以在理解后结束。</p>
+<p>SUGAR 是作者名。首页纸雕展示 Situate、Understand、Ground、Act、Refine 五个语义，首字母组成 SUGAR。技能按目标与已有材料灵活选择，无需依次执行五步。六类材料帮你找到起点，<a href="#c04">技能目录</a>帮你选择具体工具。已有工单可以直接实施，只想弄懂一个概念也可以在理解后结束。</p>
 <p>以“同步后出现两条记录”为例，判断下一步要看还缺什么证据。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -2371,8 +2371,8 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tbody>
 <tr>
 <td>SUGAR</td>
-<td>技能套件名称</td>
-<td>根据目标与已有材料选择技能，按需组合和交接</td>
+<td>Situate · Understand · Ground · Act · Refine</td>
+<td>定位、理解、落地、行动、精进。根据目标与已有材料选择技能，按需组合和交接</td>
 </tr>
 <tr>
 <td>Flow / Playbook</td>
@@ -3247,7 +3247,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>移除重复模板及 case.py，统一已有记录，保留排期计算与原始证据。仓库历史示例保留为回归资料。验证由 TODO-002 跟踪。</p>
 <p>检查20个技能后还发现重复词表模板及写死的个人飞书清单标识，已统一为项目词表和运行时设置。新增回归规则防止重复记录模板和 case.py 回流。</p></div><div id="issues-issue-005"><h2 id="issues-issue-005-issue-005">ISSUE-005 平台工作流与旧阶段残留</h2>
 <p>通用实施参考包含平台命令和个人知识工作流，多个参考及网站画廊沿用旧五阶段。已将平台细节替换为项目配置和对应集成技能，将阶段引用改为实际动作，画廊改为独立技能主题。保留历史 ADR 的版本事实。检查与同步由 TODO-003 跟踪。</p>
-<p>本轮补充网站可见标记、手册旧指令与病句检查，按当前21个技能重新验证套件、独立包、网站及公共安装。最终检查日志为 outputs/final-cleanup-release.log。</p></div><div id="issues-issue-006"><h2 id="issues-issue-006-issue-006">ISSUE-006 · 调研路由、快速检索和同会话计量偏差</h2>
+<p>本轮补充网站可见标记、手册旧指令与病句检查，按当前21个技能重新验证套件、独立包、网站及公共安装。最终检查日志为 outputs/final-cleanup-release.log。</p>
+<p>后续复核发现，清理时误将品牌五语义视为旧流程。首页恢复 Situate、Understand、Ground、Act、Refine 及对应 SUGAR 展示。README、设计规范与测试区分品牌语义和执行顺序，保留按目标自由选用技能的规则。验证日志 outputs/sugar-semantics-release.log。</p></div><div id="issues-issue-006"><h2 id="issues-issue-006-issue-006">ISSUE-006 · 调研路由、快速检索和同会话计量偏差</h2>
 <p>状态：已完成</p>
 <h3 id="issues-issue-006-_1">现象与证据</h3>
 <p>原公开回放中，万维网题读入族谱与地名规则，USB 题重复打开认证页，四题共享上下文。详见 tests/research-replay.md 的基线说明。前次现场记录为 USB 2439、科技史 3273、GDP 3894、SSD 3640 个未缓存输入，不能与独立会话直接比较。</p>
@@ -3303,7 +3304,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>关联 ISSUE-004。范围为全部20个技能、引用、测试、手册及公共安装。</p>
 <p>验收为重复模板与 case.py 已移除、链接完整、质量检查通过、公共副本与源码一致。源码、依赖链接与公共安装已验证；完整质量与发布检查见 outputs/record-cleanup-release.log。公共20个技能摘要与源码一致，六个应用120个入口可读。</p></div><div id="todos-todo-003"><h2 id="todos-todo-003-todo-003">TODO-003 清理平台与旧阶段残留</h2>
 <p>关联 ISSUE-005。覆盖21个技能、相关手册、网站源模板与公共安装。验收为平台命令与个人工作流不进入通用说明、旧阶段不作为执行前提、链接与质量检查通过、21个安装副本与源码一致。检查日志 outputs/platform-cleanup-release.log。</p>
-<p>本轮补充网站可见标记、手册旧指令与病句检查，按当前21个技能重新验证套件、独立包、网站及公共安装。最终检查日志为 outputs/final-cleanup-release.log。</p></div><div id="todos-todo-004"><h2 id="todos-todo-004-todo-004">TODO-004 · 改进调研分流并回放三组提示词</h2>
+<p>本轮补充网站可见标记、手册旧指令与病句检查，按当前21个技能重新验证套件、独立包、网站及公共安装。最终检查日志为 outputs/final-cleanup-release.log。</p>
+<p>补充验收为首页五个英文语义准确、首字母组成 SUGAR、切换纸雕不改变技能选择与草稿。已有工单直接实施与验收回退演示继续可用。</p></div><div id="todos-todo-004"><h2 id="todos-todo-004-todo-004">TODO-004 · 改进调研分流并回放三组提示词</h2>
 <p>状态：已完成</p>
 <p>对应 <a href="#issues-issue-006">ISSUE-006</a>。</p>
 <h3 id="todos-todo-004-_1">要交付什么</h3>
@@ -3413,11 +3415,11 @@ go(location.hash.slice(1),false,false)
 function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
 async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
 const stages=[
- ['clarify','Clarify','澄清','','盘点已有材料，确定下一步。'],
- ['model','Model','建模','','追问关键分歧，核实事实与假设。'],
- ['specify','Specify','规格','','定版需求说明书，明确验收基准。'],
- ['implement','Implement','实施','','按约定实施，用测试验证行为。'],
- ['review','Review','复核','','验收成果，把有效经验沉淀为可复用的能力。']
+ ['S','Situate','定位','','盘点已有材料，确定下一步。'],
+ ['U','Understand','理解','','追问关键分歧，核实事实与假设。'],
+ ['G','Ground','落地','','定版需求说明书，明确验收基准。'],
+ ['A','Act','行动','','按约定实施，用测试验证行为。'],
+ ['R','Refine','精进','','验收成果，把有效经验沉淀为可复用的能力。']
 ]
 let step=0,sit=0
 </script>

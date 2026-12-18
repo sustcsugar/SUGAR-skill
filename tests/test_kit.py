@@ -225,7 +225,15 @@ class Kit(unittest.TestCase):
             self.assertTrue((BASE/'SUGAR.html').is_file())
             return
         ui = (BASE/'tools/ui.js').read_text(encoding='utf8')
-        self.assertNotRegex(ui, r"\['[SUGAR]',")
+        semantics = re.findall(r"\['([SUGAR])','([^']+)','([^']+)'", ui)
+        self.assertEqual(semantics, [('S','Situate','定位'), ('U','Understand','理解'),
+                                    ('G','Ground','落地'), ('A','Act','行动'),
+                                    ('R','Refine','精进')])
+        for name in ('README.md', 'docs/site-design.md'):
+            text = (BASE/name).read_text(encoding='utf8')
+            self.assertIn('无需依次执行五步', text)
+            for _, english, _ in semantics:
+                self.assertIn(english, text)
         flow = (BASE/'tools/art/flow.js').read_text(encoding='utf8')
         self.assertNotIn("letter+' · '", flow)
         self.assertNotIn('stages[i][0]', flow)
