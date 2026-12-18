@@ -202,6 +202,34 @@ class Kit(unittest.TestCase):
         for record in ('SPEC', 'TODO', 'ISSUE', 'ADR', 'GLOSSARY.md'):
             self.assertIn(record, state)
 
+    def test_platform_independent_guidance(self):
+        for path in SKILLS.rglob('*.md'):
+            text = path.read_text(encoding='utf8')
+            self.assertNotRegex(text, r'飞书|Obsidian|Zotero|lark-cli|tasklist-task-add')
+            self.assertNotRegex(text, r'\*\*[SUGAR](?: [^*]+)?\*\*')
+        self.assertFalse((SKILLS/'sugar-implement/references/personal.md').exists())
+
+    def test_no_legacy_stage_instructions(self):
+        paths = list(SKILLS.rglob('*.md'))
+        source_checkout = (BASE/'tools/build.py').is_file()
+        if source_checkout:
+            paths += list((BASE/'docs/guide').glob('*.md'))
+            paths += list((BASE/'docs/lab').glob('*.md'))
+            paths.append(BASE/'docs/site-design.md')
+        for path in paths:
+            with self.subTest(path=path):
+                text = path.read_text(encoding='utf8')
+                self.assertNotRegex(text, r'回(?:到)? [SUGAR]\b|[SUGAR] (?:做最小|重跑|提出一条)')
+                self.assertNotRegex(text, r'S 定位|U 理解|G 落地|先退重新')
+        if not source_checkout:
+            self.assertTrue((BASE/'SUGAR.html').is_file())
+            return
+        ui = (BASE/'tools/ui.js').read_text(encoding='utf8')
+        self.assertNotRegex(ui, r"\['[SUGAR]',")
+        flow = (BASE/'tools/art/flow.js').read_text(encoding='utf8')
+        self.assertNotIn("letter+' · '", flow)
+        self.assertNotIn('stages[i][0]', flow)
+
     def test_lab(self):
         script = LAB/'sync_lab.py'
         record = (LAB/'observed.txt').read_text(encoding='utf8')

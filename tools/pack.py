@@ -30,6 +30,14 @@ def main():
         with ZipFile(archive) as z:
             z.extractall(tmp)
         extracted = Path(tmp)/'SUGAR'
+        from install import registry, fingerprints
+        expected_skills = set(registry(ROOT)['skills'])
+        installed_skills = {p.name for p in (extracted/'skills').iterdir() if p.is_dir()}
+        if installed_skills != expected_skills:
+            raise ValueError('Packaged skills differ from current registry')
+        for name in expected_skills:
+            if fingerprints(extracted/'skills'/name) != fingerprints(ROOT/'skills'/name):
+                raise ValueError('Packaged skill differs from source: '+name)
         for line in checks:
             digest, name = line.split('  ', 1)
             if sha256((extracted/name).read_bytes()).hexdigest() != digest:

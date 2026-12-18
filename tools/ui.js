@@ -26,11 +26,11 @@ go(location.hash.slice(1),false,false)
 function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
 async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
 const stages=[
- ['S','Situate','定位','','盘点已有材料，确定下一步。'],
- ['U','Understand','理解','','追问关键分歧，核实事实与假设。'],
- ['G','Ground','落地','','定版需求说明书，明确验收基准。'],
- ['A','Act','行动','','按约定实施，用测试验证行为。'],
- ['R','Refine','精进','','验收成果，把有效经验沉淀为可复用的能力。']
+ ['clarify','Clarify','澄清','','盘点已有材料，确定下一步。'],
+ ['model','Model','建模','','追问关键分歧，核实事实与假设。'],
+ ['specify','Specify','规格','','定版需求说明书，明确验收基准。'],
+ ['implement','Implement','实施','','按约定实施，用测试验证行为。'],
+ ['review','Review','复核','','验收成果，把有效经验沉淀为可复用的能力。']
 ]
 let step=0,sit=0
 /*SECTION*/

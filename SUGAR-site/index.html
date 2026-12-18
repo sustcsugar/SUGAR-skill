@@ -1166,8 +1166,8 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <p>带上一个例子，告诉 <code>$sugar-decide</code> 你还拿不准什么。你可以在讨论中决定下一步，也可以带着已有的 spec 或 ISSUE 直接调用实施技能。</p>
 <pre><code class="language-text">$sugar-decide 我想解决同步后偶尔多出一条记录的问题。先和我讨论“同一条记录”如何判定，帮我把说不清楚的地方写准确，把确认的结论留给后续 spec。
 </code></pre>
-<h3 id="c01-_3">五种工作行为怎样配合</h3>
-<p>SUGAR 是作者名。首页的五种纸雕也代表五种工作行为。六类材料帮你找到起点，<a href="#c04">技能目录</a>帮你选择具体工具。已有工单可以直接实施，只想弄懂一个概念也可以在理解后结束。</p>
+<h3 id="c01-_3">按目标组合技能</h3>
+<p>SUGAR 是作者名。首页纸雕用于展示独立的技能主题。六类材料帮你找到起点，<a href="#c04">技能目录</a>帮你选择具体工具。已有工单可以直接实施，只想弄懂一个概念也可以在理解后结束。</p>
 <p>以“同步后出现两条记录”为例，判断下一步要看还缺什么证据。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -1179,33 +1179,33 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </thead>
 <tbody>
 <tr>
-<td>S · Situate 定位</td>
+<td>sugar-go 选择入口</td>
 <td>哪个系统出现重复？这次只定位，还是要修复？</td>
 <td>数据样本、操作边界和目标</td>
 </tr>
 <tr>
-<td>U · Understand 理解</td>
+<td>sugar-decide 澄清取舍</td>
 <td>是同一请求重试，还是两个来源碰巧同名？</td>
 <td>请求日志、身份字段和反例</td>
 </tr>
 <tr>
-<td>G · Ground 落地</td>
+<td>sugar-spec 形成规格</td>
 <td>同一来源、同一编号再次提交时，应复用哪条记录？</td>
 <td>把确认的规则、例外和验收样例写成需求说明书，作为当前验收基线</td>
 </tr>
 <tr>
-<td>A · Act 行动</td>
+<td>sugar-implement 实施</td>
 <td>能否先复现回执丢失，再实现安全重试？</td>
 <td>失败用例、实现和重放结果</td>
 </tr>
 <tr>
-<td>R · Refine 精进</td>
+<td>sugar-review 与 sugar-refine</td>
 <td>接收端实际剩几条？下次如何提前发现？</td>
 <td>验收证据、回归用例和改进建议</td>
 </tr>
 </tbody>
 </table></div>
-<p>如果本地只显示一条，接收端却有两条，回到 U 查清写入顺序。若双方对“同一条”理解不同，回到 G 修订规则和验收样例。可以在<a href="#c12">离线同步实验</a>中重放这个案例。</p>
+<p>如果本地只显示一条，接收端却有两条，重新核实事实，查清写入顺序。若双方对“同一条”理解不同，重新确认并修订规则及验收样例。可以在<a href="#c12">离线同步实验</a>中重放这个案例。</p>
 <h3 id="c01-_4">在讨论中反复澄清</h3>
 <p><strong>$sugar-decide</strong> 从一个能改变方案的问题开始。以上面的同步为例，先查日志和已有身份字段，再问“同一个来源编号改了标题，期望更新哪条记录？” 纯聊天按轮追问，在项目里按需留档。</p>
 <p><strong>$sugar-research</strong> 接受问题、原文、链接或候选方案。试试“$sugar-research 只用附件核查这两份报告是否独立，区分数据变化和因果解释”。如果只需写好研究请求，用 $sugar-sharpen。确认取舍与记录决定交给 $sugar-decide。</p>
@@ -1236,7 +1236,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <tbody>
 <tr>
 <td><code>sugar-methodology-map.html</code></td>
-<td>三套机制、画像、八维雷达、五步和六层</td>
+<td>三套机制、画像、八维雷达、历史流程和六层</td>
 <td>保留比较维度，撤去没有测量方法的单值强弱分。新图可实际走路线、重排和回退</td>
 </tr>
 <tr>
@@ -1321,7 +1321,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <td>按读写边界与反证价值派工，留一个收口者</td>
 </tr>
 <tr>
-<td>Obsidian 等于工作状态</td>
+<td>知识材料等于工作状态</td>
 <td>执行中间态、私人记录与对外任务可能出现多份真相</td>
 <td>项目记过程，外部系统记真实状态，知识库按授权收可复用内容</td>
 </tr>
@@ -1367,8 +1367,8 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <tr>
 <td><a href="https://deming.org/explore/pdsa/">戴明研究所的 PDSA 循环</a></td>
 <td>改进需要预期、观察与学习</td>
-<td>实验前写预测和反例，R 对照实测，决定改变动作还是改变前提</td>
-<td>五个字母是本套件设计，不能把五步直接说成戴明原模型</td>
+<td>实验前写预测和反例，对照实测，决定改变动作还是改变前提</td>
+<td>按具体任务使用实验方法，注明原始来源与适用范围</td>
 </tr>
 <tr>
 <td><a href="https://www.nasa.gov/reference/6-8-decision-analysis/">NASA 系统工程手册 6.8 决策分析</a></td>
@@ -1582,7 +1582,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <p>按这个顺序建立证据表。</p>
 <ol>
 <li><strong>定义与边界</strong>。冻结比较对象、基准版本、工作负载、供电或温度条件、单位、统计方法和可接受误差。写下排除项，防止结论被带到不适用的情境。</li>
-<li><strong>定位原件</strong>。从用户提供的文件、Zotero 条目和既有项目记录找术语，按规范编号、版本、英文关键字和反例扩展。工程问题查适用版本的手册、勘误、源码、测试和实测。文献问题查论文正文、数据与附录。具体项目规范与通用介绍冲突时先核版本及适用域。</li>
+<li><strong>定位原件</strong>。从用户提供的文件、文献条目和既有项目记录找术语，按规范编号、版本、英文关键字和反例扩展。工程问题查适用版本的手册、勘误、源码、测试和实测。文献问题查论文正文、数据与附录。具体项目规范与通用介绍冲突时先核版本及适用域。</li>
 <li><strong>登记出处</strong>。每条主张给编号、可回查定位、作者或组织、版本、日期、页码或章节、原始单位、适用条件与局限。只读到摘要不假装读过全文。把推导与测量分栏，记录用过的公式和换算。</li>
 <li><strong>找反方</strong>。主动找相反结果、已知限制、不同设置和失败样例。多个页面引用同一原文时只算一个来源。资料强弱取决于能否支持这条主张。标准适合定义合规，项目实测适合判断当前设备表现，两者并不互相替代。</li>
 <li><strong>解决冲突</strong>。先检查版本、工况、指标统计口径、是否端到端、样本是否独立。无法消解就并列两种结论，说明采用哪一种会改变哪个动作为何。若关键数据缺失，交付取得数据的最小步骤。</li>
@@ -1631,7 +1631,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </tr>
 </tbody>
 </table></div>
-<p>若项目在意留出更多延迟余量，每额外获得 1 毫秒愿付出多少人日？从甲换丙多付 3 人日，余量多 2 毫秒。两者无差异的阈值是 <strong>1.5 人日 / 毫秒</strong>。小于此值偏甲，大于此值偏丙。这个判断只在两项性能可信、价值近似线性且其余条件相同的假设下成立。若“20 毫秒”实际指第 99 百分位而表中只有平均值，所有比较先退回 U，不能靠权重补救。</p>
+<p>若项目在意留出更多延迟余量，每额外获得 1 毫秒愿付出多少人日？从甲换丙多付 3 人日，余量多 2 毫秒。两者无差异的阈值是 <strong>1.5 人日 / 毫秒</strong>。小于此值偏甲，大于此值偏丙。这个判断只在两项性能可信、价值近似线性且其余条件相同的假设下成立。若“20 毫秒”实际指第 99 百分位而表中只有平均值，所有比较先重新核实统计口径，不能靠权重补救。</p>
 <p>此时最有价值的问题可能是“乙在同样输入下能满足硬门槛吗”。若有半天可做同条件试验，成功可能节约两个人日，失败会消耗半天和切换机会。要是过了今天就拿不到设备，先锁定测量窗口。要是试验会挤掉唯一的交付窗口，就先选择可行方案并公开放弃的信息价值。用机会成本说明优先级，不靠加权表制造确定性。</p>
 <h4 id="c06-_4">分轮澄清示范</h4>
 <ul>
@@ -1833,7 +1833,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </tbody>
 </table></div>
 <p>Codex 可用技能名或直接读目录。Claude Code、WorkBuddy 或其他宿主可先给它同一份 <code>SKILL.md</code> 和被引用文件，确认路径可见、是否支持子代理和脚本执行。无脚本则手算，无并行工具则串行，无知识库权限则交付草案。未测试环境不得声称已原生适配。机械提取可选低成本模式，高代价判断优先给复核预算。模型不可选时把节省重点放在缩小输入和重复工作上。</p></section><section class="chapter" id="c09"><div class="cap">09</div><h2 id="c09-_1">排期工具实操</h2>
-<p>当几项任务争用同一人、代理、许可证或仿真器时，用这一步检查今天能承诺什么。只有一件短任务时，手算即可。示例数据和时段均为演练，工具不读取你的实际日历，不会预约资源、创建飞书任务或改写输入。</p>
+<p>当几项任务争用同一人、代理、许可证或仿真器时，用这一步检查今天能承诺什么。只有一件短任务时，手算即可。示例数据和时段均为演练，工具不读取你的实际日历，不会预约资源、创建外部任务或改写输入。</p>
 <h4 id="c09-_2">先读懂页面上的四种结果</h4>
 <p>芯片后仿需要连续占用仿真器 95 分钟。假设中午 12:00 到 13:30 停机，15:15 计划收工，15:45 是硬截止。</p>
 <div class="tableWrap" tabindex="0"><table>
@@ -2006,12 +2006,12 @@ python3 tests/test_plan.py
 <p><strong>先问哪一个前提最早不再成立。</strong> 改过代码也能只退到 U 重新调查，换了目标也不意味着要删除已有成果。先把不可信的结论和仍有价值的工作分开。</p>
 <h4 id="c10-_2">三种不同尺度的回环</h4>
 <ol>
-<li><strong>单票内</strong>。输入和判据稳定，行为偏离。A 做最小修正，R 重跑原失败和相邻路径。若下一轮只是在重复同一猜测，停止补丁，回 U。</li>
-<li><strong>整项工作</strong>。新事实改变选项、目标、交付承诺或资源。回 S、U 或 G，登记变更，更新受影响依赖，再走到 R。没有被推翻的证据保留原适用范围。</li>
-<li><strong>方法本身</strong>。反复出现同类错误，或一次错误代价很高。R 提出一条待验证的规则，交 <code>$sugar-refine</code> 在副本中重放。发布和回退都有单独依据。</li>
+<li><strong>单票内</strong>。输入和判据稳定，行为偏离。做最小修正，重跑原失败和相邻路径。若下一轮只是在重复同一猜测，停止补丁，重新核实事实。</li>
+<li><strong>整项工作</strong>。新事实改变选项、目标、交付承诺或资源。重新核对目标、事实与规格，登记变更，更新受影响依赖，重新验收。没有被推翻的证据保留原适用范围。</li>
+<li><strong>方法本身</strong>。反复出现同类错误，或一次错误代价很高。提出一条待验证的规则，交 <code>$sugar-refine</code> 在副本中重放。发布和回退都有单独依据。</li>
 </ol>
 <h4 id="c10-_3">失效传播实例</h4>
-<p>D-1 以“项目名稳定”为前提，T-1 生成匹配键，T-2 画列表，T-3 测试改名。用户补充项目也能改名。先冻结自动合并，标明 D-1 被质疑，依赖键语义的 T-1、T-3 及证据需重验。T-2 若只依赖独立的只读展示合同，可继续。回 U 核对导出字段，回 G 作 D-2，注明替代 D-1。若用户改成完全不希望自动合并，直接回 S 收窄范围。最终重测同名、改名、重复和缺字段。</p>
+<p>D-1 以“项目名稳定”为前提，T-1 生成匹配键，T-2 画列表，T-3 测试改名。用户补充项目也能改名。先冻结自动合并，标明 D-1 被质疑，依赖键语义的 T-1、T-3 及证据需重验。T-2 若只依赖独立的只读展示合同，可继续。核对导出字段，更新 ADR，注明替代 D-1。若用户改成完全不希望自动合并，重新确认并收窄范围。最终重测同名、改名、重复和缺字段。</p>
 <h4 id="c10-_4">如何记录一次失败</h4>
 <pre><code class="language-text">事件与时间 / 当前版本 / 正在执行的 T / 影响的 AC、D、E
 预期与实测 / 原始证据位置 / 已触发的副作用与未知
@@ -2038,7 +2038,7 @@ python3 tests/test_plan.py
     reports/implement/demo/   验证报告
 </code></pre>
 <p>运行目录按类别、技能、任务隔离。新任务使用唯一目录。可重建数据放在 <code>cache</code>，一次性文件放在 <code>tmp</code>，清理时保留源稿、用户修改和未交付成果。</p>
-<p>工程状态由项目或工单维护，远端成员关系以飞书回读为准，笔记是知识产物，Zotero 管文献条目。日记只保留当天时间盒、结果和链接。不要让同一状态在三处都可编辑。若笔记与外部系统不一致，保留差异并按实际权威来源对账，先判断哪一边是用户有意的新改动。</p>
+<p>工程状态由项目或工单维护，外部系统状态以授权回读为准，知识材料和文献引用按项目约定管理。日记只保留当天时间盒、结果和链接。不要让同一状态在三处都可编辑。若笔记与外部系统不一致，保留差异并按实际权威来源对账，先判断哪一边是用户有意的新改动。</p>
 <h4 id="c11-_3">记录与验证</h4>
 <p>需求与验收条件归 SPEC，任务进展归 TODO，缺陷与复验归 ISSUE，重要决定归 ADR，术语归项目唯一 GLOSSARY.md。所有位置沿用 .sugar/project.md 与既有项目约定。</p>
 <p>验证日志按任务保存，在 TODO 或 ISSUE 中引用命令、版本、输入、预期及实测结果。跨会话更新 TODO 的进展和下一步，引用已有原件。历史示例中的工作单仅保留为回归资料。</p>
@@ -2088,9 +2088,9 @@ python3 tests/test_plan.py
 </table></div>
 <h4 id="c11-_5">一次外部操作的状态</h4>
 <p>未发起 → 请求已发、结果未知 → 已取得任务标识 → 已加入目标清单 → 已回读确认。每一跳都可以因超时卡住。创建已成功时禁止因加清单失败而再次创建。若两个系统都可能写入，先约定身份来源、变更方向、冲突处理和失联恢复。未授权真实写入时只给预览与补偿步骤。</p></section><section class="chapter" id="c12"><div class="cap">12</div><h2 id="c12-_1">实验室 · 为什么本地只显示一条，远端却出现两条？</h2>
-<p>设想你正在维护一款类似 gantt-calendar 的 Obsidian 插件。两个项目的任务都叫「Review」，有时会合成一条。另一些时候，一次同步后远端却留下两条一模一样的记录。先停下来预测一下，<strong>把缓存的索引从标题换成稳定 ID，能同时解决这两件事吗？</strong></p>
-<p>这是合成练习。代码、任务和接收端都在内存里，运行时不读真实笔记、不连飞书、不访问网络。它演示怎样推翻一个不充分的修复方案，不能据此认定真实插件有这个缺陷。</p>
-<h4 id="c12-s-scope">S · Scope 界定</h4>
+<p>设想你正在维护一个跨系统任务同步工具。两个项目的任务都叫「Review」，有时会合成一条。另一些时候，一次同步后远端却留下两条一模一样的记录。先停下来预测一下，<strong>把缓存的索引从标题换成稳定 ID，能同时解决这两件事吗？</strong></p>
+<p>这是合成练习。代码、任务和接收端都在内存里，运行时不读取真实项目、不连接外部系统。它演示怎样推翻一个不充分的修复方案，不能据此认定真实插件有这个缺陷。</p>
+<h4 id="c12-_2">界定</h4>
 <p>在套件根目录发出下面的指令。也可直接执行后面的命令。</p>
 <pre><code class="language-text">$sugar-implement 在 examples/sync-lab 里复现同名误合并和丢回执后重复创建。
 先给出两个可区分的假设，再跑 baseline、local、fixed 三组对照。
@@ -2124,7 +2124,7 @@ python3 tests/test_plan.py
 </tr>
 </tbody>
 </table></div>
-<h4 id="c12-u-understand">U · Understand 求证</h4>
+<h4 id="c12-_3">求证</h4>
 <p>读 <code>sync_lab.py</code> 中的 <code>link</code> 与 <code>Receiver.create</code>，找出本地写缓存与远端写入的先后关系。先记录预测，再读 <code>observed.txt</code>。</p>
 <ul>
 <li><strong>假设一</strong>　标题被当成身份。只更换本地索引后，同名碰撞应消失，改名也不会再生成新映射。</li>
@@ -2137,7 +2137,7 @@ python3 tests/test_plan.py
 缓存一个编号   ←─────  第二次回执送达              2 或 1
 </code></pre>
 <p>两条路径的本地缓存都只有一个编号。只检查界面上的数量，无法区分它们。</p>
-<h4 id="c12-g-gate">G · Gate 决策与排期</h4>
+<h4 id="c12-_4">决策与排期</h4>
 <p><strong>D-1</strong>　将来源身份定义为 <code>(vault_id, task_id)</code>，即稳定的库标识与库内稳定的任务标识。再要求接收端对同一个键支持原子化的「有则返回，无则创建」。原子化意味着检查和创建对其他写入者表现为一个不可分割的操作。若能力尚未确认，先停在只读核查。标题、文件路径或本地缓存都不能替接收端作此保证。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -2166,7 +2166,7 @@ python3 tests/test_plan.py
 </tbody>
 </table></div>
 <p>单人按序完成即可。若要练习并行审查，可让一名子代理只读核对 AC-1 的四种输入，另一名只读重建 AC-2 的事件顺序。两者都返回用例名、实际值和一条可能推翻结论的条件。主代理亲自复跑，核查 AC-3 并汇总。没有子代理时按两轮分别复核。</p>
-<h4 id="c12-a-act">A · Act 执行与回退</h4>
+<h4 id="c12-_5">执行与回退</h4>
 <p>在解压后的套件根目录，使用 Python 3.9 或更新版本。三个命令分开运行，前两个预期返回退出码 1，切勿用 <code>&amp;&amp;</code> 串起来。Windows 可将 <code>python3</code> 换成 <code>py -3</code>。</p>
 <pre><code class="language-bash">cd examples/sync-lab
 python3 -B sync_lab.py baseline --trace
@@ -2208,8 +2208,8 @@ python3 -B sync_lab.py fixed --trace
 </tr>
 </tbody>
 </table></div>
-<p><strong>在 E-2 暂停一次。</strong> AC-1 的四个用例已经全部通过。保留本地索引改动，回到 U 核对第 24–25 行，确认远端写入早于客户端收到回执。再回 G，重新审视「接收端能否保证相同请求只产生一次效果」。若真实系统缺少该能力，冻结自动重试，先按稳定键查已有记录。查不到且结果仍不确定时，保留待核对项。一次查空也可能遇到可见性延迟或并发写入。</p>
-<h4 id="c12-r-review">R · Review 验收与学习</h4>
+<p><strong>在 E-2 暂停一次。</strong> AC-1 的四个用例已经全部通过。保留本地索引改动，重新核实事实，核对第 24–25 行，确认远端写入早于客户端收到回执。重新审视「接收端能否保证相同请求只产生一次效果」。若真实系统缺少该能力，冻结自动重试，先按稳定键查已有记录。查不到且结果仍不确定时，保留待核对项。一次查空也可能遇到可见性延迟或并发写入。</p>
+<h4 id="c12-_6">验收与学习</h4>
 <ul>
 <li><strong>规格复核</strong>　E-3 第 34–37 行验证身份，第 38–40 行验证清空缓存与丢回执，第 41–44 行验证异常退出和恢复。第 41 行 <code>('UNKNOWN', 2, 0)</code> 表示两次调用后仍无回执，客户端保留零条已确认映射。远端可能已经写入。本例中下一次使用同一键仍认领到 R1。</li>
 <li><strong>质量复核</strong>　模型采用串行调用，假设接收端具有原子语义。清空字典仅模拟客户端缓存丢失。两次尝试是故障注入预算。并发竞争、接收端重启、去重键过期和旧数据没有被验证。迁移前应在获准的隔离环境验证这些条件，并检查真实接口是否允许相同键重放。</li>
@@ -2219,7 +2219,7 @@ python3 -B sync_lab.py fixed --trace
 <pre><code class="language-text">$sugar-implement 续做 T-3。AC-1 已过，AC-2 和 AC-3 仍有失败。
 先读 examples/sync-lab/observed.txt 第 18–31 行，再核对 sync_lab.py。
 D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较。
-仅用内存模型，禁止真实同步。若第二次创建了 R2，回 U 查接收端索引。
+仅用内存模型，禁止真实同步。若第二次创建了 R2，核对接收端索引。
 </code></pre>
 <p>下一轮值得保留的检查是「故障发生在写入完成与回执送达之间时，同时核对两端状态」。将其加入同类同步模块的回归用例即可，不必因此调整每个项目的重试次数。</p></section><section class="chapter" id="c13"><div class="cap">13</div><h2 id="c13-_1">许可延迟演练 · 怎样从排程退回决策</h2>
 <blockquote>
@@ -2371,8 +2371,8 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tbody>
 <tr>
 <td>SUGAR</td>
-<td>Situate · Understand · Ground · Act · Refine</td>
-<td>定位、理解、落地、行动、精进。可从已有材料进入任一行为，见<a href="#c01">同步案例</a></td>
+<td>技能套件名称</td>
+<td>根据目标与已有材料选择技能，按需组合和交接</td>
 </tr>
 <tr>
 <td>Flow / Playbook</td>
@@ -2529,7 +2529,7 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tr>
 <td>ID / GUID</td>
 <td>Identifier / Globally Unique Identifier</td>
-<td>标识符、全局唯一标识符。飞书的任务和任务清单使用不同标识</td>
+<td>标识符、全局唯一标识符。不同对象类型使用各自的稳定标识</td>
 </tr>
 <tr>
 <td>ACK / Idempotency</td>
@@ -2617,11 +2617,6 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <td>CDC / Handshake</td>
 <td>Clock Domain Crossing / 握手</td>
 <td>跨时钟域、按已约定采样与信号组合确定传输</td>
-</tr>
-<tr>
-<td>Obsidian / Vault / Zotero</td>
-<td>笔记应用 / 知识库 / 文献管理器</td>
-<td>分别承载知识组织与参考文献。默认不以项目执行日志污染知识库</td>
 </tr>
 <tr>
 <td>pstack / ask-matt / Superpowers</td>
@@ -3250,7 +3245,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </pre></details></div><div id="issues-issue-004"><h2 id="issues-issue-004-issue-004">ISSUE-004 重复项目记录模板</h2>
 <p>实施技能保留 case、handoff、lesson 等模板及工作单脚本，与 SPEC、TODO、ISSUE、ADR 和唯一术语表重叠。复现为实施正文要求创建额外工作单，refine 要求额外评估及版本表。</p>
 <p>移除重复模板及 case.py，统一已有记录，保留排期计算与原始证据。仓库历史示例保留为回归资料。验证由 TODO-002 跟踪。</p>
-<p>检查20个技能后还发现重复词表模板及写死的个人飞书清单标识，已统一为项目词表和运行时设置。新增回归规则防止重复记录模板和 case.py 回流。</p></div><div id="issues-issue-006"><h2 id="issues-issue-006-issue-006">ISSUE-006 · 调研路由、快速检索和同会话计量偏差</h2>
+<p>检查20个技能后还发现重复词表模板及写死的个人飞书清单标识，已统一为项目词表和运行时设置。新增回归规则防止重复记录模板和 case.py 回流。</p></div><div id="issues-issue-005"><h2 id="issues-issue-005-issue-005">ISSUE-005 平台工作流与旧阶段残留</h2>
+<p>通用实施参考包含平台命令和个人知识工作流，多个参考及网站画廊沿用旧五阶段。已将平台细节替换为项目配置和对应集成技能，将阶段引用改为实际动作，画廊改为独立技能主题。保留历史 ADR 的版本事实。检查与同步由 TODO-003 跟踪。</p>
+<p>本轮补充网站可见标记、手册旧指令与病句检查，按当前21个技能重新验证套件、独立包、网站及公共安装。最终检查日志为 outputs/final-cleanup-release.log。</p></div><div id="issues-issue-006"><h2 id="issues-issue-006-issue-006">ISSUE-006 · 调研路由、快速检索和同会话计量偏差</h2>
 <p>状态：已完成</p>
 <h3 id="issues-issue-006-_1">现象与证据</h3>
 <p>原公开回放中，万维网题读入族谱与地名规则，USB 题重复打开认证页，四题共享上下文。详见 tests/research-replay.md 的基线说明。前次现场记录为 USB 2439、科技史 3273、GDP 3894、SSD 3640 个未缓存输入，不能与独立会话直接比较。</p>
@@ -3291,8 +3288,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </tr>
 </tbody>
 </table></div>
-<p>| <a href="#issues-issue-004">ISSUE-004</a> | 重复项目记录模板 | 已完成 |
-| <a href="#issues-issue-006">ISSUE-006</a> | 调研路由、快速检索和同会话计量偏差 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
+<p>| <a href="#issues-issue-004">ISSUE-004</a> | 重复项目记录模板 | 已完成 |</p>
+<p>| <a href="#issues-issue-005">ISSUE-005</a> | 平台工作流与旧阶段残留 | 已完成 |</p>
+<p>| <a href="#issues-issue-006">ISSUE-006</a> | 调研路由、快速检索和同会话计量偏差 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
 <p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
 <p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
 <p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
@@ -3303,7 +3301,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <li><strong>验收条件 3 · 交接走读。</strong> 从 spec 的验收项分别走读单项与整份规格的实施说明，检查公开接口上的失败测试、集成结果的双轴审查、结构改进及复盘的落点。模拟止于规格交接，真实项目的长期使用效果待观察。</li>
 </ul></div><div id="todos-todo-002"><h2 id="todos-todo-002-todo-002">TODO-002 统一技能记录机制</h2>
 <p>关联 ISSUE-004。范围为全部20个技能、引用、测试、手册及公共安装。</p>
-<p>验收为重复模板与 case.py 已移除、链接完整、质量检查通过、公共副本与源码一致。源码、依赖链接与公共安装已验证；完整质量与发布检查见 outputs/record-cleanup-release.log。公共20个技能摘要与源码一致，六个应用120个入口可读。</p></div><div id="todos-todo-004"><h2 id="todos-todo-004-todo-004">TODO-004 · 改进调研分流并回放三组提示词</h2>
+<p>验收为重复模板与 case.py 已移除、链接完整、质量检查通过、公共副本与源码一致。源码、依赖链接与公共安装已验证；完整质量与发布检查见 outputs/record-cleanup-release.log。公共20个技能摘要与源码一致，六个应用120个入口可读。</p></div><div id="todos-todo-003"><h2 id="todos-todo-003-todo-003">TODO-003 清理平台与旧阶段残留</h2>
+<p>关联 ISSUE-005。覆盖21个技能、相关手册、网站源模板与公共安装。验收为平台命令与个人工作流不进入通用说明、旧阶段不作为执行前提、链接与质量检查通过、21个安装副本与源码一致。检查日志 outputs/platform-cleanup-release.log。</p>
+<p>本轮补充网站可见标记、手册旧指令与病句检查，按当前21个技能重新验证套件、独立包、网站及公共安装。最终检查日志为 outputs/final-cleanup-release.log。</p></div><div id="todos-todo-004"><h2 id="todos-todo-004-todo-004">TODO-004 · 改进调研分流并回放三组提示词</h2>
 <p>状态：已完成</p>
 <p>对应 <a href="#issues-issue-006">ISSUE-006</a>。</p>
 <h3 id="todos-todo-004-_1">要交付什么</h3>
@@ -3336,8 +3336,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </tr>
 </tbody>
 </table></div>
-<p>| <a href="#todos-todo-002">TODO-002</a> | 统一技能记录机制 | 已完成 |
-| <a href="#todos-todo-004">TODO-004</a> | 改进调研分流并回放三组提示词 | 已完成 |
+<p>| <a href="#todos-todo-002">TODO-002</a> | 统一技能记录机制 | 已完成 |</p>
+<p>| <a href="#todos-todo-003">TODO-003</a> | 清理平台与旧阶段残留 | 已完成 |</p>
+<p>| <a href="#todos-todo-004">TODO-004</a> | 改进调研分流并回放三组提示词 | 已完成 |
 | <a href="#todos-todo-005">TODO-005</a> | 合并调研模块读取并验证真实冲突题 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
@@ -3412,11 +3413,11 @@ go(location.hash.slice(1),false,false)
 function buttons(id,data,html,cb,cls=''){data.forEach((d,i)=>{let el=document.createElement('button');el.innerHTML=html(d,i);if(cls)el.className=cls;el.onclick=()=>cb(i);$(id).appendChild(el)})}
 async function copy(el,s){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}if(!ok){window.prompt('请选择并复制',s);return}let orig=el.dataset.label||el.textContent;el.dataset.label=orig;el.textContent='已复制 ✓';setTimeout(()=>el.textContent=orig,1500)}
 const stages=[
- ['S','Situate','定位','','盘点已有材料，确定下一步。'],
- ['U','Understand','理解','','追问关键分歧，核实事实与假设。'],
- ['G','Ground','落地','','定版需求说明书，明确验收基准。'],
- ['A','Act','行动','','按约定实施，用测试验证行为。'],
- ['R','Refine','精进','','验收成果，把有效经验沉淀为可复用的能力。']
+ ['clarify','Clarify','澄清','','盘点已有材料，确定下一步。'],
+ ['model','Model','建模','','追问关键分歧，核实事实与假设。'],
+ ['specify','Specify','规格','','定版需求说明书，明确验收基准。'],
+ ['implement','Implement','实施','','按约定实施，用测试验证行为。'],
+ ['review','Review','复核','','验收成果，把有效经验沉淀为可复用的能力。']
 ]
 let step=0,sit=0
 </script>
@@ -3781,7 +3782,7 @@ const walks=[
   [1,'grill-me','同名就算重复吗？用两个同名、来源不同的例子，问清记录身份。'],
   [2,'spec','把决定写进规格：同一来源、同一编号重试两次，接收端只保留一条。'],
   [3,'implement','先复现回执丢失，再修复重试逻辑，保留修复前后的测试结果。'],
-  [4,'review','到接收端核对数量和编号。若身份规则有歧义，回到理解阶段重新举例。']]],
+  [4,'review','到接收端核对数量和编号。若身份规则有歧义，重新举例确认定义。']]],
  ['已有工单',[
   [3,'tdd','工单已写清预期。先让公开接口的测试按预期失败，再做最小修改。'],
   [4,'review','逐项核对工单和实际变更。若仅有本地日志，补查接收端的证据。']]],
@@ -3804,7 +3805,7 @@ function threadArt(i){
  return '<svg viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".85">'+ribbons+'</g></svg>'
 }
 buttons('journeys',walks,w=>w[0],i=>{walk=i;showStep(0)})
-buttons('flowNodes',stages,([letter,name,label],i)=>threadArt(i)+'<b>'+letter+' · '+label+'</b><small>'+name+'</small>',i=>{
+buttons('flowNodes',stages,([,name,label],i)=>threadArt(i)+'<b>'+label+'</b><small>'+name+'</small>',i=>{
  const path=walks[walk][1]
  const index=path[position+1]?.[0]===i?position+1:path.findIndex(s=>s[0]===i)
  if(index<0)walk=0
@@ -3849,7 +3850,7 @@ for(const b of all('#flowNodes button')){
 families.forEach(([label,list],i)=>{
  const group=document.createElement('section')
  const keys=list.split(' ')
- group.innerHTML='<h3><i>'+stages[i][0]+'</i>'+label+'</h3>'
+ group.innerHTML='<h3>'+label+'</h3>'
  for(const k of keys){
   const b=document.createElement('button')
   b.dataset.key=k

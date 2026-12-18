@@ -49,11 +49,11 @@ async function checkCover(page,width){
  assert.notEqual((await frame()).hash,still.hash,'animation did not resume')
  await motion.click()
  await page.click('#expand')
- for(const name of ['定位　Situate','理解　Understand','落地　Ground','行动　Act','精进　Refine']){
+ for(const name of ['澄清　Clarify','建模　Model','规格　Specify','实施　Implement','复核　Review']){
   assert.equal(await page.textContent('#formName'),name)
   await page.click('#afterArt')
  }
- assert.equal(await page.textContent('#formName'),'定位　Situate')
+ assert.equal(await page.textContent('#formName'),'澄清　Clarify')
  await page.keyboard.press('Escape')
  assert.ok(await page.locator('#expand:focus').count())
 }
@@ -75,6 +75,11 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.deepEqual(errors,[])
  assert.ok((await page.locator('.edition').innerText()).includes(version))
  assert.equal(await page.locator('#stages .stage').count(),6)
+ assert.doesNotMatch(await page.locator('#flowNodes').innerText(), /[SUGAR] ·/)
+ assert.equal(await page.locator('#flowNodes button').count(),5)
+ assert.equal(await page.locator('#directory h3 i').count(),0)
+
+
  assert.equal(await page.locator('.chapter').count(),17)
  const broken=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"],[data-go]')].map(a=>a.dataset.go||decodeURIComponent(a.hash.slice(1))).filter(id=>!document.getElementById(id)))
  assert.deepEqual(broken,[])

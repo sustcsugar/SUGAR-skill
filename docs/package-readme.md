@@ -47,7 +47,7 @@ python3 tools/install.py --apply
 
 可用 `--dest` 指定技能父目录。对于已有的不同内容，安装器会提示路径，请核对后处理。已安装旧版的用户可用新的目标目录试用本版，旧版 `sugar` 由安装者自行管理。版本号见 [VERSION](VERSION)。
 
-转交套件前请查看 [个人适配](skills/sugar-implement/references/personal.md) 和示范记录，按接收者的环境替换清单标识及笔记库约定。
+转交套件前请查看 [项目环境](skills/sugar-implement/references/environment.md) 和示范记录，按项目设置确认目标系统、权限及目录。
 
 ## 硬件架构绘图
 

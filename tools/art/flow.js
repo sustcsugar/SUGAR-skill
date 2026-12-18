@@ -12,7 +12,7 @@ const walks=[
   [1,'grill-me','同名就算重复吗？用两个同名、来源不同的例子，问清记录身份。'],
   [2,'spec','把决定写进规格：同一来源、同一编号重试两次，接收端只保留一条。'],
   [3,'implement','先复现回执丢失，再修复重试逻辑，保留修复前后的测试结果。'],
-  [4,'review','到接收端核对数量和编号。若身份规则有歧义，回到理解阶段重新举例。']]],
+  [4,'review','到接收端核对数量和编号。若身份规则有歧义，重新举例确认定义。']]],
  ['已有工单',[
   [3,'tdd','工单已写清预期。先让公开接口的测试按预期失败，再做最小修改。'],
   [4,'review','逐项核对工单和实际变更。若仅有本地日志，补查接收端的证据。']]],
@@ -35,7 +35,7 @@ function threadArt(i){
  return '<svg viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".85">'+ribbons+'</g></svg>'
 }
 buttons('journeys',walks,w=>w[0],i=>{walk=i;showStep(0)})
-buttons('flowNodes',stages,([letter,name,label],i)=>threadArt(i)+'<b>'+letter+' · '+label+'</b><small>'+name+'</small>',i=>{
+buttons('flowNodes',stages,([,name,label],i)=>threadArt(i)+'<b>'+label+'</b><small>'+name+'</small>',i=>{
  const path=walks[walk][1]
  const index=path[position+1]?.[0]===i?position+1:path.findIndex(s=>s[0]===i)
  if(index<0)walk=0
@@ -80,7 +80,7 @@ for(const b of all('#flowNodes button')){
 families.forEach(([label,list],i)=>{
  const group=document.createElement('section')
  const keys=list.split(' ')
- group.innerHTML='<h3><i>'+stages[i][0]+'</i>'+label+'</h3>'
+ group.innerHTML='<h3>'+label+'</h3>'
  for(const k of keys){
   const b=document.createElement('button')
   b.dataset.key=k
