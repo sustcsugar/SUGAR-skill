@@ -23,6 +23,7 @@ disable-model-invocation: true
 | 一条能发给代理的提示词 | 用 `$sugar-sharpen`。目标已知，主要缺原始材料、范围或验证方式。 |
 | 专业词义、出处，或用准确的词重述问题 | 用 `$sugar-reframe`。用户只想学词时，到词义和重述为止。 |
 | 把已谈妥的方案留给实施者 | 用 `$sugar-spec` 整理行为、范围和验收例子。用户要草案时，可显式保留待决项。 |
+| 将已确认 spec 拆成有依赖关系、可独立验收的票 | 用 $sugar-to-tickets 核对覆盖、前置依赖、写入范围和就绪状态；若已授权实施则直接衔接 sugar-implement-spec。 |
 | 完成一个行为或一张票 | 用 `$sugar-implement`。用户专门想针对一个公开行为练习或运行测试先行循环时，直接用 `$sugar-tdd`。 |
 | 交付整份规格，协调多张有依赖的票 | 用 `$sugar-implement-spec`。若用户这次只领其中一张，推荐 sugar-implement。两种实施方式已包含测试先行。 |
 | 判断一份变更是否符合需求和项目标准 | 用 `$sugar-review`。带上比较基线和对应 spec。 |
@@ -41,3 +42,4 @@ disable-model-invocation: true
 例如“把升级方案问透，先别写文件”用 sugar-grill-me；“边问边把升级与迁移的区别记下来”用 sugar-grill-with-docs；“核对词表里升级与迁移的定义”用 sugar-domain-modeling；“升级时备份还是拒绝覆盖”用 sugar-decide。用户要求整理规格时，再将确认的行为和待决项交给 sugar-spec。
 
 讨论可以往返。例如用户说“‘重复’可能有几种专业叫法，弄懂后我想和业务方定规则”，先用 sugar-reframe 分辨概念，再把区分实例交给 sugar-decide。若规则已经定了，用户只是要把它写成请求，直接用 sugar-sharpen。已有规格要求实现并审查时，从相应实施技能开始，拿到实际差异后再用 sugar-review；只有用户还要看模块结构时才接 sugar-codebase。
+

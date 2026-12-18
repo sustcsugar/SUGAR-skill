@@ -50,7 +50,8 @@ const skills={
  grilling:['分轮追问','方案和仍有争议的假设','逐轮追问离线同步方案中尚未解决的选择，每题给出推荐理由。',7,['decide','spec']],
  'grill-with-docs':['访谈并记录决定','问题、项目上下文与已有文档','与我讨论双向同步的冲突处理规则，边讨论边记录术语，必要时提议建立 ADR。',7,['spec']],
  'domain-modeling':['整理领域模型','领域概念、业务规则和边界案例','核对“来源编号”和“记录身份”的区别，将已确认的定义写入项目术语表。',15,['spec','decide']],
- spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['implement-spec','implement']],
+ spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['to-tickets','implement-spec','implement']],
+ 'to-tickets':['拆分工作票','已确认规格、验收与代码入口','按已确认规格拆分可独立验收的工作票，记录依赖和就绪状态。',5,['implement-spec','implement']],
  implement:['实施单项改动','一张工作票或明确的局部改动','按工作票修复重复创建记录的问题，验证原始失败能否重现及修复。',5,['review','tdd']],
  'implement-spec':['集成交付完整规格','需求规格、多张工作票和依赖','根据现有 spec 拆解依赖，安排实施与集成，逐条核对验收证据。',8,['review']],
  tdd:['从失败测试开始','一个可以观察的行为','用失败测试复现同一请求重试两次后重复创建的问题，再做最小修复。',5,['implement','review']],
@@ -65,7 +66,7 @@ const groups=[
  ['还没想清','Explore','go research decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
  ['已有项目','Project','check assets codebase domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
- ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
+ ['规格与工单','Build','to-tickets implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
  ['代码与变更','Code','review audit codebase tdd refine create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
  ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
@@ -163,3 +164,4 @@ window.addEventListener('scroll',highlight,{passive:true});
 
 window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchBook()}});
 filter();bookReady=true;go(location.hash.slice(1),false,false);
+

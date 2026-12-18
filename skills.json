@@ -73,7 +73,8 @@
         "sugar-assets",
         "sugar-implement",
         "sugar-tdd",
-        "sugar-review"
+        "sugar-review",
+        "sugar-to-tickets"
       ]
     },
     "sugar-reframe": {
@@ -104,6 +105,11 @@
       ]
     },
     "sugar-research": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-to-tickets": {
       "required": [
         "sugar-assets"
       ]

@@ -61,7 +61,7 @@ class Kit(unittest.TestCase):
         names = {p.parent.name for p in SKILLS.glob('*/SKILL.md')}
         self.assertEqual(names, {
             'sugar-decide', 'sugar-research', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
-            'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
+            'sugar-implement', 'sugar-implement-spec', 'sugar-tdd', 'sugar-to-tickets',
             'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine',
             'sugar-create-skill', 'sugar-go', 'sugar-assets', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-me', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
         })
@@ -262,3 +262,4 @@ class Kit(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+

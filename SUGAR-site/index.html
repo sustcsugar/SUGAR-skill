@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 21 个技能，查看调用示例、依赖、排期推演与验收案例。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 22 个技能，查看调用示例、依赖、排期推演与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -1114,7 +1114,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </div>
 </section>
 <section class="skillMap">
-<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　21 个技能</span></div>
+<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　22 个技能</span></div>
 <div id="directory"></div>
 </section>
 <dialog id="passport" aria-labelledby="archId"><div class="pick">
@@ -1491,6 +1491,10 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <tr>
 <td>实施一张票或一项明确改动</td>
 <td><code>$sugar-implement</code></td>
+</tr>
+<tr>
+<td>将已确认规格拆成可验收、有依赖的工作票</td>
+<td>$sugar-to-tickets</td>
 </tr>
 <tr>
 <td>将一组有依赖的工作票集成为完整规格交付</td>
@@ -3365,7 +3369,371 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>| <a href="#todos-todo-003">TODO-003</a> | 清理平台与旧阶段残留 | 已完成 |</p>
 <p>| <a href="#todos-todo-004">TODO-004</a> | 改进调研分流并回放三组提示词 | 已完成 |
 | <a href="#todos-todo-005">TODO-005</a> | 合并调研模块读取并验证真实冲突题 | 已完成 |</p>
-<p>| <a href="#todos-todo-006">TODO-006</a> | 统一个人安装路径并验证更新 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
+<p>| <a href="#todos-todo-006">TODO-006</a> | 统一个人安装路径并验证更新 | 已完成 |</p></div><div id="specs-spec-arch-views-001"><h2 id="specs-spec-arch-views-001-spec-arch-views-001">SPEC-ARCH-VIEWS-001 · 统一拓扑与多布局交互</h2>
+<p>状态：行为设计已由用户逐轮确认；2026-12-18 编制。本文为实施交接规格。
+归属：SUGAR 套件 sugar-architecture-ic。源码根已核实为 SUGAR-skill，本文归档于套件 docs/specs。
+来源：本次会话 D1–D20 及最终设计汇总确认。未修改工具代码。</p>
+<h3 id="specs-spec-arch-views-001-_1">问题与目标</h3>
+<p>当前 Panel、端口图与层级交互存在组合限制。目标是共享唯一设计模型，在可编辑 HTML 中切换布局，每种布局独立维护显示与位置状态，并支持保存恢复。</p>
+<p>首期包括网格、层次、阵列、总线、模块流水线、Panel 及其区域内排列。
+不包括网页结构编辑、拓扑变更后的跨视图同步、归约树和时序矩阵的专用交互改造。
+现有专用布局的保留与回归由实施评估，不以本规格推断新增行为。</p>
+<h3 id="specs-spec-arch-views-001-_2">术语</h3>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设计模型</td>
+<td>模块、端口、连接、位宽、硬件包含关系、真实实例及有依据的顺序</td>
+</tr>
+<tr>
+<td>命名视图</td>
+<td>对同一设计建立的一个命名展示配置集合</td>
+</tr>
+<tr>
+<td>布局状态</td>
+<td>某个视图中某种布局独立保存的配置与显示状态</td>
+</tr>
+<tr>
+<td>硬件层级</td>
+<td>真实设计模块的包含关系</td>
+</tr>
+<tr>
+<td>展示分组</td>
+<td>为阅读建立的模块集合，不改变硬件层级</td>
+</tr>
+<tr>
+<td>Panel</td>
+<td>画面区域组织方式，区域内部可采用流水线等排列</td>
+</tr>
+<tr>
+<td>层级交互</td>
+<td>对硬件分组和展示分组进行展开或折叠</td>
+</tr>
+<tr>
+<td>实例表达</td>
+<td>同构实例的堆叠、首尾省略、阵列、局部放大、聚合或展开</td>
+</tr>
+<tr>
+<td>布局编辑</td>
+<td>不改变设计模型的展示调整</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="specs-spec-arch-views-001-_3">约定的行为</h3>
+<p>所有条款依据本次用户确认的设计基线，编号在后续修订中保持稳定。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>情境、动作与期望结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REQ-001</td>
+<td>设计模型是硬件事实唯一来源。所有视图与布局共享稳定模块、端口、连接及实例身份。切换、折叠和拖动均不改变它们。</td>
+</tr>
+<tr>
+<td>REQ-002</td>
+<td>硬件包含关系与 Panel 归属、展示分组分别保存。页面通过标题标识或样式区分，选中时可查看类别。</td>
+</tr>
+<tr>
+<td>REQ-003</td>
+<td>同一设计支持多个命名视图。支持复制整个视图及从默认配置新建。删除视图不删除硬件，至少保留一个视图。</td>
+</tr>
+<tr>
+<td>REQ-004</td>
+<td>同一视图可在首期布局之间切换。每种布局独立保存位置、尺寸、路径、区域、展示分组、折叠及实例表达，往返切换恢复各自状态。</td>
+</tr>
+<tr>
+<td>REQ-005</td>
+<td>首次进入布局使用该布局默认配置，不复制上一布局的折叠或实例状态。必要配置齐备后自动排布。</td>
+</tr>
+<tr>
+<td>REQ-006</td>
+<td>阶段、泳道或分区信息不足时，提出候选并请求确认，不静默推断为已确认设计。提示具体缺项。</td>
+</tr>
+<tr>
+<td>REQ-007</td>
+<td>Panel、区域内排列、硬件层级、展示分组和实例表达可以组合。首期不能沿用 Panel 不支持层级折叠的现有限制。</td>
+</tr>
+<tr>
+<td>REQ-008</td>
+<td>允许层级交互和允许实例切换使用独立开关。关闭开关保持当前显示状态，不隐式全部展开。</td>
+</tr>
+<tr>
+<td>REQ-009</td>
+<td>折叠隐藏内部内容，保留内部位置、子分组及实例状态。再次展开尽量恢复。跨界连接投影到分组边界，保留真实端点，不新增硬件端口。</td>
+</tr>
+<tr>
+<td>REQ-010</td>
+<td>折叠或展开优先局部重排，必要时逐级调整父区域，保留未受影响的手动位置。区域扩容或整体重排由明确操作触发。</td>
+</tr>
+<tr>
+<td>REQ-011</td>
+<td>若恢复内部位置与当前空间冲突，保留上一有效画面，提供扩大区域或整理区域操作。</td>
+</tr>
+<tr>
+<td>REQ-012</td>
+<td>网页仅允许布局编辑。允许位置、尺寸、路径、区域归属、展示分组及显示状态调整。禁止增删模块和端口、改接线端点、位宽、真实实例数量及硬件包含关系。结构编辑需另行讨论。</td>
+</tr>
+<tr>
+<td>REQ-013</td>
+<td>拖动仅改变位置，不自动改变区域或分组。移动到区域或分组采用独立操作。</td>
+</tr>
+<tr>
+<td>REQ-014</td>
+<td>整理当前区域与整理整个布局重新计算相应位置和路径，保留其他展示配置。重置当前布局恢复其首次生成配置。操作仅影响当前视图当前布局。</td>
+</tr>
+<tr>
+<td>REQ-015</td>
+<td>排布或编辑检查失败时保留上一有效画面，明确冲突对象与原因，不提交无效中间状态。</td>
+</tr>
+<tr>
+<td>REQ-016</td>
+<td>撤销和重做按本次页面操作顺序覆盖布局编辑、布局切换和显示交互，必要时回到相应视图布局。重新打开后开始新历史。</td>
+</tr>
+<tr>
+<td>REQ-017</td>
+<td>显式保存包含完整模型、所有视图与各布局状态、当前视图布局。重开后恢复。显示未保存标记，离开前提醒。下载 HTML 副本始终可用，首期不依赖浏览器缓存。</td>
+</tr>
+<tr>
+<td>REQ-018</td>
+<td>如提供浏览器直接写回，仅作为附加能力，不取代下载副本。保存成功后更新保存状态。</td>
+</tr>
+<tr>
+<td>REQ-019</td>
+<td>旧图迁移保留原画面、坐标和状态为命名视图。不根据位置猜测硬件层级。其他布局缺项遵循 REQ-006。兼容范围为可解析的旧设计数据。</td>
+</tr>
+<tr>
+<td>REQ-020</td>
+<td>图片导出反映当前可见布局及展开状态。离线 HTML 保留隐藏模型和其他视图状态。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="specs-spec-arch-views-001-_4">验收与测试</h3>
+<p>使用固定夹具：8 个独立 PIPE、各自端口、共享坐标、独立素材访问、一个真实父模块和一个展示分组。
+通过公开 HTML 控件操作，以导出的 IR 或等价公开设计数据核对身份，不仅检查截图。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>关联需求</th>
+<th>公开入口与动作</th>
+<th>可观察的通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>001,004</td>
+<td>网格展开 PIPE 并移动 MEM；切到流水线堆叠 PIPE 并移动 BLEND；往返两次</td>
+<td>两种布局分别恢复显示及位置，硬件身份、端口、位宽、连接保持一致</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>002,007,009</td>
+<td>Panel 内建立流水线区域，对真实分组及展示分组分别折叠展开</td>
+<td>两种分组类别可辨，跨界线正确，内部状态可恢复</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>005,006</td>
+<td>首次进入缺少阶段信息的流水线</td>
+<td>展示缺项和候选，确认后生成；不继承前一布局折叠状态</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>008</td>
+<td>折叠分组并堆叠 PIPE；分别关闭两个交互开关</td>
+<td>当前画面保持，各开关只控制相应交互</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>009–011</td>
+<td>调整内部位置，折叠，再展开；另构造区域空间冲突</td>
+<td>可恢复时恢复，冲突时保留有效画面，扩容或整理后可继续</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>012,013</td>
+<td>跨区域拖动；使用移动到区域操作；检查网页操作入口</td>
+<td>拖动不改归属，专门操作可改展示归属，无结构编辑入口</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>014,016</td>
+<td>分别整理区域、整体整理、重置并撤销</td>
+<td>作用范围正确，非当前布局不变，撤销恢复操作前状态</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>015</td>
+<td>制造非法拖动或无法布线</td>
+<td>指明对象与原因，保持原图，之后仍可合法编辑</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>003</td>
+<td>复制视图、创建默认视图、修改副本、删除视图</td>
+<td>配置独立，共享模型，最后一个视图不可被删除</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>016</td>
+<td>跨布局进行移动、折叠、切换，再连续撤销重做</td>
+<td>按时间顺序恢复，必要时切回对应布局</td>
+</tr>
+<tr>
+<td>AC-11</td>
+<td>017,018</td>
+<td>修改后下载 HTML，重开；另尝试离开未保存页面</td>
+<td>标记正确、提示保存，重开恢复全部视图布局和当前页面，撤销历史为空</td>
+</tr>
+<tr>
+<td>AC-12</td>
+<td>019</td>
+<td>导入可解析旧 IR 或含设计数据的 HTML</td>
+<td>原画面保留，无伪造层级，新布局缺项时请求配置</td>
+</tr>
+<tr>
+<td>AC-13</td>
+<td>020</td>
+<td>折叠部分分组后导出图片和 HTML</td>
+<td>图片反映当前显示；HTML 重开后仍可访问其他视图与隐藏模块</td>
+</tr>
+</tbody>
+</table></div>
+<p>几何与端口检查继续有效。自动验收应核对模型不变量、操作恢复及保存重开，视觉复核检查标签、跨界线和分组辨识。</p>
+<h3 id="specs-spec-arch-views-001-_5">实施交接</h3>
+<p>建议实施顺序仅表示依赖，不规定具体代码架构。</p>
+<ol>
+<li>核实套件源码、当前测试与兼容输入，建立固定夹具。</li>
+<li>定义统一模型与视图布局状态的序列化契约，保留迁移能力。</li>
+<li>统一可见图和分组边界连接处理。</li>
+<li>接入各布局及 Panel 组合，再接入运行时切换。</li>
+<li>实现布局编辑边界、局部整理、有效状态回退与撤销。</li>
+<li>实现保存重开、旧图迁移及整体验收。</li>
+</ol>
+<p>可选实现细节：内部状态结构、布局引擎选择、缓存、局部重排算法、控件名称及直接写回浏览器 API。不得借实现选择改变上述用户行为。</p>
+<p>实施前需核实：
+- 已核实套件源码根、skills.json、tools/check.py 与目标注册路径，见下方核对记录。
+- 当前旧版 IR、HTML 可解析范围，以现有支持和夹具列明，不承诺任意历史 HTML。
+- 默认展开深度、各布局默认实例表达与阶段候选规则，在对应布局配置设计时明确。
+- 硬件分组与展示分组的折叠嵌套规则，以及非法分组防护。
+- 布局开关作用范围及首次配置完成前的未保存状态，在序列化接口评审中明确。</p>
+<p>相关术语见本规格术语章节及<a href="#glossary">套件术语表</a>。本次未新增 ADR，采用下方已有 ADR 的约定。
+新发现若改变公开行为，回到设计讨论确认，再更新本规格。</p>
+<h3 id="specs-spec-arch-views-001-_6">源码定位证据</h3>
+<ul>
+<li>C:/Users/admin/.codex/skills/sugar-architecture-ic 为 Junction，目标 C:/Users/admin/.agents/skills/sugar-architecture-ic。</li>
+<li>该目标包含 engine、bin、schemas、tests，属于当前运行安装目录，未据此认定为套件源码根。</li>
+<li>SUGAR_ROOT 与 suite_root 环境变量未发现有效值。</li>
+<li>C:/Users/admin/.sugar/config.json 中 skill_creation.suite_root 为 auto。</li>
+<li>已定位 D:/shigang-personal/proj/SUGAR-skill，Git 根目录、skills.json 注册项、tools/check.py 及 skills/sugar-architecture-ic 均已核实。</li>
+</ul>
+<h3 id="specs-spec-arch-views-001-_7">现有实现核对（实施前）</h3>
+<p>基线采用套件源码，2026-12-18 静态核对。以下差异是实施需求或需协调的既有契约，不代表已经实现。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>条款</th>
+<th>当前实现与证据</th>
+<th>判定及实施要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REQ-001–006</td>
+<td>design.mjs（skills/sugar-architecture-ic/engine/model/design.mjs） 只有单一 layout、viewId、hierarchy、display、edits； session.mjs（skills/sugar-architecture-ic/engine/session.mjs） 按视图锁定绘图和布局</td>
+<td>缺少多布局持久状态。扩展模型与确认契约，区分已经确认的结构与运行时展示选择；首次缺项仍需确认。</td>
+</tr>
+<tr>
+<td>REQ-007–011</td>
+<td><a href="#specs-spec-arch-views-001-source-ab76a04baa4c">层级说明</a> 明确排除出版面板，自动布局重排全图；层级测试（skills/sugar-architecture-ic/tests/hierarchy.test.mjs） 已验证真实端点保留、嵌套折叠及无输入变异</td>
+<td>存在可复用基础；Panel 折叠、展示分组、独立开关和局部排布均需实现。</td>
+</tr>
+<tr>
+<td>REQ-012–013</td>
+<td>editor.js（skills/sugar-architecture-ic/engine/render/editor.js） 目前可删除真实节点或连接、冻结为 free 图；<a href="#specs-spec-arch-views-001-source-b04ff2e432d3">统一 IR 说明</a> 支持拖入、删减、接线和编辑 IR</td>
+<td>明确的现行行为冲突。新多布局网页的编辑权限需限制到展示配置，包括 IR 编辑入口；旧图迁移、空白画布和独立组件编辑是否保留其既有结构编辑能力，实施前须明确适用范围。</td>
+</tr>
+<tr>
+<td>REQ-014–016</td>
+<td>editor.js 的 commit 和 viewer.js 的分支切换已有有效结果提交及回退基础；现行单 IR 撤销机制</td>
+<td>扩展到所有视图布局状态，增加区域/全局整理及重置，验证失败事务不污染状态。</td>
+</tr>
+<tr>
+<td>REQ-017–020</td>
+<td>viewer.js（skills/sugar-architecture-ic/engine/render/viewer.js） savePage 将单 IR 和 schema、contract、permission 封装进 HTML；现行导出和旧版迁移基础已存在</td>
+<td>扩展序列化及当前视图指针、未保存提醒、图像和全数据导出的区别。旧图保留画面需回归验证。</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="specs-spec-arch-views-001-_8">已有决策的对应关系</h4>
+<ul>
+<li><a href="#adr-adr-003">ADR-003</a> 支持 REQ-014、015，保留确定性编译及几何检查。</li>
+<li><a href="#adr-adr-004">ADR-004</a> 支持 REQ-001、002、003、004、009，真实拓扑独立于视觉表达。</li>
+<li><a href="#adr-adr-005">ADR-005</a> 支持 REQ-007、009、010，先投影实例再进行空间布局。</li>
+<li><a href="#adr-adr-006">ADR-006</a> 对 REQ-004–006 有约束。现有 session 将 layout 与确认绑定，应区分结构确认、布局配置确认和已授权的运行时切换，保留可追溯证据。</li>
+<li><a href="#adr-adr-008">ADR-008</a> 约束测试数据，真实 OSD 项目的设计不作为通用技能发布内容。</li>
+<li><a href="#adr-adr-009">ADR-009</a> 对 AC-01–13 生效，采用独立不变量及固定输入检验，不以生成器自身作为唯一判据。</li>
+</ul>
+<h4 id="specs-spec-arch-views-001-_9">实施前结论</h4>
+<p>总体目标与现有 ADR 一致。现有结构编辑权限、单布局确认契约和 Panel 折叠限制属于须处理的行为差异。特别是旧空白画布、单图编辑器的权限适用范围，以及既有会话确认与多布局网页的关系，需要在实施前按以上条款确定，防止回归。当前核对为源码/文档静态检查，未执行代码修改或宣称新增功能通过测试。</p><details id="specs-spec-arch-views-001-source-ab76a04baa4c"><summary>skills/sugar-architecture-ic/references/hierarchy.md</summary><pre># 子系统浏览
+
+见[可编译示例](../examples/soc/hierarchy.json)。在 IR v3 自动布局的端口图上添加 `"hierarchy":{"initialDepth":1,"expanded":{"front":true}}`。根为 L0，L1 显示一级分区。expanded 按稳定 group ID 覆盖深度。省略 hierarchy 保留原行为。嵌套 group.modules 可以容纳不同类型和重复实例。按功能编组时保留原始叶节点 ID 和 RTL 映射，连接仍指向真实端口。每个实例只归属一次。
+
+双击分区或点右上角图标切换，子分支状态保留。工具栏「层级」可搜索分区、定位、切换深度或恢复打开时状态。批量切换深度会清除分支覆盖。重复实例沿用「实例」控件。编辑模式提供撤销和重做。只读页允许切换视图。
+
+自动布局根据可见树重新计算全图，固定画布保留原框。隐藏内部连接，跨界端口投影至折叠分区，保留每条连接，不合并总线。冲突时保留上次有效视图。存在折叠分区时通过编辑 IR 修改拓扑，避免把隐藏节点冻结为不完整画布。此功能不适用于出版面板。
+
+在“导出”菜单中选择“保存 IR”或“另存 HTML” 保留层级状态。HTML 包含隐藏设计数据。对外分享前核查静态 SVG、PNG 或打印 PDF 中的标签和元数据。
+</pre></details><details id="specs-spec-arch-views-001-source-b04ff2e432d3"><summary>skills/sugar-architecture-ic/references/unified.md</summary><pre># Hardware Architecture IR · version 3
+
+结构事实来自已确认的 modules.json 和 topology.json。每份 [IR](../schemas/architecture.schema.json) 对应一个 viewId。title、modules 和 connections 必填。模块放在 modules 中，连接使用真实端点，分区和泳道按 ID 引用模块。布局、显示与输出配置不得覆盖已确认的连接。
+
+## 最小示例
+
+```json
+{
+  "version": 3,
+  "title": "Read path",
+  "drawing": {"type": "datapath"},
+  "layout": {"type": "pipeline"},
+  "modules": [
+    {"id":"src","type":"memory","label":"Buffer","ports":[{"id":"Q","side":"right","direction":"out"}]},
+    {"id":"dst","type":"compute","label":"Compute","ports":[{"id":"D","side":"left","direction":"in"}]}
+  ],
+  "connections": [{"id":"read","kind":"data","from":"src.Q","to":"dst.D","main":true}],
+  "representation": {},
+  "theme": "academic",
+  "quality": {"publication":true,"printWidthPt":420,"maxMainPathCrossings":0},
+  "export": ["html"]
+}
+```
+
+## 配置规则
+
+1. drawing.type 记录视图意图。可选 architecture、system、soc、ip、microarchitecture、datapath、pipeline、timing、memory、bus、interconnect、array、gpu、clock-reset、reduction。图种不隐式选择布局。
+2. layout.type 选 grid、hierarchy、array、bus、pipeline、reduction、panel、timing 或 free。自动布局共用网格计算，hierarchy 由嵌套 modules 建立层次，array 根据实例数选列，bus 为总线独占一行，pipeline 默认单行。layout.columns 可明确列数。free 需要 canvas 和模块 box。分区用 width、height 及 layout.panels，每个分区用 layout 指定算法，blocks 或 lanes[].cells 引用模块 ID。单分区也可直接在 layout 放 blocks、stages、lanes、inputs 或 rows。[分区与时序参数](publication.md)
+3. representation 用组 ID 映射到显示配置，如 `{"cluster":{"mode":"stack"}}`。在 modules 的 repeat、members 或 instanceGroups 中保留数量与成员。按需选择 expanded、stack、ellipsis、array、collapsed、array-detail。自动放大指定 target，分区详图提供 detail 节点与连接。display 保存编辑器的临时显示选择。[实例映射](representation.md)
+4. [视觉与交付规范](appearance.md) 中的 colorMode 可取 color、grayscale、bw。theme 选 paper、night、mono、academic、manual 或自定义对象。例如 `{"bg":"#ffffff","compute":["#daeefa","#195080"]}`，未指定的颜色继承 paper。
+5. quality 始终执行结构、语义和几何校验。publication 启用印刷默认值和浏览器测量，可分别覆盖 printWidthPt、minFontPt、minStrokePt、maxHeightPt、maxCrossings、maxMainPathCrossings。browser 可单独要求浏览器测量。grayscale 生成灰度预览供人工检查，保留文件需在 export 选 gray。validate 仅执行静态检查，finalize 执行所需的浏览器步骤。
+6. export 默认为 ["html"]，仅在需要批量输出时显式填写非空列表。html 使用 permission 指定的 editable 或 readonly 权限，readonly 强制生成只读副本，同时选择时只读页后缀为 .readonly.html。svg、pdf、png、gray 导出图像，json、scene、visual、coordinates、report 分别导出 .ir.json、.scene.json、.visual.json、.layout.json、.report.json。命令行 --export svg,pdf 临时覆盖列表。输出参数 out/name.html 只指定目录与文件名前缀。
+
+## 编辑与兼容性
+
+用“编辑布局 → 编辑 IR”调整全部维度。修改失败时保留上一份有效图。自由画布和自动端口布局支持拖入、删除和逐路布线。存在分区、时序或专用网络时，结构修改使用 IR 编辑器，防止自由画布转换丢失泳道和广播信息。编辑后保存 IR，重新 finalize 验证实际版宽、字形与文件。
+
+V1、V2 输入由读取器迁移，未指定导出列表时也只生成可编辑 HTML。visibility 记录八个图层的布尔开关，隐藏图层不会删掉模块或连线。浏览器保存 IR 时重置为单页交付，避免继承上一次 CLI 批量导出清单。新图与导出的 IR 均使用 version 3。旧图的独立只读页可用 --export html,readonly,svg 改成交互与只读并存。参考[完整示例](../examples/cells/unified.json)。
+</pre></details></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
 <h4 id="specs-workflow-req-1">REQ-1</h4>
@@ -3738,7 +4106,7 @@ window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 refresh(0)
 </script>
 <script>
-const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}, "sugar-research": {"required": ["sugar-assets"]}}
+const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review", "sugar-to-tickets"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}, "sugar-research": {"required": ["sugar-assets"]}, "sugar-to-tickets": {"required": ["sugar-assets"]}}
 const skills={
  go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
  assets:['确定资产约定','任务范围、项目约定和预期成果','说明这次任务的源稿、报告和交付物分别放在哪里，先只说明规则。',11,['check']],
@@ -3751,7 +4119,8 @@ const skills={
  grilling:['分轮追问','方案和仍有争议的假设','逐轮追问离线同步方案中尚未解决的选择，每题给出推荐理由。',7,['decide','spec']],
  'grill-with-docs':['访谈并记录决定','问题、项目上下文与已有文档','与我讨论双向同步的冲突处理规则，边讨论边记录术语，必要时提议建立 ADR。',7,['spec']],
  'domain-modeling':['整理领域模型','领域概念、业务规则和边界案例','核对“来源编号”和“记录身份”的区别，将已确认的定义写入项目术语表。',15,['spec','decide']],
- spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['implement-spec','implement']],
+ spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['to-tickets','implement-spec','implement']],
+ 'to-tickets':['拆分工作票','已确认规格、验收与代码入口','按已确认规格拆分可独立验收的工作票，记录依赖和就绪状态。',5,['implement-spec','implement']],
  implement:['实施单项改动','一张工作票或明确的局部改动','按工作票修复重复创建记录的问题，验证原始失败能否重现及修复。',5,['review','tdd']],
  'implement-spec':['集成交付完整规格','需求规格、多张工作票和依赖','根据现有 spec 拆解依赖，安排实施与集成，逐条核对验收证据。',8,['review']],
  tdd:['从失败测试开始','一个可以观察的行为','用失败测试复现同一请求重试两次后重复创建的问题，再做最小修复。',5,['implement','review']],
@@ -3766,7 +4135,7 @@ const groups=[
  ['还没想清','Explore','go research decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
  ['已有项目','Project','check assets codebase domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
- ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
+ ['规格与工单','Build','to-tickets implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
  ['代码与变更','Code','review audit codebase tdd refine create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
  ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
@@ -3799,7 +4168,7 @@ const families=[
  ['定位与准备','go check assets'],
  ['理解与追问','research sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
  ['决策与规格','decide spec'],
- ['实施与绘图','implement implement-spec tdd architecture-ic'],
+ ['实施与绘图','to-tickets implement implement-spec tdd architecture-ic'],
  ['审查与精进','review audit codebase refine create-skill']
 ]
 const walks=[
@@ -3944,6 +4313,7 @@ for(const leaf of leaves){
 }
 window.addEventListener('resize',()=>{if(wires.childElementCount)showRelations(null)})
 
+
 </script>
 <script>
 const jobs=[
@@ -4016,6 +4386,7 @@ window.addEventListener('scroll',highlight,{passive:true});
 
 window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchBook()}});
 filter();bookReady=true;go(location.hash.slice(1),false,false);
+
 
 </script>
 </body></html>

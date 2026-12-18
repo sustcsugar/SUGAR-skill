@@ -3,7 +3,7 @@ const families=[
  ['定位与准备','go check assets'],
  ['理解与追问','research sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
  ['决策与规格','decide spec'],
- ['实施与绘图','implement implement-spec tdd architecture-ic'],
+ ['实施与绘图','to-tickets implement implement-spec tdd architecture-ic'],
  ['审查与精进','review audit codebase refine create-skill']
 ]
 const walks=[
@@ -147,3 +147,4 @@ for(const leaf of leaves){
  leaf.onpointerleave=leaf.onblur=()=>showRelations(null)
 }
 window.addEventListener('resize',()=>{if(wires.childElementCount)showRelations(null)})
+

@@ -22,7 +22,7 @@ class Governance(unittest.TestCase):
         graph = registry(ROOT)['skills']
         required = resolve_skills(graph, ['sugar-implement-spec'])
         self.assertCountEqual(required, ['sugar-assets', 'sugar-tdd', 'sugar-review',
-                                         'sugar-implement', 'sugar-implement-spec'])
+                                         'sugar-implement', 'sugar-implement-spec', 'sugar-to-tickets'])
         self.assertIn('sugar-decide', resolve_skills(graph, ['sugar-implement'], True))
 
     def test_release(self):
@@ -31,3 +31,4 @@ class Governance(unittest.TestCase):
         self.assertIn('skills.json',files)
 
 if __name__=='__main__':unittest.main()
+

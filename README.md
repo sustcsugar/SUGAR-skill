@@ -4,7 +4,7 @@
 
 [sugar-assets](skills/sugar-assets/SKILL.md) 统一管理项目资产约定。安装器、单技能包和组合包都会带上必需依赖。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-assets/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
 
-本版恢复交互式纸雕首页，提供 21 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
+本版恢复交互式纸雕首页，提供 22 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
 
@@ -12,7 +12,7 @@
 
 要核查观点、追溯资料或评估方案，用 [`$sugar-research`](skills/sugar-research/SKILL.md)。例如“核查这份报告的增长数据，区分独立来源和转载，只给一页结论”。
 
-从一个真实例子开始，用 `$sugar-decide` 追问关键取舍，按需用 `$sugar-sharpen` 改写请求、用 `$sugar-reframe` 学习专业词汇。讨论成熟后形成 spec，接着用 TDD 实现、审查改动、复盘过程。
+从一个真实例子开始，用 `$sugar-decide` 追问关键取舍，按需用 `$sugar-sharpen` 改写请求、用 `$sugar-reframe` 学习专业词汇。讨论成熟后形成 spec，用 $sugar-to-tickets 拆票，接着用 TDD 实现、审查改动、复盘过程。
 
 ```text
 $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会改变方案的问题。
@@ -74,3 +74,4 @@ python3 tools/check.py --release
 统一使用 ~/.agents/skills。先运行 python tools/install.py 预览，再加 --apply。已有内容不同，用 --update 预览备份替换计划，核对后加 --apply。旧版保存在目标技能父目录旁的 sugar-backups，不进入技能发现目录。CODEX_HOME 不影响默认位置。显式传入旧 ~/.codex/skills 或 CODEX_HOME/skills 时也转到统一目录。
 
 检测到旧目录中的同名副本或联接时，报告路径并停止，先移出技能目录备份。安装不创建目录联接。更新逐技能暂存并校验，旧版备份后整目录替换，失败恢复。不合并已删除文件，拒绝符号链接和目录联接。
+
