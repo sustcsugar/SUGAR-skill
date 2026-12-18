@@ -1,10 +1,12 @@
 const $=id=>document.getElementById(id)
 const template='<!doctype html>\n'+document.documentElement.outerHTML
-const {ir:initial,schema,contract,permission}=JSON.parse($('payload').textContent)
+const {ir:initial,schema,contract,permission,viewState:loadedViewState}=JSON.parse($('payload').textContent)
 const readonly=permission==='readonly'
 let preview=false,report,proofWidth=0,pan
 const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),initial.visibility)
 let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1
+let viewState=loadedViewState?structuredClone(loadedViewState):null
+let savedWorkspace=loadedViewState?JSON.stringify(loadedViewState):null
 const redoStack=[],undoStack=[],stage=$('stage'),main=stage.parentElement
 function status(msg,bad=false){
   $('status').textContent=msg
@@ -40,7 +42,9 @@ function select(id){
   for(const k of ['apply','name','tint','rotation','mirror'])$(k).disabled=!n||!!n.members
   if(n)status(n.label+'  ·  '+(n.symbol||n.type)+'  ·  '+scene.wires.filter(w=>[w.from,w.to].some(s=>s.startsWith(id+'.'))).map(w=>w.key).join('   /   '))
 }
-function draw(next,record=true){
+function draw(next,record=true,viewCandidate=viewState){
+  let acceptedView=viewCandidate
+  if(viewCandidate&&!readonly){try{acceptedView=updateViewLayout(viewCandidate,next)}catch(error){status(error.message,true);return false}}
   if(!readonly&&next.permission==='readonly'){status('请用“导出只读页”创建只读副本',true);return false}
   if(readonly&&next!==initial)next={...initial,theme:next.theme,colorMode:next.colorMode,display:next.display,hierarchy:next.hierarchy}
   const result=compile(next,schema,contract)
@@ -59,9 +63,15 @@ function draw(next,record=true){
     status('文字超宽 · '+overflow.textContent,true)
     return false
   }
-  if(record){redoStack.length=0;undoStack.push(ir);if(undoStack.length>100)undoStack.shift()}
+  if(record){redoStack.length=0;undoStack.push({ir,viewState});if(undoStack.length>100)undoStack.shift()}
   layers.apply(stage)
-  ir=next;scene=result.scene;report=result
+  ir=next;scene=result.scene;report=result;viewState=acceptedView
+  const menu=$('layoutSelect')
+  const activeLayout=viewState?.active||next.layout?.type||(next.canvas?'free':'grid')
+  if(![...menu.options].some(option=>option.value===activeLayout))menu.add(new Option(activeLayout,activeLayout))
+  menu.value=activeLayout
+  syncNamedViews()
+  syncSaveState()
   $('groups').hidden=editing||!scene.groups.length
   if(!scene.groups.length&&!editing)$('shelf').hidden=true
   $('colorMode').value=scene.colorMode
@@ -199,8 +209,8 @@ $('apply').onclick=()=>{
 function historyStep(from,to){
   if(!from.length)return
   const previous=from.pop()
-  to.push(ir)
-  if(!draw(previous,false)){from.push(previous);to.pop()}
+  to.push({ir,viewState})
+  if(!draw(previous.ir,false,previous.viewState)){from.push(previous);to.pop()}
 }
 $('undo').onclick=()=>historyStep(undoStack,redoStack)
 $('redo').onclick=()=>historyStep(redoStack,undoStack)
@@ -264,8 +274,9 @@ onExport('json',data=>download('json',JSON.stringify(data.ir,null,2),'applicatio
 onExport('save',savePage)
 onExport('snapshot',savePage,'readonly')
 function savePage({ir}){
-  const data=JSON.stringify({ir,schema,contract,permission:ir.permission}).replaceAll('<','\\u003c')
+  const data=JSON.stringify({ir,schema,contract,permission:ir.permission,viewState}).replaceAll('<','\\u003c')
   download('html',template.replace($('payload').textContent,()=>data),'text/html')
+  if(viewState&&ir.permission!=='readonly'){savedWorkspace=JSON.stringify(viewState);syncSaveState()}
 }
 onExport('raster',async data=>{
   const img=new Image(),canvas=document.createElement('canvas')
@@ -439,3 +450,48 @@ if(scene&&ir.hierarchy?.viewport){
   main.scrollTo(view.left||0,view.top||0)
 }
 if(!readonly&&!ir.modules.length&&scene.auto)$('edit').click()
+
+$('layoutSelect').onchange=e=>{
+  if(readonly)return
+  const old=viewState
+  try{
+    const current=viewState?updateViewLayout(viewState,ir):createViewState(ir)
+    const candidate=layoutCandidate(current,e.target.value)
+    if(candidate&&!confirm(candidate.reason+'：'+candidate.order.join(' → '))){e.target.value=old?.active||'';return}
+    const next=candidate?confirmViewLayout(current,candidate):switchViewLayout(current,e.target.value)
+    if(!draw(next.ir,true,next.state))e.target.value=old?.active||''
+  }catch(error){status(error.message,true);e.target.value=old?.active||''}
+}
+if(readonly)$('layoutSelect').disabled=true
+
+function syncNamedViews(){
+  const list=$('viewSelect')
+  const names=viewState?[viewState.name,...Object.keys(viewState.views||{})]:['Overview']
+  list.replaceChildren(...names.map(name=>new Option(name,name)))
+  list.value=viewState?.name||'Overview'
+  $('deleteView').disabled=readonly||names.length===1
+}
+function namedAction(action){
+  if(readonly)return
+  try{
+    const current=viewState?updateViewLayout(viewState,ir):createViewState(ir)
+    const result=action(current)
+    if(result&&!draw(result.ir,true,result.state))syncNamedViews()
+  }catch(error){status(error.message,true);syncNamedViews()}
+}
+$('viewSelect').onchange=e=>namedAction(state=>selectNamedView(state,e.target.value))
+$('newView').onclick=()=>namedAction(state=>{const name=prompt('新建视图名称');return name?createNamedView(state,name):null})
+$('copyView').onclick=()=>namedAction(state=>{const name=prompt('复制视图名称');return name?createNamedView(state,name,true):null})
+$('deleteView').onclick=()=>namedAction(state=>removeNamedView(state,state.name))
+if(readonly)for(const id of ['newView','copyView','deleteView'])$(id).disabled=true
+
+
+function workspaceDirty(){return !!viewState&&JSON.stringify(viewState)!==savedWorkspace}
+function syncSaveState(){
+  const el=$('saveState')
+  el.hidden=!viewState||readonly
+  el.textContent=workspaceDirty()?'未保存':'已保存'
+}
+window.addEventListener('beforeunload',event=>{
+  if(!readonly&&workspaceDirty()){event.preventDefault();event.returnValue=''}
+})

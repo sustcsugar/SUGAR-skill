@@ -37,7 +37,7 @@ def full():
             if {p.name for p in files} != {'diagram.'+ext for ext in extensions}:
                 raise ValueError('Unexpected managed publication files in '+category)
     run('node','bin/catalog.mjs',OUT/'library',cwd=IC)
-    for name in ['browser','library','editor','export-view']:
+    for name in ['browser','library','editor','export-view','multi-layout-browser']:
         run('node','tests/'+name+'.cjs',OUT,cwd=IC)
     run('node','tests/layers.mjs',OUT/'dma.html',OUT/'overview.html',cwd=IC)
     run('node','tests/gallery.mjs',OUT/'gallery',cwd=IC)

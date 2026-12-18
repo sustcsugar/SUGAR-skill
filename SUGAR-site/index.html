@@ -3280,7 +3280,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>tools/install.py 和 scope 统一到 ~/.agents/skills，旧 personal_path=skills 规范化；CODEX_HOME 不再改变默认目标。明确给旧目标时重定向到统一目录。检测旧同名入口后先停止并报告，不删除用户材料。联接与符号链接在解析路径前检查，包括失效链接。</p>
 <p>新增 --update，预览、暂存校验、备份旧版、整目录替换、失败恢复。备份在目标父目录的 sugar-backups，避免被发现为技能。安装、更新、重装与迁移共享路径约定。保持自定义 --dest 用于独立检查目录。</p>
 <p>隔离测试覆盖默认路径、显式旧路径、CODEX_HOME、旧配置、新旧副本冲突、真实 Windows 联接、更新失败回滚、去除过期文件及重复重装。符号链接创建在本机缺少权限，该单项跳过，目录联接实测通过。快速检查和离线包验证日志在 outputs/install-paths-quick.log、outputs/install-paths-package.log。个人 sugar-create-skill 已备份更新，配置保存 .agents/skills，当前 .agents 有 21 个 SUGAR，.codex 无同名入口。</p>
-<p>追加验证发现 Windows 临时目录重命名会保留受限 ACL。安装器改为在目标位置创建目录并复制已校验内容，保留旧版回滚路径。个人副本重新安装后，普通沙箱读取六个技能文件均通过源码指纹检查。最终快速检查运行 53 项 Python 测试，1 项因本机符号链接权限不可用而跳过，真实目录联接检查通过。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
+<p>追加验证发现 Windows 临时目录重命名会保留受限 ACL。安装器改为在目标位置创建目录并复制已校验内容，保留旧版回滚路径。个人副本重新安装后，普通沙箱读取六个技能文件均通过源码指纹检查。最终快速检查运行 53 项 Python 测试，1 项因本机符号链接权限不可用而跳过，真实目录联接检查通过。</p>
+<p>本轮审查补充并发目标保护：若旧版移入备份后另一写入者先创建目标，安装器保留对方目录和原版备份。新增 test_concurrent_target_is_preserved，结合原有写入失败回滚测试验证。日志 outputs/install-review-targeted.log。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3348,7 +3349,177 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <h3 id="todos-todo-006-_2">怎样算完成</h3>
 <p>默认及显式旧目标均落到 .agents/skills。更新先备份、失败恢复，重装跳过一致内容。旧副本或联接不会被跟随写入。隔离与离线打包检查通过。</p>
 <h3 id="todos-todo-006-_3">完成结果</h3>
-<p>源码、个人副本及配置已更新。测试与限制见对应 ISSUE。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
+<p>源码、个人副本及配置已更新。测试与限制见对应 ISSUE。</p></div><div id="todos-todo-007"><h2 id="todos-todo-007-todo-007">TODO-007 · 实现双布局切换与独立状态</h2>
+<p>状态：已完成</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-001、REQ-004、REQ-005
+关联验收：AC-01
+前置或阻塞：无业务前置票；具备实施授权及源码基线。</p>
+<h3 id="todos-todo-007-_1">要交付什么</h3>
+<p>用同一真实八路实例模型生成支持网格与流水线切换的 HTML，布局独立记录显示和位置；首次采用独立默认值。建立稳定模型身份核对及布局状态持久化契约的最小可用路径。</p>
+<h3 id="todos-todo-007-_2">写入范围</h3>
+<p>engine/model/design.mjs、schemas/architecture.schema.json、engine/model/scene.mjs、engine/render/viewer.js 与 viewer.html、engine/delivery.mjs、bin/browser-engine.mjs、tests/新增多视图夹具与浏览器测试</p>
+<h3 id="todos-todo-007-_3">怎样算完成</h3>
+<p>公开 HTML 的布局选择器，网格展开并移动 MEM，流水线堆叠并移动 BLEND，往返切换两次。独立比较导出的模块、端口、连接和位宽；两套状态分别恢复，首次进入不沿用上一布局的展开状态。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-007-_4">完成结果</h3>
+<p>状态测试和离线浏览器测试通过：独立布局位置、实例表达、端口及连接模型相等；工具快速回归通过。证据：skills/sugar-architecture-ic/tests/multi-layout.test.mjs、tests/multi-layout-browser.cjs。</p>
+<p>本轮审查修复布局切换丢失命名视图及首次切换撤销后控件不同步。补充单元测试和真实浏览器回归，覆盖切换后兄弟视图保留、撤销与重做、选择器和保存标记。日志 outputs/multiview-review-browser.log，完整验证见 outputs/install-views-release.log。</p></div><div id="todos-todo-008"><h2 id="todos-todo-008-todo-008">TODO-008 · 首次布局配置与缺项确认</h2>
+<p>状态：进行中</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-005、REQ-006
+关联验收：AC-03
+前置或阻塞：<a href="#todos-todo-007">TODO-007</a></p>
+<h3 id="todos-todo-008-_1">要交付什么</h3>
+<p>处理未配置阶段、泳道、区域的首次布局，候选确认后生成；区分结构确认与布局配置确认，保留原有 CLI 会话证据。</p>
+<h3 id="todos-todo-008-_2">写入范围</h3>
+<p>engine/model/design.mjs、engine/layout、engine/session.mjs、engine/render/viewer.js 与 viewer.html、tests</p>
+<h3 id="todos-todo-008-_3">怎样算完成</h3>
+<p>公开 HTML 进入缺少阶段的流水线，显示缺项，取消后保留画面；确认候选后生成。验证默认状态独立，旧 CLI 确认检查仍通过。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-008-_4">完成结果</h3>
+<p>已实现首次简易流水线候选确认，状态与浏览器回归通过。仍缺多泳道和 Panel 区域配置、CLI 会话授权集成，不满足整票验收。</p></div><div id="todos-todo-009"><h2 id="todos-todo-009-todo-009-panel">TODO-009 · Panel 内流水线与统一分组折叠</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-002、REQ-007、REQ-009
+关联验收：AC-02
+前置或阻塞：<a href="#todos-todo-007">TODO-007</a>、<a href="#todos-todo-008">TODO-008</a></p>
+<h3 id="todos-todo-009-_1">要交付什么</h3>
+<p>统一可见图投影，区分真实硬件组与展示分组及分区；Panel 内流水线也支持层级折叠。</p>
+<h3 id="todos-todo-009-_2">写入范围</h3>
+<p>engine/model/hierarchy.mjs、engine/model/scene.mjs、engine/model/design.mjs、engine/compiler.mjs、engine/layout、engine/publication、engine/render/viewer.js 与 viewer.html、tests</p>
+<h3 id="todos-todo-009-_3">怎样算完成</h3>
+<p>HTML 内建立 Panel 流水线区域，分别折叠真实组和展示组，选择分组查看类型；跨界连接保留真实端点，内部连接隐藏并恢复，结构数据未变。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-009-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-010"><h2 id="todos-todo-010-todo-010">TODO-010 · 层级交互和实例切换独立开关</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-008
+关联验收：AC-04
+前置或阻塞：<a href="#todos-todo-009">TODO-009</a></p>
+<h3 id="todos-todo-010-_1">要交付什么</h3>
+<p>每布局保存独立的允许层级交互与允许实例切换开关和当前显示状态。</p>
+<h3 id="todos-todo-010-_2">写入范围</h3>
+<p>engine/model/design.mjs、engine/render/viewer.js 与 viewer.html、tests</p>
+<h3 id="todos-todo-010-_3">怎样算完成</h3>
+<p>折叠并堆叠后分别关闭开关，画面保持；另一类交互仍可操作，切回该布局恢复开关、状态。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-010-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-011"><h2 id="todos-todo-011-todo-011">TODO-011 · 展开放回与局部重排冲突恢复</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-009、REQ-010、REQ-011、REQ-015
+关联验收：AC-05
+前置或阻塞：<a href="#todos-todo-009">TODO-009</a></p>
+<h3 id="todos-todo-011-_1">要交付什么</h3>
+<p>折叠保留内部位置及子状态；展开优先局部调整，空间冲突保留原画面并提供明确扩大区域或整理入口。</p>
+<h3 id="todos-todo-011-_2">写入范围</h3>
+<p>engine/model/hierarchy.mjs、engine/layout、engine/routing、engine/model/scene.mjs、engine/render/viewer.js 与 editor.js、tests</p>
+<h3 id="todos-todo-011-_3">怎样算完成</h3>
+<p>浏览器移动组内模块后折叠、展开，恢复位置；构造空间不足，指出冲突、保留原画面；经明确扩容或整理后恢复，未受影响区域的位置一致。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-011-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-012"><h2 id="todos-todo-012-todo-012">TODO-012 · 限制布局编辑并支持显式区域移动</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-012、REQ-013
+关联验收：AC-06
+前置或阻塞：<a href="#todos-todo-009">TODO-009</a></p>
+<h3 id="todos-todo-012-_1">要交付什么</h3>
+<p>新增多布局网页的结构数据不可由编辑器改变；位置、尺寸、路径与展示归属可修改。旧单图及空白画布按兼容模式保留现行编辑能力，迁移为新视图后应用限制。</p>
+<h3 id="todos-todo-012-_2">写入范围</h3>
+<p>engine/render/editor.js、engine/render/viewer.js 与 viewer.html、engine/model/design.mjs、tests/editor.cjs及多布局测试</p>
+<h3 id="todos-todo-012-_3">怎样算完成</h3>
+<p>在多布局 HTML 跨区拖动不改归属，显式区域移动改变展示分组；改线端点、增删模块和 IR 结构写入不可用，导出身份一致；旧单图编辑测试继续通过。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-012-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-013"><h2 id="todos-todo-013-todo-013">TODO-013 · 区域整理、整体整理及重置与撤销</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-014、REQ-015、REQ-016
+关联验收：AC-07、AC-08、AC-10
+前置或阻塞：<a href="#todos-todo-011">TODO-011</a>、<a href="#todos-todo-012">TODO-012</a></p>
+<h3 id="todos-todo-013-_1">要交付什么</h3>
+<p>区域和整体整理仅重算目标位置及路径；重置恢复初始配置；事务验证失败无状态污染，跨布局全局历史可撤销重做。</p>
+<h3 id="todos-todo-013-_2">写入范围</h3>
+<p>engine/layout、engine/routing、engine/render/editor.js、engine/render/viewer.js 与 viewer.html、tests</p>
+<h3 id="todos-todo-013-_3">怎样算完成</h3>
+<p>分别整理、重置、撤销并检查其他布局不变；制造非法拖动给出对象与原因，保持前一有效画面；跨布局编辑与显示交互逐步撤销重做。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-013-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-014"><h2 id="todos-todo-014-todo-014">TODO-014 · 命名视图复制、新建和删除</h2>
+<p>状态：已完成</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-003
+关联验收：AC-09
+前置或阻塞：<a href="#todos-todo-007">TODO-007</a></p>
+<h3 id="todos-todo-014-_1">要交付什么</h3>
+<p>共享设计模型，支持命名视图复制、默认新建及删除；保留至少一个视图。</p>
+<h3 id="todos-todo-014-_2">写入范围</h3>
+<p>engine/model/design.mjs、engine/render/viewer.js 与 viewer.html、engine/delivery.mjs、tests</p>
+<h3 id="todos-todo-014-_3">怎样算完成</h3>
+<p>创建两个命名视图、复制后独立改动、删除非最后一个视图，最后一个视图不可删；模型身份和各视图配置均可验证。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-014-_4">完成结果</h3>
+<p>已实现命名视图复制、新建、删除及共享模型，AC-09 状态测试通过；浏览器已核对复制、切换及删除，已通过默认新建、跨视图撤销和原视图位置复验。</p>
+<p>本轮审查修复布局切换丢失命名视图及首次切换撤销后控件不同步。补充单元测试和真实浏览器回归，覆盖切换后兄弟视图保留、撤销与重做、选择器和保存标记。日志 outputs/multiview-review-browser.log，完整验证见 outputs/install-views-release.log。</p></div><div id="todos-todo-015"><h2 id="todos-todo-015-todo-015">TODO-015 · 保存完整工作区及重开恢复</h2>
+<p>状态：部分实现（前置待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-017、REQ-018
+关联验收：AC-11
+前置或阻塞：<a href="#todos-todo-008">TODO-008</a>、<a href="#todos-todo-010">TODO-010</a>、<a href="#todos-todo-013">TODO-013</a>、<a href="#todos-todo-014">TODO-014</a></p>
+<h3 id="todos-todo-015-_1">要交付什么</h3>
+<p>离线 HTML 保存模型、完整命名视图和布局状态、当前页面，未保存提示、下载副本及新撤销历史。直接写回作为可选能力，不影响下载路径。</p>
+<h3 id="todos-todo-015-_2">写入范围</h3>
+<p>engine/delivery.mjs、engine/render/viewer.js 与 viewer.html、bin/browser-engine.mjs、engine/model/design.mjs、tests/export-view.cjs及多布局测试</p>
+<h3 id="todos-todo-015-_3">怎样算完成</h3>
+<p>修改多个视图布局、离开触发未保存提醒、下载后重开并恢复布局/位置/显示/当前指针；撤销历史重新开始，保存标记准确。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-015-_4">完成结果</h3>
+<p>已实现离线 HTML viewState 保存、重开及未保存提醒，浏览器测试通过基本回放。未完成所有前置行为，不能判为整票验收。</p></div><div id="todos-todo-016"><h2 id="todos-todo-016-todo-016">TODO-016 · 旧版图迁移与原画面保持</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-019
+关联验收：AC-12
+前置或阻塞：<a href="#todos-todo-015">TODO-015</a></p>
+<h3 id="todos-todo-016-_1">要交付什么</h3>
+<p>以可解析旧 IR 和 HTML 为输入，原始画面成为首个命名视图，保持坐标与显示；不推断不存在的硬件层级。</p>
+<h3 id="todos-todo-016-_2">写入范围</h3>
+<p>engine/model/design.mjs、schemas/architecture.schema.json、engine/delivery.mjs、engine/render/viewer.js、tests/unified.test.mjs、tests/export-view.cjs</p>
+<h3 id="todos-todo-016-_3">怎样算完成</h3>
+<p>导入 v1/v2/v3 可解析样例和旧 HTML，核对原位置、可见内容、真实拓扑相等；切换缺配置布局按待确认路径执行，回归原版导出。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-016-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-017"><h2 id="todos-todo-017-todo-017-html">TODO-017 · 当前画面导出与完整 HTML 保留</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-020
+关联验收：AC-13
+前置或阻塞：<a href="#todos-todo-015">TODO-015</a></p>
+<h3 id="todos-todo-017-_1">要交付什么</h3>
+<p>SVG/PNG/PDF 等可见图导出反映当前布局及折叠；导出完整 HTML 内嵌全部状态、隐藏模型与其他视图。</p>
+<h3 id="todos-todo-017-_2">写入范围</h3>
+<p>engine/delivery.mjs、engine/render/viewer.js、engine/render/diagram.mjs、tests/export-view.cjs</p>
+<h3 id="todos-todo-017-_3">怎样算完成</h3>
+<p>折叠分组并切换布局后导出图像与 HTML，比较可见元素与当前画面，重开完整 HTML 后恢复并查看隐藏模块及其他视图。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-017-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-018"><h2 id="todos-todo-018-todo-018-osd">TODO-018 · 集成验收、审查与安装后 OSD 实图</h2>
+<p>状态：阻塞（前置票待完成）</p>
+<p>对应规格：<a href="#specs-spec-arch-views-001">SPEC-ARCH-VIEWS-001</a>
+关联需求：REQ-001、REQ-002、REQ-003、REQ-004、REQ-005、REQ-006、REQ-007、REQ-008、REQ-009、REQ-010、REQ-011、REQ-012、REQ-013、REQ-014、REQ-015、REQ-016、REQ-017、REQ-018、REQ-019、REQ-020
+关联验收：AC-01、AC-02、AC-03、AC-04、AC-05、AC-06、AC-07、AC-08、AC-09、AC-10、AC-11、AC-12、AC-13
+前置或阻塞：<a href="#todos-todo-016">TODO-016</a>、<a href="#todos-todo-017">TODO-017</a></p>
+<h3 id="todos-todo-018-_1">要交付什么</h3>
+<p>所有功能集成后重跑 13 项验收，sugar-review 以提交基线审查全部变化；完成套件检查、安装新版并使用当前已确认 OSD 拓扑生成独立可编辑 HTML。</p>
+<h3 id="todos-todo-018-_2">写入范围</h3>
+<p>skills/sugar-architecture-ic/tests、benchmarks中允许发布的通用夹具、技能README及references、docs/specs与docs/todos；安装工具仅按既有入口调用；OSD 工作区独立成果</p>
+<h3 id="todos-todo-018-_3">怎样算完成</h3>
+<p>逐项记录 AC-01～13 原始命令、结果及证据；运行 tools/check.py --quick 和适用完整检查；新安装技能与源码哈希一致；实际 OSD HTML 可切换布局、独立状态并保存重开，结构身份不变。
+前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。</p>
+<h3 id="todos-todo-018-_4">完成结果</h3>
+<p>待实施。尚未运行本票验收，未声称功能已完成。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3369,7 +3540,19 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>| <a href="#todos-todo-003">TODO-003</a> | 清理平台与旧阶段残留 | 已完成 |</p>
 <p>| <a href="#todos-todo-004">TODO-004</a> | 改进调研分流并回放三组提示词 | 已完成 |
 | <a href="#todos-todo-005">TODO-005</a> | 合并调研模块读取并验证真实冲突题 | 已完成 |</p>
-<p>| <a href="#todos-todo-006">TODO-006</a> | 统一个人安装路径并验证更新 | 已完成 |</p></div><div id="specs-spec-arch-views-001"><h2 id="specs-spec-arch-views-001-spec-arch-views-001">SPEC-ARCH-VIEWS-001 · 统一拓扑与多布局交互</h2>
+<p>| <a href="#todos-todo-006">TODO-006</a> | 统一个人安装路径并验证更新 | 已完成 |</p>
+<p>| <a href="#todos-todo-007">TODO-007</a> | 实现双布局切换与独立状态 | 已完成 |</p>
+<p>| <a href="#todos-todo-008">TODO-008</a> | 首次布局配置与缺项确认 | 进行中 |</p>
+<p>| <a href="#todos-todo-009">TODO-009</a> | Panel 内流水线与统一分组折叠 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-010">TODO-010</a> | 层级交互和实例切换独立开关 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-011">TODO-011</a> | 展开放回与局部重排冲突恢复 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-012">TODO-012</a> | 限制布局编辑并支持显式区域移动 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-013">TODO-013</a> | 区域整理、整体整理及重置与撤销 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-014">TODO-014</a> | 命名视图复制、新建和删除 | 已完成 |</p>
+<p>| <a href="#todos-todo-015">TODO-015</a> | 保存完整工作区及重开恢复 | 部分实现（前置待完成） |</p>
+<p>| <a href="#todos-todo-016">TODO-016</a> | 旧版图迁移与原画面保持 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-017">TODO-017</a> | 当前画面导出与完整 HTML 保留 | 阻塞（前置票待完成） |</p>
+<p>| <a href="#todos-todo-018">TODO-018</a> | 集成验收、审查与安装后 OSD 实图 | 阻塞（前置票待完成） |</p></div><div id="specs-spec-arch-views-001"><h2 id="specs-spec-arch-views-001-spec-arch-views-001">SPEC-ARCH-VIEWS-001 · 统一拓扑与多布局交互</h2>
 <p>状态：行为设计已由用户逐轮确认；2026-12-18 编制。本文为实施交接规格。
 归属：SUGAR 套件 sugar-architecture-ic。源码根已核实为 SUGAR-skill，本文归档于套件 docs/specs。
 来源：本次会话 D1–D20 及最终设计汇总确认。未修改工具代码。</p>
@@ -3686,7 +3869,93 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <li><a href="#adr-adr-009">ADR-009</a> 对 AC-01–13 生效，采用独立不变量及固定输入检验，不以生成器自身作为唯一判据。</li>
 </ul>
 <h4 id="specs-spec-arch-views-001-_9">实施前结论</h4>
-<p>总体目标与现有 ADR 一致。现有结构编辑权限、单布局确认契约和 Panel 折叠限制属于须处理的行为差异。特别是旧空白画布、单图编辑器的权限适用范围，以及既有会话确认与多布局网页的关系，需要在实施前按以上条款确定，防止回归。当前核对为源码/文档静态检查，未执行代码修改或宣称新增功能通过测试。</p><details id="specs-spec-arch-views-001-source-ab76a04baa4c"><summary>skills/sugar-architecture-ic/references/hierarchy.md</summary><pre># 子系统浏览
+<p>总体目标与现有 ADR 一致。现有结构编辑权限、单布局确认契约和 Panel 折叠限制属于须处理的行为差异。特别是旧空白画布、单图编辑器的权限适用范围，以及既有会话确认与多布局网页的关系，需要在实施前按以上条款确定，防止回归。当前核对为源码/文档静态检查，未执行代码修改或宣称新增功能通过测试。</p>
+<h3 id="specs-spec-arch-views-001-2026-12-18">实施工作票（2026-12-18）</h3>
+<p>当前拆票基线为 5e352b1。按先决接口与独立行为拆分，当前仅 TODO-007 就绪，其他票等待显式前置验收通过。详见 <a href="#todos-todo-index">TODO 索引</a>。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作票</th>
+<th>关联验收</th>
+<th>前置</th>
+<th>初始状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#todos-todo-007">TODO-007</a></td>
+<td>AC-01</td>
+<td></td>
+<td>就绪</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-008">TODO-008</a></td>
+<td>AC-03</td>
+<td>TODO-007</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-009">TODO-009</a></td>
+<td>AC-02</td>
+<td>TODO-007、TODO-008</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-010">TODO-010</a></td>
+<td>AC-04</td>
+<td>TODO-009</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-011">TODO-011</a></td>
+<td>AC-05</td>
+<td>TODO-009</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-012">TODO-012</a></td>
+<td>AC-06</td>
+<td>TODO-009</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-013">TODO-013</a></td>
+<td>AC-07、AC-08、AC-10</td>
+<td>TODO-011、TODO-012</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-014">TODO-014</a></td>
+<td>AC-09</td>
+<td>TODO-007</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-015">TODO-015</a></td>
+<td>AC-11</td>
+<td>TODO-008、TODO-010、TODO-013、TODO-014</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-016">TODO-016</a></td>
+<td>AC-12</td>
+<td>TODO-015</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-017">TODO-017</a></td>
+<td>AC-13</td>
+<td>TODO-015</td>
+<td>阻塞</td>
+</tr>
+<tr>
+<td><a href="#todos-todo-018">TODO-018</a></td>
+<td>AC-01、AC-02、AC-03、AC-04、AC-05、AC-06、AC-07、AC-08、AC-09、AC-10、AC-11、AC-12、AC-13</td>
+<td>TODO-016、TODO-017</td>
+<td>阻塞</td>
+</tr>
+</tbody>
+</table></div><details id="specs-spec-arch-views-001-source-ab76a04baa4c"><summary>skills/sugar-architecture-ic/references/hierarchy.md</summary><pre># 子系统浏览
 
 见[可编译示例](../examples/soc/hierarchy.json)。在 IR v3 自动布局的端口图上添加 `"hierarchy":{"initialDepth":1,"expanded":{"front":true}}`。根为 L0，L1 显示一级分区。expanded 按稳定 group ID 覆盖深度。省略 hierarchy 保留原行为。嵌套 group.modules 可以容纳不同类型和重复实例。按功能编组时保留原始叶节点 ID 和 RTL 映射，连接仍指向真实端口。每个实例只归属一次。
 

@@ -44,6 +44,7 @@ let connecting=false,pending=null,activeWire='',bend=null
 // Materialize repeated instances and wildcard edges before a topology edit.
 // Coordinates in a group are relative to its frame.
 function canFreeze(){
+  if(viewState)return false
   if(scene.hierarchy?.some(n=>!n.open))return false
   return scene.auto&&scene.paths.every(p=>p.auto)&&!scene.blocks.some(b=>!b.slot&&!b.projected)
 }

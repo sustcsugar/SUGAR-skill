@@ -61,6 +61,24 @@ class InstallPaths(unittest.TestCase):
   with patch.object(install.shutil,'copyfileobj',side_effect=OSError('simulated write failure')),self.assertRaises(OSError):
    self.cli('--update','--apply')
   self.assertEqual(install.fingerprints(self.target),old)
+ def test_concurrent_target_is_preserved(self):
+  self.cli('--apply')
+  old=install.fingerprints(self.target)
+  (self.source/'SKILL.md').write_text('new','utf8')
+  original_mkdir=Path.mkdir
+  def race(path,*args,**kwargs):
+   if path==self.target:
+    original_mkdir(path,*args,**kwargs)
+    (path/'SKILL.md').write_text('concurrent install','utf8')
+    raise FileExistsError('another writer created the target')
+   return original_mkdir(path,*args,**kwargs)
+  with patch.object(Path,'mkdir',race),self.assertRaises(FileExistsError):
+   self.cli('--update','--apply')
+  self.assertEqual((self.target/'SKILL.md').read_text('utf8'),'concurrent install')
+  backups=list((self.home/'.agents/sugar-backups').iterdir())
+  self.assertEqual(len(backups),1)
+  self.assertEqual(install.fingerprints(backups[0]),old)
+
  def test_directory_junction(self):
   other=self.home/'other'
   other.mkdir()

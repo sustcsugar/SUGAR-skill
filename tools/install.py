@@ -111,10 +111,12 @@ def main():
                 if fingerprints(backup)!=old:
                     backup.rename(target)
                     raise ValueError('旧版备份校验失败')
+            created_target = False
             try:
                 # Create under the discovery directory so Windows ACLs inherit from it.
                 # Renaming a private TemporaryDirectory would retain its restrictive ACL.
                 target.mkdir()
+                created_target = True
                 for name in hashes:
                     output=target/name
                     output.parent.mkdir(parents=True,exist_ok=True)
@@ -123,9 +125,9 @@ def main():
                 if fingerprints(target)!=hashes:
                     raise ValueError('安装结果校验失败')
             except Exception:
-                if target.exists():
+                if created_target and target.exists():
                     target.rename(Path(tmp)/'failed')
-                if backup:
+                if backup and not target.exists():
                     backup.rename(target)
                 raise
         print('已复制并校验',target)

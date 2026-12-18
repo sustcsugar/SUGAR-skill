@@ -131,3 +131,22 @@
 ### 实施前结论
 
 总体目标与现有 ADR 一致。现有结构编辑权限、单布局确认契约和 Panel 折叠限制属于须处理的行为差异。特别是旧空白画布、单图编辑器的权限适用范围，以及既有会话确认与多布局网页的关系，需要在实施前按以上条款确定，防止回归。当前核对为源码/文档静态检查，未执行代码修改或宣称新增功能通过测试。
+
+## 实施工作票（2026-12-18）
+
+当前拆票基线为 5e352b1。按先决接口与独立行为拆分，当前仅 TODO-007 就绪，其他票等待显式前置验收通过。详见 [TODO 索引](../todos/TODO-index.md)。
+
+| 工作票 | 关联验收 | 前置 | 初始状态 |
+|---|---|---|---|
+| [TODO-007](../todos/TODO-007.md) | AC-01 |  | 就绪 |
+| [TODO-008](../todos/TODO-008.md) | AC-03 | TODO-007 | 阻塞 |
+| [TODO-009](../todos/TODO-009.md) | AC-02 | TODO-007、TODO-008 | 阻塞 |
+| [TODO-010](../todos/TODO-010.md) | AC-04 | TODO-009 | 阻塞 |
+| [TODO-011](../todos/TODO-011.md) | AC-05 | TODO-009 | 阻塞 |
+| [TODO-012](../todos/TODO-012.md) | AC-06 | TODO-009 | 阻塞 |
+| [TODO-013](../todos/TODO-013.md) | AC-07、AC-08、AC-10 | TODO-011、TODO-012 | 阻塞 |
+| [TODO-014](../todos/TODO-014.md) | AC-09 | TODO-007 | 阻塞 |
+| [TODO-015](../todos/TODO-015.md) | AC-11 | TODO-008、TODO-010、TODO-013、TODO-014 | 阻塞 |
+| [TODO-016](../todos/TODO-016.md) | AC-12 | TODO-015 | 阻塞 |
+| [TODO-017](../todos/TODO-017.md) | AC-13 | TODO-015 | 阻塞 |
+| [TODO-018](../todos/TODO-018.md) | AC-01、AC-02、AC-03、AC-04、AC-05、AC-06、AC-07、AC-08、AC-09、AC-10、AC-11、AC-12、AC-13 | TODO-016、TODO-017 | 阻塞 |
