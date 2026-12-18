@@ -1,7 +1,6 @@
 # TODO-008 · 首次布局配置与缺项确认
 
-状态：进行中
-
+状态：已完成
 对应规格：[SPEC-ARCH-VIEWS-001](../specs/SPEC-ARCH-VIEWS-001.md)
 关联需求：REQ-005、REQ-006
 关联验收：AC-03
@@ -17,5 +16,8 @@ engine/model/design.mjs、engine/layout、engine/session.mjs、engine/render/vie
 公开 HTML 进入缺少阶段的流水线，显示缺项，取消后保留画面；确认候选后生成。验证默认状态独立，旧 CLI 确认检查仍通过。
 前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。
 
-## 完成结果
+## 实施过程记录与完成结果
 已实现首次简易流水线候选确认，状态与浏览器回归通过。仍缺多泳道和 Panel 区域配置、CLI 会话授权集成，不满足整票验收。
+
+### 本轮验收（2026-12-18）
+AC-03：multi-layout.test.mjs 与 multi-layout-browser.cjs；首次流水线候选、取消与确认、Panel 区域候选及独立默认状态通过。CLI 确认契约回归通过。

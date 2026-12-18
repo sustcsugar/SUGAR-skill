@@ -147,3 +147,7 @@ node tests/representation.test.mjs
 版宽下 8 pt 字号和 0.5 pt 线宽是本项目默认阈值。实测结果还需结合投稿要求和人工阅读检查。绘图校验不承担 RTL 等价、CDC 或 STA 签核。
 
 `$sugar-grilling` 可单独用于分轮提问，`$sugar-domain-modeling` 可单独维护术语表和 ADR。使用 `$sugar-grill-with-docs` 时请同时安装这两项依赖。
+
+## 多布局工作区
+
+在 IR v3 设置 workspace: true，使用命名视图、运行时布局切换、Panel 层次折叠、独立实例显示、布局编辑与完整 HTML 保存。旧单图兼容原有编辑方式。复杂网络自动布线失败时，可确认基于已验证路径的备选排布。详见 [统一 IR](references/unified.md) 和 [层级交互](references/hierarchy.md)。

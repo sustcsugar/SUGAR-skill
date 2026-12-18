@@ -79,8 +79,16 @@ function draw(next,record=true,viewCandidate=viewState){
   document.title=scene.title
   for(const [k,v] of Object.entries({ink:p.ink,bg:p.bg,muted:p.muted,rule:p.group[1],surface:p.group[0]}))document.body.style.setProperty('--'+k,v)
   $('theme').value=typeof theme==='object'?'custom':theme
-  if(!readonly)for(const id of ['connect','kind','automatic','remove','ungroup','extend','groupMaker','tiles','search','category'])$(id).hidden=!canFreeze()
+    if(!readonly){
+    for(const id of ['connect','kind','automatic','remove','ungroup','extend','groupMaker','tiles','search','category'])$(id).hidden=!canFreeze()
+    $('openIR').hidden=!!viewState
+    $('moveRegion').hidden=!viewState||ir.layout?.type!=='panel'
+    $('defineGroup').hidden=!viewState
+    $('resizeBlock').hidden=!viewState
+    $('routePath').hidden=!viewState
+  }
   syncHierarchy()
+  syncInteractionControls()
   if(!readonly)$('redo').disabled=!redoStack.length
   if(!readonly)$('undo').disabled=!undoStack.length
   size()
@@ -99,6 +107,12 @@ function change(patch){
   draw(next)
 }
 function move(dx,dy){
+  const branch=scene.hierarchy?.find(g=>g.id===selected&&g.members)
+  if(viewState&&branch){
+    const next=structuredClone(ir);next.edits??={}
+    for(const id of branch.members){const patch=next.edits[id]??={};patch.dx=(patch.dx||0)+dx;patch.dy=(patch.dy||0)+dy}
+    return draw(next)
+  }
   const group=scene.groups.find(g=>g.id===selected)
   if(group&&canFreeze()){
     const next=structuredClone(ir)
@@ -214,7 +228,7 @@ function historyStep(from,to){
 }
 $('undo').onclick=()=>historyStep(undoStack,redoStack)
 $('redo').onclick=()=>historyStep(redoStack,undoStack)
-$('reset').onclick=()=>draw(structuredClone(initial))
+$('reset').onclick=()=>viewState?namedAction(state=>organizeViewLayout(state,null,true)):draw(structuredClone(initial))
 $('theme').onchange=e=>{
   if(!draw({...ir,theme:e.target.value}))e.target.value=typeof ir.theme==='object'?'custom':ir.theme
 }
@@ -274,6 +288,7 @@ onExport('json',data=>download('json',JSON.stringify(data.ir,null,2),'applicatio
 onExport('save',savePage)
 onExport('snapshot',savePage,'readonly')
 function savePage({ir}){
+  if(viewState)viewState=updateViewLayout(viewState,ir)
   const data=JSON.stringify({ir,schema,contract,permission:ir.permission,viewState}).replaceAll('<','\\u003c')
   download('html',template.replace($('payload').textContent,()=>data),'text/html')
   if(viewState&&ir.permission!=='readonly'){savedWorkspace=JSON.stringify(viewState);syncSaveState()}
@@ -366,6 +381,7 @@ $('quality').onclick=()=>{
   $('qualityDialog').showModal()
 }
 function toggleBranch(id){
+  if(!viewInteractionEnabled(viewState,"hierarchy"))return
   const n=scene.hierarchy.find(b=>b.id===id)
   if(!n||drag||pending||bend)return
   const expanded={...ir.hierarchy.expanded,[id]:!n.open}
@@ -381,17 +397,18 @@ function branchTree(){
   list.replaceChildren()
   const tree=scene.hierarchy||[]
   for(const n of tree){
-    if(q?!(n.label+' '+n.id).toLowerCase().includes(q):!scene.blocks.some(b=>b.id===n.id))continue
+    if(q&&!(n.label+' '+n.id).toLowerCase().includes(q))continue
     const row=document.createElement('div'),toggle=document.createElement('button'),focus=document.createElement('button')
     row.style.margin='6px 0 0 '+(n.depth-1)*14+'px'
     toggle.textContent=n.open?'−':'+'
     toggle.setAttribute('aria-expanded',n.open)
-    focus.textContent=n.label+' · '+n.count
+    focus.textContent=n.label+' · '+n.count+(n.kind==='display'?' · 展示':n.kind==='hardware'?' · 硬件':'')
     focus.dataset.focus=n.id
     focus.setAttribute('aria-pressed',selected===n.id)
     focus.title=n.id
-    toggle.onclick=()=>toggleBranch(n.id)
+    toggle.disabled=!viewInteractionEnabled(viewState,"hierarchy");toggle.onclick=()=>toggleBranch(n.id)
     focus.onclick=()=>{
+      if(!viewInteractionEnabled(viewState,"hierarchy"))return
       const expanded={...ir.hierarchy.expanded}
       for(let p=n.parent;p;p=tree.find(b=>b.id===p)?.parent)expanded[p]=true
       if(!scene.blocks.some(b=>b.id===n.id)&&!commit({...ir,hierarchy:{...ir.hierarchy,expanded}},n.id))return
@@ -427,9 +444,9 @@ stage.addEventListener('click',e=>{
 })
 $('branchSearch').oninput=branchTree
 $('depth').onchange=e=>{
-  if(e.target.value&&!commit({...ir,hierarchy:{initialDepth:Number(e.target.value)}}))syncHierarchy()
+  if(viewInteractionEnabled(viewState,'hierarchy')&&e.target.value&&!commit({...ir,hierarchy:{initialDepth:Number(e.target.value)}}))syncHierarchy()
 }
-$('branchReset').onclick=()=>commit({...ir,hierarchy:initial.hierarchy??{}})
+$('branchReset').onclick=()=>viewInteractionEnabled(viewState,'hierarchy')&&commit({...ir,hierarchy:viewState?.layouts[viewState.active]?.baseline?.hierarchy??initial.hierarchy??{}})
 $('access').textContent=readonly?'只读':''
 const instanceShelf=$('shelf')
 instanceShelf.classList.add('browsing')
@@ -457,9 +474,14 @@ $('layoutSelect').onchange=e=>{
   try{
     const current=viewState?updateViewLayout(viewState,ir):createViewState(ir)
     const candidate=layoutCandidate(current,e.target.value)
-    if(candidate&&!confirm(candidate.reason+'：'+candidate.order.join(' → '))){e.target.value=old?.active||'';return}
-    const next=candidate?confirmViewLayout(current,candidate):switchViewLayout(current,e.target.value)
-    if(!draw(next.ir,true,next.state))e.target.value=old?.active||''
+    if(candidate&&!confirm(candidate.reason+'：'+(candidate.regions?candidate.regions.map(r=>r.label+' ['+r.members.join(', ')+']').join('；'):candidate.order.join(' → ')))){e.target.value=old?.active||'';return}
+    let next=candidate?confirmViewLayout(current,candidate):switchViewLayout(current,e.target.value)
+    let fallback=false
+    if(!compile(next.ir,schema,contract).ok){
+      const alternative=fallbackPanelLayout(current,e.target.value)
+      if(alternative&&compile(alternative.ir,schema,contract).ok&&confirm('自动布线未通过，使用基于已确认路径的备选排布？')){next=alternative;fallback=true}
+    }
+    if(!draw(next.ir,true,next.state))e.target.value=old?.active||'';else if(fallback)status('已应用备选排布，原始网络保持完整')
   }catch(error){status(error.message,true);e.target.value=old?.active||''}
 }
 if(readonly)$('layoutSelect').disabled=true
@@ -475,7 +497,13 @@ function namedAction(action){
   if(readonly)return
   try{
     const current=viewState?updateViewLayout(viewState,ir):createViewState(ir)
-    const result=action(current)
+    let result=action(current)
+    if(result&&result.state.name!==current.name&&!Object.hasOwn(current.views||{},result.state.name)&&!compile(result.ir,schema,contract).ok){
+      const alternative=fallbackPanelLayout(current,result.state.active)
+      if(alternative&&compile(alternative.ir,schema,contract).ok&&confirm('自动布线未通过，使用基于已确认路径的备选排布？')){
+        result={ir:alternative.ir,state:{...result.state,layouts:{...result.state.layouts,[result.state.active]:alternative.state.layouts[alternative.state.active]}}}
+      }
+    }
     if(result&&!draw(result.ir,true,result.state))syncNamedViews()
   }catch(error){status(error.message,true);syncNamedViews()}
 }
@@ -494,4 +522,103 @@ function syncSaveState(){
 }
 window.addEventListener('beforeunload',event=>{
   if(!readonly&&workspaceDirty()){event.preventDefault();event.returnValue=''}
+})
+
+
+function syncInteractionControls(){
+  for(const [id,kind] of [['allowHierarchy','hierarchy'],['allowInstances','instances']]){
+    $(id).checked=viewInteractionEnabled(viewState,kind)
+    $(id).disabled=readonly
+  }
+  const hierarchy=viewInteractionEnabled(viewState,'hierarchy')
+  $('depth').disabled=!hierarchy
+  $('branchReset').disabled=!hierarchy
+  const instances=viewInteractionEnabled(viewState,'instances')
+  for(const id of ['instanceMode','instanceTarget','toggleGroup'])$(id).disabled=!instances
+}
+for(const [id,kind] of [['allowHierarchy','hierarchy'],['allowInstances','instances']]){
+  $(id).onchange=e=>{
+    const current=viewState||createViewState(ir)
+    draw(ir,true,setViewInteraction(current,kind,e.target.checked))
+    syncInteractionControls()
+  }
+}
+
+
+$('organizeRegion').onclick=()=>namedAction(state=>{
+  const group=scene.hierarchy?.find(g=>g.id===selected)
+  const instance=scene.groups.find(g=>g.id===selected)
+  if(!selected){status('请先选择区域或模块',true);return null}
+  return organizeViewLayout(state,group?.members||instance?.members||[selected])
+})
+$('organizeLayout').onclick=()=>namedAction(state=>organizeViewLayout(state))
+$('resetLayout').onclick=()=>namedAction(state=>organizeViewLayout(state,null,true))
+for(const id of ['organizeRegion','organizeLayout','resetLayout'])$(id).disabled=readonly
+
+if($('moveRegion'))$('moveRegion').onclick=()=>namedAction(state=>{
+  if(!selected){status('请先选择模块',true);return null}
+  const panels=ir.layout.panels||[]
+  const answer=prompt('选择目标分区序号：'+panels.map((p,i)=>(i+1)+' '+(p.heading||p.layout)).join('；'))
+  return answer?assignPanelMember(state,selected,Number(answer)-1):null
+})
+if($('resizeBlock'))$('resizeBlock').onclick=()=>{
+  const node=scene.blocks.find(b=>b.id===selected)
+  if(!node||node.panelGroup){status('请选择普通模块',true);return}
+  const answer=prompt('输入宽度、高度，以逗号分隔',node.w+','+node.h)
+  if(!answer)return
+  const [w,h]=answer.split(',').map(Number)
+  if(!Number.isFinite(w)||!Number.isFinite(h)||w<40||h<25){status('无效尺寸',true);return}
+  change({w,h})
+}
+if($('routePath'))$('routePath').onclick=()=>{
+  const id=prompt('选择真实连接 ID：'+ir.connections.map(e=>e.id||e.from+' → '+e.to).join('、'))
+  if(!id)return
+  const next=structuredClone(ir),edge=next.connections.find(e=>e.id===id||e.from+' → '+e.to===id)
+  if(!edge){status('连接不存在',true);return}
+  const panel=ir.layout?.type==='panel'
+  const answer=prompt(panel?'输入正交途经点数组，例如 [[120,80],[120,140]]；留空恢复自动路径':'输入途经点 JSON，例如 {"x":120,"y":80}；留空恢复自动路径',edge.via?JSON.stringify(edge.via):'')
+  if(answer===null)return
+  try{if(answer)edge.via=JSON.parse(answer);else delete edge.via;draw(next)}catch(error){status('无效途经点 '+error.message,true)}
+}
+
+$('expandArea').onclick=()=>namedAction(state=>{
+  const answer=prompt('扩大当前画布宽度、高度，以逗号分隔','120,120')
+  if(!answer)return null
+  const [dx,dy]=answer.split(',').map(Number)
+  return expandViewArea(state,dx,dy)
+})
+$('expandArea').disabled=readonly
+
+$('importLegacy').disabled=readonly
+$('importLegacy').onclick=()=>$('legacyFile').click()
+$('legacyFile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+    const text=await file.text()
+    let payload
+    if(file.name.toLowerCase().endsWith('.html')){
+      const doc=new DOMParser().parseFromString(text,'text/html')
+      const encoded=doc.getElementById('payload')?.textContent
+      if(!encoded)throw Error('旧 HTML 没有可解析的设计数据')
+      payload=JSON.parse(encoded)
+    }else payload=JSON.parse(text)
+    const result=migrateLegacyView(payload.ir||payload)
+    if(workspaceDirty()&&!confirm('当前配置尚未保存，是否导入新设计？'))return
+    if(draw(result.ir,true,result.state))status('已导入图稿，保留原布局')
+  }catch(error){status('导入失败 · '+error.message,true)}
+  finally{e.target.value=''}
+}
+
+
+
+
+if($('defineGroup'))$('defineGroup').onclick=()=>namedAction(state=>{
+  const id=prompt('展示分组 ID，例如 video_group')
+  if(!id)return null
+  const label=prompt('展示分组名称',id)
+  if(!label)return null
+  const entries=prompt('模块 ID，以逗号分隔',selected||'')
+  if(!entries)return null
+  return defineDisplayGroup(state,id,label,entries.split(',').map(x=>x.trim()).filter(Boolean))
 })

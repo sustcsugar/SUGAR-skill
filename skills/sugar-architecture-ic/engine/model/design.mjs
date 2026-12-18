@@ -6,9 +6,10 @@ const object=v=>v&&typeof v==='object'&&!Array.isArray(v)
 export function design(source){
   if(![1,2,3].includes(source.version))throw Error('Unsupported Hardware Architecture IR version')
   const s=structuredClone(source)
-  const allowed='version title drawing layout representation theme colorMode permission visibility quality export modules connections viewId columns instanceGroups edits canvas hierarchy display width height printWidthPt required editor'.split(' ')
+  const allowed='version title drawing layout representation theme colorMode permission visibility quality export modules connections viewId columns instanceGroups edits canvas hierarchy display width height printWidthPt required editor workspace'.split(' ')
   if(s.version===2)allowed.push('panels','nets','profile')
   for(const k of Object.keys(s))if(!allowed.includes(k))throw Error('S_FIELD '+k)
+  if(s.workspace!==undefined&&typeof s.workspace!=='boolean')throw Error('Invalid workspace flag')
   const legacy=s.version===2
   if(s.version===3&&s.editor)throw Error('Use export for editable or read-only HTML')
   if(legacy){
@@ -100,9 +101,25 @@ export function resolveDesign(s){
   }
   bind([...modules,...data.instanceGroups||[]])
   if(l.type==='panel'&&!l.panels&&!l.blocks)throw Error('Panel layout requires placements')
-  if(l.panels&&(!Array.isArray(l.panels)||!l.panels.length||l.type!=='panel'&&!l.panels.some(p=>p.layout===l.type)))throw Error('Inconsistent layout')
+  if(l.panels&&(!Array.isArray(l.panels)||!l.panels.length||l.type!=='panel'&&!l.autoRoute&&!l.panelBacked&&!l.panels.some(p=>p.layout===l.type)))throw Error('Inconsistent layout')
   const panels=l.panels||(l.blocks||['timing','reduction'].includes(l.type)||l.lanes?[{...l,layout:l.type}]:[])
-  const byId=new Map(modules.map(m=>[m.id,m])),assigned=new Set()
+    const panelLeaves=[],hardwareGroups=[]
+  function panelNodes(items,parent=null,depth=1){
+    const members=[]
+    for(const m of items){
+      if(m.modules?.length){
+        const group={id:m.id,label:m.label,parent,depth,kind:'hardware',members:[]}
+        hardwareGroups.push(group)
+        group.members=panelNodes(m.modules,m.id,depth+1)
+        members.push(...group.members)
+      }else{panelLeaves.push(m);members.push(m.id)}
+    }
+    return members
+  }
+  if(panels.length)panelNodes(modules)
+  const useNested=panels.some(p=>[...p.blocks||[],...(p.lanes||[]).flatMap(l=>l.cells)].some(ref=>panelLeaves.some(m=>m.id===(typeof ref==='string'?ref:ref.id))&&!modules.some(m=>m.id===(typeof ref==='string'?ref:ref.id))))
+  const base=useNested?panelLeaves:modules
+  const byId=new Map(base.map(m=>[m.id,m])),assigned=new Set()
   function place(ref){
     const id=typeof ref==='string'?ref:ref.id
     if(assigned.has(id)||!byId.has(id))throw Error('Missing or repeated placement '+id)
@@ -123,7 +140,7 @@ export function resolveDesign(s){
     if(p.blocks)p.blocks=p.blocks.map(place)
     for(const lane of p.lanes||[])lane.cells=lane.cells.map(place)
   }
-  const free=modules.filter(m=>!assigned.has(m.id))
+  const free=base.filter(m=>!assigned.has(m.id))
   if(data.canvas&&l.type!=='free')throw Error('Canvas requires free layout')
   const automatic=!data.canvas&&l.type!=='free'
   if(!automatic&&!data.canvas)throw Error('Free layout requires canvas')
@@ -131,9 +148,31 @@ export function resolveDesign(s){
   if(!columns&&l.type==='array')columns=Math.ceil(Math.sqrt(free.reduce((n,m)=>n+(m.repeat||m.members?.length||1),0)))
   if(!columns&&l.type==='pipeline')columns=free.length
   if(l.type==='bus')for(const n of free)if(n.type==='bus')n.full=true
-  const graph={version:3,title:s.title,modules:free,connections:[],columns}
+  function displayGroups(items){
+    if(panels.length)return items
+    let result=items
+    for(const g of l.groups||[]){
+      function insert(siblings){
+        if(g.members.every(id=>siblings.some(n=>n.id===id))){
+          const children=g.members.map(id=>siblings.find(n=>n.id===id))
+          return {found:true,items:[...siblings.filter(n=>!g.members.includes(n.id)),{id:g.id,label:g.label+' · 展示',type:'group',modules:children}]}
+        }
+        for(const parent of siblings.filter(n=>n.modules)){
+          const nested=insert(parent.modules)
+          if(nested.found){parent.modules=nested.items;return {found:true,items:siblings}}
+        }
+        return {found:false,items:siblings}
+      }
+      const outcome=insert(result)
+      if(!outcome.found)throw Error('展示分组必须属于同一父区域 '+g.id)
+      result=outcome.items
+    }
+    return result
+  }
+  const graph={version:3,title:s.title,modules:displayGroups(free),connections:[],columns}
   if(!columns)delete graph.columns
   for(const k of ['viewId','instanceGroups','canvas','hierarchy'])if(data[k]!==undefined)graph[k]=data[k]
+  if(!panels.length&&l.groups?.length)graph.hierarchy={...graph.hierarchy,displayGroups:l.groups.map(g=>g.id)}
   for(const k of ['edits','display'])if(data[k])graph[k]=Object.fromEntries(Object.entries(data[k]).filter(([id])=>!assigned.has(id)))
   const nets=[]
   for(const e of connections){
@@ -142,5 +181,8 @@ export function resolveDesign(s){
       graph.connections.push(e)
     }else nets.push({...e,id:e.id??(String(e.from)+' → '+String(e.to))})
   }
-  return {graph,panels,nets,assigned}
+    const panelGroups=panels.length?[...(useNested?hardwareGroups:[]),...(l.groups||[]).map(g=>({...g,kind:'display',depth:1,parent:null}))]:[]
+  for(const g of panelGroups)if(!g.id||!Array.isArray(g.members)||!g.members.length||g.members.some(id=>!assigned.has(id)))throw Error('Invalid panel group '+g.id)
+  if(new Set(panelGroups.map(g=>g.id)).size!==panelGroups.length||panelGroups.some(g=>g.kind==='display'&&byId.has(g.id)))throw Error('Duplicate panel group')
+  return {graph,panels,nets,assigned,panelGroups}
 }

@@ -25,7 +25,7 @@ Call the Skill tool for "sugar-assets".
 
 ## 编译配置
 
-先读 [统一 IR](references/unified.md)。新稿统一使用 Hardware Architecture IR version 3。分别确定绘图类型、布局、实例表达、主题、质量约束和导出列表。不要要求用户选择工程或论文模式。根据用途推荐组合，允许修改任一维度。编辑与印刷可以同时交付。按 [视觉与交付规范](references/appearance.md) 分别选择 theme、colorMode、permission 和 export。印刷图核对 report.gray 和目标版宽。只读 HTML 内嵌设计数据，分享前核实披露范围。
+先读 [统一 IR](references/unified.md)。新稿统一使用 Hardware Architecture IR version 3。共享设计的可交互架构图启用 workspace: true；多个命名视图共享真实拓扑，各布局独立保存展示状态，可在 HTML 内切换并另存。分别确定绘图类型、布局、实例表达、主题、质量约束和导出列表。不要要求用户选择工程或论文模式。根据用途推荐组合，允许修改任一维度。编辑与印刷可以同时交付。按 [视觉与交付规范](references/appearance.md) 分别选择 theme、colorMode、permission 和 export。印刷图核对 report.gray 和目标版宽。只读 HTML 内嵌设计数据，分享前核实披露范围。
 
 用户要求印刷、多视图分解或有序归约时，参考 [版面和出版检查](references/publication.md)。按目标版宽验证，保留原始图稿，明确人工复核状态。
 

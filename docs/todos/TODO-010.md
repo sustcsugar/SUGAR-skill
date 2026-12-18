@@ -1,6 +1,6 @@
 # TODO-010 · 层级交互和实例切换独立开关
 
-状态：阻塞（前置票待完成）
+状态：已完成
 
 对应规格：[SPEC-ARCH-VIEWS-001](../specs/SPEC-ARCH-VIEWS-001.md)
 关联需求：REQ-008
@@ -18,4 +18,7 @@ engine/model/design.mjs、engine/render/viewer.js 与 viewer.html、tests
 前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。
 
 ## 完成结果
-待实施。尚未运行本票验收，未声称功能已完成。
+本票实施结果见下方本轮验收。
+
+### 本轮验收（2026-12-18）
+AC-04：multi-layout.test.mjs 与 panel-hierarchy-browser.cjs；独立层级和实例交互开关及布局状态恢复通过。

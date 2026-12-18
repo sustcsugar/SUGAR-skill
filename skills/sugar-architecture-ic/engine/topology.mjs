@@ -34,15 +34,28 @@ export function analyze(m,t){
 export function checkView(m,t,ir){
   const original=ir
   if(ir.version===3){
-    const {graph,panels,nets}=resolveDesign(design(ir))
-    ir={...graph,modules:graph.modules.length?graph.modules:undefined,panels,connections:original.connections}
+    const {graph,panels,nets,panelGroups}=resolveDesign(design(ir))
+    ir={...graph,modules:graph.modules.length?graph.modules:undefined,panels,panelGroups,connections:original.connections}
   }
   const repeated=analyze(m,t)
+  if(original.version===3&&ir.panelGroups?.some(g=>g.kind==='hardware')){
+    function verifyHardwareParents(nodes,parent){
+      for(const node of nodes){
+        if(parent){
+          const members=node.members||[node.id]
+          for(const id of members)requireThat(t.nodes.find(n=>n.id===id)?.parent===parent,'wrong panel parent '+id)
+        }
+        if(node.modules)verifyHardwareParents(node.modules,node.id)
+      }
+    }
+    verifyHardwareParents(original.modules)
+  }
   const v=t.views?.[ir.viewId]
   requireThat(v?.drawing&&v.layout,'choose drawing and layout')
   const blocks=[]
   function walk(ms,parent){
     for(const n of ms){
+      if(ir.hierarchy?.displayGroups?.includes(n.id)){walk(n.modules||[],parent);continue}
       for(let i=0;i<(n.members?.length||n.repeat||1);i++){
         const id=n.members?.[i]??(n.repeat>1?n.id+'['+i+']':n.id)
         blocks.push({id})
@@ -60,6 +73,7 @@ export function checkView(m,t,ir){
         for(let i=0;i<count;i++)blocks.push({id:'reduce_'+k+'_'+i})
     }
   }
+  for(const group of ir.panelGroups||[])if(group.kind==="hardware"){requireThat(t.nodes.some(n=>n.id===group.id),"unknown hardware group "+group.id);blocks.push({id:group.id})}
   const groups=ir.modules?instancePlans(ir):blocks
   const visible=unique(blocks.flatMap(n=>n.members||[n.id]))
   requireThat(equal([...visible].sort(),[...unique(v.nodes)].sort())&&visible.every(id=>t.nodes.some(n=>n.id===id)),'view membership')
@@ -97,4 +111,3 @@ export function checkView(m,t,ir){
     requireThat(e&&(!l.id||l.id===e.id)&&['from','to'].every(k=>equal(l[k],e[k])),'edge mismatch '+v.edges[i])
   })
 }
-

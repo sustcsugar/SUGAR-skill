@@ -150,3 +150,29 @@
 | [TODO-016](../todos/TODO-016.md) | AC-12 | TODO-015 | 阻塞 |
 | [TODO-017](../todos/TODO-017.md) | AC-13 | TODO-015 | 阻塞 |
 | [TODO-018](../todos/TODO-018.md) | AC-01、AC-02、AC-03、AC-04、AC-05、AC-06、AC-07、AC-08、AC-09、AC-10、AC-11、AC-12、AC-13 | TODO-016、TODO-017 | 阻塞 |
+
+## 集成验收与审查（2026-12-18）
+
+基线为 8ed7905（首轮多布局实现），规格原始实施基线为 5e352b1。以下通过证据来自源码单元测试及无头浏览器公开入口，完整检查命令为 py tools/check.py --full。
+
+| 验收编号 | 结果 | 证据 |
+|---|---|---|
+| AC-01 | 通过 | multi-layout.test.mjs、multi-layout-browser.cjs |
+| AC-02 | 通过 | panel-hierarchy.test.mjs、panel-hierarchy-browser.cjs |
+| AC-03 | 通过 | multi-layout.test.mjs、multi-layout-browser.cjs |
+| AC-04 | 通过 | multi-layout.test.mjs、panel-hierarchy-browser.cjs |
+| AC-05 | 通过 | panel-hierarchy-browser.cjs、workspace-controls-browser.cjs |
+| AC-06 | 通过 | workspace-controls-browser.cjs |
+| AC-07 | 通过 | workspace-controls-browser.cjs |
+| AC-08 | 通过 | panel-hierarchy-browser.cjs |
+| AC-09 | 通过 | multi-layout.test.mjs、multi-layout-browser.cjs |
+| AC-10 | 通过 | workspace-controls-browser.cjs |
+| AC-11 | 通过 | multi-layout-browser.cjs、workspace-controls-browser.cjs |
+| AC-12 | 通过 | multi-layout.test.mjs、panel-hierarchy-browser.cjs |
+| AC-13 | 通过 | panel-hierarchy-browser.cjs、现有导出浏览器回归 |
+
+测试位于 [硬件绘图技能测试目录](../../skills/sugar-architecture-ic/tests/multi-layout.test.mjs)。
+
+规格审查：发现并修复分区嵌套父组未纳入拓扑核验、临时聚合别名被当作实例、复杂布局备选排布不应未经用户确认等问题。各项公开验收场景通过。保留的适用边界为 [ISSUE-008](../issues/ISSUE-008.md)，不能把经过确认的备选排布表述为目标算法原生自动成功。
+
+项目标准审查：修复新增控件在旧只读页面的空值初始化错误，保留单图编辑器兼容行为。快速与完整检查通过，新增浏览器用例已纳入完整检查。技能已安装并校验；实际项目设计及私有证据单独保存在对应项目工作区，遵守 ADR-008。

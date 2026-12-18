@@ -1,6 +1,6 @@
 # TODO-011 · 展开放回与局部重排冲突恢复
 
-状态：阻塞（前置票待完成）
+状态：已完成
 
 对应规格：[SPEC-ARCH-VIEWS-001](../specs/SPEC-ARCH-VIEWS-001.md)
 关联需求：REQ-009、REQ-010、REQ-011、REQ-015
@@ -18,4 +18,7 @@ engine/model/hierarchy.mjs、engine/layout、engine/routing、engine/model/scene
 前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。
 
 ## 完成结果
-待实施。尚未运行本票验收，未声称功能已完成。
+本票实施结果见下方本轮验收。
+
+### 本轮验收（2026-12-18）
+AC-05：panel-hierarchy-browser.cjs 与 workspace-controls-browser.cjs；内部坐标恢复，展开冲突回退、显式扩容后恢复，未受影响模块位置保持。

@@ -13,9 +13,9 @@ export function layout(model,ir,gap){
       row.push(n)
       if(n.full||n.type==='bus')row=[]
       const count=side=>(n.ports||[]).filter(p=>p.side===side).reduce((a,p)=>a+(p.count||1),0)
-      n.w=Math.max(n.width||148,textWidth(n.label,16)+40,textWidth(n.detail||'',12)+36,
+      n.w=Math.max(n.edit.w||n.width||148,textWidth(n.label,16)+40,textWidth(n.detail||'',12)+36,
         Math.max(count('top'),count('bottom'))*26+24)
-      n.h=Math.max(n.height||(n.type==='bus'?52:80),Math.max(count('left'),count('right'))*24+24)
+      n.h=Math.max(n.edit.h||n.height||(n.type==='bus'?52:80),Math.max(count('left'),count('right'))*24+24)
       if(n.symbol){
         if(library[n.symbol].pins)n.h=Math.max(n.h,n.detail?132:104)
         else {
@@ -48,7 +48,7 @@ export function layout(model,ir,gap){
   }
   const size=ir.canvas||grid(model.roots,ir.columns,gap)
   if(ir.canvas)for(const n of model.nodes){
-    Object.assign(n,n.box)
+    Object.assign(n,n.box);if(n.edit.w!==undefined)n.w=n.edit.w;if(n.edit.h!==undefined)n.h=n.edit.h
     if(n.w<Math.max(n.symbol?120:60,textWidth(n.label,16)+(n.symbol&&!library[n.symbol].pins?60:12))||
        n.h<(library[n.symbol]?.pins?(n.detail?132:104):42))model.errors.push({code:'G_SIZE',subject:n.id})
   }

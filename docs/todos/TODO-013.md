@@ -1,6 +1,6 @@
 # TODO-013 · 区域整理、整体整理及重置与撤销
 
-状态：阻塞（前置票待完成）
+状态：已完成
 
 对应规格：[SPEC-ARCH-VIEWS-001](../specs/SPEC-ARCH-VIEWS-001.md)
 关联需求：REQ-014、REQ-015、REQ-016
@@ -18,4 +18,7 @@ engine/layout、engine/routing、engine/render/editor.js、engine/render/viewer.
 前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。
 
 ## 完成结果
-待实施。尚未运行本票验收，未声称功能已完成。
+本票实施结果见下方本轮验收。
+
+### 本轮验收（2026-12-18）
+AC-07、08、10：workspace-controls-browser.cjs 与 panel-hierarchy-browser.cjs；区域整理、整图整理、重置、冲突回退和跨布局撤销重做通过。

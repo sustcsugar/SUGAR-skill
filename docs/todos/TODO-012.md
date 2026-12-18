@@ -1,6 +1,6 @@
 # TODO-012 · 限制布局编辑并支持显式区域移动
 
-状态：阻塞（前置票待完成）
+状态：已完成
 
 对应规格：[SPEC-ARCH-VIEWS-001](../specs/SPEC-ARCH-VIEWS-001.md)
 关联需求：REQ-012、REQ-013
@@ -18,4 +18,7 @@ engine/render/editor.js、engine/render/viewer.js 与 viewer.html、engine/model
 前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。
 
 ## 完成结果
-待实施。尚未运行本票验收，未声称功能已完成。
+本票实施结果见下方本轮验收。
+
+### 本轮验收（2026-12-18）
+AC-06：workspace-controls-browser.cjs；跨区拖动、显式移动、路径编辑、结构入口限制及身份校验通过。旧单图回归通过。

@@ -79,3 +79,83 @@ test('layout geometry is independent of topology and restored only in its owning
   assert.deepEqual(restored.ir.modules[0].box,input.modules[0].box)
   assert.deepEqual(restored.ir.connections[0].via,input.connections[0].via)
 })
+
+test('AC-03: panel setup has candidate regions and persists approved placements',async()=>{
+  const {layoutCandidate,confirmViewLayout}=await import('../engine/model/views.mjs')
+  const state=createViewState(design)
+  const candidate=layoutCandidate(state,'panel')
+  assert.deepEqual(candidate.regions.map(r=>r.members),[['mem'],['blend'],['pipe']])
+  const result=confirmViewLayout(state,candidate)
+  assert.equal(result.ir.layout.type,'panel')
+  assert.equal(result.ir.layout.panels.length,3)
+  assert.equal(result.state.model.modules.length,3)
+  assert.deepEqual(result.ir.connections,design.connections)
+  assert.deepEqual(switchViewLayout(result.state,'grid').ir.layout,design.layout)
+})
+
+test('AC-04: interaction locks are independent and layout local',async()=>{
+  const {setViewInteraction,viewInteractionEnabled}=await import('../engine/model/views.mjs')
+  let state=createViewState(design)
+  state=updateViewLayout(state,{...design,display:{pipe:{mode:'stack'}}})
+  state=setViewInteraction(state,'instances',false)
+  assert.equal(viewInteractionEnabled(state,'instances'),false)
+  assert.equal(viewInteractionEnabled(state,'hierarchy'),true)
+  const pipeline=switchViewLayout(state,'pipeline')
+  assert.equal(viewInteractionEnabled(pipeline.state,'instances'),true)
+  const grid=switchViewLayout(pipeline.state,'grid')
+  assert.equal(viewInteractionEnabled(grid.state,'instances'),false)
+  assert.equal(grid.ir.display.pipe.mode,'stack')
+  assert.equal(grid.ir.interactions,undefined)
+})
+
+test('AC-07: region and layout organize preserve unrelated states and reset restores initial',async()=>{
+  const {organizeViewLayout}=await import('../engine/model/views.mjs')
+  let state=createViewState(design)
+  state=updateViewLayout(state,{...design,edits:{mem:{dx:5},blend:{dy:7}},display:{pipe:{mode:'stack'}}})
+  const region=organizeViewLayout(state,['mem'])
+  assert.equal(region.ir.edits.mem,undefined)
+  assert.equal(region.ir.edits.blend.dy,7)
+  assert.equal(region.ir.display.pipe.mode,'stack')
+  const all=organizeViewLayout(region.state)
+  assert.equal(all.ir.edits.blend,undefined)
+  const reset=organizeViewLayout(state,null,true)
+  assert.equal(reset.ir.display,undefined)
+  assert.equal(reset.ir.edits,undefined)
+})
+
+test('AC-06: explicit region reassignment preserves topology',async()=>{
+  const {layoutCandidate,confirmViewLayout,assignPanelMember}=await import('../engine/model/views.mjs')
+  const state=createViewState(design)
+  const panel=confirmViewLayout(state,layoutCandidate(state,'panel'))
+  const moved=assignPanelMember(panel.state,'mem',1)
+  assert.equal(moved.ir.layout.panels[0].blocks.length,0)
+  assert.equal(moved.ir.layout.panels[1].blocks.at(-1).id,'mem')
+  assert.deepEqual(moved.state.model,panel.state.model)
+  assert.deepEqual(moved.ir.connections,design.connections)
+})
+
+test('AC-12: migrating a legacy fixed canvas preserves geometry and does not infer hierarchy',async()=>{
+  const {migrateLegacyView}=await import('../engine/model/views.mjs')
+  const old={version:1,title:'Old',canvas:{width:500,height:300},modules:[
+    {id:'a',label:'A',type:'compute',box:{x:50,y:60,w:120,h:60}}
+  ],connections:[]}
+  const migrated=migrateLegacyView(old)
+  assert.equal(migrated.state.name,'Overview')
+  assert.equal(migrated.ir.layout.type,'free')
+  assert.deepEqual(migrated.ir.canvas,old.canvas)
+  assert.deepEqual(migrated.ir.modules[0].box,old.modules[0].box)
+  assert.equal(migrated.ir.modules[0].modules,undefined)
+  assert.equal(migrated.ir.hierarchy,undefined)
+})
+
+test('display grouping is a layout-only projection in an automatic port layout',async()=>{
+  const {defineDisplayGroup}=await import('../engine/model/views.mjs')
+  const {compile}=await import('../engine/model/scene.mjs')
+  const source={...design,modules:design.modules.slice(0,2)}
+  const state=createViewState(source)
+  const grouped=defineDisplayGroup(state,'display','Read group',['mem','blend'])
+  const open=compile(grouped.ir,JSON.parse((await import('node:fs')).readFileSync(new URL('../schemas/architecture.schema.json',import.meta.url),'utf8')))
+  assert.ok(open.ok,JSON.stringify(open.errors))
+  assert.deepEqual(grouped.state.model,state.model)
+  assert.equal(open.scene.hierarchy.find(g=>g.id==='display').kind,'display')
+})

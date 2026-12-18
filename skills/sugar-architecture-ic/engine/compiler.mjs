@@ -10,6 +10,7 @@ import {overlap,segments} from './geometry/segments.mjs'
 import {layouts} from './layout/panels.mjs'
 
 import {design,resolveDesign} from './model/design.mjs'
+import {projectPanelHierarchy} from './model/hierarchy.mjs'
 import {placePorts} from './layout/automatic.mjs'
 import {routeDesign,clean} from './routing/networks.mjs'
 import {diagramParts} from './render/svg.mjs'
@@ -49,10 +50,10 @@ function assemble(input,plan,schema,contract,gap){
     texts.push({x,y,layer,...(split?{suffix:split[2]}:{}),str:String(str),size,color,bold,align,limit,owner})
   }
   const componentTexts=[]
-  function block(n){
+  function block(n,positioned=false){
     const edit=input.edits?.[n.id]
     if(edit){
-      n={...n,x:n.x+(edit.dx??0),y:n.y+(edit.dy??0),label:edit.label??n.label}
+      n={...n,x:n.x+(positioned?0:edit.dx??0),y:n.y+(positioned?0:edit.dy??0),w:positioned?n.w:edit.w??n.w,h:positioned?n.h:edit.h??n.h,label:edit.label??n.label}
       if(n.symbol)Object.assign(n,{rotation:edit.rotation??n.rotation,mirror:edit.mirror??n.mirror})
       else if(Object.hasOwn(labelStyles,edit.tint))n.type=edit.tint
     }
@@ -71,13 +72,13 @@ function assemble(input,plan,schema,contract,gap){
     if(n.representation){
       const v=projectInstances(n,graph.nodes.find(x=>x.id===n.id))
       visuals.push(v)
-      for(const c of v.cells)label(c.x+c.w/2,c.y+c.h/2,c.text,9,'ink',true,'middle',c.w-2,n.id,'module')
+      for(const c of v.cells)label(c.x+c.w/2,c.y+c.h/2,c.text,n.font||9,'ink',true,'middle',c.w-2,n.id,'module')
       return
     }
     const lines=[n.label,...n.lines||[]]
     const step=n.step||11.4
     if((lines.length-1)*step+10>n.h)fail('T_HEIGHT',n.id)
-    lines.forEach((s,i)=>label(n.x+n.w/2,n.y+n.h/2+(i-(lines.length-1)/2)*step,s,i?9:n.font||9.5,
+    lines.forEach((s,i)=>label(n.x+n.w/2,n.y+n.h/2+(i-(lines.length-1)/2)*step,s,i?n.descriptionFont||9:n.font||9.5,
       i?'muted':labelStyles[n.type]||'ink',!i,'middle',n.w-5,n.id,i?'description':'module'))
   }
   function path(id,points,opts={}){
@@ -86,7 +87,18 @@ function assemble(input,plan,schema,contract,gap){
     paths.push({id,points:pts,...opts})
   }
   const ctx={width,height,box,label,block,path,fail,dots}
-  for(const panel of ir.panels)layouts(ctx,panel)
+  let panelTree=[],autoPanel=false
+  if(plan.panelGroups?.length&&input.hierarchy){
+    const arranged=[]
+        for(const panel of ir.panels)layouts({...ctx,block:n=>{
+      const edit=input.edits?.[n.id]||{}
+      arranged.push({...n,x:n.x+(edit.dx??0),y:n.y+(edit.dy??0),w:edit.w??n.w,h:edit.h??n.h})
+    }},panel)
+    const projection=projectPanelHierarchy(arranged,ir.nets,plan.panelGroups,input.hierarchy)
+    panelTree=projection.tree;autoPanel=projection.closed>0
+    ir.nets=projection.edges
+    for(const n of projection.blocks)block(n,true)
+  }else for(const panel of ir.panels)layouts(ctx,panel)
   for(const [id,ancestor] of ports?.model.hidden||[])owners.set(id,ancestor.id)
   if(ports)for(const n of ports.view.nodes){
     if(index.has(n.id))throw Error('Duplicate module '+n.id)
@@ -101,7 +113,7 @@ function assemble(input,plan,schema,contract,gap){
     if(!n)throw Error('Unknown endpoint '+id)
     return index.get(n.id)?.pins?index.get(n.id):n
   }
-  routeDesign(ports,ir.nets,{width,resolve,path,label,dots,nets,texts,componentTexts,fail})
+  routeDesign(ports,ir.nets,{width,height,resolve,path,label,dots,nets,texts,componentTexts,fail,autoNodes:autoPanel||input.layout.autoRoute?blocks:undefined})
   for(const b of blocks.filter(b=>b.detail)){
     const d=b.detail
     if(!d.nodes?.length||(!d.links&&d.nodes.length-1!==(d.edges||[]).length)||d.edges?.some(id=>nets.some(e=>e.id===id)))throw Error('R010 invalid detail edges')
@@ -219,8 +231,8 @@ function assemble(input,plan,schema,contract,gap){
   for(const t of texts)if(!inside(t.x,t.y)||t.size/2>Math.min(t.y,height-t.y))fail('T_BOUNDS',t.str)
   for(const w of auto?.wires||[])paths.push({...w,id:w.id??w.key,auto:true})
   const scene=instanceScene({...auto,auto:!!auto,width,height,print,title:ir.title,theme:input.theme,colorMode:input.colorMode,visibility:input.visibility,drawing:input.drawing,
-    componentTexts,visuals:[...visuals,...auto?.visuals||[]],guides,details:[...details,...auto?.details||[]],
-    blocks:[...blocks,...auto?.blocks||[]],paths,texts,decor,dots,nets,ports:[...auto?.ports||[],...blocks.flatMap(n=>(n.pins||[]).map(p=>({
+    hierarchy:[...panelTree,...auto?.hierarchy||[]],componentTexts,visuals:[...visuals,...auto?.visuals||[]],guides,details:[...details,...auto?.details||[]],
+    blocks:[...blocks,...auto?.blocks||[]],groups:[...blocks.filter(b=>b.members&&!b.panelGroup).map(b=>({id:b.id,label:b.label,members:b.members,representation:b.representation,mode:b.representation?.mode||"collapsed",target:b.detail?.target})),...auto?.groups||[]],paths,texts,decor,dots,nets,ports:[...auto?.ports||[],...blocks.flatMap(n=>(n.pins||[]).map(p=>({
       key:n.id+'.'+p.id,at:p.at,direction:p.direction,side:({L:'left',R:'right',T:'top',B:'bottom'})[p.side],owner:n.id
     })))],wires:auto?.wires||[]},
     [...links,...nets.slice(0,nets.length-links.length).flatMap(n=>n.lanes.map(([from,to])=>({
@@ -237,4 +249,3 @@ function assemble(input,plan,schema,contract,gap){
     contract:contract?'checked':'not-supplied',browser:'unchecked',visualReview:'pending'}
   return {ir:input,scene,report,graph,layout:layoutIR(scene)}
 }
-

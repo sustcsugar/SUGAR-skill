@@ -17,6 +17,7 @@ function syncInstances(id){
   $('instanceInfo').title=g.members.join(', ')+'\n'+lanes.map(l=>l.id).join('\n')
 }
 function displayGroup(mode){
+  if(!viewInteractionEnabled(viewState,"instances"))return
   const id=$('instanceList').value
   const g=scene.groups.find(g=>g.id===id)
   if(!g)return
@@ -26,6 +27,7 @@ function displayGroup(mode){
   if(!commit(next,mode==='expanded'?target:id))syncInstances(id)
 }
 function toggleInstances(){
+  if(!viewInteractionEnabled(viewState,"instances"))return
   const id=$('instanceList').value
   const g=scene.groups.find(g=>g.id===id)
   if(!g)return

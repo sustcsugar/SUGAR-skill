@@ -1,6 +1,7 @@
 import {createRequire} from 'node:module'
 import {writeAssets} from './assets.mjs'
 import {build} from './compiler.mjs'
+import {createViewState} from './model/views.mjs'
 import {render} from './render/diagram.mjs'
 import {browserEngine} from '../bin/browser-engine.mjs'
 import {readFileSync} from 'node:fs'
@@ -9,7 +10,7 @@ const schema=JSON.parse(read('schemas/architecture.schema.json'))
 
 function bundle(ir,contract,permission=ir.permission){
   const engine=browserEngine(read)
-  const payload=JSON.stringify({ir:{...ir,permission},schema,contract,permission}).replaceAll('<','\\u003c')
+  const payload=JSON.stringify({ir:{...ir,permission},schema,contract,permission,viewState:ir.workspace?createViewState({...ir,permission}):undefined}).replaceAll('<','\\u003c')
   return read('engine/render/viewer.html').replace('__ENGINE__',()=>engine)
     .replace('__VIEWER__',()=>read('engine/render/editor.js')+'\n'+read('engine/render/viewer.js')).replace('__PAYLOAD__',()=>payload)
 }

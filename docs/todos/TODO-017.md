@@ -1,6 +1,6 @@
 # TODO-017 · 当前画面导出与完整 HTML 保留
 
-状态：阻塞（前置票待完成）
+状态：已完成
 
 对应规格：[SPEC-ARCH-VIEWS-001](../specs/SPEC-ARCH-VIEWS-001.md)
 关联需求：REQ-020
@@ -18,4 +18,7 @@ engine/delivery.mjs、engine/render/viewer.js、engine/render/diagram.mjs、test
 前置票完成须有测试或验收证据；按当前票公开入口执行测试先行。
 
 ## 完成结果
-待实施。尚未运行本票验收，未声称功能已完成。
+本票实施结果见下方本轮验收。
+
+### 本轮验收（2026-12-18）
+AC-13：panel-hierarchy-browser.cjs；折叠 SVG 与完整 HTML 导出、重开还原隐藏模型通过。
