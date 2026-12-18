@@ -102,6 +102,11 @@
       "required": [
         "sugar-assets"
       ]
+    },
+    "sugar-research": {
+      "required": [
+        "sugar-assets"
+      ]
     }
   },
   "bundles": {

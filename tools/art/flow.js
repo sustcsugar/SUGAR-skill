@@ -1,7 +1,7 @@
 // The map groups by purpose. Only the registry defines installation dependencies.
 const families=[
  ['定位与准备','go check assets'],
- ['理解与追问','sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
+ ['理解与追问','research sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
  ['决策与规格','decide spec'],
  ['实施与绘图','implement implement-spec tdd architecture-ic'],
  ['审查与精进','review audit codebase refine create-skill']

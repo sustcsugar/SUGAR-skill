@@ -60,7 +60,7 @@ class Kit(unittest.TestCase):
     def test_skills(self):
         names = {p.parent.name for p in SKILLS.glob('*/SKILL.md')}
         self.assertEqual(names, {
-            'sugar-decide', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
+            'sugar-decide', 'sugar-research', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd',
             'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine',
             'sugar-create-skill', 'sugar-go', 'sugar-assets', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-me', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
@@ -98,6 +98,66 @@ class Kit(unittest.TestCase):
                 continue
             self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description','disable-model-invocation'])
             self.assertIn('disable-model-invocation: true',header)
+
+    def test_research_graph(self):
+        root = (SKILLS/'sugar-research').resolve()
+        visited = set()
+
+        def visit(file, stack):
+            self.assertTrue(file.is_relative_to(root), file)
+            self.assertNotIn(file, stack)
+            if file in visited:
+                return
+            body = file.read_text(encoding='utf8')
+            for link in re.findall(r'\]\(([^)]+\.md)\)', body):
+                visit((file.parent/link).resolve(), stack + [file])
+            visited.add(file)
+
+        visit(root/'SKILL.md', [])
+        self.assertEqual(visited, set(root.rglob('*.md')))
+        for group, count in dict(control=4, workflows=10, methods=20, domains=13,
+                                 standards=5, outputs=6).items():
+            self.assertEqual(len(list((root/'references'/group).glob('*.md'))), count, group)
+        self.assertEqual(len(list((root/'assets').glob('*.md'))), 6)
+        entry = (root/'SKILL.md').read_text(encoding='utf8')
+        self.assertLess(len(entry), 2500)
+        for word in ('quick', 'standard', 'deep', 'expert', 'auto', '仅限材料', '禁止遍历'):
+            self.assertIn(word, entry)
+        self.assertNotIn('references/domains/', entry)
+
+    def test_research_install_and_routes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)/'skills'
+            run(BASE/'tools/install.py', '--dest', dest, '--skill', 'sugar-research', '--apply')
+            self.assertEqual({p.name for p in dest.iterdir()}, {'sugar-assets', 'sugar-research'})
+            root = dest/'sugar-research'
+            entry = (root/'SKILL.md').read_text(encoding='utf8')
+            # Static path contracts. These do not execute a language model.
+            for flow, method, domain, signal in [
+                ('fact-check', 'fact-verification', 'news-events', '暂时无法核查'),
+                ('argument-review', 'causality', 'society-psychology', '反向因果'),
+                ('historical-research', 'source-tracing', 'history-genealogy', '共同底本'),
+                ('comparison', 'quantitative', 'consumer-products', '不可比'),
+                ('diagnosis', 'validation-plan', 'engineering-hardware', '背压'),
+                ('decision-support', 'decision-analysis', 'finance-investment', '维持现状'),
+                ('knowledge-survey', 'search', 'general', '撤稿'),
+                ('mechanism', 'systems-thinking', 'economics-business', '时间延迟'),
+                ('forecasting', 'scenario-analysis', 'software-ai', '领先信号'),
+                ('feasibility', 'first-principles', 'scientific-research', '最小试点'),
+            ]:
+                with self.subTest(flow=flow):
+                    def read(part):
+                        return (root/'references'/part).with_suffix('.md').read_text(encoding='utf8')
+                    self.assertIn('workflows/'+flow+'.md', entry)
+                    workflow = read('workflows/'+flow)
+                    self.assertIn('methods/'+method+'.md', workflow)
+                    self.assertIn('domains/'+domain+'.md', read('control/routing'))
+                    texts = workflow + read('methods/'+method) + read('domains/'+domain)
+                    if flow == 'fact-check':
+                        texts += read('standards/fact-status')
+                    self.assertIn(signal, texts)
+            self.assertIn('allow_implicit_invocation: false',
+                          (root/'agents/openai.yaml').read_text(encoding='utf8'))
 
     def test_audit_scope(self):
         audit = (SKILLS/'sugar-audit/SKILL.md').read_text(encoding='utf8')

@@ -43,6 +43,7 @@ const skills={
  assets:['确定资产约定','任务范围、项目约定和预期成果','说明这次任务的源稿、报告和交付物分别放在哪里，先只说明规则。',11,['check']],
  check:['盘点项目记录','项目目录和既有文档','检查当前项目中 TODO、ISSUE、ADR 的位置。先列出冲突，让我确认后再调整。',11,['go','decide']],
  decide:['做出关键取舍','一个具体例子和未决问题','同步时同一编号改了标题，应更新还是新增？请先和我讨论判据，暂不实施。',6,['spec','grilling']],
+ research:['调研与事实核查','问题、原文或待比较的方案','核查这两份报告的数据是否来自同一调查，给出原始出处、反证和可信程度。',4,['decide','spec']],
  sharpen:['改写任务请求','原始想法和预期结果','把“提高同步可靠性”改写为可验证的开发请求，保留原有范围。',1,['decide','spec']],
  reframe:['找到准确的术语','原话和使用情境','帮我准确表达“重复发送后仍然只有一条记录”，给出术语和反例。',15,['domain-modeling','decide']],
  'grill-me':['只在对话中追问','一个想法或计划','逐轮追问我的升级方案，找出遗漏的选择并给出建议。先只讨论，不写文件。',7,['grill-with-docs','decide']],
@@ -61,7 +62,7 @@ const skills={
  'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['refine','go']]
 }
 const groups=[
- ['还没想清','Explore','go decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
+ ['还没想清','Explore','go research decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
  ['已有项目','Project','check assets codebase domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],

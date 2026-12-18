@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 20 个技能，查看调用示例、依赖、排期推演与验收案例。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 21 个技能，查看调用示例、依赖、排期推演与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -1114,7 +1114,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </div>
 </section>
 <section class="skillMap">
-<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　20 个技能</span></div>
+<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　21 个技能</span></div>
 <div id="directory"></div>
 </section>
 <dialog id="passport" aria-labelledby="archId"><div class="pick">
@@ -1208,6 +1208,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <p>如果本地只显示一条，接收端却有两条，回到 U 查清写入顺序。若双方对“同一条”理解不同，回到 G 修订规则和验收样例。可以在<a href="#c12">离线同步实验</a>中重放这个案例。</p>
 <h3 id="c01-_4">在讨论中反复澄清</h3>
 <p><strong>$sugar-decide</strong> 从一个能改变方案的问题开始。以上面的同步为例，先查日志和已有身份字段，再问“同一个来源编号改了标题，期望更新哪条记录？” 纯聊天按轮追问，在项目里按需留档。</p>
+<p><strong>$sugar-research</strong> 接受问题、原文、链接或候选方案。试试“$sugar-research 只用附件核查这两份报告是否独立，区分数据变化和因果解释”。如果只需写好研究请求，用 $sugar-sharpen。确认取舍与记录决定交给 $sugar-decide。</p>
 <p><strong>$sugar-sharpen</strong> 把已经谈清的要求写成可以验证的请求。比如把“避免重复”改写为“用一条已接收的记录重放两次，检查接收端数量和稳定标识”。把选择、原始材料、验证方法和判据写进提示词，交回讨论。</p>
 <p><strong>$sugar-reframe</strong> 帮你学会准确表达问题。比如，把“再发一次，结果应该相同”作为线索去查 <em>idempotency</em>（幂等性）的用法，核对专业资料后记入项目术语表。一个新词若暴露出遗漏的条件，就回到 $sugar-decide。每轮按当前疑问使用需要的工具。</p>
 <h3 id="c01-spec">把讨论收成 spec</h3>
@@ -1441,6 +1442,12 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <p>只看“任务已创建”会漏掉未加入指定清单。只看“本地列表一条”会漏掉远端两条。只看“仿真通过”会漏掉更换种子。三者共同说明，<strong>验收观测点应放在承诺产生效果的位置</strong>。这条原则比增加三条领域口号更有用。对应的否证方式也明确，如果新增核对长期找不到重要偏差却明显增加时长，就把它下放到特定风险场景。</p></section><section class="chapter" id="c04"><div class="cap">04</div><h2 id="c04-sugar">SUGAR 的工作入口</h2>
 <p>拿不准下一步时，把目标和已有材料告诉 <code>$sugar-go</code>。它会推荐适合的技能，并说明先做什么、为什么。</p>
 <p>用 <code>$sugar-decide</code> 带入手上的问题，讲一个具体例子。讨论中需要取舍就追问，要把请求说得更准确就改写提示词，遇到陌生专业概念就查词。可以带着已确定的决定和未解决的问题在下次接着讨论。详见<a href="#c01">实际对话的起点</a>。</p>
+<p>例如 <code>$sugar-research 专家级调研增加总线位宽能否改善吞吐率，只给一页决策建议</code>。用自然语言指定任务即可，研究深度和输出篇幅可以分别选择。</p>
+<ul>
+<li>depth 默认 auto，可指定 quick 快速、standard 标准、deep 深度或 expert 专家。争议只加查受影响的主张。</li>
+<li>workflow 和 domains 按需匹配。可指定 topic、purpose、focus、scope、time_range、region、sources、web、budget、language。仅限材料时给文件或段落定位，缺少资料会明确标出。</li>
+<li>output 默认 auto，可选 brief 摘要、structured 结构化回答、report 报告、matrix 比较矩阵、memo 决策备忘、dossier 证据档案。报告先给结论和边界，再交代依据、反证和验证方法。</li>
+</ul>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1464,6 +1471,10 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <tr>
 <td>澄清一个取舍，留下决定及依据</td>
 <td><code>$sugar-decide</code></td>
+</tr>
+<tr>
+<td>核查观点、追溯来源、调研领域或比较方案证据</td>
+<td><code>$sugar-research</code></td>
 </tr>
 <tr>
 <td>得到一条更准确、可直接发送的提示词</td>
@@ -3239,7 +3250,21 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </pre></details></div><div id="issues-issue-004"><h2 id="issues-issue-004-issue-004">ISSUE-004 重复项目记录模板</h2>
 <p>实施技能保留 case、handoff、lesson 等模板及工作单脚本，与 SPEC、TODO、ISSUE、ADR 和唯一术语表重叠。复现为实施正文要求创建额外工作单，refine 要求额外评估及版本表。</p>
 <p>移除重复模板及 case.py，统一已有记录，保留排期计算与原始证据。仓库历史示例保留为回归资料。验证由 TODO-002 跟踪。</p>
-<p>检查20个技能后还发现重复词表模板及写死的个人飞书清单标识，已统一为项目词表和运行时设置。新增回归规则防止重复记录模板和 case.py 回流。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
+<p>检查20个技能后还发现重复词表模板及写死的个人飞书清单标识，已统一为项目词表和运行时设置。新增回归规则防止重复记录模板和 case.py 回流。</p></div><div id="issues-issue-006"><h2 id="issues-issue-006-issue-006">ISSUE-006 · 调研路由、快速检索和同会话计量偏差</h2>
+<p>状态：已完成</p>
+<h3 id="issues-issue-006-_1">现象与证据</h3>
+<p>原公开回放中，万维网题读入族谱与地名规则，USB 题重复打开认证页，四题共享上下文。详见 tests/research-replay.md 的基线说明。前次现场记录为 USB 2439、科技史 3273、GDP 3894、SSD 3640 个未缓存输入，不能与独立会话直接比较。</p>
+<h3 id="issues-issue-006-_2">影响与解决条件</h3>
+<p>让科技史与地方史走不同的证据路径。低风险单事实先直达原文，缺口明确后才补查。三个版本各用独立会话、相同输入及预算，分别核实内容、读入证据和 token_count 对应的回合用量。乱码、未命中和预算超限保留。</p>
+<h3 id="issues-issue-006-_3">关联与结果</h3>
+<p>见 <a href="#todos-todo-004">TODO-004</a>。</p>
+<h3 id="issues-issue-006-2026-12-18">复测记录 · 2026-12-18</h3>
+<p>公开回放，详见仓库 benchmarks/research/cases.json 与 README.md。五题固定材料、一题联网，每次 240 秒、350 字符，联网限三次。六题按版本使用相同业务问题，轮换提交顺序。43 个独立临时会话的原始回答、usage、模块证据和失败记录位于本地 .sugar/reports/research/bench-20261218 及 -b、-c、-d 同级目录。benchmark-summary/report.md 与 all.csv 汇总，对外不发布原始会话标识。</p>
+<p>A 轮 18 次，出现 Windows 乱码与日志无法核实正文。B 轮 18 次识别转义正文后，科技史仅读历史与溯源，地方史包含谱系，联网技能打开一次指定原文。五道固定题按完整、精简、技能顺序，累计输入加输出为 140207、97367、270898，未缓存输入为 82613、39665、48846。三版都覆盖 20 个要点，无独立盲评。技能累计用量最高，分层读取不能保证减少整轮 Token。</p>
+<p>C 轮独立复测 6 次，深度、任务和阅读路径均匹配。地方史从 deep 调整至 standard。SSD 仍有 372 字符，D 轮单独修正决策备忘后为 324 字符，累计 84608 Token。保留失败记录，不将单次复验解释为长期稳定。</p>
+<h3 id="issues-issue-006-todo-005">模块读取与难题复测 · TODO-005</h3>
+<p>原 B 轮五道材料题累计 270898 Token，旧版往往先读资产与路由，随后分开读方法。以万维网时间线、地方史同源记录为相近正反例，固定 USB、科技史、地方史、持续写入、哈勃张力、行星缺测和伯克利录取七题，两轮逆序，3 路并发、240 秒、350 字符。三道难题另与完整、日常两种提示词各跑两轮。见 benchmarks/research 中的题库、原文链接和配对脚本。</p>
+<p>公开人工回放。工作区 .sugar/reports/research/roundtrip-01 的 before、after、prompts、retest 保存 46 份原回答和实际用量，ratings.json 为事前判据下的评分，comparison.csv、report.md 记录失败与代价。旧→新读取命令 36→14，总 Token 805679→558529，未缓存输入 261330→243529。要点 52/56→54/56。难题新版、完整版、精简版均 22/24。命令数不能当作模型回合数。首次地方史乱码重读，修改后两次专项测试均恢复，行星题尺寸口径仍有遗漏。未对未知领域做盲评。详见 <a href="#todos-todo-005">TODO-005</a>。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3266,7 +3291,8 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </tr>
 </tbody>
 </table></div>
-<p>| <a href="#issues-issue-004">ISSUE-004</a> | 重复项目记录模板 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
+<p>| <a href="#issues-issue-004">ISSUE-004</a> | 重复项目记录模板 | 已完成 |
+| <a href="#issues-issue-006">ISSUE-006</a> | 调研路由、快速检索和同会话计量偏差 | 已完成 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
 <p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
 <p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
 <p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
@@ -3277,7 +3303,23 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <li><strong>验收条件 3 · 交接走读。</strong> 从 spec 的验收项分别走读单项与整份规格的实施说明，检查公开接口上的失败测试、集成结果的双轴审查、结构改进及复盘的落点。模拟止于规格交接，真实项目的长期使用效果待观察。</li>
 </ul></div><div id="todos-todo-002"><h2 id="todos-todo-002-todo-002">TODO-002 统一技能记录机制</h2>
 <p>关联 ISSUE-004。范围为全部20个技能、引用、测试、手册及公共安装。</p>
-<p>验收为重复模板与 case.py 已移除、链接完整、质量检查通过、公共副本与源码一致。源码、依赖链接与公共安装已验证；完整质量与发布检查见 outputs/record-cleanup-release.log。公共20个技能摘要与源码一致，六个应用120个入口可读。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
+<p>验收为重复模板与 case.py 已移除、链接完整、质量检查通过、公共副本与源码一致。源码、依赖链接与公共安装已验证；完整质量与发布检查见 outputs/record-cleanup-release.log。公共20个技能摘要与源码一致，六个应用120个入口可读。</p></div><div id="todos-todo-004"><h2 id="todos-todo-004-todo-004">TODO-004 · 改进调研分流并回放三组提示词</h2>
+<p>状态：已完成</p>
+<p>对应 <a href="#issues-issue-006">ISSUE-006</a>。</p>
+<h3 id="todos-todo-004-_1">要交付什么</h3>
+<p>修改调研入口、历史与事实工作流，保存可复跑的固定题、联网探针和逐次结果。</p>
+<h3 id="todos-todo-004-_2">怎样算完成</h3>
+<p>技术史和地方史做正反例，分别检查路由、实际读入和质量。区分累计输入、缓存、输出和工具成本。保留失败案例，运行套件快速检查。</p>
+<h3 id="todos-todo-004-_3">完成结果</h3>
+<p>调研入口、检索与分流规则及备忘模板已同步个人副本。benchmarks/research 下有原提示词、题库、独立运行器和计量工具。tests/test_research.py 覆盖同题约束、乱码、转义内容、缓存和反例。复测结果与局限见对应 ISSUE。</p></div><div id="todos-todo-005"><h2 id="todos-todo-005-todo-005">TODO-005 · 合并调研模块读取并验证真实冲突题</h2>
+<p>状态：已完成</p>
+<p>对应 <a href="#issues-issue-006">ISSUE-006</a>。</p>
+<h3 id="todos-todo-005-_1">要交付什么</h3>
+<p>低风险单事实入口直答，其他研究一次读取当前必需模块。只有落盘时才调用资产管理。增加真实冲突、缺测和错误诱导题，检查温和分层是否牺牲关键推理。</p>
+<h3 id="todos-todo-005-_2">怎样算完成</h3>
+<p>固定材料、预算、会话隔离与评分条件，多轮比较旧版、新版和提示词。命令及实际 Token 总量下降，评分不下降。结合反例检查只读对应领域，记录失败和未决项。</p>
+<h3 id="todos-todo-005-_3">完成结果</h3>
+<p>已同步个人技能并保留独立测试数据。运行方式见 benchmarks/research/README.md，实测及局限见对应 ISSUE。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3294,7 +3336,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </tr>
 </tbody>
 </table></div>
-<p>| <a href="#todos-todo-002">TODO-002</a> | 统一技能记录机制 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
+<p>| <a href="#todos-todo-002">TODO-002</a> | 统一技能记录机制 | 已完成 |
+| <a href="#todos-todo-004">TODO-004</a> | 改进调研分流并回放三组提示词 | 已完成 |
+| <a href="#todos-todo-005">TODO-005</a> | 合并调研模块读取并验证真实冲突题 | 已完成 |</p></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
 <h4 id="specs-workflow-req-1">REQ-1</h4>
@@ -3667,12 +3711,13 @@ window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 refresh(0)
 </script>
 <script>
-const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}}
+const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}, "sugar-research": {"required": ["sugar-assets"]}}
 const skills={
  go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
  assets:['确定资产约定','任务范围、项目约定和预期成果','说明这次任务的源稿、报告和交付物分别放在哪里，先只说明规则。',11,['check']],
  check:['盘点项目记录','项目目录和既有文档','检查当前项目中 TODO、ISSUE、ADR 的位置。先列出冲突，让我确认后再调整。',11,['go','decide']],
  decide:['做出关键取舍','一个具体例子和未决问题','同步时同一编号改了标题，应更新还是新增？请先和我讨论判据，暂不实施。',6,['spec','grilling']],
+ research:['调研与事实核查','问题、原文或待比较的方案','核查这两份报告的数据是否来自同一调查，给出原始出处、反证和可信程度。',4,['decide','spec']],
  sharpen:['改写任务请求','原始想法和预期结果','把“提高同步可靠性”改写为可验证的开发请求，保留原有范围。',1,['decide','spec']],
  reframe:['找到准确的术语','原话和使用情境','帮我准确表达“重复发送后仍然只有一条记录”，给出术语和反例。',15,['domain-modeling','decide']],
  'grill-me':['只在对话中追问','一个想法或计划','逐轮追问我的升级方案，找出遗漏的选择并给出建议。先只讨论，不写文件。',7,['grill-with-docs','decide']],
@@ -3691,7 +3736,7 @@ const skills={
  'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['refine','go']]
 }
 const groups=[
- ['还没想清','Explore','go decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
+ ['还没想清','Explore','go research decide grill-me sharpen reframe','M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 15l2-5 5-2-2 5z'],
  ['已有项目','Project','check assets codebase domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
@@ -3725,7 +3770,7 @@ $('copy').onclick=()=>copy($('copy'),nameOf(selected)+' '+$('brief').value.trim(
 // The map groups by purpose. Only the registry defines installation dependencies.
 const families=[
  ['定位与准备','go check assets'],
- ['理解与追问','sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
+ ['理解与追问','research sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
  ['决策与规格','decide spec'],
  ['实施与绘图','implement implement-spec tdd architecture-ic'],
  ['审查与精进','review audit codebase refine create-skill']

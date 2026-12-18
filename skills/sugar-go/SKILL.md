@@ -19,6 +19,7 @@ disable-model-invocation: true
 | “边问边记”，把项目共识留给后续协作者 | 用 `$sugar-grill-with-docs`，需要 sugar-grilling 和 `$sugar-domain-modeling`。术语确定后更新词表，遇到难逆、缺少上下文难懂且有真实取舍的决定再提议写 ADR。 |
 | 核对已有术语、概念边界或维护 ADR | 用 sugar-domain-modeling，对照项目代码和具体反例澄清定义。只想学习外部专业词时用 sugar-reframe。 |
 | 比较具体选项，做一个取舍 | 用 `$sugar-decide` 比较选项。业务规则未定，即使已经写了很长的提示词，也先讨论会改变方案的问题。 |
+| 核查观点、追溯来源、调研领域、评估可行性或比较方案证据 | 用 `$sugar-research` 给出来源、反证、适用边界与置信程度。只学词用 sugar-reframe，只改提示词用 sugar-sharpen，调查仓库用 sugar-codebase，已有证据要做取舍并留 ADR 用 sugar-decide。 |
 | 一条能发给代理的提示词 | 用 `$sugar-sharpen`。目标已知，主要缺原始材料、范围或验证方式。 |
 | 专业词义、出处，或用准确的词重述问题 | 用 `$sugar-reframe`。用户只想学词时，到词义和重述为止。 |
 | 把已谈妥的方案留给实施者 | 用 `$sugar-spec` 整理行为、范围和验收例子。用户要草案时，可显式保留待决项。 |
