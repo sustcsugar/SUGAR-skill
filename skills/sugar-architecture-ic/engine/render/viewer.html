@@ -76,16 +76,21 @@ body.preview #stage [data-id]>rect{pointer-events:none}
   nav details[open]>div{position:fixed!important;right:8px!important;top:55px!important}
 }
 
-#exportButton::after{content:"";display:inline-block;margin:0 1px 3px 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:2.5px;transform:rotate(45deg)}
-#exportMenu{position:fixed;inset:auto;margin:0;padding:5px;width:164px;max-height:calc(100dvh - 16px);overflow:auto;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 28px #10284626}
-#exportMenu button{display:block;text-align:left;width:100%;padding:9px 12px;border:0}
-#exportMenu button:is(:hover,:focus-visible){background:var(--surface)}
+#exportButton::after,#viewMenuButton::after{content:"";display:inline-block;margin:0 1px 3px 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:2.5px;transform:rotate(45deg)}
+#exportMenu,#viewMenu{position:fixed;inset:auto;margin:0;padding:5px;width:164px;max-height:calc(100dvh - 16px);overflow:auto;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 28px #10284626}
+#exportMenu button,#viewMenu button{display:block;text-align:left;width:100%;padding:9px 12px;border:0}
+#exportMenu button:is(:hover,:focus-visible),#viewMenu button:is(:hover,:focus-visible){background:var(--surface)}
 #exportMenu #json{margin-top:6px;position:relative}
 #exportMenu #json::before{content:"";position:absolute;inset:-4px 6px auto;border-top:1px solid var(--rule)}
-@media print{#exportMenu{display:none!important}}
+#viewMenu{width:210px}
+#viewMenu label{display:block;padding:6px 9px;font-size:12px;color:var(--muted)}
+#viewMenu select{width:100%;margin-bottom:5px}
+#viewMenuButton{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#expandArea{color:#a14419;border-color:#d5a68c}
+@media print{#exportMenu,#viewMenu{display:none!important}}
 </style><style id="pageSize"></style>
 <header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>芯片架构图 <small id="access"></small></strong>
-<nav><label><input id="allowHierarchy" type="checkbox" checked>层级交互</label><label><input id="allowInstances" type="checkbox" checked>实例切换</label><span id="saveState" aria-live="polite" hidden>已保存</span><select id="viewSelect" aria-label="视图"><option>Overview</option></select><button id="newView">新建视图</button><button id="copyView">复制视图</button><button id="deleteView">删除视图</button><button id="organizeRegion">整理当前区域</button><button id="organizeLayout">整理整个布局</button><button id="resetLayout">重置当前布局</button><button id="expandArea">扩大区域</button><button id="importLegacy">导入旧图</button><input id="legacyFile" type="file" accept=".json,.html" hidden><select id="layoutSelect" aria-label="布局"><option value="">当前布局</option><option value="grid">网格</option><option value="pipeline">流水线</option><option value="hierarchy">层次</option><option value="array">阵列</option><option value="bus">总线</option><option value="panel">Panel 分区</option></select><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">单色主题</option><option value="academic">学术</option><option value="manual">芯片手册</option><option value="custom" hidden>自定义</option></select>
+<nav><label><input id="allowHierarchy" type="checkbox" checked>层级交互</label><label><input id="allowInstances" type="checkbox" checked>实例切换</label><span id="saveState" aria-live="polite" hidden>已保存</span><button id="viewMenuButton" popovertarget="viewMenu" aria-controls="viewMenu">视图 · Overview</button><div id="viewMenu" popover role="group" aria-label="视图管理"><label for="viewSelect">当前视图</label><select id="viewSelect" aria-label="视图"><option>Overview</option></select><button id="newView">新建视图</button><button id="copyView">复制视图</button><button id="deleteView">删除视图</button><button id="importLegacy">导入旧图</button><input id="legacyFile" type="file" accept=".json,.html" hidden></div><select id="layoutSelect" aria-label="布局"><option value="">当前布局</option><option value="grid">网格</option><option value="pipeline">流水线</option><option value="hierarchy">层次</option><option value="array">阵列</option><option value="bus">总线</option><option value="panel">Panel 分区</option></select><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">单色主题</option><option value="academic">学术</option><option value="manual">芯片手册</option><option value="custom" hidden>自定义</option></select>
 <select id="colorMode" aria-label="颜色输出"><option value="color">彩色</option><option value="grayscale">灰度</option><option value="bw">纯黑白</option></select>
 <button id="branches" hidden popovertarget="branchPanel">层级</button><button id="groups" hidden>实例</button><button id="proofToggle">印刷预览</button><button id="quality">质量检查</button>
 <button id="edit">编辑布局</button><button class="primary" id="exportButton" popovertarget="exportMenu" aria-controls="exportMenu">导出</button>
@@ -102,7 +107,7 @@ body.preview #stage [data-id]>rect{pointer-events:none}
 </div>
 <dialog id="qualityDialog"><h3>印刷与灰度检查</h3><div id="checks"></div><form method="dialog"><button class="primary">关闭</button></form></dialog>
 <dialog id="sourceDialog"><label>Hardware Architecture IR<br><textarea id="sourceIR" spellcheck="false" style="width:72vw;height:60vh"></textarea></label><p id="irError"></p><button id="applyIR">校验并应用</button><button id="closeIR">取消</button></dialog>
-<aside hidden id="tools"><button id="openIR">编辑 IR</button><button id="moveRegion" hidden>移动到分区</button><button id="defineGroup" hidden>设置展示分组</button><button id="resizeBlock" hidden>调整尺寸</button><button id="routePath" hidden>编辑连线路径</button><button id="connect">手动连线</button>
+<aside hidden id="tools"><button id="organizeRegion">整理区域</button><button id="organizeLayout">整理布局</button><button id="resetLayout">重置布局</button><button id="openIR">编辑 IR</button><button id="moveRegion" hidden>移动到分区</button><button id="defineGroup" hidden>设置展示分组</button><button id="resizeBlock" hidden>调整尺寸</button><button id="routePath" hidden>编辑连线路径</button><button id="connect">手动连线</button>
 <select id="kind" aria-label="线型"><option value="data">数据 →</option><option value="interface">接口 ↔</option><option value="control">控制 ⇢</option></select>
 <button id="automatic" disabled>自动布线</button><button id="remove" disabled>删除</button>
 <span id="selection">拖动模块或选中后用方向键微调</span>
@@ -135,7 +140,7 @@ body.preview #stage [data-id]>rect{pointer-events:none}
 <div id="tiles" style="margin-top:10px"></div></section>
 <main><div id="stage"></div></main></div>
 <div id="printSheet"></div>
-<footer><span id="status" role="status"></span><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="fit">适应窗口</button></footer>
+<footer><span id="status" role="status"></span><button id="expandArea" hidden>扩大区域</button><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="fit">适应窗口</button></footer>
 <script type="application/json" id="payload">__PAYLOAD__</script>
 <script>
 __ENGINE__

@@ -4,7 +4,7 @@ const {ir:initial,schema,contract,permission,viewState:loadedViewState}=JSON.par
 const readonly=permission==='readonly'
 let preview=false,report,proofWidth=0,pan
 const layers=installLayers(document.querySelector('header nav')||document.querySelector('header'),initial.visibility)
-let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1
+let ir=structuredClone(initial),scene,editing=false,selected='',drag,scale=0,ratio=1,editAutoScale=0
 let viewState=loadedViewState?structuredClone(loadedViewState):null
 let savedWorkspace=loadedViewState?JSON.stringify(loadedViewState):null
 const redoStack=[],undoStack=[],stage=$('stage'),main=stage.parentElement
@@ -13,7 +13,7 @@ function status(msg,bad=false){
   $('status').classList.toggle('bad',bad)
 }
 function size(){
-  ratio=preview?targetWidth()*96/72/scene.width:scale||Math.max(.05,Math.min((main.clientWidth-50)/scene.width,(main.clientHeight-50)/scene.height,1.6))
+  ratio=preview?targetWidth()*96/72/scene.width:scale||(editing&&editAutoScale)||Math.max(.05,Math.min((main.clientWidth-50)/scene.width,(main.clientHeight-50)/scene.height,1.6))
   const el=stage.firstElementChild
   el.style.width=scene.width*ratio+'px'
   el.style.height=scene.height*ratio+'px'
@@ -43,6 +43,7 @@ function select(id){
   if(n)status(n.label+'  ·  '+(n.symbol||n.type)+'  ·  '+scene.wires.filter(w=>[w.from,w.to].some(s=>s.startsWith(id+'.'))).map(w=>w.key).join('   /   '))
 }
 function draw(next,record=true,viewCandidate=viewState){
+  $("expandArea").hidden=true
   let acceptedView=viewCandidate
   if(viewCandidate&&!readonly){try{acceptedView=updateViewLayout(viewCandidate,next)}catch(error){status(error.message,true);return false}}
   if(!readonly&&next.permission==='readonly'){status('请用“导出只读页”创建只读副本',true);return false}
@@ -50,6 +51,7 @@ function draw(next,record=true,viewCandidate=viewState){
   const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
+    showExpansionHint(result.errors,next,viewCandidate)
     status('调整未应用 · '+err.code+' · '+err.subject,true)
     return false
   }
@@ -130,6 +132,7 @@ $('edit').onclick=()=>{
   if(readonly)return
   if(preview)toggleProof()
   editing=!editing
+  editAutoScale=0
   $('groups').hidden=editing||!scene.groups.length
   $('shelf').classList.toggle('browsing',!editing)
   $('tools').hidden=$('shelf').hidden=!editing
@@ -137,7 +140,7 @@ $('edit').onclick=()=>{
   $('edit').textContent=editing?'完成编辑':'编辑布局'
   $('edit').setAttribute('aria-pressed',editing)
   stage.classList.toggle('editing',editing)
-  select('');size()
+  select('');size();if(editing&&!scale)editAutoScale=ratio
 }
 stage.onpointerdown=e=>{
   if(e.target.closest('[data-branch]'))return
@@ -258,24 +261,37 @@ function snapshot(access=permission){
   const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
+
     status('当前版宽未通过检查 · '+err.code+' · '+err.subject+'，请调整版宽或退出预览',true)
     return
   }
   return {ir:next,svg:render(result.scene),width:result.scene.width,height:result.scene.height}
 }
 const exportMenu=$('exportMenu')
-function positionExports(){
-  if(!exportMenu.matches(':popover-open'))return
-  const button=$('exportButton').getBoundingClientRect()
+function positionMenu(menu,trigger){
+  if(!menu.matches(':popover-open'))return
+  const button=trigger.getBoundingClientRect()
   const below=innerHeight-button.bottom-14,above=button.top-14
-  const up=below<exportMenu.scrollHeight+2&&above>below
-  exportMenu.style.maxHeight=Math.max(40,up?above:below)+'px'
-  exportMenu.style.left=Math.max(8,Math.min(innerWidth-8,button.right)-exportMenu.offsetWidth)+'px'
-  exportMenu.style.top=(up?button.top-exportMenu.offsetHeight-6:button.bottom+6)+'px'
+  const up=below<menu.scrollHeight+2&&above>below
+  menu.style.maxHeight=Math.max(40,up?above:below)+'px'
+  menu.style.left=Math.max(8,Math.min(innerWidth-8,button.right)-menu.offsetWidth)+'px'
+  menu.style.top=(up?button.top-menu.offsetHeight-6:button.bottom+6)+'px'
 }
-exportMenu.addEventListener('beforetoggle',()=>{exportMenu.style.top=''})
-exportMenu.addEventListener('toggle',positionExports)
-window.addEventListener('resize',positionExports)
+for(const [menu,trigger] of [[exportMenu,$('exportButton')],[viewMenu,$('viewMenuButton')]]){
+  const position=()=>positionMenu(menu,trigger)
+  menu.addEventListener('beforetoggle',()=>{menu.style.top=''})
+  menu.addEventListener('toggle',position)
+  window.addEventListener('resize',position)
+}
+$('viewMenuButton').onclick=event=>{
+  event.preventDefault()
+  if(viewMenu.matches(':popover-open'))viewMenu.hidePopover()
+  else{
+    viewMenu.showPopover()
+    positionMenu(viewMenu,$('viewMenuButton'))
+  }
+}
+function closeViewMenu(){if(viewMenu.matches(':popover-open'))viewMenu.hidePopover()}
 function onExport(id,action,access){
   $(id).onclick=()=>{
     exportMenu.hidePopover()
@@ -491,6 +507,8 @@ function syncNamedViews(){
   const names=viewState?[viewState.name,...Object.keys(viewState.views||{})]:['Overview']
   list.replaceChildren(...names.map(name=>new Option(name,name)))
   list.value=viewState?.name||'Overview'
+  list.disabled=readonly
+  $('viewMenuButton').textContent='视图 · '+list.value
   $('deleteView').disabled=readonly||names.length===1
 }
 function namedAction(action){
@@ -507,10 +525,11 @@ function namedAction(action){
     if(result&&!draw(result.ir,true,result.state))syncNamedViews()
   }catch(error){status(error.message,true);syncNamedViews()}
 }
-$('viewSelect').onchange=e=>namedAction(state=>selectNamedView(state,e.target.value))
-$('newView').onclick=()=>namedAction(state=>{const name=prompt('新建视图名称');return name?createNamedView(state,name):null})
-$('copyView').onclick=()=>namedAction(state=>{const name=prompt('复制视图名称');return name?createNamedView(state,name,true):null})
-$('deleteView').onclick=()=>namedAction(state=>removeNamedView(state,state.name))
+function viewAction(action){closeViewMenu();namedAction(action)}
+$('viewSelect').onchange=e=>viewAction(state=>selectNamedView(state,e.target.value))
+$('newView').onclick=()=>viewAction(state=>{const name=prompt('新建视图名称');return name?createNamedView(state,name):null})
+$('copyView').onclick=()=>viewAction(state=>{const name=prompt('复制视图名称');return name?createNamedView(state,name,true):null})
+$('deleteView').onclick=()=>viewAction(state=>removeNamedView(state,state.name))
 if(readonly)for(const id of ['newView','copyView','deleteView'])$(id).disabled=true
 
 
@@ -545,15 +564,15 @@ for(const [id,kind] of [['allowHierarchy','hierarchy'],['allowInstances','instan
 }
 
 
-$('organizeRegion').onclick=()=>namedAction(state=>{
+if(!readonly)$('organizeRegion').onclick=()=>namedAction(state=>{
   const group=scene.hierarchy?.find(g=>g.id===selected)
   const instance=scene.groups.find(g=>g.id===selected)
   if(!selected){status('请先选择区域或模块',true);return null}
   return organizeViewLayout(state,group?.members||instance?.members||[selected])
 })
-$('organizeLayout').onclick=()=>namedAction(state=>organizeViewLayout(state))
-$('resetLayout').onclick=()=>namedAction(state=>organizeViewLayout(state,null,true))
-for(const id of ['organizeRegion','organizeLayout','resetLayout'])$(id).disabled=readonly
+if(!readonly)$('organizeLayout').onclick=()=>namedAction(state=>organizeViewLayout(state))
+if(!readonly)$('resetLayout').onclick=()=>namedAction(state=>organizeViewLayout(state,null,true))
+
 
 if($('moveRegion'))$('moveRegion').onclick=()=>namedAction(state=>{
   if(!selected){status('请先选择模块',true);return null}
@@ -590,7 +609,7 @@ $('expandArea').onclick=()=>namedAction(state=>{
 $('expandArea').disabled=readonly
 
 $('importLegacy').disabled=readonly
-$('importLegacy').onclick=()=>$('legacyFile').click()
+$('importLegacy').onclick=()=>{closeViewMenu();$('legacyFile').click()}
 $('legacyFile').onchange=async e=>{
   const file=e.target.files[0]
   if(!file)return
@@ -622,3 +641,10 @@ if($('defineGroup'))$('defineGroup').onclick=()=>namedAction(state=>{
   if(!entries)return null
   return defineDisplayGroup(state,id,label,entries.split(',').map(x=>x.trim()).filter(Boolean))
 })
+
+function showExpansionHint(errors,next,candidate){
+  const sameLayout=(next.layout?.type||"grid")===(ir.layout?.type||"grid")&&(!viewState||candidate?.name===viewState.name)
+  const canExpand=ir.layout?.type==='panel'||ir.layout?.panels?.length||ir.canvas
+  const spaceCodes=new Set(['G_BOUNDS','G_BOUNDARY','R_BOUNDS','T_BOUNDS','R_NO_PATH'])
+  $('expandArea').hidden=readonly||!sameLayout||!canExpand||!errors.some(error=>spaceCodes.has(error.code))
+}

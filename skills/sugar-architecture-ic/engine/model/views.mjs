@@ -208,7 +208,7 @@ export function expandViewArea(state,dx,dy){
   if(!Number.isFinite(dx)||!Number.isFinite(dy)||dx<0||dy<0||dx+dy===0)throw Error('无效扩容尺寸')
   const current=state.layouts[state.active]
   const presentation=structuredClone(current)
-  if(presentation.layout.type==='panel'){
+  if(presentation.layout.type==='panel'||presentation.layout.panels?.length){
     presentation.width=(presentation.width||640)+dx
     presentation.height=(presentation.height||480)+dy
   }else if(presentation.canvas){
