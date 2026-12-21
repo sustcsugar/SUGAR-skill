@@ -11,7 +11,6 @@
  .editorial{gap:3.5vw}
  #steps{gap:13px}
  .manual{gap:5%}
- #metrics>div:first-child b{font-size:9.5vw}
  .lane{grid-template-columns:66px 1fr}
 }
 @media(min-width:721px) and (max-width:950px){
@@ -42,16 +41,11 @@
  #routes span{font-size:11px}
  #archButtons button{gap:10px}
  #archButtons small{font-size:12px}
- .timePanel{grid-template-columns:1fr;gap:32px;margin:28px 0 40px}
- #metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
- #metrics>div{display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding-top:0}
- #metrics b{font-size:35px}
  .manual{grid-template-columns:192px minmax(0,1fr);gap:4%}
  .rail{padding-right:4px}
  .rail .cap,.rail #print{font-size:11px}
  #index a{gap:10px;font-size:13px}
  #found{font-size:11px}
- #situations button{font-size:15px;gap:6px}
  .trace strong{font-size:15px}
 }
 @media(max-width:720px){
@@ -101,7 +95,7 @@
  #steps button{gap:4px;min-height:44px}
  #steps span{font-size:13px}
  #steps em{font-size:18px}
- .editorial,.archPanel,.timePanel,.result,#recovery,.manual{display:block}
+ .editorial,.archPanel,#recovery,.manual{display:block}
  .editorial{padding:18px 0 22px}
  .editorial aside .label{display:none}
  #routes{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -2.5vw}
@@ -116,27 +110,6 @@
  #backHint{font-size:16px;margin-top:25px}
  #error{font-size:16px}
  .actions{gap:10px 18px}
- #situations{grid-template-columns:1fr 1fr}
- #situations button{font-size:14px;gap:8px;padding:15px 0}
- #situations button:after{font-size:11px}
- #situations button:nth-child(n+3){border-top:1px solid var(--line)}
- .timePanel{margin:28px 0}
- #metrics{display:grid;grid-template-columns:1fr 1fr;margin-bottom:32px}
- #metrics>div:first-child{grid-column:span 2}
- #metrics>div:first-child b{font-size:min(25vw,118px)}
- #metrics>div{display:block}
- #metrics b{display:block;margin-top:6px}
- #plot,.legend{display:none}
- #mobileChart{display:block}
- #mobileChart h4{font-size:14px;margin-top:24px;padding-bottom:12px;border-bottom:1px solid}
- #mobileChart p{margin:14px 0;font-size:13px}
- .timeButton{display:grid;grid-template-columns:40% 1fr;width:100%;font-size:14px;min-height:46px;border-bottom:1px solid var(--line);align-items:center;text-align:left}
- .timeButton b{font:12px var(--mono)}
- .timeButton[aria-pressed=true]{color:var(--red);font-weight:550}
- #missing{text-align:left;color:var(--red)}
- .result{padding:26px 0}
- .result h3{font-size:21px;margin:14px 0}
- #ticket{margin-top:32px}
  #archButtons,#traceGrid{display:block}
  #archButtons button,#traceGrid button{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--line);gap:6px;padding:14px 0}
  #archButtons small,#traceGrid small{display:none}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 {{SKILL_COUNT}} 个技能，查看调用示例、依赖、排期推演与验收案例。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 {{SKILL_COUNT}} 个技能，查看调用示例、依赖与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -26,7 +26,6 @@
 <button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
 <nav aria-label="主导航">
 <a href="#home" data-tab="home"><span class="long">技能导航</span><span class="short">导航</span></a>
-<a href="#schedule" data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></a>
 <a href="#architecture" data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></a>
 <a href="#book" data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></a>
 </nav>
@@ -64,24 +63,6 @@
 <label class="cap" for="brief">替换为自己的任务</label><textarea id="brief" rows="3"></textarea>
 <div class="spread"><button class="action" id="copy">复制完整指令</button><button class="link" id="inspect">查看技能关系 ↗</button></div></div></div>
 </section></div>
-<div id="schedule" class="frame inner" hidden>
-<div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
-<div class="pageTitle"><h1>排期推演</h1><p>如果仿真器到 11 点才能用，今天还来得及交付吗？<br>切换四种情境，比较能完成的任务和时间缺口。仅模拟，不会预约资源。</p></div>
-<div id="situations"></div>
-<div class="timePanel">
-<div id="metrics" aria-live="polite"></div>
-<div class="chart">
-<div class="spread"><h3>资源占用</h3><span class="small">选择任务查看依赖</span></div>
-<div id="mobileChart"></div><div id="plot"></div>
-<div class="legend"><span>12:00 – 13:30 午休</span><span>15:15 – 15:45 缓冲</span></div>
-<p id="missing"></p>
-</div>
-</div>
-<div class="result"><div id="explain" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
-<div class="handoff"><div><span class="cap">从排期到行动</span><h3 id="scenarioTitle"></h3><p id="scenarioText"></p></div><button id="scenarioSkill" class="action"></button></div>
-<div class="actions"><button class="action" id="planCmd">复制复算命令</button><button class="link" data-go="c13">交接与复算说明　↗</button></div>
-<section class="chapterReports" style="margin:40px 0;overflow:auto"><h2>排期复算结果</h2><!--REPORTS--></section>
-</div>
 <div id="architecture" class="frame inner" hidden>
 <section class="flowSection">
 <div class="mapHead"><h1>工作流程</h1><div id="journeys" aria-label="选择案例"></div></div>

@@ -43,7 +43,7 @@ td:first-child,th:first-child{min-width:6em}
 #none{padding:3em 0}
 @media print{
  :root{background:white;color:black}
- body:after,header,.rail,#toc,footer,.codeWrap button,#none,#home,#architecture,#schedule{display:none!important}
+ body:after,header,.rail,#toc,footer,.codeWrap button,#none,#home,#architecture{display:none!important}
  #book[hidden],.manual,.chapter[hidden],.chapter{display:block!important}
  .manual{padding:0}
  .frame{width:100%}

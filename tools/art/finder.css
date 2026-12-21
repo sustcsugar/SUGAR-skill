@@ -85,11 +85,6 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 .pick dd{margin:0 0 18px}
 .pick .spread{gap:15px;flex-wrap:wrap}
 .atlas{grid-template-columns:1fr 1fr}
-.chapterReports summary{padding:19px 0;border-top:1px solid #cccac2;cursor:pointer}
-.chapterReports .table-wrap{overflow:auto}
-.chapterReports table{border-collapse:collapse;font-size:14px;width:100%}
-.chapterReports :is(th,td){padding:10px;border-bottom:1px solid #cccac2}
-.chapterReports pre{overflow:auto;padding:14px 0}
 #stages .stage{display:flex;flex-direction:column;gap:8px;padding:12px 0;min-width:0;text-align:center}
 #stages .stageText{display:grid;gap:5px}
 #stages .stageText span{display:block;font:clamp(10px,1vw,14px)/1.2 var(--mono);letter-spacing:.03em}
@@ -115,15 +110,12 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 .title h2{font-size:clamp(16px,4.3vw,24px)}
 }
 
-.handoff{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px;padding:28px 0;border-top:1px solid var(--red);margin:28px 0}
-.handoff h3{font-size:24px;margin:12px 0}
-.handoff p{font-size:16px;color:var(--mute)}
 #shelves{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
 #shelves button{font-size:13px;padding:6px 10px;border:1px solid #cdcac2;border-radius:30px}
 #shelves button[aria-pressed=true]{color:white;background:var(--ink)}
 .skillRef{color:var(--red);font-family:var(--mono);font-size:.93em;text-decoration:underline;text-underline-offset:4px}
 
-@media print{#shelves,.handoff button{display:none}}
+@media print{#shelves{display:none}}
 
 @media(max-width:560px){
  #stages .stageText b{font-size:clamp(10px,2.95vw,13px);letter-spacing:-.075em}

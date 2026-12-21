@@ -10,7 +10,7 @@ SIZES = {1440: 960, 1024: 800, 754: 817, 390: 844, 340: 780, 320: 817}
 SCREEN = ART / 'qa'
 
 
-def inspect_page(browser, width, url, fast, motion):
+def inspect_page(browser, width, url, motion):
     page = browser.new_page(viewport={'width': width, 'height': SIZES[width]}, offline=True,
                             reduced_motion='no-preference' if motion else 'reduce')
     page.set_default_timeout(5000)
@@ -42,13 +42,6 @@ def inspect_page(browser, width, url, fast, motion):
         page.locator('#stages button').last.click()
         assert page.locator('#pickName').inner_text() == '$sugar-architecture-ic'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        page.locator('[data-tab=schedule]').click()
-        cases = page.locator('.chapterReports details')
-        assert cases.count()==4
-        for case in cases.all()[:1 if fast else 4]:
-            case.locator('summary').click()
-            assert case.locator('table').is_visible()
-            assert 'skills/sugar-implement/scripts/plan.py' in case.locator('pre').inner_text()
         page.locator('[data-tab=architecture]').click()
         columns = page.locator('#directory section').evaluate_all('''groups => groups.map(group => {
             const buttons = [...group.querySelectorAll('button')]
@@ -90,7 +83,7 @@ def check_navigation_fallback(browser, url):
         history.pushState = () => { throw new DOMException('Unavailable', 'SecurityError') }""")
     try:
         page.goto(url)
-        for tab, content in [('schedule', '#situations button'), ('architecture', '#directory button'),
+        for tab, content in [('architecture', '#directory button'),
                              ('book', '#chapters h2'), ('home', '#forms button')]:
             link = page.locator(f'[data-tab="{tab}"]')
             link.click()
@@ -107,7 +100,6 @@ def run():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--widths', nargs='+', type=int, choices=SIZES, default=list(SIZES))
     parser.add_argument('--html', type=Path, default=HTML)
-    parser.add_argument('--fast', action='store_true', help='Check one schedule scenario per width')
     parser.add_argument('--motion', action='store_true')
     args = parser.parse_args()
     url = args.html.resolve(strict=True).as_uri()
@@ -115,7 +107,7 @@ def run():
         browser = pw.chromium.launch(channel='chrome', headless=True)
         check_navigation_fallback(browser, url)
         for width in args.widths:
-            inspect_page(browser, width, url, args.fast, args.motion)
+            inspect_page(browser, width, url, args.motion)
         browser.close()
 
 

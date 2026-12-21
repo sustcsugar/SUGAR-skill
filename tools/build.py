@@ -2,8 +2,6 @@
 from hashlib import sha256
 from pathlib import Path
 import re
-import subprocess
-import sys
 from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
@@ -61,24 +59,6 @@ def chapter(path, sections, public_sources):
     return str(soup)
 
 
-def schedule_examples():
-    scenarios = [('许可正常', 'schedule/plan.json', 0),
-                 ('许可待查', 'post-sim/blocked.json', 1),
-                 ('假设 11:00 获得许可', 'post-sim/at-1100.json', 1),
-                 ('改交离线简报', 'post-sim/offline.json', 0)]
-    cards = []
-    for name, sample, expected in scenarios:
-        command = ['skills/sugar-implement/scripts/plan.py', f'examples/{sample}']
-        result = subprocess.run([sys.executable, '-B', '-X', 'utf8', *command], cwd=ROOT,
-                                capture_output=True, text=True, encoding='utf8')
-        if result.returncode != expected:
-            raise RuntimeError(f'排期演练失败 {sample}: {result.stderr}')
-        report = markdown.markdown(result.stdout, extensions=['tables'])
-        cards.append(f'<details><summary>{name}</summary><div class="table-wrap">{report}</div>'
-                     f'<pre><code>python3 {" ".join(command)}</code></pre></details>')
-    return ''.join(cards)
-
-
 def main():
     OUTPUT.mkdir(exist_ok=True)
     version = (ROOT / 'VERSION').read_text(encoding='ascii').strip()
@@ -100,7 +80,7 @@ def main():
         sections[ROOT/'docs'/source] = f'c{i:02}'
     public_sources = {path for path in package_files().values() if not path.is_relative_to(OUTPUT)}
     bodies = {key: chapter(path, sections, public_sources) for path, key in sections.items()}
-    page = render(version, bodies, schedule_examples())
+    page = render(version, bodies)
     write(OUTPUT/'SUGAR.html', page)
     write(ROOT/'SUGAR-site/index.html', page)
 

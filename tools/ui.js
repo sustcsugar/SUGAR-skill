@@ -4,13 +4,14 @@ let bookReady=false
 function go(key,keep=false,push=true){
  const dialog=$('passport')
  if(dialog.open)dialog.close()
+ if(key==='schedule')key='c09';
  let target=$(key),section=target?.closest('.chapter')||null;
- let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
- for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
+ let id=section?'book':(['home','architecture','book'].includes(key)?key:'home');
+ for(let a of ['home','architecture','book'])$(a).hidden=(a!==id);
  all('[data-tab]').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  if(section&&section.hidden)keep=false;
  if(bookReady&&!keep&&($('query').value||shelf)){shelf=0;$('query').value='';filter()}
- document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',schedule:'排期推演',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
+ document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
  if(push&&location.hash!=='#'+key){
   try{history.pushState(null,'','#'+key)}catch{location.hash=key}
  }
@@ -32,7 +33,7 @@ const stages=[
  ['A','Act','行动','','按约定实施，用测试验证行为。'],
  ['R','Refine','精进','','验收成果，把有效经验沉淀为可复用的能力。']
 ]
-let step=0,sit=0
+let step=0
 /*SECTION*/
 /*PAPER*/
 refresh(0)
@@ -94,42 +95,6 @@ choose(0)
 $('copy').onclick=()=>copy($('copy'),nameOf(selected)+' '+$('brief').value.trim())
 /*SECTION*/
 /*FLOW*/
-/*SECTION*/
-const jobs=[
-['许可占位','仅用于模拟 09:30 至 11:00 仿真器不可用。复查时刻不能保证获得许可。'],
-['固定复现条件','工程师先锁定版本、角点、种子、检查器和命令。缺少输入就标记依赖受阻。'],
-['原种子重放','依赖 T-1 与可用许可。仿真器独占连续 95 分钟，留下运行标识、日志与波形。'],
-['核对时延标注','依赖 T-1。分析代理检查约束、标注报告和未覆盖的实例，记录定位符。'],
-['比对历史日志','依赖 T-1。与 T-3 共享分析代理，需串行。记录两次运行差异和比较边界。'],
-['对齐首处分歧','依赖 T-2、T-3、T-4。工程师与分析代理共同核验，午休前后各 25 分钟。'],
-['复核并交接','依赖 T-5。复核原始证据，区分已知、待证和下一次实验。'],
-['离线比对','依赖 T-3、T-4。工程师和分析代理一起定位现有资料能支持到哪一步。原重放仍未完成。'],
-['离线简报','依赖 T-7。核对缺口与重放请求，交一份阶段性简报。资料不全就只交缺口。']];
-const fixed=[[1,0,0,20],[3,2,20,75],[4,2,75,125]],finals=n=>[[n,0,125,150],[n,2,125,150],[n,0,240,265],[n,2,240,265],[n+1,0,265,305]];
-const situations=[
-['正常可用','14:35','0 项','40 分钟','计划可排','上午仿真和资料核对并行。分析代理先后占用 105 分钟，比重放多 10 分钟。整轮经过 215 个工作分钟，结果仍需实际验证。','schedule/plan',[...fixed,[2,1,20,115],...finals(5)],5,'原计划六项均排入'],
-['许可待查','11:35','3 项','待定','保留阻塞','T-2 无法启动，T-5 和 T-6 随之等待。11:35 只是当前已排入部分的结束时刻。可查约束和旧日志，不能承诺定位。','post-sim/blocked',fixed,4,'未排入　T-2、T-5、T-6'],
-['假设 11:00 获证','15:05','2 项','缺 80 分钟','午前放不下连续重放','11:00 到午休只有 60 分钟，95 分钟重放最早下午 15:05 结束。后续复核还要 90 分钟，距硬截止仍缺 50 分钟。','post-sim/at-1100',[...fixed,[0,1,0,90],[2,1,240,335]],2,'未排入　T-5、T-6'],
-['改交离线简报','14:35','0 项','40 分钟','切换交付范围','离线分支新增 T-7 和 T-8。资料齐全才交离线比对，资料不足则交缺口。原重放、技术验收没有被关闭，变更承诺需由负责人确认。','post-sim/offline',[...fixed,...finals(7)],7,'仅统计离线分支']];
-function chooseTicket(id){all('[data-ticket]').forEach(b=>on(b,+b.dataset.ticket===id));$('ticket').innerHTML='<div class="cap">T-'+id+'　/　任务</div><h3>'+jobs[id][0]+'</h3><p>'+jobs[id][1]+'</p>'}
-function schedule(i){sit=i;
-const [skill,title,text]=[
- ['implement-spec','按规格安排集成','资源可用，核对任务依赖和验收条件后再安排实施。'],
- ['decide','先确认许可边界','许可恢复时间未定，先判断是否等待、并行核验或调整承诺。'],
- ['decide','重新协商截止时间','许可恢复后仍有工时缺口。比较延期和缩小范围的影响。'],
- ['spec','明确离线简报的交付范围','将可交付的证据与仍待重放的技术结论分开记录。']
-][i]
-put('scenarioTitle',title);put('scenarioText',text);put('scenarioSkill',nameOf(skill)+' ↗')
-$('scenarioSkill').onclick=()=>{go('architecture');arch(skill)}
-const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
-$('plot').innerHTML='<div class="lane"><div></div><div class="axis">'+['09:30','12:00','13:30','15:15','15:45'].map((a,n)=>'<span style="left:'+ [0,40,64,92,100][n]+'%">'+a+'</span>').join('')+'</div></div>'+['工程师','仿真器','分析代理'].map((n,j)=>'<div class="lane"><b>'+n+'</b><div class="track">'+z[7].filter(y=>y[1]===j).map(([k,_,a,b])=>'<button class="bar" title="'+jobs[k][0]+'" data-row="'+j+'" data-ticket="'+k+'" style="left:'+a/3.75+'%;width:'+(b-a)/3.75+'%">T-'+k+'</button>').join('')+'</div></div>').join('');
-const at=t=>String(Math.floor((570+t)/60)).padStart(2,'0')+':'+String((570+t)%60).padStart(2,'0');
-$('mobileChart').innerHTML=['工程师','仿真器','分析代理'].map((n,j)=>{
-const x=z[7].filter(y=>y[1]===j).sort((a,b)=>a[2]-b[2]);
-return '<h4>'+n+'</h4>'+(x.length?x.map(([k,_,a,b])=>'<button class="timeButton" data-ticket="'+k+'"><b>'+at(a)+'–'+at(b)+'</b><span>T-'+k+'　'+jobs[k][0]+'</span></button>').join(''):'<p class="small muted">未排入</p>')}).join('')+'<p class="small muted">12:00–13:30 午休　15:15–15:45 缓冲</p>';
-all('[data-ticket]').forEach(b=>b.onclick=()=>chooseTicket(+b.dataset.ticket));put('missing',z[9]);$('explain').innerHTML='<div class="cap">G　/　排期判断</div><h3>'+z[4]+'</h3><p>'+z[5]+'</p>';chooseTicket(z[8])}
-buttons('situations',situations,x=>x[0],schedule);schedule(0);
-$('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar-implement/scripts/plan.py examples/'+situations[sit][6]+'.json');
 /*SECTION*/
 const chapters=all('.chapter');
 chapters.forEach(c=>{let a=document.createElement('a');a.href='#'+c.id;a.innerHTML='<span class="num">'+c.id.slice(1)+'</span>'+c.querySelector('h2').textContent.split(' · ')[0];a.onclick=e=>{e.preventDefault();go(c.id,true)};$('index').appendChild(a)});

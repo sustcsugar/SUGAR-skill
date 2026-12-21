@@ -135,18 +135,16 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.equal(await page.innerText('#archId'),'$sugar-create-skill')
  assert.match(await page.innerText('#archPrompt'),/^\$sugar-create-skill /)
  await close()
- for(const id of ['schedule','architecture','book','home']){
+ for(const id of ['architecture','book','home']){
    await page.click('[data-tab='+id+']')
    assert.ok(await page.locator('#'+id).isVisible())
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow '+width)
  }
- assert.equal(await page.locator('.chapterReports details').count(),4)
+ assert.equal(await page.locator('[data-tab]').count(),3)
+ assert.equal(await page.locator('#schedule').count(),0)
+ await page.evaluate(()=>location.hash='schedule')
+ await page.locator('#c09').waitFor({state:'visible'})
  assert.equal(await page.locator('#c04 table:first-of-type tbody tr').count(),registered.length)
- await page.click('[data-tab=schedule]')
- await page.click('#situations button:last-child')
- await page.click('#scenarioSkill')
- assert.equal(await page.innerText('#archId'),'$sugar-spec')
- await close()
  await page.keyboard.press('Control+k')
  await page.click('#shelves button:last-child')
  assert.equal(await page.locator('.chapter:visible').count(),1)

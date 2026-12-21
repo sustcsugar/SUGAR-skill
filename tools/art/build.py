@@ -10,7 +10,7 @@ def read(path):
 
 from bs4 import BeautifulSoup
 
-def render(version, bodies, schedule):
+def render(version, bodies):
     chapters=[]
     for i in range(1,17):
         key=f'c{i:02}'
@@ -24,7 +24,7 @@ def render(version, bodies, schedule):
         chapters.append(f'<section class="chapter" id="{key}"><div class="cap">{i:02}</div>{title}{doc}</section>')
     records=''.join(f'<div id="{k}">{v}</div>' for k,v in bodies.items() if not re.fullmatch('c[0-9]+',k))
     chapters.append('<section class="chapter" id="c17"><div class="cap">17</div><h2>项目记录与术语</h2>'+records+'</section>')
-    return compose(''.join(chapters).replace('table-wrap','tableWrap'),version).replace('<!--REPORTS-->',schedule)
+    return compose(''.join(chapters).replace('table-wrap','tableWrap'),version)
 
 def compose(book, version):
     import json

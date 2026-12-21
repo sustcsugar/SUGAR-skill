@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 22 个技能，查看调用示例、依赖、排期推演与验收案例。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 22 个技能，查看调用示例、依赖与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -107,7 +107,7 @@ h4{font-size:15px}
 #steps{display:flex;align-items:baseline;gap:20px}
 #steps button{padding:8px 0;display:flex;align-items:center;gap:7px;font-size:14px;position:relative}
 #steps em{font:italic 24px var(--serif)}
-#steps button[aria-pressed=true],#routes button[aria-pressed=true],#situations button[aria-pressed=true],#archButtons button[aria-pressed=true],#traceGrid button[aria-pressed=true]{color:var(--red)}
+#steps button[aria-pressed=true],#routes button[aria-pressed=true],#archButtons button[aria-pressed=true],#traceGrid button[aria-pressed=true]{color:var(--red)}
 #steps button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:currentColor}
 .editorial{display:grid;grid-template-columns:minmax(154px,.58fr) minmax(0,1.54fr) minmax(0,1.02fr);gap:5vw;border-top:1px solid var(--ink);padding:32px 0 56px}
 .editorial aside .label{margin-bottom:18px}
@@ -133,46 +133,17 @@ dd{color:var(--text)}
 #recovery label{display:block}
 #error{width:100%;border-bottom:1px solid;min-height:54px;padding-right:24px;background:right center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='1.5' width='16' height='9'%3E%3Cpath d='m1 1 7 7 7-7'/%3E%3C/svg%3E")}
 #backHint{margin-bottom:20px;font-size:18px}
-#situations,#archButtons,#traceGrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-#situations button,#archButtons button,#traceGrid button{padding:20px 0;position:relative;text-align:left;line-height:1.45}
-#situations button:before,#archButtons button:before,#traceGrid button:before{position:absolute;content:'';top:-1px;left:0;width:100%;height:2px;background:var(--hot);transform:scaleX(0);transition:transform .35s}
-#situations button[aria-pressed=true]:before,#archButtons button[aria-pressed=true]:before,#traceGrid button[aria-pressed=true]:before{transform:scaleX(1)}
-#situations{counter-reset:scene}
-#situations button{display:flex;align-items:center;font-size:16px;font-weight:550;gap:1.2em;counter-increment:scene}
-#situations button:after{content:'0' counter(scene);order:-1;font:12px var(--mono);opacity:.8}
-.timePanel{display:grid;grid-template-columns:30% minmax(0,1fr);gap:7%;align-items:start;margin:54px 0 40px}
-#metrics{display:flex;flex-direction:column}
-#metrics>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:17px 0}
-#metrics>div:first-child{display:block;padding-top:0}
-#metrics b{font-size:18px;font-weight:500}
-#metrics>div:first-child b{display:block;font-size:clamp(75px,9.15vw,180px);font-weight:400;letter-spacing:-.072em;margin:.12em 0 .1em -.05em;line-height:.95;font-variant-numeric:tabular-nums}
-.small,.legend,#missing{font-size:14px;color:var(--mute)}
-#mobileChart{display:none}
-.chart .spread{margin-bottom:20px}
-.lane{display:grid;grid-template-columns:80px 1fr;align-items:center}
-.lane b{font-size:14px;font-weight:500}
-.track,.axis{position:relative}
-.axis{height:28px;font:12px var(--mono);color:var(--mute)}
-.axis span{position:absolute;top:3px;transform:translateX(-50%)}
-.axis span:first-child{transform:none}
-.axis span:nth-child(4){transform:translateX(-92%)}
-.axis span:last-child{transform:translateX(-100%)}
-.track{height:58px;border-top:1px solid var(--line);background:linear-gradient(to right,transparent 92%,#fadecf 92%),repeating-linear-gradient(120deg,transparent 0 4px,#cecec6 4px 5px) 52.6316% center / 24% 100% no-repeat}
-.lane:last-child .track{border-bottom:1px solid var(--line)}
-.bar{position:absolute;top:8px;bottom:8px;border-right:1px solid var(--paper);background:var(--ink);color:var(--paper);font:12px var(--mono);white-space:nowrap}
-.bar:hover,.bar[aria-pressed=true]{background:var(--red);color:var(--paper)}
-.legend{display:flex;gap:2em;font-size:12px;margin-top:14px;justify-content:flex-end}
-.legend span:before{content:'';display:inline-block;width:14px;height:11px;margin-right:8px;vertical-align:-1px;background:repeating-linear-gradient(120deg,transparent 0 3px,#999991 3px 4px)}
-.legend span+span:before{background:#f3ccba}
-#missing{text-align:right;margin-top:10px}
-.result,.archPanel{display:grid;grid-template-columns:1fr 1fr;gap:9%;border-top:1px solid var(--ink);padding:32px 0 38px}
-.result h3{margin:18px 0 10px;font-size:24px}
+#archButtons,#traceGrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+#archButtons button,#traceGrid button{padding:20px 0;position:relative;text-align:left;line-height:1.45}
+#archButtons button:before,#traceGrid button:before{position:absolute;content:'';top:-1px;left:0;width:100%;height:2px;background:var(--hot);transform:scaleX(0);transition:transform .35s}
+#archButtons button[aria-pressed=true]:before,#traceGrid button[aria-pressed=true]:before{transform:scaleX(1)}
+.small{font-size:14px;color:var(--mute)}
 #archButtons{grid-template-columns:repeat(3,minmax(0,1fr))}
 #archButtons button{padding:30px 0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 16px}
 #archButtons .serial{font:500 clamp(24px,2.77vw,48px)/1.2 var(--grotesk);letter-spacing:-.045em;grid-column:span 2}
 #archButtons small,#traceGrid small{opacity:.8;font-size:13px}
 #archButtons b{font-size:16px;font-weight:550}
-.archPanel{border:none;grid-template-columns:1.32fr 1fr;padding:48px 0 66px}
+.archPanel{display:grid;gap:9%;border:none;grid-template-columns:1.32fr 1fr;padding:48px 0 66px}
 .archPanel .command{margin:20px 0}
 .catalog,.trace{border-top:1px solid var(--ink);padding:28px 0 65px}
 .catalog h2,.trace h2{margin:20px 0 16px}
@@ -231,7 +202,7 @@ td:first-child,th:first-child{min-width:6em}
 #none{padding:3em 0}
 @media print{
  :root{background:white;color:black}
- body:after,header,.rail,#toc,footer,.codeWrap button,#none,#home,#architecture,#schedule{display:none!important}
+ body:after,header,.rail,#toc,footer,.codeWrap button,#none,#home,#architecture{display:none!important}
  #book[hidden],.manual,.chapter[hidden],.chapter{display:block!important}
  .manual{padding:0}
  .frame{width:100%}
@@ -259,7 +230,6 @@ td:first-child,th:first-child{min-width:6em}
  .editorial{gap:3.5vw}
  #steps{gap:13px}
  .manual{gap:5%}
- #metrics>div:first-child b{font-size:9.5vw}
  .lane{grid-template-columns:66px 1fr}
 }
 @media(min-width:721px) and (max-width:950px){
@@ -290,16 +260,11 @@ td:first-child,th:first-child{min-width:6em}
  #routes span{font-size:11px}
  #archButtons button{gap:10px}
  #archButtons small{font-size:12px}
- .timePanel{grid-template-columns:1fr;gap:32px;margin:28px 0 40px}
- #metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
- #metrics>div{display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding-top:0}
- #metrics b{font-size:35px}
  .manual{grid-template-columns:192px minmax(0,1fr);gap:4%}
  .rail{padding-right:4px}
  .rail .cap,.rail #print{font-size:11px}
  #index a{gap:10px;font-size:13px}
  #found{font-size:11px}
- #situations button{font-size:15px;gap:6px}
  .trace strong{font-size:15px}
 }
 @media(max-width:720px){
@@ -349,7 +314,7 @@ td:first-child,th:first-child{min-width:6em}
  #steps button{gap:4px;min-height:44px}
  #steps span{font-size:13px}
  #steps em{font-size:18px}
- .editorial,.archPanel,.timePanel,.result,#recovery,.manual{display:block}
+ .editorial,.archPanel,#recovery,.manual{display:block}
  .editorial{padding:18px 0 22px}
  .editorial aside .label{display:none}
  #routes{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -2.5vw}
@@ -364,27 +329,6 @@ td:first-child,th:first-child{min-width:6em}
  #backHint{font-size:16px;margin-top:25px}
  #error{font-size:16px}
  .actions{gap:10px 18px}
- #situations{grid-template-columns:1fr 1fr}
- #situations button{font-size:14px;gap:8px;padding:15px 0}
- #situations button:after{font-size:11px}
- #situations button:nth-child(n+3){border-top:1px solid var(--line)}
- .timePanel{margin:28px 0}
- #metrics{display:grid;grid-template-columns:1fr 1fr;margin-bottom:32px}
- #metrics>div:first-child{grid-column:span 2}
- #metrics>div:first-child b{font-size:min(25vw,118px)}
- #metrics>div{display:block}
- #metrics b{display:block;margin-top:6px}
- #plot,.legend{display:none}
- #mobileChart{display:block}
- #mobileChart h4{font-size:14px;margin-top:24px;padding-bottom:12px;border-bottom:1px solid}
- #mobileChart p{margin:14px 0;font-size:13px}
- .timeButton{display:grid;grid-template-columns:40% 1fr;width:100%;font-size:14px;min-height:46px;border-bottom:1px solid var(--line);align-items:center;text-align:left}
- .timeButton b{font:12px var(--mono)}
- .timeButton[aria-pressed=true]{color:var(--red);font-weight:550}
- #missing{text-align:left;color:var(--red)}
- .result{padding:26px 0}
- .result h3{font-size:21px;margin:14px 0}
- #ticket{margin-top:32px}
  #archButtons,#traceGrid{display:block}
  #archButtons button,#traceGrid button{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid var(--line);gap:6px;padding:14px 0}
  #archButtons small,#traceGrid small{display:none}
@@ -597,11 +541,6 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 .pick dd{margin:0 0 18px}
 .pick .spread{gap:15px;flex-wrap:wrap}
 .atlas{grid-template-columns:1fr 1fr}
-.chapterReports summary{padding:19px 0;border-top:1px solid #cccac2;cursor:pointer}
-.chapterReports .table-wrap{overflow:auto}
-.chapterReports table{border-collapse:collapse;font-size:14px;width:100%}
-.chapterReports :is(th,td){padding:10px;border-bottom:1px solid #cccac2}
-.chapterReports pre{overflow:auto;padding:14px 0}
 #stages .stage{display:flex;flex-direction:column;gap:8px;padding:12px 0;min-width:0;text-align:center}
 #stages .stageText{display:grid;gap:5px}
 #stages .stageText span{display:block;font:clamp(10px,1vw,14px)/1.2 var(--mono);letter-spacing:.03em}
@@ -627,15 +566,12 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 .title h2{font-size:clamp(16px,4.3vw,24px)}
 }
 
-.handoff{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px;padding:28px 0;border-top:1px solid var(--red);margin:28px 0}
-.handoff h3{font-size:24px;margin:12px 0}
-.handoff p{font-size:16px;color:var(--mute)}
 #shelves{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
 #shelves button{font-size:13px;padding:6px 10px;border:1px solid #cdcac2;border-radius:30px}
 #shelves button[aria-pressed=true]{color:white;background:var(--ink)}
 .skillRef{color:var(--red);font-family:var(--mono);font-size:.93em;text-decoration:underline;text-underline-offset:4px}
 
-@media print{#shelves,.handoff button{display:none}}
+@media print{#shelves{display:none}}
 
 @media(max-width:560px){
  #stages .stageText b{font-size:clamp(10px,2.95vw,13px);letter-spacing:-.075em}
@@ -772,7 +708,6 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <button class="brand" aria-label="SUGAR 首页" data-go="home"><svg><use href="#identity"/></svg><strong>SUGAR</strong></button>
 <nav aria-label="主导航">
 <a href="#home" data-tab="home"><span class="long">技能导航</span><span class="short">导航</span></a>
-<a href="#schedule" data-tab="schedule"><span class="long">排期推演</span><span class="short">排期</span></a>
 <a href="#architecture" data-tab="architecture"><span class="long">技能架构</span><span class="short">技能</span></a>
 <a href="#book" data-tab="book"><span class="long">完整手册</span><span class="short">手册</span></a>
 </nav>
@@ -810,296 +745,6 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <label class="cap" for="brief">替换为自己的任务</label><textarea id="brief" rows="3"></textarea>
 <div class="spread"><button class="action" id="copy">复制完整指令</button><button class="link" id="inspect">查看技能关系 ↗</button></div></div></div>
 </section></div>
-<div id="schedule" class="frame inner" hidden>
-<div class="kicker"><span class="cap">02　/　SCHEDULING</span><button class="link" data-go="c09">排期工具实操　↗</button></div>
-<div class="pageTitle"><h1>排期推演</h1><p>如果仿真器到 11 点才能用，今天还来得及交付吗？<br>切换四种情境，比较能完成的任务和时间缺口。仅模拟，不会预约资源。</p></div>
-<div id="situations"></div>
-<div class="timePanel">
-<div id="metrics" aria-live="polite"></div>
-<div class="chart">
-<div class="spread"><h3>资源占用</h3><span class="small">选择任务查看依赖</span></div>
-<div id="mobileChart"></div><div id="plot"></div>
-<div class="legend"><span>12:00 – 13:30 午休</span><span>15:15 – 15:45 缓冲</span></div>
-<p id="missing"></p>
-</div>
-</div>
-<div class="result"><div id="explain" aria-live="polite"></div><div id="ticket" aria-live="polite"></div></div>
-<div class="handoff"><div><span class="cap">从排期到行动</span><h3 id="scenarioTitle"></h3><p id="scenarioText"></p></div><button id="scenarioSkill" class="action"></button></div>
-<div class="actions"><button class="action" id="planCmd">复制复算命令</button><button class="link" data-go="c13">交接与复算说明　↗</button></div>
-<section class="chapterReports" style="margin:40px 0;overflow:auto"><h2>排期复算结果</h2><details><summary>许可正常</summary><div class="table-wrap"><h2>2026-12-16 单日排期（当地时间）</h2>
-<ul>
-<li>截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。</li>
-<li>剩余依赖链下界 205 分钟（T-1 → T-2 → T-5 → T-6）。忽略资源冲突、休息和外部等待。</li>
-<li>状态为可排。排入部分预计结束 14:35，未排入 0 项。</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>工作</th>
-<th>资源</th>
-<th style="text-align: right;">估时（分）</th>
-<th>计划时段</th>
-<th>判断</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T-1</td>
-<td>固定版本、角点、种子和复现命令</td>
-<td>工程师</td>
-<td style="text-align: right;">20</td>
-<td>09:30–09:50</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-2</td>
-<td>单种子重放并保留日志与波形</td>
-<td>仿真器</td>
-<td style="text-align: right;">95</td>
-<td>09:50–11:25</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-3</td>
-<td>只读核对约束与延迟标注报告</td>
-<td>分析代理</td>
-<td style="text-align: right;">55</td>
-<td>09:50–10:45</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-4</td>
-<td>只读比对历史通过和失败日志</td>
-<td>分析代理</td>
-<td style="text-align: right;">50</td>
-<td>10:45–11:35</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-5</td>
-<td>对齐首处分歧，记录反证和缺口</td>
-<td>工程师、分析代理</td>
-<td style="text-align: right;">50</td>
-<td>11:35–12:00、13:30–13:55</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-6</td>
-<td>复核证据并交接下一项实验</td>
-<td>工程师</td>
-<td style="text-align: right;">40</td>
-<td>13:55–14:35</td>
-<td>已排入</td>
-</tr>
-</tbody>
-</table>
-<p>按约束估排，未创建日历或任务。标为已完成的工作未在此核验。</p></div><pre><code>python3 skills/sugar-implement/scripts/plan.py examples/schedule/plan.json</code></pre></details><details><summary>许可待查</summary><div class="table-wrap"><h2>2026-12-16 单日排期（当地时间）</h2>
-<ul>
-<li>截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。</li>
-<li>剩余依赖链下界 205 分钟（T-1 → T-2 → T-5 → T-6）。忽略资源冲突、休息和外部等待。</li>
-<li>状态为需调整（未排入）。排入部分预计结束 11:35，未排入 3 项。</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>工作</th>
-<th>资源</th>
-<th style="text-align: right;">估时（分）</th>
-<th>计划时段</th>
-<th>判断</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T-1</td>
-<td>固定版本、角点、种子和复现命令</td>
-<td>工程师</td>
-<td style="text-align: right;">20</td>
-<td>09:30–09:50</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-3</td>
-<td>只读核对约束与延迟标注报告</td>
-<td>分析代理</td>
-<td style="text-align: right;">55</td>
-<td>09:50–10:45</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-4</td>
-<td>只读比对历史通过和失败日志</td>
-<td>分析代理</td>
-<td style="text-align: right;">50</td>
-<td>10:45–11:35</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-2</td>
-<td>单种子重放并保留日志与波形</td>
-<td>仿真器</td>
-<td style="text-align: right;">95</td>
-<td>—</td>
-<td>外部阻塞 尚未取得仿真器许可，12 月 16 日 11:00 用户复查，时间不等于获准</td>
-</tr>
-<tr>
-<td>T-5</td>
-<td>对齐首处分歧，记录反证和缺口</td>
-<td>工程师、分析代理</td>
-<td style="text-align: right;">50</td>
-<td>—</td>
-<td>等待 T-2</td>
-</tr>
-<tr>
-<td>T-6</td>
-<td>复核证据并交接下一项实验</td>
-<td>工程师</td>
-<td style="text-align: right;">40</td>
-<td>—</td>
-<td>等待 T-5</td>
-</tr>
-</tbody>
-</table>
-<p>按约束估排，未创建日历或任务。标为已完成的工作未在此核验。</p></div><pre><code>python3 skills/sugar-implement/scripts/plan.py examples/post-sim/blocked.json</code></pre></details><details><summary>假设 11:00 获得许可</summary><div class="table-wrap"><h2>2026-12-16 单日排期（当地时间）</h2>
-<ul>
-<li>截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。</li>
-<li>剩余依赖链下界 275 分钟（T-0 → T-2 → T-5 → T-6）。忽略资源冲突、休息和外部等待。</li>
-<li>状态为需调整（未排入）。排入部分预计结束 15:05，未排入 2 项。</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>工作</th>
-<th>资源</th>
-<th style="text-align: right;">估时（分）</th>
-<th>计划时段</th>
-<th>判断</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T-0</td>
-<td>许可待查时段占位（非实际作业）</td>
-<td>仿真器</td>
-<td style="text-align: right;">90</td>
-<td>09:30–11:00</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-1</td>
-<td>固定版本、角点、种子和复现命令</td>
-<td>工程师</td>
-<td style="text-align: right;">20</td>
-<td>09:30–09:50</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-3</td>
-<td>只读核对约束与延迟标注报告</td>
-<td>分析代理</td>
-<td style="text-align: right;">55</td>
-<td>09:50–10:45</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-4</td>
-<td>只读比对历史通过和失败日志</td>
-<td>分析代理</td>
-<td style="text-align: right;">50</td>
-<td>10:45–11:35</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-2</td>
-<td>单种子重放并保留日志与波形</td>
-<td>仿真器</td>
-<td style="text-align: right;">95</td>
-<td>13:30–15:05</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-5</td>
-<td>对齐首处分歧，记录反证和缺口</td>
-<td>工程师、分析代理</td>
-<td style="text-align: right;">50</td>
-<td>—</td>
-<td>窗口容量不足</td>
-</tr>
-<tr>
-<td>T-6</td>
-<td>复核证据并交接下一项实验</td>
-<td>工程师</td>
-<td style="text-align: right;">40</td>
-<td>—</td>
-<td>等待 T-5</td>
-</tr>
-</tbody>
-</table>
-<p>按约束估排，未创建日历或任务。标为已完成的工作未在此核验。</p></div><pre><code>python3 skills/sugar-implement/scripts/plan.py examples/post-sim/at-1100.json</code></pre></details><details><summary>改交离线简报</summary><div class="table-wrap"><h2>2026-12-16 单日排期（当地时间）</h2>
-<ul>
-<li>截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。</li>
-<li>剩余依赖链下界 165 分钟（T-1 → T-3 → T-7 → T-8）。忽略资源冲突、休息和外部等待。</li>
-<li>状态为可排。排入部分预计结束 14:35，未排入 0 项。</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>工作</th>
-<th>资源</th>
-<th style="text-align: right;">估时（分）</th>
-<th>计划时段</th>
-<th>判断</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>T-1</td>
-<td>固定版本、角点、种子和复现命令</td>
-<td>工程师</td>
-<td style="text-align: right;">20</td>
-<td>09:30–09:50</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-3</td>
-<td>只读核对约束与延迟标注报告</td>
-<td>分析代理</td>
-<td style="text-align: right;">55</td>
-<td>09:50–10:45</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-4</td>
-<td>只读比对历史通过和失败日志</td>
-<td>分析代理</td>
-<td style="text-align: right;">50</td>
-<td>10:45–11:35</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-7</td>
-<td>离线比对并记录证据上限、反证和缺口</td>
-<td>工程师、分析代理</td>
-<td style="text-align: right;">50</td>
-<td>11:35–12:00、13:30–13:55</td>
-<td>已排入</td>
-</tr>
-<tr>
-<td>T-8</td>
-<td>复核离线简报和重放请求，交用户</td>
-<td>工程师</td>
-<td style="text-align: right;">40</td>
-<td>13:55–14:35</td>
-<td>已排入</td>
-</tr>
-</tbody>
-</table>
-<p>按约束估排，未创建日历或任务。标为已完成的工作未在此核验。</p></div><pre><code>python3 skills/sugar-implement/scripts/plan.py examples/post-sim/offline.json</code></pre></details></section>
-</div>
 <div id="architecture" class="frame inner" hidden>
 <section class="flowSection">
 <div class="mapHead"><h1>工作流程</h1><div id="journeys" aria-label="选择案例"></div></div>
@@ -1742,7 +1387,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </blockquote>
 <h4 id="c08-_2">什么情况下值得排期</h4>
 <p>只有一张能独立完成的工单，可以直接实施。两张票共用一台设备、后续工作必须等前一步结束，或者对外承诺了交付时间时，就需要检查资源能否同时到位。先写下依赖、连续占用时长和截止时间，再到<a href="#c09">排期工具实操</a>看怎样复算。</p>
-<p>网页演示四组固定输入。实际项目的任务和许可状态需要另行提供。选择某个情境不会启动代理、预约设备或修改日历。</p>
+<p>排期说明提供四组固定示例。实际项目的任务和许可状态需要另行提供，计算结果用于辅助判断和沟通。</p>
 <h4 id="c08-_3">周、日、票三个尺度</h4>
 <ul>
 <li><strong>周</strong>。写一项最希望周末发生的变化，列不可错过的里程碑、外部等待和学习任务。在有人依赖你的交付之前留出复核窗口。跨周任务定义一个能独立交接的中间结果，标明最迟拿到前置信息的日期。</li>
@@ -1838,7 +1483,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </table></div>
 <p>Codex 可用技能名或直接读目录。Claude Code、WorkBuddy 或其他宿主可先给它同一份 <code>SKILL.md</code> 和被引用文件，确认路径可见、是否支持子代理和脚本执行。无脚本则手算，无并行工具则串行，无知识库权限则交付草案。未测试环境不得声称已原生适配。机械提取可选低成本模式，高代价判断优先给复核预算。模型不可选时把节省重点放在缩小输入和重复工作上。</p></section><section class="chapter" id="c09"><div class="cap">09</div><h2 id="c09-_1">排期工具实操</h2>
 <p>当几项任务争用同一人、代理、许可证或仿真器时，用这一步检查今天能承诺什么。只有一件短任务时，手算即可。示例数据和时段均为演练，工具不读取你的实际日历，不会预约资源、创建外部任务或改写输入。</p>
-<h4 id="c09-_2">先读懂页面上的四种结果</h4>
+<h4 id="c09-_2">对比四种排期结果</h4>
 <p>芯片后仿需要连续占用仿真器 95 分钟。假设中午 12:00 到 13:30 停机，15:15 计划收工，15:45 是硬截止。</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
@@ -1871,7 +1516,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </tr>
 </tbody>
 </table></div>
-<p>图中的“排入部分结束”只计算排得进去的任务。例如 11:35 比 14:35 早，却留下更多工作。判断能否交付时，先看“未排入”，再看结束时间。</p>
+<p>排期报告中的“排入部分结束”只计算排得进去的任务。例如 11:35 比 14:35 早，却留下更多工作。判断能否交付时，先看“未排入”，再看结束时间。</p>
 <h4 id="c09-_3">本地运行</h4>
 <p>在解压后的套件根目录执行。使用 Python 3.9 或更高版本的标准库。Windows 可将 <code>python3</code> 换成 <code>py -3</code>。</p>
 <pre><code class="language-bash">python3 skills/sugar-implement/scripts/plan.py examples/schedule/plan.json
@@ -2643,7 +2288,7 @@ D-1 只适用于本实验。复跑 local，再跑 fixed --trace，逐项比较�
 <tbody>
 <tr>
 <td>离线网站</td>
-<td>六类材料导航、三条工作流程示例、技能图谱、全文检索和四种排期情境</td>
+<td>六类材料导航、三条工作流程示例、技能图谱、全文检索</td>
 <td>演示与复制指令，不读取本地项目或代替代理执行</td>
 </tr>
 <tr>
@@ -4054,13 +3699,14 @@ let bookReady=false
 function go(key,keep=false,push=true){
  const dialog=$('passport')
  if(dialog.open)dialog.close()
+ if(key==='schedule')key='c09';
  let target=$(key),section=target?.closest('.chapter')||null;
- let id=section?'book':(['home','schedule','architecture','book'].includes(key)?key:'home');
- for(let a of ['home','schedule','architecture','book'])$(a).hidden=(a!==id);
+ let id=section?'book':(['home','architecture','book'].includes(key)?key:'home');
+ for(let a of ['home','architecture','book'])$(a).hidden=(a!==id);
  all('[data-tab]').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  if(section&&section.hidden)keep=false;
  if(bookReady&&!keep&&($('query').value||shelf)){shelf=0;$('query').value='';filter()}
- document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',schedule:'排期推演',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
+ document.title=(section?section.querySelector('h2').textContent:({home:'技能导航',architecture:'技能架构',book:'完整手册'})[id])+' — SUGAR';
  if(push&&location.hash!=='#'+key){
   try{history.pushState(null,'','#'+key)}catch{location.hash=key}
  }
@@ -4082,7 +3728,7 @@ const stages=[
  ['A','Act','行动','','按约定实施，用测试验证行为。'],
  ['R','Refine','精进','','验收成果，把有效经验沉淀为可复用的能力。']
 ]
-let step=0,sit=0
+let step=0
 </script>
 <script>
 const {PI,abs,sin,cos,pow,exp,sqrt,min,max}=Math;
@@ -4583,43 +4229,6 @@ for(const leaf of leaves){
 window.addEventListener('resize',()=>{if(wires.childElementCount)showRelations(null)})
 
 
-</script>
-<script>
-const jobs=[
-['许可占位','仅用于模拟 09:30 至 11:00 仿真器不可用。复查时刻不能保证获得许可。'],
-['固定复现条件','工程师先锁定版本、角点、种子、检查器和命令。缺少输入就标记依赖受阻。'],
-['原种子重放','依赖 T-1 与可用许可。仿真器独占连续 95 分钟，留下运行标识、日志与波形。'],
-['核对时延标注','依赖 T-1。分析代理检查约束、标注报告和未覆盖的实例，记录定位符。'],
-['比对历史日志','依赖 T-1。与 T-3 共享分析代理，需串行。记录两次运行差异和比较边界。'],
-['对齐首处分歧','依赖 T-2、T-3、T-4。工程师与分析代理共同核验，午休前后各 25 分钟。'],
-['复核并交接','依赖 T-5。复核原始证据，区分已知、待证和下一次实验。'],
-['离线比对','依赖 T-3、T-4。工程师和分析代理一起定位现有资料能支持到哪一步。原重放仍未完成。'],
-['离线简报','依赖 T-7。核对缺口与重放请求，交一份阶段性简报。资料不全就只交缺口。']];
-const fixed=[[1,0,0,20],[3,2,20,75],[4,2,75,125]],finals=n=>[[n,0,125,150],[n,2,125,150],[n,0,240,265],[n,2,240,265],[n+1,0,265,305]];
-const situations=[
-['正常可用','14:35','0 项','40 分钟','计划可排','上午仿真和资料核对并行。分析代理先后占用 105 分钟，比重放多 10 分钟。整轮经过 215 个工作分钟，结果仍需实际验证。','schedule/plan',[...fixed,[2,1,20,115],...finals(5)],5,'原计划六项均排入'],
-['许可待查','11:35','3 项','待定','保留阻塞','T-2 无法启动，T-5 和 T-6 随之等待。11:35 只是当前已排入部分的结束时刻。可查约束和旧日志，不能承诺定位。','post-sim/blocked',fixed,4,'未排入　T-2、T-5、T-6'],
-['假设 11:00 获证','15:05','2 项','缺 80 分钟','午前放不下连续重放','11:00 到午休只有 60 分钟，95 分钟重放最早下午 15:05 结束。后续复核还要 90 分钟，距硬截止仍缺 50 分钟。','post-sim/at-1100',[...fixed,[0,1,0,90],[2,1,240,335]],2,'未排入　T-5、T-6'],
-['改交离线简报','14:35','0 项','40 分钟','切换交付范围','离线分支新增 T-7 和 T-8。资料齐全才交离线比对，资料不足则交缺口。原重放、技术验收没有被关闭，变更承诺需由负责人确认。','post-sim/offline',[...fixed,...finals(7)],7,'仅统计离线分支']];
-function chooseTicket(id){all('[data-ticket]').forEach(b=>on(b,+b.dataset.ticket===id));$('ticket').innerHTML='<div class="cap">T-'+id+'　/　任务</div><h3>'+jobs[id][0]+'</h3><p>'+jobs[id][1]+'</p>'}
-function schedule(i){sit=i;
-const [skill,title,text]=[
- ['implement-spec','按规格安排集成','资源可用，核对任务依赖和验收条件后再安排实施。'],
- ['decide','先确认许可边界','许可恢复时间未定，先判断是否等待、并行核验或调整承诺。'],
- ['decide','重新协商截止时间','许可恢复后仍有工时缺口。比较延期和缩小范围的影响。'],
- ['spec','明确离线简报的交付范围','将可交付的证据与仍待重放的技术结论分开记录。']
-][i]
-put('scenarioTitle',title);put('scenarioText',text);put('scenarioSkill',nameOf(skill)+' ↗')
-$('scenarioSkill').onclick=()=>{go('architecture');arch(skill)}
-const z=situations[i];all('#situations button').forEach((b,j)=>on(b,i===j));$('metrics').innerHTML=['排入部分结束','未排入','距计划收工线'].map((t,n)=>'<div><span class="small muted">'+t+'</span><b>'+z[n+1]+'</b></div>').join('');
-$('plot').innerHTML='<div class="lane"><div></div><div class="axis">'+['09:30','12:00','13:30','15:15','15:45'].map((a,n)=>'<span style="left:'+ [0,40,64,92,100][n]+'%">'+a+'</span>').join('')+'</div></div>'+['工程师','仿真器','分析代理'].map((n,j)=>'<div class="lane"><b>'+n+'</b><div class="track">'+z[7].filter(y=>y[1]===j).map(([k,_,a,b])=>'<button class="bar" title="'+jobs[k][0]+'" data-row="'+j+'" data-ticket="'+k+'" style="left:'+a/3.75+'%;width:'+(b-a)/3.75+'%">T-'+k+'</button>').join('')+'</div></div>').join('');
-const at=t=>String(Math.floor((570+t)/60)).padStart(2,'0')+':'+String((570+t)%60).padStart(2,'0');
-$('mobileChart').innerHTML=['工程师','仿真器','分析代理'].map((n,j)=>{
-const x=z[7].filter(y=>y[1]===j).sort((a,b)=>a[2]-b[2]);
-return '<h4>'+n+'</h4>'+(x.length?x.map(([k,_,a,b])=>'<button class="timeButton" data-ticket="'+k+'"><b>'+at(a)+'–'+at(b)+'</b><span>T-'+k+'　'+jobs[k][0]+'</span></button>').join(''):'<p class="small muted">未排入</p>')}).join('')+'<p class="small muted">12:00–13:30 午休　15:15–15:45 缓冲</p>';
-all('[data-ticket]').forEach(b=>b.onclick=()=>chooseTicket(+b.dataset.ticket));put('missing',z[9]);$('explain').innerHTML='<div class="cap">G　/　排期判断</div><h3>'+z[4]+'</h3><p>'+z[5]+'</p>';chooseTicket(z[8])}
-buttons('situations',situations,x=>x[0],schedule);schedule(0);
-$('planCmd').onclick=()=>copy($('planCmd'),'python3 skills/sugar-implement/scripts/plan.py examples/'+situations[sit][6]+'.json');
 </script>
 <script>
 const chapters=all('.chapter');
