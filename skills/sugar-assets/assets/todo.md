@@ -21,6 +21,8 @@
 
 状态：待办 / 进行中 / 已完成
 
+类型：
+
 对应 ISSUE 或 spec 条款：
 
 前置或阻塞（如有）：
@@ -34,3 +36,5 @@
 ## 完成结果
 实际交付物、验证结论和证据位置：
 ```
+
+使用 [Spec 生命周期](../references/spec-lifecycle.md)工具时，已有 Task 的类型可填 bug 或 optimization，同一行的关联字段填 SPEC-编号及适用条款。

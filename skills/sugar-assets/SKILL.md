@@ -18,3 +18,7 @@ description: 确定项目记录、运行数据和交付物的存放位置，处�
 ## 共享模板
 
 按需使用[规格](assets/spec.md)、[决策](assets/decision.md)、[问题](assets/issue.md)和[待办](assets/todo.md)模板，优先沿用已有格式。
+
+## 需求登记与验收
+
+登记、分流、授权、编号、归档和索引统一按 [Spec 登记与生命周期](references/spec-lifecycle.md)。按任务只读相应章节和候选记录。

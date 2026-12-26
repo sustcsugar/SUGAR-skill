@@ -145,12 +145,20 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  await page.evaluate(()=>location.hash='schedule')
  await page.locator('#c09').waitFor({state:'visible'})
  assert.equal(await page.locator('#c04 table:first-of-type tbody tr').count(),registered.length)
+ await page.evaluate(()=>location.hash='c05')
+ await page.locator('#c05 a[href="#spec-lifecycle"]').click()
+ await page.waitForFunction(()=>location.hash==='#spec-lifecycle')
+ assert.ok(await page.locator('#spec-lifecycle').isVisible())
+ assert.match(await page.locator('#spec-lifecycle').innerText(), /sync --write/)
+ await page.locator('#spec-lifecycle a[href="#project-settings"]').click()
+ await page.waitForFunction(()=>location.hash==='#project-settings')
+ assert.match(await page.locator('#project-settings').innerText(), /"enabled": true/)
  await page.keyboard.press('Control+k')
  await page.click('#shelves button:last-child')
  assert.equal(await page.locator('.chapter:visible').count(),1)
  await page.fill('#query','no-match-70617')
  assert.ok(await page.locator('#none').isVisible())
- for(const term of ['sugar-audit','sugar-codebase']){
+ for(const term of ['sugar-audit','sugar-codebase','spec_lifecycle.py']){
   await page.fill('#query',term)
   assert.ok(await page.locator('#chapters mark').count())
  }

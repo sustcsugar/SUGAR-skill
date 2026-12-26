@@ -13,7 +13,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 想交付什么 | 调用 |
 |---|---|
 | 根据当前意图获取下一步与技能建议 | `$sugar-go` |
-| 确定记录、临时文件和交付物的存放与清理规则 | `$sugar-assets` |
+| 登记或查询需求，确定项目记录与交付物位置 | `$sugar-assets` |
 | 盘点记录位置、确认沿用或迁移，并保存项目设置 | `$sugar-check` |
 | 澄清一个取舍，留下决定及依据 | `$sugar-decide` |
 | 核查观点、追溯来源、调研领域或比较方案证据 | `$sugar-research` |
@@ -34,6 +34,8 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 访谈过程中同步记录领域决定 | `$sugar-grill-with-docs` |
 | 把重复流程做成技能，或修订并验证已有技能 | `$sugar-create-skill` |
 | 从真实损失复盘，提出可检验的流程改进 | `$sugar-refine` |
+
+项目可选择用 Spec 登记需求。先确认 .sugar/project.md 已启用且当前有写入授权；简单 Bug 和小改沿用项目 Task。见 [登记、索引与验收](skills/sugar-assets/references/spec-lifecycle.md)。
 
 [工作流 spec](docs/specs/workflow.md) 记录这套流程自身的要求。全项目共用一份[项目术语表](GLOSSARY.md)。用[决策索引](docs/adr/ADR-index.md)、[问题索引](docs/issues/ISSUE-index.md)和[待办索引](docs/todos/TODO-index.md)进入每条记录的详情。
 
@@ -69,4 +71,3 @@ python3 tools/install.py --apply
 统一使用 ~/.agents/skills。先运行 python tools/install.py 预览，再加 --apply。已有内容不同，用 --update 预览备份替换计划，核对后加 --apply。旧版保存在目标技能父目录旁的 sugar-backups，不进入技能发现目录。CODEX_HOME 不影响默认位置。显式传入旧 ~/.codex/skills 或 CODEX_HOME/skills 时也转到统一目录。
 
 检测到旧目录中的同名副本或联接时，报告路径并停止，先移出技能目录备份。安装不创建目录联接。更新逐技能暂存并校验，旧版备份后整目录替换，失败恢复。不合并已删除文件，拒绝符号链接和目录联接。
-

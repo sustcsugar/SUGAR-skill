@@ -50,7 +50,7 @@ dist/CHECKSUMS.sha256 列出当前发布的版本化套件、网站部署包、�
 
 ## 项目记录一致性
 
-技能共享 SPEC、TODO、ISSUE、ADR 模板，术语沿用项目唯一 GLOSSARY.md。进展、交接更新 TODO，验证失败和改进证据归 ISSUE，重要取舍归 ADR。保留原始日志与业务数据，按任务保存并引用。历史 examples 中的工作单仅供回归追溯。tests/test_kit.py 检查重复模板和已移除脚本不得重新进入技能发布目录。
+技能共享 SPEC、TODO、ISSUE、ADR 模板，术语沿用项目唯一 GLOSSARY.md。进展、交接更新 TODO，重要取舍归 ADR。项目选择启用需求登记时，明确改进、行为偏差和验收证据按 [Spec 生命周期](../skills/sugar-assets/references/spec-lifecycle.md)处理，已有 ISSUE 可引用为证据。保留原始日志与业务数据，按任务保存并引用。历史 examples 中的工作单仅供回归追溯。tests/test_kit.py 检查重复模板和已移除脚本不得重新进入技能发布目录。
 
 ## 平台与工作流程边界
 

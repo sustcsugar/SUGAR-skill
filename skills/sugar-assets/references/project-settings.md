@@ -35,3 +35,13 @@
 /.sugar/cache/
 /.sugar/tmp/
 ```
+
+## 启用 Spec 登记工具
+
+先核对现有 Spec、归档、Task 和索引布局。经项目确认后，在 .sugar/project.md 加一个配置块。enabled 设为 true 表示选择该流程；每次写入仍需当前授权。省略路径时用项目默认位置，沿用实际位置时显式填写。
+
+```sugar-spec
+{"enabled": true, "specs": "docs/specs", "tasks": "docs/todos", "indexes": "docs/specs"}
+```
+
+specs 指向包含活跃和归档文件的共同目录，tasks 指向既有本地镜像的一票一文件目录，indexes 可指向单独的生成视图目录。已存在的表格与配置块应一致。非默认编号、索引独有历史或自定义记录结构先从原入口核对；参见 [Spec 登记与生命周期](spec-lifecycle.md)。

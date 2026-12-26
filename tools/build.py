@@ -68,6 +68,8 @@ def main():
     sections = {GUIDE: 'guide', RECORDS: 'records', SPEC_TEMPLATE: 'spec-template',
                 ROOT/'GLOSSARY.md': 'glossary'}
     sections.update({
+        ROOT/'skills/sugar-assets/references/spec-lifecycle.md': 'spec-lifecycle',
+        ROOT/'skills/sugar-assets/references/project-settings.md': 'project-settings',
         ROOT/'skills/sugar-assets/assets/decision.md': 'adr-template',
         ROOT/'skills/sugar-assets/assets/issue.md': 'issue-template',
         ROOT/'skills/sugar-assets/assets/todo.md': 'todo-template',

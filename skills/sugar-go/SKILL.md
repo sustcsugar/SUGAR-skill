@@ -43,3 +43,4 @@ disable-model-invocation: true
 
 讨论可以往返。例如用户说“‘重复’可能有几种专业叫法，弄懂后我想和业务方定规则”，先用 sugar-reframe 分辨概念，再把区分实例交给 sugar-decide。若规则已经定了，用户只是要把它写成请求，直接用 sugar-sharpen。已有规格要求实现并审查时，从相应实施技能开始，拿到实际差异后再用 sugar-review；只有用户还要看模块结构时才接 sugar-codebase。
 
+用户要登记、追踪或查询需求时，推荐 sugar-assets 的 Spec 生命周期约定；需要形成可实施的规格时推荐 sugar-spec。

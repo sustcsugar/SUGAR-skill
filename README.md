@@ -1,5 +1,7 @@
 # SUGAR 1.6.0
 
+项目可选择用 Spec 登记需求。先确认 .sugar/project.md 已启用且当前有写入授权；简单 Bug 和小改沿用项目 Task。见 [登记、索引与验收](skills/sugar-assets/references/spec-lifecycle.md)。
+
 **SUGAR 的五个语义为 Situate（定位）、Understand（理解）、Ground（落地）、Act（行动）、Refine（精进）。它们用于品牌展示与工作语义表达。技能按目标和已有材料灵活选择，可直接进入、往返或跳过，无需依次执行五步。清理旧流程约束时应保留这五个语义及对应的 SUGAR 展示。**
 
 [sugar-assets](skills/sugar-assets/SKILL.md) 统一管理项目资产约定。安装器、单技能包和组合包都会带上必需依赖。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-assets/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
@@ -67,7 +69,7 @@ python3 tools/check.py --release
 
 开发、验证、依赖闭包和发布入口见 [工程指南](docs/engineering.md)。
 
-项目记录统一使用 SPEC、TODO、ISSUE、ADR 和项目唯一 GLOSSARY.md，沿用已有路径与格式。任务交接更新 TODO，缺陷与复验归 ISSUE，重要取舍归 ADR，原始验证证据按任务保存并由记录引用。
+项目记录统一使用 SPEC、TODO、ISSUE、ADR 和项目唯一 GLOSSARY.md，沿用已有路径与格式。任务交接更新 TODO，启用 Spec 登记后按项目约定分流缺陷并引用验收证据，重要取舍归 ADR，原始验证证据按任务保存并由记录引用。
 
 ## 个人技能安装与更新
 

@@ -35,3 +35,5 @@ Call the Skill tool for "sugar-assets".
 ## 参考
 
 借鉴 Matt Pocock 的 [to-tickets](https://github.com/mattpocock/skills/blob/main/docs/engineering/to-tickets.md) 的端到端切片与依赖记录，[Superpowers](https://github.com/obra/superpowers) 的小步验证和 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的可检查交接。采用 SUGAR 本地记录及授权规则。
+
+拆票交接按 sugar-assets 逐项注明原需求、已有或新增 Task、暂缓与未写原因。

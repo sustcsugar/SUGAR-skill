@@ -1106,7 +1106,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <td><code>$sugar-go</code></td>
 </tr>
 <tr>
-<td>确定记录、临时文件和交付物的存放与清理规则</td>
+<td>登记或查询需求，确定项目记录与交付物位置</td>
 <td><code>$sugar-assets</code></td>
 </tr>
 <tr>
@@ -1191,6 +1191,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </tr>
 </tbody>
 </table></div>
+<p>项目可选择用 Spec 登记需求。先确认 .sugar/project.md 已启用且当前有写入授权；简单 Bug 和小改沿用项目 Task。见 <a href="#spec-lifecycle">登记、索引与验收</a>。</p>
 <h3 id="c04-_1">怎样读技能图谱</h3>
 <p>同一个技能可以在不同环节使用。比如审查发现记录身份不清，可以退回理解环节重新建模。图谱中每个技能只列一次，分组便于查找。详情里的“必需”表示安装时应带上的技能，“可选”表示按需要增加的能力，“推荐下一步”表示当前结果可以交给谁。</p>
 <h3 id="c04-_2">容易混淆的选择</h3>
@@ -1207,7 +1208,10 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <p><a href="#glossary">项目术语表</a>随讨论更新。需要了解一项要求如何形成时，从 <a href="#specs-workflow">spec</a> 找到 ADR 的编号，再读详情中的事实与理由。</p>
 <p>资料中的故障定位、构建、调研、审查、学习和事务操作卡可在遇到具体技术问题时查阅。多票缺少资源时查<a href="#c09">排期说明</a>，需要练习证据采集时用<a href="#c12">离线同步实验</a>。</p></section><section class="chapter" id="c05"><div class="cap">05</div><h2 id="c05-_1">从规格到验收</h2>
 <p><code>$sugar-spec</code> 把谈妥的目标、范围、行为和验收条件写成可交接的规格。例子见<a href="#specs-workflow">当前工作流 spec</a>。</p>
-<h3 id="c05-_2">一张开发票怎样走通</h3>
+<h3 id="c05-_2">登记与查询需求</h3>
+<p>项目明确启用且当前授权写项目记录时，按功能登记明确改进。先查询活跃、归档和已有 Task。独立能力用 Spec，简单 Bug 或小改用现有 Task，行为偏差回链原 Spec 条款。初稿可只有元数据和原始诉求摘要。登记本身授权的是记录动作。普通聊天要遵循此流程，项目需主动配置入口指令。</p>
+<p><a href="#spec-lifecycle">Spec 生命周期</a>提供启用示例、create、query、sync、validate 命令及兼容边界。索引可由原文件重建，归档保留原号。Spec 关闭须有明确验收证据。</p>
+<h3 id="c05-_3">一张开发票怎样走通</h3>
 <ol>
 <li>读关联 spec、相关 ADR 与用词约定。从一个用户可见的行为开始，确认在哪个公开接口观察结果。</li>
 <li>单项工作交 <code>$sugar-implement</code>。整份 spec 已有带阻塞依赖的票时，交 <code>$sugar-implement-spec</code>，从前置条件已满足的票开始集成。</li>
@@ -1215,13 +1219,13 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <li>用 <code>$sugar-review</code> 从基线查看变更，分别汇报对照规范和对照 spec 的发现。再用 <code>$sugar-codebase</code> 检查结构、可测性和接口，把值得进一步讨论的候选记入问题或待办。</li>
 <li>用 <code>$sugar-refine</code> 回看原始记录。反复手工做的机械检查可以变成工具；待继续论证的建议记为问题，有明确完成条件的行动记入待办。</li>
 </ol>
-<h3 id="c05-_3">验收没通过，回到哪一步</h3>
+<h3 id="c05-_4">验收没通过，回到哪一步</h3>
 <ul>
 <li><strong>实现错误</strong>。需求已明确，重试仍然新增记录。把失败样本交给 <code>$sugar-implement</code>，用同一个用例验证修复。</li>
 <li><strong>约定缺失</strong>。两个账户可能复用编号，规格没有说明是否隔离。先用 <code>$sugar-domain-modeling</code> 区分账户与来源，再用 <code>$sugar-decide</code> 明确取舍，由 <code>$sugar-spec</code> 更新条款。</li>
 <li><strong>证据不足</strong>。只看过本地列表，缺少接收端数据。先补查证据，不能由本地数量推断远端已去重。</li>
 </ul>
-<h3 id="c05-_4">一条可验证的要求</h3>
+<h3 id="c05-_5">一条可验证的要求</h3>
 <p>“处理重复同步”仍缺判断依据。先与使用者确定“同来源编号再次到达，更新原对象”。在 ADR 写清为何选择这个身份规则，在 spec 标出它适用的范围。在公开的同步入口重放两次，接收端应只有一个稳定标识。若实现时发现不同账户复用来源编号，带着两个真实样本回到讨论，再更新受影响的条款。</p></section><section class="chapter" id="c06"><div class="cap">06</div><h2 id="c06-_1">调研与决策 · 让证据改变选择</h2>
 <blockquote>
 <p>需要查证竞争方案或形成选型依据时按需查阅。当前讨论流程见<a href="#c01">从一个真实问题开始</a>。</p>
@@ -1689,7 +1693,7 @@ python3 tests/test_plan.py
 <p>运行目录按类别、技能、任务隔离。新任务使用唯一目录。可重建数据放在 <code>cache</code>，一次性文件放在 <code>tmp</code>，清理时保留源稿、用户修改和未交付成果。</p>
 <p>工程状态由项目或工单维护，外部系统状态以授权回读为准，知识材料和文献引用按项目约定管理。日记只保留当天时间盒、结果和链接。不要让同一状态在三处都可编辑。若笔记与外部系统不一致，保留差异并按实际权威来源对账，先判断哪一边是用户有意的新改动。</p>
 <h4 id="c11-_3">记录与验证</h4>
-<p>需求与验收条件归 SPEC，任务进展归 TODO，缺陷与复验归 ISSUE，重要决定归 ADR，术语归项目唯一 GLOSSARY.md。所有位置沿用 .sugar/project.md 与既有项目约定。</p>
+<p>需求与验收条件归 SPEC，任务进展归 TODO，启用登记的项目按 <a href="#spec-lifecycle">Spec 生命周期</a>分流缺陷并引用验证证据，重要决定归 ADR，术语归项目唯一 GLOSSARY.md。所有位置沿用 .sugar/project.md 与既有项目约定。</p>
 <p>验证日志按任务保存，在 TODO 或 ISSUE 中引用命令、版本、输入、预期及实测结果。跨会话更新 TODO 的进展和下一步，引用已有原件。历史示例中的工作单仅保留为回归资料。</p>
 <h4 id="c11-_4">交接前与恢复后</h4>
 <p>结束时留下工作号、当前阶段、日期时区、唯一负责人、必读原件、未决项、正在运行的作业、部分写入和解锁条件。下一步必须可执行，最好给一条只读命令及预期。恢复时先核规则和权限，再核版本与外部回执，最后复跑最小检查。接手者应能在不读旧聊天的情况下说出“不能做什么、已排除什么、现在做哪一件”。</p>
@@ -2371,7 +2375,7 @@ python3 tools/install.py --bundle design-interview
 python3 -B -m unittest discover -s tests
 </code></pre>
 <p>文件指纹位于包根的 <code>CHECKSUMS.sha256</code>。外部动作的授权、资料可见范围和交付证据仍取自各项目约定。发布新的教学实例时，应确认内容适合随包公开。</p></section><section class="chapter" id="c17"><div class="cap">17</div><h2>项目记录与术语</h2><div id="records"><h2 id="records-_1">讨论中怎样留档</h2>
-<p>先按<a href="#records-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>在当前项目里，沿用已有文档目录和命名。首次有内容时再建相应文件。每轮结束只记这轮新增或改变的内容。短暂的猜想留在对话里，确定会影响方案的分歧才进入记录。</p>
 <h3 id="records-_2">项目术语表</h3>
 <p>全项目共用一份 <code>GLOSSARY.md</code>，默认位于项目根目录。先查已有条目，按项目唯一 GLOSSARY.md维护术语、定义、项目约定或实例、出处。核实专业词义后补充原文与来源，项目内确认的特殊含义记在同一行。遇到同名异义时注明适用领域。</p>
@@ -2406,47 +2410,14 @@ python3 -B -m unittest discover -s tests
 <p>每个模板都包含可复制的索引行和详情正文。讨论、审查或实施中都可以直接使用对应模板。</p>
 <p>例如讨论同步工具时，“同名记录是否代表同一对象”可以作为 ISSUE。“取两个同名对象查源系统标识”可以作为 TODO。有了证据并决定用哪个标识后，再记 ADR，并写明 spec 中身份判定条款的变化。三种条目可以单独出现。</p>
 <h3 id="records-_3">从记录到规格</h3>
-<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p><details id="records-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
-
-约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
-| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
-
-每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
-
-## 其他技能如何使用
-
-读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
-
-若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
-
-## 其他资产
-
-同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
-| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
-| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
-
-共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
-
-```gitignore
-/.sugar/work/
-/.sugar/outputs/
-/.sugar/reports/
-/.sugar/cache/
-/.sugar/tmp/
-```
-</pre></details></div><div id="spec-template"><h2 id="spec-template-_1">规格 ·〈要交付的能力〉</h2>
-<h3 id="spec-template-_2">问题与目标</h3>
+<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p></div><div id="spec-template"><h2 id="spec-template-_1">规格 ·〈要交付的能力〉</h2>
+<p>按 <a href="#spec-lifecycle">Spec 生命周期</a>查询和复用编号。登记初稿保留工具生成的元数据和原始诉求摘要即可，以下章节按需扩展。</p>
+<h3 id="spec-template-_2">原始诉求摘要</h3>
+<h3 id="spec-template-_3">关键变更</h3>
+<p>记录日期、确认的变化、原因及受影响条款。</p>
+<h3 id="spec-template-_4">问题与目标</h3>
 <p>谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。</p>
-<h3 id="spec-template-_3">约定的行为</h3>
+<h3 id="spec-template-_5">约定的行为</h3>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2457,13 +2428,13 @@ python3 -B -m unittest discover -s tests
 </thead>
 <tbody>
 <tr>
-<td>REQ-1</td>
+<td>REQ-01</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="spec-template-_4">验收与测试</h3>
+<h3 id="spec-template-_6">验收与测试</h3>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2475,15 +2446,17 @@ python3 -B -m unittest discover -s tests
 </thead>
 <tbody>
 <tr>
-<td>验收条件 1</td>
-<td>REQ-1</td>
+<td>AC-01</td>
+<td>REQ-01</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="spec-template-_5">实施交接</h3>
-<p>链接所用的术语、ADR、已知问题及已有工作票。记录尚待确认的选择、受影响条款与依赖。新发现改变预期行为时，回到讨论确认后更新这份 spec。</p></div><div id="glossary"><h2 id="glossary-_1">项目术语表</h2>
+<h3 id="spec-template-_7">实施交接</h3>
+<p>链接所用的术语、ADR、已知问题及已有工作票。记录尚待确认的选择、受影响条款与依赖。新发现改变预期行为时，回到讨论确认后更新这份 spec。</p>
+<h3 id="spec-template-_8">验收结果</h3>
+<p>按 AC 编号记录验收结论和证据位置，关闭时填入元数据 acceptance。</p></div><div id="glossary"><h2 id="glossary-_1">项目术语表</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2537,8 +2510,154 @@ python3 -B -m unittest discover -s tests
 <td><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 §9.2.2</a></td>
 </tr>
 </tbody>
-</table></div></div><div id="adr-template"><h2 id="adr-template-_1">决策记录模板</h2>
-<p>先按<a href="#adr-template-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+</table></div></div><div id="spec-lifecycle"><p>﻿# Spec 登记与生命周期</p>
+<h3 id="spec-lifecycle-_1">登记与写入授权</h3>
+<p>在项目根查阅 <a href="#project-settings">项目设置</a>。仅当项目明确启用登记且当前有项目记录写入授权时，用户明确提出改进即登记。纯问题、仅讨论、只读请求和不确定建议留在对话。登记授权独立于开发、提交和推送授权。普通聊天需项目主动将下方示例加入其已有入口指令，工具按需调用。</p>
+<blockquote>
+<p>处理本项目的用户反馈时，先看 .sugar/project.md。已启用且本次有项目记录写入授权时，按 sugar-assets 的 Spec 登记规则逐项处理明确改进。仅讨论、只读、提问或仍不确定时，在对话中记录去向。登记后按用户授权的范围继续。</p>
+</blockquote>
+<h3 id="spec-lifecycle-_2">逐项分流</h3>
+<p>先查权威索引，含活跃、归档和已有 Task。用能力、场景和预期结果检索，仅打开候选记录及相关条款；旧索引缺失时才读各候选标题与元数据。先按可独立验收的功能拆分，再逐项决定：</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>事项</th>
+<th>去向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新能力或需独立验收的升级</td>
+<td>创建或复用 Spec，初稿只需元数据和原始诉求摘要</td>
+</tr>
+<tr>
+<td>简单明确的 Bug 或小改</td>
+<td>复用项目 Task，独立记录可标 Bug 或优化</td>
+</tr>
+<tr>
+<td>已有规格的行为偏差</td>
+<td>找到原 Spec 和受影响条款，链接已有 Task 或写入该项目的 Task</td>
+</tr>
+<tr>
+<td>同一诉求</td>
+<td>复用已有 Spec 或 Task，包括已归档候选</td>
+</tr>
+<tr>
+<td>对原能力的补充</td>
+<td>更新原 Spec，保留原始诉求与关键变更，补条件与验收</td>
+</tr>
+<tr>
+<td>与现有约定冲突</td>
+<td>标出冲突条款和决定点，待确认；保留现行约定</td>
+</tr>
+<tr>
+<td>暂缓或未授权写入</td>
+<td>在清单列去向和原因；经授权登记的暂缓 Spec 可用 deferred</td>
+</tr>
+</tbody>
+</table></div>
+<p>已有 Issue 可作证据链接。同一诉求、偏差或行动在 Spec 或 Task 记录后，避免再开 Issue。合并保留各原号并记录去向；拆分的新 Spec 引用来源编号和所继承的条款，原记录保留拆分去向；独立升级另建 Spec。使用本地 REQ-01、AC-01 编号，跨文件带上 SPEC 编号。关键变更记日期、原约定、新约定、原因和受影响条款。</p>
+<p>梳理、移交和交付都逐项列原诉求、去向、编号或未写原因、下一步。暂缓、冲突与未写同样列出。登记完成后只执行当前明确授权的工作。</p>
+<h3 id="spec-lifecycle-_3">状态与归档</h3>
+<p>从 draft、discussing、ready 到 implementing、verifying、done，按证据更新状态；deferred 和 cancelled 分别记录暂缓和取消的原因。ready 表示行为和验收条件已确认，implementing 表示有实施证据，verifying 表示进入验收。索引展示 Task 的原始状态；仅在项目定义足以可靠确定 Spec 状态时才推导，Task 全部完成只提供实施进度。done 需要显式验收结论和证据位置，例如 AC-01 对应的验收记录或测试报告。保留未验证的条款和理由。</p>
+<p>归档时在原文件标记 archived，保留编号、正文、状态和链接。已取消或已交付的记录原地保留。重新激活时清除标记并按事实更新状态。项目内编号由主协调者统一分配，保留原文件来保留号段；禁止删除旧记录或复用号码。分支各自创建前先从协调者领取编号，通过协调者串行登记，或让协调者先登记草稿再从包含草稿的提交开分支。</p>
+<h3 id="spec-lifecycle-_4">随套件分发的工具</h3>
+<p>Python 3.10+。在项目根调用下列脚本，命令中的路径指向实际套件或已安装的 sugar-assets。可通过命令前的全局参数 --project 指定项目根。</p>
+<pre><code class="language-text">python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py query 登录
+python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py create --write --key login-timeout --title 登录超时提示 --summary "超时后提示重试，保留输入"
+python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py sync --write
+python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py validate
+python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py validate --baseline 左分支 --baseline 右分支
+</code></pre>
+<ul>
+<li>query 优先使用精简 JSON 索引，同时查询活跃、归档和任务。索引未生成时读取本地记录。索引可能滞后，写入前核对候选原文或经授权同步。key 由主协调者按同一功能选稳定值；create 对完全相同 key 返回原记录，语义重复与冲突由调用者先查证。</li>
+<li>create 只负责新 Spec 草稿。Task 写回项目已有入口。create 和 sync 要求启用及 --write，确认当前请求允许写这些记录后传入。新 Spec 文件通过同目录暂存和独占硬链接发布，所用本地文件系统需支持硬链接。重跑同一 key 可恢复中断的登记。留存的 .tmp 是可清理暂存文件，确认没有正在执行的写入后处理。</li>
+<li>sync 从原地 Spec 元数据和既有 Task 原记录重建 SPEC-index.md、SPEC-archive.md 和 SPEC-index.json。每文件原子发布；中断或合并后重新运行 sync 使三份视图一致。发现用户自有同名索引时停下，确认并配置独立的生成索引路径，保留原索引。多人合并时以两侧真源为准，解决冲突后执行 validate 并重建视图。</li>
+<li>validate 检查编号、身份、关键元数据、继承引用、验收证据字段、Task 引用和未解合并冲突。两个 --baseline 参数分别指向合并前的分支，检查同一编号在任一侧被删除或换身份。需要消除分支撞号时，由协调者确认保留哪个编号，对尚未合入主线的另一记录分配新号并修正引用。create 可带 --baseline 检查已提交的已知号段。生成索引能重建，保留原文件和 Git 历史。</li>
+<li>旧 SPEC-编号文件或同号一级标题参与查询和编号保留，未知状态保持未知。工具读取现有单文件一票的 TODO-编号或 TASK-编号，支持模板中的状态和关联行；自定义单文件清单、外部跟踪器、仅索引留存的编号及其他格式，按实际入口人工核对与汇报。配置目录须覆盖整个活跃和归档范围。启用前先核对路径、编号及索引，另获授权才迁移或补结构化元数据。</li>
+</ul>
+<h3 id="spec-lifecycle-_5">元数据</h3>
+<p>create 生成标题、单行 JSON 注释和原始诉求摘要。按项目已有格式扩展正文。保留 id、uid、key，title 用于索引。修改 state 或 archived 后同步；done 必填 acceptance，人工确认其覆盖实际验收条款。合并、拆分后的继承方可补 inherits 数组，如 ["SPEC-001#REQ-01"]，来源正文也记录去向。完整格式参见<a href="#spec-template">规格模板</a>。</p></div><div id="project-settings"><h2 id="project-settings-sugar">SUGAR 项目记录位置</h2>
+<p>约定文件为工作项目根目录的 <code>.sugar/project.md</code>。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>用户选择</th>
+<th>权威入口</th>
+<th>详情位置或写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TODO</td>
+<td>沿用</td>
+<td>planning/tasks.md</td>
+<td>在同一文件的“进行中”和“完成”小节更新</td>
+</tr>
+<tr>
+<td>ISSUE</td>
+<td>沿用</td>
+<td>engineering/issues/README.md</td>
+<td>engineering/issues/ 下每个问题一份 Markdown</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>迁移完成</td>
+<td>docs/adr/ADR-index.md</td>
+<td>docs/adr/ADR-编号.md，保留原编号</td>
+</tr>
+</tbody>
+</table></div>
+<p>每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。</p>
+<h3 id="project-settings-_1">其他技能如何使用</h3>
+<p>读写项目记录前，先查工作项目根目录的 <code>.sugar/project.md</code>，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。</p>
+<p>若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 <code>$sugar-check</code> 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。</p>
+<h3 id="project-settings-_2">其他资产</h3>
+<p>同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：</p>
+<div class="tableWrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>用户选择</th>
+<th>权威入口</th>
+<th>详情位置或写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPEC</td>
+<td>沿用</td>
+<td>design/specs/</td>
+<td>每个功能一个文件</td>
+</tr>
+<tr>
+<td>GLOSSARY</td>
+<td>沿用</td>
+<td>GLOSSARY.md</td>
+<td>更新现有词条</td>
+</tr>
+<tr>
+<td>outputs</td>
+<td>沿用</td>
+<td>build/figures/</td>
+<td>绘图传 --outputs build/figures</td>
+</tr>
+</tbody>
+</table></div>
+<p>共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。</p>
+<pre><code class="language-gitignore">/.sugar/work/
+/.sugar/outputs/
+/.sugar/reports/
+/.sugar/cache/
+/.sugar/tmp/
+</code></pre>
+<h3 id="project-settings-spec">启用 Spec 登记工具</h3>
+<p>先核对现有 Spec、归档、Task 和索引布局。经项目确认后，在 .sugar/project.md 加一个配置块。enabled 设为 true 表示选择该流程；每次写入仍需当前授权。省略路径时用项目默认位置，沿用实际位置时显式填写。</p>
+<pre><code class="language-sugar-spec">{"enabled": true, "specs": "docs/specs", "tasks": "docs/todos", "indexes": "docs/specs"}
+</code></pre>
+<p>specs 指向包含活跃和归档文件的共同目录，tasks 指向既有本地镜像的一票一文件目录，indexes 可指向单独的生成视图目录。已存在的表格与配置块应一致。非默认编号、索引独有历史或自定义记录结构先从原入口核对；参见 <a href="#spec-lifecycle">Spec 登记与生命周期</a>。</p></div><div id="adr-template"><h2 id="adr-template-_1">决策记录模板</h2>
+<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/adr/ADR-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ADR-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="adr-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
@@ -2571,45 +2690,8 @@ python3 -B -m unittest discover -s tests
 | | | |
 
 讨论早于 spec 时，先记录预期影响，形成 spec 后补链接。
-</code></pre><details id="adr-template-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
-
-约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
-| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
-
-每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
-
-## 其他技能如何使用
-
-读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
-
-若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
-
-## 其他资产
-
-同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
-| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
-| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
-
-共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
-
-```gitignore
-/.sugar/work/
-/.sugar/outputs/
-/.sugar/reports/
-/.sugar/cache/
-/.sugar/tmp/
-```
-</pre></details></div><div id="issue-template"><h2 id="issue-template-_1">问题记录模板</h2>
-<p>先按<a href="#issue-template-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+</code></pre></div><div id="issue-template"><h2 id="issue-template-_1">问题记录模板</h2>
+<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/issues/ISSUE-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ISSUE-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="issue-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
@@ -2624,7 +2706,7 @@ python3 -B -m unittest discover -s tests
 状态：待核实 / 处理中 / 已解决
 
 ## 现象与证据
-触发条件、预期、实际结果和原始材料位置。需求类问题记录使用情境和缺少的能力。
+触发条件、预期、实际结果和原始材料位置。明确改进按 [Spec 生命周期](../references/spec-lifecycle.md)分流到 Spec 或 Task，已有 Issue 可作证据。
 
 ## 影响与解决条件
 谁受到影响？从哪个入口观察到什么变化，就可以关闭该问题？
@@ -2633,45 +2715,8 @@ python3 -B -m unittest discover -s tests
 相关 spec 条款、ADR 或 TODO：
 
 解决后补验证结果和证据位置：
-</code></pre><details id="issue-template-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
-
-约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
-| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
-
-每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
-
-## 其他技能如何使用
-
-读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
-
-若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
-
-## 其他资产
-
-同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
-| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
-| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
-
-共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
-
-```gitignore
-/.sugar/work/
-/.sugar/outputs/
-/.sugar/reports/
-/.sugar/cache/
-/.sugar/tmp/
-```
-</pre></details></div><div id="todo-template"><h2 id="todo-template-_1">待办记录模板</h2>
-<p>先按<a href="#todo-template-source-74e8f97d72b0">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
+</code></pre></div><div id="todo-template"><h2 id="todo-template-_1">待办记录模板</h2>
+<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
 <p>先查项目的 <code>docs/todos/TODO-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>TODO-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
 <h3 id="todo-template-_2">索引</h3>
 <p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
@@ -2685,6 +2730,8 @@ python3 -B -m unittest discover -s tests
 
 状态：待办 / 进行中 / 已完成
 
+类型：
+
 对应 ISSUE 或 spec 条款：
 
 前置或阻塞（如有）：
@@ -2697,44 +2744,8 @@ python3 -B -m unittest discover -s tests
 
 ## 完成结果
 实际交付物、验证结论和证据位置：
-</code></pre><details id="todo-template-source-74e8f97d72b0"><summary>skills/sugar-assets/references/project-settings.md</summary><pre># SUGAR 项目记录位置
-
-约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
-| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
-
-每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
-
-## 其他技能如何使用
-
-读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
-
-若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
-
-## 其他资产
-
-同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
-
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
-|---|---|---|---|
-| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
-| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
-| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
-
-共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
-
-```gitignore
-/.sugar/work/
-/.sugar/outputs/
-/.sugar/reports/
-/.sugar/cache/
-/.sugar/tmp/
-```
-</pre></details></div><div id="adr-adr-001"><h2 id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</h2>
+</code></pre>
+<p>使用 <a href="#spec-lifecycle">Spec 生命周期</a>工具时，已有 Task 的类型可填 bug 或 optimization，同一行的关联字段填 SPEC-编号及适用条款。</p></div><div id="adr-adr-001"><h2 id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</h2>
 <p>状态：已采纳。决策依据为项目维护者在本轮对工作习惯和首版范围的明确要求。</p>
 <h3 id="adr-adr-001-_1">事实与判断</h3>
 <p>在提交 <code>f7f9186</code> 中，<code>skills/sugar/SKILL.md</code> 按交付类型组织六条路线，每条路线再按 S、U、G、A、R 展开。用户反馈这增加了两层选择，并说明自己通常从 grilling 开始，在追问、优化提示词和学习词汇之间往返，形成 spec 后才实施。</p>
@@ -2781,7 +2792,15 @@ python3 -B -m unittest discover -s tests
 <p>状态：已采纳。</p>
 <p>真实工程适合检验算法，也可能含非公开数据。只把明确允许的目录纳入发布，基准从仓库单向引用技能。增加发布入口必须更新清单并审查内容。</p></div><div id="adr-adr-009"><h2 id="adr-adr-009-adr-009">ADR-009　独立验证设计约束</h2>
 <p>状态：已采纳。</p>
-<p>复用生成器作判据会重复相同错误。使用独立不变量、冻结输入和变异测试。允许共享基础类型，禁止校验器重新调用被检算法作为唯一依据。</p></div><div id="adr-adr-index"><h2 id="adr-adr-index-_1">决策索引</h2>
+<p>复用生成器作判据会重复相同错误。使用独立不变量、冻结输入和变异测试。允许共享基础类型，禁止校验器重新调用被检算法作为唯一依据。</p></div><div id="adr-adr-010"><p>﻿# ADR-010 · 以功能规格承接项目需求登记</p>
+<p>状态：已采纳</p>
+<p>适用范围：SUGAR 套件可选的 Spec 生命周期与本地索引。</p>
+<h3 id="adr-adr-010-_1">要决定什么</h3>
+<p>让散落在对话中的明确改进可追踪、可验收，同时沿用既有项目记录。</p>
+<h3 id="adr-adr-010-_2">选择与理由</h3>
+<p>使用按功能验收的 Spec 草稿作为需求入口，明确的小改和 Bug 沿用 Task。项目显式启用且当前授权写入才登记。Spec 原文件保留身份、状态和验收证据，Task 原记录保留实施进度。索引从真源重建，逻辑归档保留原号。由协调者分配编号，所以跨分支合并仍须核对两侧身份。关闭以明确验收为准。</p>
+<h3 id="adr-adr-010-_3">验收</h3>
+<p>在合成项目回放七项去向，核对拒写、去重、并发、归档、撞号和未验不关闭。另核对重复同步与用户索引保护。执行 python tests/test_spec_lifecycle.py 和 python tools/check.py --quick。</p></div><div id="adr-adr-index"><h2 id="adr-adr-index-_1">决策索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2834,6 +2853,11 @@ python3 -B -m unittest discover -s tests
 <tr>
 <td><a href="#adr-adr-009">ADR-009</a></td>
 <td>独立验证设计约束</td>
+<td>已采纳</td>
+</tr>
+<tr>
+<td><a href="#adr-adr-010">ADR-010</a></td>
+<td>以功能规格承接项目需求登记</td>
 <td>已采纳</td>
 </tr>
 </tbody>
@@ -4159,7 +4183,7 @@ const skills={
  grilling:['分轮追问','方案和仍有争议的假设','逐轮追问离线同步方案中尚未解决的选择，每题给出推荐理由。',7,['decide','spec']],
  'grill-with-docs':['访谈并记录决定','问题、项目上下文与已有文档','与我讨论双向同步的冲突处理规则，边讨论边记录术语，必要时提议建立 ADR。',7,['spec']],
  'domain-modeling':['整理领域模型','领域概念、业务规则和边界案例','核对“来源编号”和“记录身份”的区别，将已确认的定义写入项目术语表。',15,['spec','decide']],
- spec:['形成可验收的规格','已确认的行为、范围和分歧','把已确定的同步行为收成一份规格，给需求编号并列出可观察的验收条件。',5,['to-tickets','implement-spec','implement']],
+ spec:['形成可验收的规格','登记草稿、已确认的行为与验收目标','先查已有登记，再把已确定的同步行为补进原规格，保留编号并列出可观察的验收条件。',5,['to-tickets','implement-spec','implement']],
  'to-tickets':['拆分工作票','已确认规格、验收与代码入口','按已确认规格拆分可独立验收的工作票，记录依赖和就绪状态。',5,['implement-spec','implement']],
  implement:['实施单项改动','一张工作票或明确的局部改动','按工作票修复重复创建记录的问题，验证原始失败能否重现及修复。',5,['review','tdd']],
  'implement-spec':['集成交付完整规格','需求规格、多张工作票和依赖','根据现有 spec 拆解依赖，安排实施与集成，逐条核对验收证据。',8,['review']],
