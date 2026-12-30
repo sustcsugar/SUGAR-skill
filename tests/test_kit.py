@@ -1,5 +1,6 @@
 """从交付根目录执行 python3 -B tests/test_kit.py。只使用标准库和临时目录。"""
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -60,6 +61,7 @@ class Kit(unittest.TestCase):
     def test_skills(self):
         names = {p.parent.name for p in SKILLS.glob('*/SKILL.md')}
         self.assertEqual(names, {
+            'sugar-in-your-own-words',
             'sugar-decide', 'sugar-research', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd', 'sugar-to-tickets',
             'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine',
@@ -98,6 +100,13 @@ class Kit(unittest.TestCase):
                 continue
             self.assertEqual([x.split(':',1)[0] for x in header.strip().splitlines()], ['name','description','disable-model-invocation'])
             self.assertIn('disable-model-invocation: true',header)
+
+    def test_in_your_own_words(self):
+        name = 'sugar-in-your-own-words'
+        self.assertEqual(json.loads((BASE/'skills.json').read_text(encoding='utf8'))['skills'][name], {})
+        self.assertIn('Use for /'+name+'.', (SKILLS/name/'SKILL.md').read_text(encoding='utf8'))
+        self.assertIn('allow_implicit_invocation: false', (SKILLS/name/'agents/openai.yaml').read_text(encoding='utf8'))
+        self.assertIn('`$'+name+'`', (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8'))
 
     def test_research_graph(self):
         root = (SKILLS/'sugar-research').resolve()

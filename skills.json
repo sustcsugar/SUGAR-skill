@@ -113,7 +113,8 @@
       "required": [
         "sugar-assets"
       ]
-    }
+    },
+    "sugar-in-your-own-words": {}
   },
   "bundles": {
     "hardware-design": [

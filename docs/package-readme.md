@@ -1,6 +1,6 @@
 # SUGAR　{{VERSION}}
 
-本版包含 22 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
+本版包含 23 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
 
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：
 
@@ -18,6 +18,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 澄清一个取舍，留下决定及依据 | `$sugar-decide` |
 | 核查观点、追溯来源、调研领域或比较方案证据 | `$sugar-research` |
 | 得到一条更准确、可直接发送的提示词 | `$sugar-sharpen` |
+| 让助手用自己的话复述你的目标和要解决的问题，核对理解是否一致 | `$sugar-in-your-own-words` |
 | 学习专业词汇，用核实的概念重述问题 | `$sugar-reframe` |
 | 把已确认的讨论整理成规格 | `$sugar-spec` |
 | 实施一张票或一项明确改动 | `$sugar-implement` |

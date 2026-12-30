@@ -36,5 +36,14 @@
       "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
       "agents/openai.yaml": "cf36abc8b965b9f91b1f5d2ffccbde94112baa3ab56406bd68715ed6f51f9126"
     }
+  },
+  "sugar-in-your-own-words": {
+    "upstream": "in-your-own-words",
+    "version": null,
+    "license": null,
+    "sha256": {
+      "SKILL.md": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+      "agents/openai.yaml": "7e951e9e31a49fd920ff8373952b1559be030916336f2abb13c6a92b9a4d4d30"
+    }
   }
 }

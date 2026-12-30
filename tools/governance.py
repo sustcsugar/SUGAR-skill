@@ -37,6 +37,7 @@ def verify():
             raw=f.read_bytes().replace(b'\r\n',b'\n')
             if key=='SKILL.md':
                 raw=raw.replace(('name: '+name+'\n').encode(),('name: '+record['upstream']+'\n').encode(),1)
+                raw=raw.replace(('Use for /'+name+'.').encode(),('Use for /'+record['upstream']+'.').encode(),1)
                 for dep in data['skills'][name].get('required',[]):
                     if dep not in manifest:
                         continue

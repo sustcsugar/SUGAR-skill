@@ -1,0 +1,5 @@
+interface:
+  display_name: "sugar-in-your-own-words"
+  short_description: "Restate the user's goals and the problem they want to solve"
+policy:
+  allow_implicit_invocation: false
