@@ -18,7 +18,7 @@ CI 对提交和合并请求运行发布和项目基准。手动开发先运行 q
 
 硬件绘图使用组件键和 glyph 选择图元，分类名称用于展示。改动分类时在图鉴和编辑器检查英文与旧中文关键词、时钟周期、实例与端口、编辑保存、灰度和导出。测试使用同一份输入，分开比较画布与查看器控件。
 
-数字 IC 和 Verilog 技能引用公开标准、风格指南和诊断手册。仓库包含评审问题与通用示例，标准原文和外部工具不随技能分发。项目要求和核准的豁免优先。规则编号属于本套件，正式引用应核对适用版本、来源和许可。术语模板沿用本项目在 20f9fe3 引入的单表约定。英文表头和示例属于本地适配，清单指纹只校验本地内容，保留未知的上游版本和许可字段，外部分发前须核实。
+数字 IC 和 Verilog 技能引用公开标准、风格指南和诊断手册。仓库包含评审问题与通用示例，标准原文和外部工具不随技能分发。项目要求和核准的豁免优先。规则编号属于本套件，正式引用应核对适用版本、来源和许可。术语模板沿用本项目在 20f9fe3 引入的单表约定。英文表头和示例属于本地适配，清单指纹只校验本地内容。
 
 Token 报表使用本机选定的 DSH 日志。明文 JSONL 只需 Python 3.10+。压缩日志使用 Python 3.14+ 内置模块或早期版本已有的 zstandard。套件开发依赖会为旧版 Python 声明压缩库。快速检查调用 scripts/test_report.py 的合成样本，覆盖默认代号、工作区范围、重复与损坏事件、数量单位和压缩依赖。禁止将个人日志、标识符映射和本机绝对路径写入公开示例。手册源文件修正后重建站点，站点测试会检查常见工作站路径。
 
@@ -50,7 +50,9 @@ skills.json 声明必需依赖 required、可选依赖 optional 和组合 bundle
 
 通用样例放在技能目录内。独立基准放在 benchmarks/hardware/项目名，项目私有数据放在受 Git 忽略的 projects。仓库中已有的通用示例仅按 tools/release.py 白名单发布。禁止将客户资料置于任何发布路径，合并前人工核对来源、再分发许可、隐私和硬件语义。自动检查不能证明文件不含敏感信息。
 
-vendor/manifest.json 记录上游名称和标准化换行后的 SHA-256。上游版本与许可证未知时保留 null，发布前需自行核实授权。升级时从可信上游逐项比对，替换技能名和必需调用名，保留领域建模技能的一份项目术语表和带前缀索引约定，对需要资产约定的入口保留 `Call the Skill tool for "sugar-assets".` 和对应 required 依赖，审查后更新指纹。上游 grill-with-docs 保留 disable-model-invocation，官方 quick_validate 不接受此字段。保留原文的例外不能表述为官方校验通过。
+[上游清单](../vendor/manifest.json) 记录上游名称、可复核的对照版本 `reference`、许可原文 `license_url` 和本地文件标准化换行后的 SHA-256。`version` 仅在能确认实际导入版本时填写。访谈、追问和领域建模四项对照 [Matt Pocock 的技能库](https://github.com/mattpocock/skills/tree/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills)，目标复述对照 [Lauren Tan 的 pstack](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/harness/pstack/claude-code/skills/in-your-own-words)。这些上游文件以 MIT 授权。保留每个技能目录内的 `LICENSE`，使单独安装、组合包和整包均携带声明。项目采用带前缀的技能名与显示名、显式依赖和单表术语约定。这些许可只适用于对应上游材料。
+
+新引入第三方材料前核实授权并随代码保存相应声明。升级时从可信上游逐项比对，替换技能名和必需调用名，保留领域建模技能的一份项目术语表和带前缀索引约定，对需要资产约定的入口保留 `Call the Skill tool for "sugar-assets".` 和对应 required 依赖，审查后更新指纹。上游 grill-with-docs 保留 disable-model-invocation，官方 quick_validate 不接受此字段。保留原文的例外不能表述为官方校验通过。
 
 dist/CHECKSUMS.sha256 列出当前发布的版本化套件、网站部署包、独立包和组合包。旧 outputs 下手工归档仅用于追溯，不是发布入口。按清单选择文件，不发布整个工作目录。
 

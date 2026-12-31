@@ -30,6 +30,8 @@ def verify():
     manifest=json.loads((ROOT/'vendor/manifest.json').read_text(encoding='utf8'))
     for name,record in manifest.items():
         folder=ROOT/'skills'/name
+        if record.get('license') and 'LICENSE' not in record['sha256']:
+            raise ValueError('Missing license fingerprint '+name)
         actual={}
         for f in folder.rglob('*'):
             if not f.is_file():continue

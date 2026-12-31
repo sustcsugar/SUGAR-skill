@@ -1,3 +1,4 @@
+import json
 import unittest
 from install import registry,resolve_skills
 from release import ROOT,package_files
@@ -24,6 +25,16 @@ class Governance(unittest.TestCase):
         self.assertCountEqual(required, ['sugar-assets', 'sugar-tdd', 'sugar-review',
                                          'sugar-implement', 'sugar-implement-spec', 'sugar-to-tickets'])
         self.assertIn('sugar-decide', resolve_skills(graph, ['sugar-implement'], True))
+
+    def test_vendor_notices_ship_with_skills(self):
+        files = package_files()
+        manifest = json.loads((ROOT/'vendor/manifest.json').read_text(encoding='utf8'))
+        for name, record in manifest.items():
+            with self.subTest(name=name):
+                self.assertIn('LICENSE', record['sha256'])
+                self.assertIn('skills/'+name+'/LICENSE', files)
+                self.assertRegex(record['reference'], '/tree/[0-9a-f]{40}/')
+                self.assertRegex(record['license_url'], '/blob/[0-9a-f]{40}/')
 
     def test_release(self):
         files=package_files()

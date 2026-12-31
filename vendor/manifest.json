@@ -2,48 +2,63 @@
   "sugar-grilling": {
     "upstream": "grilling",
     "version": null,
-    "license": null,
+    "license": "MIT",
     "sha256": {
       "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
-      "agents/openai.yaml": "55e4d3f041553e9815e05d52c6827a8329499198ebacdfb6df73654cf48e348c"
-    }
+      "agents/openai.yaml": "55e4d3f041553e9815e05d52c6827a8329499198ebacdfb6df73654cf48e348c",
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "reference": "https://github.com/mattpocock/skills/tree/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/productivity/grilling",
+    "license_url": "https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/LICENSE"
   },
   "sugar-domain-modeling": {
     "upstream": "domain-modeling",
     "version": null,
-    "license": null,
+    "license": "MIT",
     "sha256": {
       "ADR-FORMAT.md": "df82176fc741c1e6314222f1589fdff904a3c5d2b71ca6d7f45b89d147051108",
       "GLOSSARY-FORMAT.md": "e83bae2be6a85e076f8da82543af30109b886af19ac14896924835cc66dd5310",
       "SKILL.md": "d5f59478b769f6c68dcf9b190bec1894e1abc9db51afe6dfb7dbefcb5c808a20",
-      "agents/openai.yaml": "facef6ec8cfb225e6bd8ef16b0aa8a1341a76e7fab9cd06717a88b2e4587ad3e"
-    }
+      "agents/openai.yaml": "facef6ec8cfb225e6bd8ef16b0aa8a1341a76e7fab9cd06717a88b2e4587ad3e",
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "reference": "https://github.com/mattpocock/skills/tree/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/domain-modeling",
+    "license_url": "https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/LICENSE"
   },
   "sugar-grill-with-docs": {
     "upstream": "grill-with-docs",
     "version": null,
-    "license": null,
+    "license": "MIT",
     "sha256": {
       "SKILL.md": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
-      "agents/openai.yaml": "bf7ef7cd9447ffb5928b96354782960a50b133d1349dc32d1125263d9b1dd583"
-    }
+      "agents/openai.yaml": "bf7ef7cd9447ffb5928b96354782960a50b133d1349dc32d1125263d9b1dd583",
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "reference": "https://github.com/mattpocock/skills/tree/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/grill-with-docs",
+    "license_url": "https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/LICENSE"
   },
   "sugar-grill-me": {
     "upstream": "grill-me",
     "version": null,
-    "license": null,
+    "license": "MIT",
     "sha256": {
       "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
-      "agents/openai.yaml": "cf36abc8b965b9f91b1f5d2ffccbde94112baa3ab56406bd68715ed6f51f9126"
-    }
+      "agents/openai.yaml": "cf36abc8b965b9f91b1f5d2ffccbde94112baa3ab56406bd68715ed6f51f9126",
+      "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    "reference": "https://github.com/mattpocock/skills/tree/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/productivity/grill-me",
+    "license_url": "https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/LICENSE"
   },
   "sugar-in-your-own-words": {
     "upstream": "in-your-own-words",
     "version": null,
-    "license": null,
+    "license": "MIT",
     "sha256": {
       "SKILL.md": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
-      "agents/openai.yaml": "7e951e9e31a49fd920ff8373952b1559be030916336f2abb13c6a92b9a4d4d30"
-    }
+      "agents/openai.yaml": "7e951e9e31a49fd920ff8373952b1559be030916336f2abb13c6a92b9a4d4d30",
+      "LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e"
+    },
+    "reference": "https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/harness/pstack/claude-code/skills/in-your-own-words",
+    "license_url": "https://github.com/cursor/plugins/blob/6806285baa693aa11896f68bdb1b9d12d54ff779/harness/pstack/claude-code/LICENSE"
   }
 }
