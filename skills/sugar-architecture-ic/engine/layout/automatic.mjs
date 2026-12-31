@@ -5,8 +5,12 @@ import {audit} from '../validation/drc.mjs'
 import {projectGroups} from '../representation/projection.mjs'
 
 
-function sceneBlock({id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,type,symbol,edit,members,representation}){
-  return {id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,type,symbol,tint:edit.tint||type,members,representation}
+function sceneBlock({children,id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,type,symbol,edit,members,representation}){
+  // Dominant child function, with declaration order breaking ties.
+  const counts=new Map()
+  for(const child of children||[])counts.set(child.type,(counts.get(child.type)||0)+1)
+  const region=[...counts].sort((a,b)=>b[1]-a[1])[0]?.[0]
+  return {...(region?{region}:{}),id,parent,x,y,w,h,slot,matrix,rotation,mirror,label,detail,type,symbol,tint:edit.tint||type,members,representation}
 }
 
 // Physical placement and projection. Network geometry is assigned after all placements.
@@ -15,7 +19,7 @@ export function placePorts(ir,schema,gap){
     if(logical.errors.length)return {ok:false,errors:logical.errors}
     const model=visibleHierarchy(logical,ir.hierarchy)
     const frame=layout(model,ir,gap)
-    anchors(model)
+    anchors(model,gap===40)
     let view
     try{view=projectGroups(model,ir)}
     catch(e){return {ok:false,errors:[{code:e.message.split(' ')[0],subject:e.message}]}}

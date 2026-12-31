@@ -47,6 +47,14 @@ function* paths(e,boxes){
 }
 export function route(model,frame){
   const occupied=[],labels=[]
+  // A label on the first lane must not occupy the next lane's straight run.
+  // Keep a legal fallback when the predicted run will itself need a detour.
+  const direct=model.edges.flatMap(({src,dst,via})=>{
+    const axis=src.dir[0]?0:1
+    if(via||src.dir[axis]!==-dst.dir[axis]||src.at[1-axis]!==dst.at[1-axis]||
+      (dst.at[axis]-src.at[axis])*src.dir[axis]<=0)return []
+    return segments([src.at,dst.at])
+  })
   for(const e of model.edges){
     const boxes=obstacles(e,model.nodes)
     let best=Infinity
@@ -70,15 +78,19 @@ export function route(model,frame){
     occupied.push(...lines)
     if(!e.label)continue
     const w=textWidth(e.label,12)+12,h=20
+    let fallback
     for(const s of lines.sort((a,b)=>b.w+b.h-a.w-a.h)){
       for(const sign of [1,-1]){
         const r={x:s.x+s.w/2-w/2+(s.h?sign*(w/2+7):0),y:s.y+s.h/2-h/2-(s.w?sign*16:0),w,h}
         if(r.x<4||r.y<46||r.x+w>frame.width-4||r.y+h>frame.height-4)continue
         if([...boxes,...labels,...occupied].some(t=>overlap(r,t,3)))continue
-        e.badge=r;labels.push(r);break
+        if(direct.some(t=>overlap(r,t,5))){fallback??=r;continue}
+        e.badge=r;break
       }
       if(e.badge)break
     }
-    if(!e.badge)model.errors.push({code:'T_LABEL_SPACE',subject:e.key})
+    e.badge??=fallback
+    if(e.badge)labels.push(e.badge)
+    else model.errors.push({code:'T_LABEL_SPACE',subject:e.key})
   }
 }

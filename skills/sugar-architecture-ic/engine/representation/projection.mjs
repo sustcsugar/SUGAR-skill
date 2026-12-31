@@ -27,8 +27,8 @@ export function projectGroups(model,ir){
     const cols=mode==='ellipsis'||mode==='ends'?(o.direction==='vertical'?1:(o.head||1)+(o.tail||1)+1):o.columns||Math.ceil(Math.sqrt(members.length))
     const rows=canonical(mode)==='ellipsis'?(o.direction==='vertical'?(o.head||1)+(o.tail||1)+1:1):o.rows||Math.ceil(members.length/cols)
     const maxText=Math.max(...plan.members.map(id=>textWidth(id,13)))+16
-    const w=folded?Math.max(first.w,textWidth(plan.label+' ×'+members.length,14)+32):Math.min(right-left,Math.max(first.w,cols*maxText))
-    const h=folded?first.h:Math.min(bottom-top,Math.max(first.h,rows*32))
+    const w=first.packed?right-left:folded?Math.max(first.w,textWidth(plan.label+' ×'+members.length,14)+32):Math.min(right-left,Math.max(first.w,cols*maxText))
+    const h=first.packed?bottom-top:folded?first.h:Math.min(bottom-top,Math.max(first.h,rows*32))
     const proxy={id:plan.id,label:plan.label,type,parent,members:plan.members,representation:o,
       x:(left+right-w)/2,y:(top+bottom-h)/2,w,h,matrix:identity,edit:first.edit,detail}
     const blocked=()=>model.nodes.some(n=>n.parent===parent&&!plan.members.includes(n.id)&&overlap(n,proxy,12))

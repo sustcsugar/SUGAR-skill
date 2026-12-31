@@ -36,7 +36,9 @@ export function drawSymbol(n,p,text,rect){
       const tx=compact?x+7:cx-53,ty=compact?cy-18*scale:y+(h-(n.detail?40:22)-36)/2
       const labelX=compact?cx+24:cx,labelY=compact?head:y+h-(n.detail?31:14)
       const limit=w-(compact?58:12)
-      return art+'<g data-access="'+k+'" transform="translate('+tx+' '+ty+') scale('+scale+')">'+line(storage)+(k==='window_buffer'?'<rect x="29" y="2" width="36" height="24" stroke="'+stroke+'" stroke-width="3" fill="'+stroke+'" fill-opacity=".23"/>':'')+'</g>'+
+      const slots=k==='fifo'?Array.from({length:6},(_,i)=>
+        `<rect x="${14+i*13}" y="6" width="13" height="24" fill="${i%2?p.bg:p.line}" fill-opacity=".14"/>`).join(''):''
+      return art+'<g data-access="'+k+'" transform="translate('+tx+' '+ty+') scale('+scale+')">'+slots+line(storage)+(k==='window_buffer'?'<rect x="29" y="2" width="36" height="24" stroke="'+stroke+'" stroke-width="3" fill="'+stroke+'" fill-opacity=".23"/>':'')+'</g>'+
         text(labelX,labelY,16,n.label,p.ink,650,'middle',limit)+
         (n.detail?text(labelX,labelY+19,12,n.detail,p.muted,500,'middle',limit,'description'):'')
     }
@@ -119,10 +121,15 @@ export function drawSymbol(n,p,text,rect){
     top=9.5
     extra=mark(k==='demux'?82:38,22,'0',11)+mark(k==='demux'?82:38,50,'1',11)
     extra+=k==='clkmux'?pulse(53,41):mark(60,36,'S',11)
-  }else if(['mul','add','sub','mac','cmp'].includes(k)){
+  }else if(k==='mac'){
+    // A and B enter the product, C joins only at the accumulator.
+    start=14;end=106;top=4
+    shape=body('M14 17H52V55H14Z M68 17H106V55H68Z')
+    extra=line('M24 27L42 45 M24 45L42 27 M52 36H68L62 32 M68 36L62 40 M60 4H87V17 M77 36H97 M87 26V46')
+  }else if(['mul','add','sub','cmp'].includes(k)){
     shape=`<circle cx="60" cy="36" r="30" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
     start=60-Math.sqrt(704);end=90
-    extra=mark(60,36,({mul:'×',add:'+',sub:'−',mac:'×+',cmp:'=?'})[k],k==='mac'?20:29)
+    extra=mark(60,36,({mul:'×',add:'+',sub:'−',cmp:'=?'})[k],29)
   }else if(['and','nand'].includes(k)){
     shape=body('M26 8H66A28 28 0 0 1 66 64H26Z')
   }else if(['or','nor','xor','xnor'].includes(k)){

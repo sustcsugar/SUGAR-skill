@@ -1,4 +1,6 @@
 export {svg} from './diagram.mjs'
+import {textWidth} from '../layout/grid.mjs'
+import {blockPaint,pathInk,palettes} from '../themes.mjs'
 import {paintInstances} from '../representation/scene.mjs'
 import {identity,localSize} from '../geometry/orientation.mjs'
 import {drawSymbol} from './symbols.mjs'
@@ -28,11 +30,14 @@ export function blockRenderer(p,width,observe=()=>{}){
     return `<g transform="matrix(${matrix.join(' ')} ${cx} ${cy})">${rawBlock(n,readable)}</g>`
   }
   function rawBlock(n,text){
-    if(n.symbol)return `<g data-id="${escapeText(n.id)}" data-symbol="${n.symbol}"><title>${escapeText(n.id+' · '+n.symbol)}</title>${drawSymbol(n,p,text,rect)}</g>`
-    const [fill,border]=p[n.tint],cx=n.x+n.w/2,cy=n.y+n.h/2
-    const group=n.type==='group'
-    return `<g data-id="${escapeText(n.id)}"><title>${escapeText(n.id+' · '+n.type)}</title>${rect(n,fill,border,n.type==='bus'?2:6)}
-    ${text(group?n.x+20:cx,group?n.y+24:cy-(n.detail?10:0),16,n.label,p.ink,650,group?'start':'middle',n.w-24)}
+    const [fill,border,ink]=blockPaint(n,p).colors
+    if(n.symbol)return `<g data-id="${escapeText(n.id)}" data-symbol="${n.symbol}"><title>${escapeText(n.id+' · '+n.symbol)}</title>${drawSymbol(n,n.parent||n.type==='group'?{...p,[n.tint]:[fill,border],ink}:p,text,rect)}</g>`
+    const cx=n.x+n.w/2,cy=n.y+n.h/2
+    const group=n.type==='group',paper=p===palettes.paper
+    const centered=group&&paper
+    const size=centered&&textWidth(n.label,18)<=n.w-24?18:16
+    return `<g data-id="${escapeText(n.id)}"><title>${escapeText(n.id+' · '+n.type)}</title>${rect(n,fill,border,paper?(group||n.type==='bus'?0:4):n.type==='bus'?2:6)}
+    ${text(group&&!centered?n.x+20:cx,group?n.y+24:cy-(n.detail?10:0),size,n.label,ink,centered?700:650,group&&!centered?'start':'middle',n.w-24)}
     ${n.detail?text(cx,group?n.y+42:cy+14,12,n.detail,p.muted,500,'middle',n.w-16,'description'):''}</g>`
   }
   return {block,text,rect}
@@ -44,9 +49,14 @@ export function diagramParts(scene,p,icon=false,observe){
   function visible(b){
     const v=projections.get(b.id)
     if(!v)return block(b)
-    const [fill,stroke]=p[b.tint]
+    const [fill,stroke]=blockPaint(b,p).colors
     const cells=paintInstances(v,(r,kind)=>rect(r,kind==='memory'?p.control[0]:fill,kind==='memory'?p.control[1]:stroke,3))
-    const labels=v.cells.map(c=>text(c.x+c.w/2,c.y+c.h/2,scene.theme==='academic'?14:13,c.text,p.ink,600,'middle',c.w-4)).join('')
+    const labels=v.cells.map(c=>{
+      const emphasis=p===palettes.paper&&c.hidden&&c.h>=26&&c.w>=28
+      const roomy=p===palettes.paper&&c.h>=22&&textWidth(c.text,14)<=c.w-4
+      const size=emphasis?21:scene.theme==='academic'||roomy?14:13
+      return text(c.x+c.w/2,c.y+c.h/2,size,c.text,p.ink,emphasis?700:600,'middle',c.w-4)
+    }).join('')
     return '<g data-id="'+escapeText(b.id)+'" data-mode="'+v.mode+'"><title>'+escapeText(b.members.join(', '))+'</title>'+
       (v.mode==='stack'||v.mode==='collapsed'?'':rect(b,p.bg,stroke))+cells+labels+'</g>'
   }
@@ -61,10 +71,11 @@ export function diagramParts(scene,p,icon=false,observe){
     const [[x,y],[a,b]]=e.points,len=Math.hypot(a-x,b-y)
     return `<path transform="translate(${x} ${y}) rotate(${Math.atan2(b-y,a-x)*180/Math.PI})" d="M0 0L9 -8V-4H${len-9}V-8L${len} 0L${len-9} 8V4H9V8Z" fill="${p.group[1]}" stroke="${p.line}" stroke-width="1.2"/>`
   }
+  const marker=e=>pathInk(e,p)===p.line?'arrow':e.kind==='control'?'controlArrow':'dataArrow'
   const wire=e=>`<g data-wire="${escapeText(e.key)}"><title>${escapeText(e.key)}</title>
-    <g data-layer="wire">${e.wide&&e.points.length===2?branch(e):`<polyline points="${e.points.join(' ')}" fill="none" stroke="${p.line}" stroke-width="${e.kind==='interface'?2.8:2}" stroke-linejoin="round"
-      ${e.kind==='control'?'stroke-dasharray="6 4"':''} ${e.kind==='interface'?'marker-start="url(#arrow)"':''} marker-end="url(#arrow)"/>`}
-    </g><g data-layer="net">${e.badge?rect(e.badge,p.bg)+text(e.badge.x+e.badge.w/2,e.badge.y+10,12,e.label,p.muted,600,'middle',e.badge.w-4,'net'):''}</g></g>`
+    <g data-layer="wire">${e.wide&&e.points.length===2?branch(e):`<polyline points="${e.points.join(' ')}" fill="none" stroke="${pathInk(e,p)}" stroke-width="${e.main&&p===palettes.paper?2.8:e.kind==='interface'?2.8:2}" stroke-linejoin="round"
+      ${e.kind==='control'?'stroke-dasharray="6 4"':''} ${e.kind==='interface'?'marker-start="url(#'+marker(e)+')"':''} marker-end="url(#${marker(e)})"/>`}
+    </g><g data-layer="net">${e.badge?rect(e.badge,p.bg)+text(e.badge.x+e.badge.w/2,e.badge.y+10,12,e.label,e.main&&p===palettes.paper?pathInk(e,p):p.muted,e.main&&p===palettes.paper?700:600,'middle',e.badge.w-4,'net'):''}</g></g>`
   if(icon){
     const b=blocks[0]
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${b.w+20}" height="${b.h+20}" viewBox="${b.x-10} ${b.y-10} ${b.w+20} ${b.h+20}" font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif">${block(b)}</svg>`

@@ -21,7 +21,11 @@ const dimensionValid=n=>Number.isInteger(n)&&n>0
 export function build(source,schema,contract=null){
   const input=design(source),plan=resolveDesign(input)
   let best
-  for(const gap of plan.graph.canvas||!plan.graph.modules.length?[0]:[64,96,144,208]){
+  // Try a tight grid first. Preserve the coordinate system of saved bends.
+  const graph=plan.graph
+  const pinned=graph.connections.some(e=>e.via)
+  const gaps=graph.canvas||!graph.modules.length?[0]:pinned?[64,96,144,208]:[40,64,96,144,208]
+  for(const gap of gaps){
     const result=assemble(input,plan,schema,contract,gap)
     if(result.report.ok)return result
     if(!best||best.report.errors.length>result.report.errors.length)best=result

@@ -2,22 +2,22 @@
   "bg": "#ffffff",
   "ink": "#172c42",
   "muted": "#52667c",
-  "line": "#355474",
+  "line": "#263847",
   "compute": [
-    "#dcecff",
-    "#558ad2"
+    "#f5d7d5",
+    "#994a47"
   ],
   "memory": [
-    "#dcf5ed",
-    "#379b83"
+    "#dcecfb",
+    "#44678c"
   ],
   "bus": [
     "#ece7ff",
     "#8262cc"
   ],
   "control": [
-    "#fff0ce",
-    "#cd942d"
+    "#dfeeda",
+    "#507345"
   ],
   "interface": [
     "#d9f4fb",
