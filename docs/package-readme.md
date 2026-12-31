@@ -1,5 +1,7 @@
 # SUGAR　{{VERSION}}
 
+本包只包含 `skills/` 中的英文技能，可接收中文请求和已有中英文记录。安装命令不需要选择语言。中文技能说明和模板在源码仓库 `skills-zh/README.md` 中对照查阅。
+
 本版包含 26 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
 
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：

@@ -45,6 +45,29 @@ class InstallPaths(unittest.TestCase):
   self.assertFalse((self.target/'retired.md').exists())
   self.cli('--update','--apply')
   self.assertEqual(len(list(backups[0].parent.iterdir())),1)
+ def test_english_source_only(self):
+  translated=self.suite/'skills-zh/sugar-demo'
+  translated.mkdir(parents=True)
+  (translated/'SKILL.md').write_text('中文对照','utf8')
+  (translated/'notes.md').write_text('仅作参考','utf8')
+  self.cli('--apply')
+  self.assertEqual(install.fingerprints(self.target),install.fingerprints(self.source))
+  self.assertFalse((self.target/'notes.md').exists())
+  for protected in (self.source.parent,self.source,translated.parent,translated):
+   with self.subTest(path=protected),self.assertRaises(ValueError):
+    self.cli('--dest',str(protected),'--update','--apply')
+  self.assertEqual((translated/'SKILL.md').read_text('utf8'),'中文对照')
+  (self.source/'SKILL.md').unlink()
+  with self.assertRaisesRegex(ValueError,'Missing skill'):
+   self.cli('--update','--apply')
+  self.assertEqual((self.target/'SKILL.md').read_text('utf8'),'version one\n')
+
+ def test_no_language_switch(self):
+  with patch('sys.stderr'),self.assertRaises(SystemExit) as exc:
+   self.cli('--lang','zh','--apply')
+  self.assertEqual(exc.exception.code,2)
+  self.assertFalse(self.target.exists())
+
  def test_legacy_redirect_and_duplicate(self):
   self.assertEqual(personal_skills(),self.target.parent)
   self.assertEqual(canonical_destination(self.legacy.parent),self.target.parent)

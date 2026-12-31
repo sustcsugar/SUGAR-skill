@@ -120,7 +120,7 @@ flowchart TD
     H -->|修改并重新编译| I
 ```
 
-[四路 PE 示例](../../skills/sugar-architecture-ic/examples/cells/instances.json)把四个真实实例显示为一组，保留八条独立连接。打开 HTML 后点“Edit”（编辑），在“Instances”（实例）中选择表达方式。双击成员或实例组可快速切换。保存 IR 和另存 HTML 均保留当前显示选择。
+[四路 PE 示例](../../skills/sugar-architecture-ic/examples/cells/instances.json)把四个真实实例显示为一组，保留八条独立连接。打开 HTML 后点“Edit”（编辑），在“Instances”（实例）中选择表达方式。双击成员或实例组可快速切换。“Save IR”和“Save HTML As”均保留当前显示选择。
 
 ## 编译和复验
 

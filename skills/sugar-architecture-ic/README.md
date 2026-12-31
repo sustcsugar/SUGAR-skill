@@ -45,12 +45,12 @@ The same eight-lane compute unit can compress into one block in a system overvie
 node bin/hwdiagram.mjs finalize examples/cells/unified.json out/architecture.html
 ```
 
-Open architecture.html, click "Edit layout", modify names, and click "Apply". After moving and routing, click "Finish editing". Confirm theme, colors, instance expansion state, and layers. To set a target width, enter print preview and click "Export" there; choose from the dropdown menu. Press Esc or click outside to close the menu.
+Open architecture.html, click "Edit", modify names, and click "Apply". After moving and routing, click "Done". Confirm theme, colors, instance expansion state, and layers. To set a target width, click "Preview". Choose an output format from the "Export" menu. Press Esc or click outside to close the menu.
 
 | Action | Result |
 |---|---|
-| Save HTML | Standalone copy that remains editable |
-| Export read-only page | Preserves the current view and viewing features but disables structural editing. The file still contains IR |
+| Save HTML As | Standalone copy that remains editable |
+| Export Read-Only Page | Preserves the current view and viewing features but disables structural editing. The file still contains IR |
 | SVG / PNG x2 | Vector or double-resolution raster of the current view without selection boxes, drag handles, or other UI elements |
 | PDF | Opens the browser print dialog; choose "Save as PDF", use actual size, and disable headers and footers |
 | Save IR | Recompilable design data retaining the complete network, edit history, layer visibility, and current width |
@@ -120,7 +120,7 @@ flowchart TD
     H -->|Modify and recompile| I
 ```
 
-The [four-PE example](examples/cells/instances.json) displays four real instances as one group while preserving eight independent connections. Open HTML, click "Edit layout", and choose a representation under "Repeated instances". Double-click a member or instance group to switch quickly. Saving IR and Save HTML both preserve the current display choice.
+The [four-PE example](examples/cells/instances.json) displays four real instances as one group while preserving eight independent connections. Open HTML, click "Edit", and choose a representation under "Instances". Double-click a member or instance group to switch quickly. Save IR and Save HTML As both preserve the current display choice.
 
 ## Compilation and Re-verification
 

@@ -51,6 +51,13 @@ class ScopeTest(unittest.TestCase):
         self.assertIn('Compare tags', (self.project/'audit/SKILL.md').read_text(encoding='utf8'))
         self.cli(*args, '--apply', fail=True)
 
+    def test_chinese_reference_cannot_be_a_project_skill_library(self):
+        for path in ('skills-zh', 'skills-zh/nested', 'skills'):
+            settings = dict(scope.DEFAULTS, project_path=path)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'suite source'):
+                scope.folder('project', 'sugar-demo', self.suite, settings)
+        self.assertFalse((self.suite/'skills-zh').exists())
+
     def test_platform_paths(self):
         home = self.root
         with patch.dict(os.environ, {}, clear=True), patch.object(Path, 'home', return_value=home):

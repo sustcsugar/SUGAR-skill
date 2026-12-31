@@ -14,14 +14,14 @@ Call the Skill tool for "sugar-assets".
 
 仅在显式调用时分析本机 DSH v4 日志，包括 Orca 派给 DSH 的工作。问访问令牌、改配置、切换模型或查询其他平台账单时不执行。全程只读，不发模型请求，不上传日志，不读取凭据。默认只在聊天中交付。
 
-用 Python 3.10+ 运行 [统计脚本](../../skills/sugar-where-is-my-token/scripts/report.py)，Windows 用 `py -3.14 -X utf8`。明文 JSONL 不需要额外依赖。读取压缩日志需要 Python 3.14+ 的 compression.zstd 或已安装 zstandard 的 Python 3.10–3.13。脚本路径按本技能目录展开，工作目录不变。缺依赖或数据时用一行表格说明，禁止编造数值。
+用 Python 3.10+ 运行 [统计脚本](../../skills/sugar-where-is-my-token/scripts/report.py)，Windows 可用时优先用 `py -3.14 -X utf8`。明文 JSONL 不需要额外依赖。读取压缩日志需要 Python 3.14+ 的 compression.zstd 或已安装 zstandard 的 Python 3.10–3.13。脚本路径按本技能目录展开，工作目录不变。缺依赖或数据时用一行表格说明，禁止编造数值。
 
 | 想查什么 | 脚本参数 |
 |---|---|
 | 今天用了多少 | 指定工作区，默认本机今天零点至运行时，按模型 |
 | 工作区或会话 | `--workspace 唯一目录片段` 或 `--session 唯一前缀` |
 | 一段时间 | `--start YYYY-MM-DD --end YYYY-MM-DD`，含起不含止，支持 ISO 时间和时区 |
-| 按代理会话、任务、分派、日期 | `--group session`、`task`、`dispatch`、`day` |
+| 按模型、代理会话、任务、分派、日期 | `--group model`、`session`、`task`、`dispatch`、`day` |
 | 单个 Orca 任务或分派 | `--task task_…` 或 `--task ctx_…` |
 | 启动开销、工具、全面检查 | `--mode first`、`--mode tools`、`--mode audit` |
 | 比较两个会话 | `--compare 之前前缀 之后前缀`，时间范围须含两次启动 |

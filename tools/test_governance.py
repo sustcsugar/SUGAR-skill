@@ -38,7 +38,10 @@ class Governance(unittest.TestCase):
 
     def test_release(self):
         files=package_files()
-        self.assertFalse(any(x.startswith(('benchmarks/','projects/','outputs/')) for x in files))
+        self.assertFalse(any(x.startswith(('benchmarks/','projects/','outputs/','skills-zh/')) for x in files))
+        for name, source in files.items():
+            if name.startswith('skills/'):
+                self.assertEqual(source, ROOT/name)
         self.assertIn('skills.json',files)
 
 if __name__=='__main__':unittest.main()

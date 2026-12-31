@@ -4,14 +4,16 @@ import re
 from install import registry, resolve_skills
 from release import ROOT, package_files
 from suite_dependencies import calls_assets
+from translations import review as review_translations
 
 def verify():
     data=registry(ROOT)
+    review_translations(ROOT)
     paths=package_files()
     if set(data['skills'])!={p.parent.name for p in (ROOT/'skills').glob('*/SKILL.md')}:
         raise ValueError('Update skills.json')
     for name,path in paths.items():
-        if name.startswith(('projects/','benchmarks/')):
+        if name.startswith(('projects/', 'benchmarks/', 'skills-zh/')) or path.is_relative_to(ROOT/'skills-zh'):
             raise ValueError(name)
         if not name.startswith('skills/'):
             continue

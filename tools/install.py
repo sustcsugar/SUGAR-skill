@@ -1,4 +1,4 @@
-"""离线复制 SUGAR 技能。默认仅预览，明确 --apply 才写，更新先备份，目录不合并。"""
+"""仅从 skills/ 离线复制 SUGAR 英文技能。默认仅预览，明确 --apply 才写，更新先备份，目录不合并。"""
 import argparse
 import json
 import re
@@ -57,8 +57,9 @@ def main():
     dest = canonical_destination(args.dest)
     guard_skill_path(dest)
     source = ROOT / 'skills'
-    if dest == source or source in dest.parents:
-        raise ValueError('目标不得位于来源目录内')
+    for protected in (source, ROOT / 'skills-zh'):
+        if dest == protected or protected in dest.parents:
+            raise ValueError('目标不得位于技能来源或中文对照目录内')
     data = registry(ROOT)
     roots = args.skill[:]
     for bundle in args.bundle:

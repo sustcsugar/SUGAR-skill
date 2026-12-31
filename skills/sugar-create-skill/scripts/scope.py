@@ -173,8 +173,10 @@ def folder(scope, name, project, settings):
     else:
         root = suite_root(project, settings)/'skills'
     root = Path(os.path.abspath(root))
-    if scope != 'suite' and root.name == 'skills' and is_suite(root.parent):
-        raise ValueError('Cannot use the suite source directory as a personal or project directory')
+    if scope != 'suite':
+        for parent in (root, *root.parents):
+            if parent.name in {'skills', 'skills-zh'} and is_suite(parent.parent):
+                raise ValueError('Cannot use the suite source or Chinese reading copies as a personal or project directory')
     path = root/skill_name(name)
     guard(path)
     return path
