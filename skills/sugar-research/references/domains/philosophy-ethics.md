@@ -1,7 +1,7 @@
-# 哲学与伦理
+# Philosophy and Ethics
 
-回到原著、可靠译本和主要学派解释，澄清概念、共同前提、规范原则与受影响者。
+Return to primary texts, reliable translations, and major scholarly interpretations. Clarify concepts, shared premises, normative principles, and affected parties.
 
-分别测试论证一致性、反例、权利义务、后果、公平和责任分配。换价值权重看判断是否反转。
+Test argument consistency, counterexamples, rights and duties, consequences, fairness, and responsibility allocation separately. Vary value weights to see whether judgments reverse.
 
-分开经验可解的争议与价值取舍，不将偏好写成科学证明。
+Separate empirically resolvable disputes from value trade-offs. Do not present preferences as scientific proof.

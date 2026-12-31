@@ -37,7 +37,7 @@ test('AC-09: new and copied named views are independent and keep one shared mode
   assert.equal(result.ir.edits,undefined)
   result=removeNamedView(result.state,'Copy')
   result=removeNamedView(result.state,'Fresh')
-  assert.throws(()=>removeNamedView(result.state,'Overview'),/至少保留/)
+  assert.throws(()=>removeNamedView(result.state,'Overview'),/Keep at least one/)
   assert.deepEqual(result.state.model.modules,design.modules)
 })
 
@@ -46,7 +46,7 @@ test('AC-03: first explicit pipeline setup requires confirmation and has separat
   const state=createViewState(design)
   const candidate=layoutCandidate(state,'pipeline')
   assert.deepEqual(candidate.order,['mem','pipe','blend'].sort((a,b)=>['mem','blend','pipe'].indexOf(a)-['mem','blend','pipe'].indexOf(b)))
-  assert.equal(candidate.reason,'需要确认阶段顺序')
+  assert.equal(candidate.reason,'Confirm stage order')
   assert.equal(state.layouts.pipeline,undefined)
   const result=confirmViewLayout(state,candidate)
   assert.equal(result.ir.layout.type,'pipeline')

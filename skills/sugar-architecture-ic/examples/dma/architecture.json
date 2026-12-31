@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "DMA  /  数据通路",
+  "title": "DMA  /  Datapath",
   "columns": 3,
   "modules": [
     {

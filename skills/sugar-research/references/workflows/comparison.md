@@ -1,11 +1,11 @@
-# 比较研究
+# Comparative Research
 
-先定共同用途、基线、版本、样本和指标方向。在同一约束下比较，不可比项保留原口径。
+First fix common purpose, baseline, version, sample, and metric direction. Compare under the same constraints; preserve the original definition for incomparable items.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [换算与误差](../methods/quantitative.md)
-- [需要选择](../methods/decision-analysis.md)
-- [跨环境](../methods/boundaries.md)
+- [Conversion and error](../methods/quantitative.md)
+- [Choice required](../methods/decision-analysis.md)
+- [Cross-context](../methods/boundaries.md)
 
-完成条件：每项差异说明证据、代价及反转条件，无法统一口径则不排名。
+Completion: for each difference, state evidence, cost, and reversal conditions. Do not rank when definitions cannot be aligned.

@@ -1,7 +1,7 @@
-# 经济与商业
+# Economics and Business
 
-查统计年鉴、原始调查、行业数据及企业披露，统一市场定义、地域、价格基年和统计时期。
+Check statistical yearbooks, original surveys, industry data, and corporate disclosures. Align market definition, geography, price base year, and statistical period.
 
-用客户数、支付意愿与频次自下而上复算规模。查单位经济、留存、供需弹性、进入壁垒、利润持续性、替代竞争、激励和机会成本。
+Rebuild market size bottom-up from customer count, willingness to pay, and frequency. Check unit economics, retention, supply and demand elasticity, entry barriers, profit persistence, substitute competition, incentives, and opportunity cost.
 
-对照宣传与实际经营，解释宏观周期、政策变化和利益分配如何影响结论。
+Compare promotion with actual operations. Explain how macroeconomic cycles, policy changes, and distribution of benefits affect conclusions.

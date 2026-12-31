@@ -1,9 +1,9 @@
-# review · 独立审查
+# review - Independent Review
 
-1.  锁定对象版本、比较基线、意图、审查范围。区分“请看”和“请改”。读不到规格时写已采用的约束和盲区，必要时询问影响结论的那一点。
-2.  从使用路径反推失败代价。查调用者、存量数据、失败路径和未变更的依赖。分开本次引入与原有问题。
-3.  先列规格检查，再列质量检查。优先高后果、低可发现性的风险。有价值时把复现与反方论证拆给独立只读执行者，不暗示想要的答案。
-4.  规格轴逐 AC 核正常、边界、负向与兼容。质量轴看数据完整性、并发、异常恢复、资源、可维护性。至少尝试推翻最重要的“应该没问题”。区分已观察与可能。无法运行则给静态证据与判别测试。
-5.  按影响给“阻塞、建议、疑问”。每条含版本与位置、触发条件、后果、证据、最小纠正和复验方法。结论分可接受、需修复、证据不足。没有发现也写覆盖和残余风险。审查报告可以完成，被审对象仍可能不合格。禁止把审查授权扩成提交或合并。
+1. Pin the target version, comparison baseline, intent, and review scope. Distinguish "inspect" from "change." If the spec is unreadable, state adopted constraints and blind spots; ask only about the point that changes the conclusion.
+2. Reason backward from use paths to failure cost. Inspect callers, existing data, failure paths, and unchanged dependencies. Separate issues introduced here from pre-existing issues.
+3. Check spec compliance before quality. Prioritize high-consequence, low-detectability risks. When valuable, assign reproduction and counterargument to independent read-only executors without implying the desired answer.
+4. On the spec axis, verify each AC for normal, boundary, negative, and compatibility cases. On the quality axis, inspect data integrity, concurrency, error recovery, resources, and maintainability. Attempt to refute every major "should be fine." Separate observed from possible. If execution is unavailable, provide static evidence and discriminating tests.
+5. Classify findings by impact as blocking, recommendation, or question. Each includes version and location, trigger, consequence, evidence, minimal correction, and recheck method. Conclude acceptable, needs fix, or insufficient evidence. Even with no findings, report coverage and residual risk. A completed review does not make the target acceptable. Never expand review authority into commit or merge.
 
-复核时重读新版本，仅关闭已证实消失的问题，并对改动影响面做一次回归。
+On recheck, reread the new version, close only findings confirmed resolved, and regression-test the change surface.

@@ -1,7 +1,7 @@
-# 决策分析
+# Decision Analysis
 
-需要在约束下选择时使用。已有足够依据时复用原结果。
+Use when choosing under constraints. Reuse existing results when support is sufficient.
 
-先明确决策者、成功指标、硬性门槛和可权衡偏好。加入维持现状、暂缓、简化、低成本、试点、分阶段及混合方案。统一周期比较收益、初始及全寿命成本、时间、机会成本、资源、成熟度、可靠性、维护、扩展、依赖、可逆性和最坏损失。
+First specify decision-maker, success metrics, hard gates, and tradeable preferences. Include status quo, deferral, simplification, low-cost, pilot, phased, and hybrid options. Compare benefit, initial and lifecycle cost, time, opportunity cost, resources, maturity, reliability, maintenance, scalability, dependencies, reversibility, and worst-case loss on a common horizon.
 
-排除违反硬约束者。评分说明依据和权重出处，改变权重找排名反转点。偏好未知则分条件推荐，区分立即可做与需等待的信息。
+Eliminate options that violate hard constraints. Justify scores and state weight sources; vary weights to find ranking reversals. When preferences are unknown, give conditional recommendations and distinguish actions available now from information worth waiting for.

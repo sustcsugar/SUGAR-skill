@@ -1,8 +1,8 @@
-# Hardware Architecture IR · version 3
+# Hardware Architecture IR · Version 3
 
-结构事实来自已确认的 modules.json 和 topology.json。每份 [IR](../schemas/architecture.schema.json) 对应一个 viewId。title、modules 和 connections 必填。模块放在 modules 中，连接使用真实端点，分区和泳道按 ID 引用模块。布局、显示与输出配置不得覆盖已确认的连接。
+Structural facts derive from the confirmed `modules.json` and `topology.json`. Each [IR](../schemas/architecture.schema.json) corresponds to one `viewId`. `title`, `modules`, and `connections` are required. Place modules in `modules`; connections use real endpoints; panels and lanes reference modules by ID. Layout, display, and output settings must not override confirmed connections.
 
-## 最小示例
+## Minimal Example
 
 ```json
 {
@@ -22,23 +22,23 @@
 }
 ```
 
-## 配置规则
+## Configuration Rules
 
-1. drawing.type 记录视图意图。可选 architecture、system、soc、ip、microarchitecture、datapath、pipeline、timing、memory、bus、interconnect、array、gpu、clock-reset、reduction。图种不隐式选择布局。
-2. layout.type 选 grid、hierarchy、array、bus、pipeline、reduction、panel、timing 或 free。自动布局共用网格计算，hierarchy 由嵌套 modules 建立层次，array 根据实例数选列，bus 为总线独占一行，pipeline 默认单行。layout.columns 可明确列数。free 需要 canvas 和模块 box。分区用 width、height 及 layout.panels，每个分区用 layout 指定算法，blocks 或 lanes[].cells 引用模块 ID。单分区也可直接在 layout 放 blocks、stages、lanes、inputs 或 rows。[分区与时序参数](publication.md)
-3. representation 用组 ID 映射到显示配置，如 `{"cluster":{"mode":"stack"}}`。在 modules 的 repeat、members 或 instanceGroups 中保留数量与成员。按需选择 expanded、stack、ellipsis、array、collapsed、array-detail。自动放大指定 target，分区详图提供 detail 节点与连接。display 保存编辑器的临时显示选择。[实例映射](representation.md)
-4. [视觉与交付规范](appearance.md) 中的 colorMode 可取 color、grayscale、bw。theme 选 paper、night、mono、academic、manual 或自定义对象。例如 `{"bg":"#ffffff","compute":["#daeefa","#195080"]}`，未指定的颜色继承 paper。
-5. quality 始终执行结构、语义和几何校验。publication 启用印刷默认值和浏览器测量，可分别覆盖 printWidthPt、minFontPt、minStrokePt、maxHeightPt、maxCrossings、maxMainPathCrossings。browser 可单独要求浏览器测量。grayscale 生成灰度预览供人工检查，保留文件需在 export 选 gray。validate 仅执行静态检查，finalize 执行所需的浏览器步骤。
-6. export 默认为 ["html"]，仅在需要批量输出时显式填写非空列表。html 使用 permission 指定的 editable 或 readonly 权限，readonly 强制生成只读副本，同时选择时只读页后缀为 .readonly.html。svg、pdf、png、gray 导出图像，json、scene、visual、coordinates、report 分别导出 .ir.json、.scene.json、.visual.json、.layout.json、.report.json。命令行 --export svg,pdf 临时覆盖列表。输出参数 out/name.html 只指定目录与文件名前缀。
+1. `drawing.type` records view intent. Values: `architecture`, `system`, `soc`, `ip`, `microarchitecture`, `datapath`, `pipeline`, `timing`, `memory`, `bus`, `interconnect`, `array`, `gpu`, `clock-reset`, `reduction`. Drawing type does not implicitly select layout.
+2. `layout.type` selects `grid`, `hierarchy`, `array`, `bus`, `pipeline`, `reduction`, `panel`, `timing`, or `free`. Automatic layouts share grid computation; `hierarchy` derives levels from nested `modules`; `array` chooses columns from instance count; `bus` reserves one row for the bus; `pipeline` defaults to one row. `layout.columns` sets an explicit column count. `free` requires `canvas` and module boxes. For panels, use `width`, `height`, and `layout.panels`; each panel picks an algorithm through `layout`, and `blocks` or `lanes[].cells` reference module IDs. A single panel may place `blocks`, `stages`, `lanes`, `inputs`, or `rows` directly in `layout`. See [panel and timing parameters](publication.md).
+3. `representation` maps group IDs to display settings, for example `{"cluster":{"mode":"stack"}}`. Preserve counts and members in module `repeat`, `members`, or `instanceGroups`. Select `expanded`, `stack`, `ellipsis`, `array`, `collapsed`, or `array-detail` as needed. Automatic magnification uses `target`; panel detail supplies `detail` nodes and connections. `display` stores transient editor display choices. See [instance mapping](representation.md).
+4. Under [visual and delivery specifications](appearance.md), `colorMode` accepts `color`, `grayscale`, or `bw`. `theme` selects `paper`, `night`, `mono`, `academic`, `manual`, or a custom object, for example `{"bg":"#ffffff","compute":["#daeefa","#195080"]}`; unspecified colors inherit from `paper`.
+5. `quality` always enforces structural, semantic, and geometric checks. `publication` enables print defaults and browser measurement; override `printWidthPt`, `minFontPt`, `minStrokePt`, `maxHeightPt`, `maxCrossings`, and `maxMainPathCrossings` individually. `browser` can request browser measurement separately. `grayscale` generates a grayscale preview for manual review; select `gray` in `export` to keep the file. `validate` runs static checks only; `finalize` runs required browser steps.
+6. `export` defaults to `["html"]`; provide a non-empty list only for batch output. `html` uses the `editable` or `readonly` permission selected by `permission`; `readonly` forces a read-only copy, and selecting both uses the `.readonly.html` suffix. `svg`, `pdf`, `png`, and `gray` export images; `json`, `scene`, `visual`, `coordinates`, and `report` export `.ir.json`, `.scene.json`, `.visual.json`, `.layout.json`, and `.report.json`, respectively. CLI `--export svg,pdf` temporarily overrides the list. The output argument `out/name.html` specifies only directory and filename prefix.
 
-## 编辑与兼容性
+## Editing and Compatibility
 
-用“编辑布局 → 编辑 IR”调整全部维度。修改失败时保留上一份有效图。自由画布和自动端口布局支持拖入、删除和逐路布线。存在分区、时序或专用网络时，结构修改使用 IR 编辑器，防止自由画布转换丢失泳道和广播信息。编辑后保存 IR，重新 finalize 验证实际版宽、字形与文件。
+Use “Edit Layout → Edit IR” to adjust every dimension. On failed changes, retain the last valid drawing. Free canvas and automatic port layout support drag-in, deletion, and per-route wiring. With panels, timing, or specialized networks, make structural edits in the IR editor to prevent free-canvas conversion from losing lanes and broadcast information. After editing, save IR and rerun `finalize` to verify actual width, glyphs, and files.
 
-V1、V2 输入由读取器迁移，未指定导出列表时也只生成可编辑 HTML。visibility 记录八个图层的布尔开关，隐藏图层不会删掉模块或连线。浏览器保存 IR 时重置为单页交付，避免继承上一次 CLI 批量导出清单。新图与导出的 IR 均使用 version 3。旧图的独立只读页可用 --export html,readonly,svg 改成交互与只读并存。参考[完整示例](../examples/cells/unified.json)。
+The reader migrates V1 and V2 input; without an explicit export list, it also produces only editable HTML. `visibility` records Boolean switches for eight layers; hiding a layer never deletes modules or connections. Saving IR from the browser resets delivery to a single page to avoid inheriting a prior CLI batch export list. New drawings and exported IR use version 3. For an independent read-only page from a legacy drawing, use `--export html,readonly,svg` to produce interactive and read-only copies together. See the [complete example](../examples/cells/unified.json).
 
-## 多布局工作区
+## Multi-Layout Workspace
 
-顶层 workspace: true 启用布局工作区，在原 IR v3 模型之上保存独立命名视图和每个布局的状态。现有 IR 不含该字段时仍可按旧编辑器兼容打开，用户选用新布局后进入工作区。共享模型保留模块、硬件父子关系、真实端口和连接；坐标、途经点、布局分区、展示分组、折叠与实例表达归展示状态。在顶部视图下拉菜单中管理命名视图；整理区域、整理布局和重置布局仅在编辑模式显示。空间不足且当前布局可扩容时，状态栏提供扩大区域。用页面控件编辑布局，不通过网页改变硬件模型。另存 HTML 包含所有视图、布局状态和当前指针；图片保留当前画面。导入可解析的旧 JSON 或 HTML 可将原布局作为初始视图。
+Top-level `workspace: true` enables a layout workspace that stores independent named views and per-layout state on the original IR v3 model. Existing IR without this field remains compatible with the legacy editor; selecting a new layout enters the workspace. The shared model retains modules, hardware parent-child relationships, real ports, and connections; coordinates, waypoints, layout panels, display groups, collapse state, and instance representation belong to display state. Manage named views from the top view menu. Arrange Area, Arrange Layout, and Reset Layout appear only in edit mode. When space is insufficient and the current layout can expand, the status bar offers Expand Area. Edit layout through page controls, never hardware models. Save HTML As includes all views, layout states, and the current pointer; images retain the current frame. Importing parseable legacy JSON or HTML can use the original layout as the initial view.
 
-复杂聚合网络若自动排列或重新布线失败，可以在用户确认后采用已验证 Panel 路径的坐标变换备选排布；此时网页明确标识备选排布。此能力用于可读和可追溯的展示，不能视为任意布局算法都已成功自动布线。
+If automatic placement or rerouting fails for a complex aggregate network, a user-confirmed coordinate transform validated through the Panel path may serve as an alternate arrangement; the page must clearly label it as an alternate. This supports readable, traceable presentation only and does not imply that arbitrary layout algorithms have been automatically routed.

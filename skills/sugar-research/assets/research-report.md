@@ -1,21 +1,21 @@
-# 研究主题与截止日期
+# Research Topic and Cutoff Date
 
-## 快速结论
-答案、可信程度、关键限制与行动意义。
+## Executive Conclusion
+Answer, confidence, key limits, and action implications.
 
-## 核心分析
-- 问题定义、研究范围和假设
-- 背景事实与时间线
-- 事实核查表和证据评级
-- 原理、机制和决定变量
-- 逻辑、因果与隐藏前提
-- 跨学科解释及贡献
-- 最强正反双方和争议来源
-- 成立、失效条件与例外
-- 方案、风险和机会成本
-- 修正结论的严谨版与通俗版
+## Core Analysis
+- Problem definition, scope, and assumptions
+- Background facts and timeline
+- Fact-check table and evidence grades
+- Principles, mechanisms, and determining variables
+- Logic, causality, and hidden premises
+- Cross-disciplinary explanations and contributions
+- Strongest opposing arguments and sources of dispute
+- Valid, invalid, and exceptional conditions
+- Options, risks, and opportunity costs
+- Rigorous and plain-language versions of the revised conclusion
 
-## 复核材料
-- 分项置信程度、依据、局限和可推翻证据
-- 实际建议、验证方法和优先级
-- 实际检索方法、原始来源定位、未获取资料与研究局限
+## Verification Material
+- Itemized confidence, rationale, limits, and falsifying evidence
+- Actionable recommendations, verification methods, and priority
+- Actual search methods, source locators, inaccessible material, and research limits

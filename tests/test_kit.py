@@ -1,4 +1,4 @@
-"""从交付根目录执行 python3 -B tests/test_kit.py。只使用标准库和临时目录。"""
+"""Run python3 -B tests/test_kit.py from the delivery root. Standard library and temporary directories only."""
 import hashlib
 import json
 import os
@@ -19,7 +19,7 @@ def run(script, *args, expected=0):
                             capture_output=True, text=True, encoding='utf8',
                             env=dict(os.environ, PYTHONUTF8='1'))
     if result.returncode != expected:
-        raise AssertionError(f'退出 {result.returncode}，预期 {expected}\n{result.stdout}\n{result.stderr}')
+        raise AssertionError(f'Exit {result.returncode}, expected {expected}\n{result.stdout}\n{result.stderr}')
     return result.stdout
 
 
@@ -129,8 +129,10 @@ class Kit(unittest.TestCase):
             self.assertEqual(len(list((root/'references'/group).glob('*.md'))), count, group)
         self.assertEqual(len(list((root/'assets').glob('*.md'))), 6)
         entry = (root/'SKILL.md').read_text(encoding='utf8')
-        self.assertLess(len(entry), 2500)
-        for word in ('quick', 'standard', 'deep', 'expert', 'auto', '仅限材料', '禁止遍历'):
+        # English prose and Markdown link targets expand the Chinese 2,500-character budget.
+        self.assertLess(len(entry), 6000)
+        self.assertLess(len(entry.splitlines()), 100)
+        for word in ('quick', 'standard', 'deep', 'expert', 'auto', 'materials only', 'Do not traverse'):
             self.assertIn(word, entry)
         self.assertNotIn('references/domains/', entry)
 
@@ -143,16 +145,16 @@ class Kit(unittest.TestCase):
             entry = (root/'SKILL.md').read_text(encoding='utf8')
             # Static path contracts. These do not execute a language model.
             for flow, method, domain, signal in [
-                ('fact-check', 'fact-verification', 'news-events', '暂时无法核查'),
-                ('argument-review', 'causality', 'society-psychology', '反向因果'),
-                ('historical-research', 'source-tracing', 'history-genealogy', '共同底本'),
-                ('comparison', 'quantitative', 'consumer-products', '不可比'),
-                ('diagnosis', 'validation-plan', 'engineering-hardware', '背压'),
-                ('decision-support', 'decision-analysis', 'finance-investment', '维持现状'),
-                ('knowledge-survey', 'search', 'general', '撤稿'),
-                ('mechanism', 'systems-thinking', 'economics-business', '时间延迟'),
-                ('forecasting', 'scenario-analysis', 'software-ai', '领先信号'),
-                ('feasibility', 'first-principles', 'scientific-research', '最小试点'),
+                ('fact-check', 'fact-verification', 'news-events', 'Temporarily unverifiable'),
+                ('argument-review', 'causality', 'society-psychology', 'reverse causality'),
+                ('historical-research', 'source-tracing', 'history-genealogy', 'common archetype'),
+                ('comparison', 'quantitative', 'consumer-products', 'incomparable'),
+                ('diagnosis', 'validation-plan', 'engineering-hardware', 'backpressure'),
+                ('decision-support', 'decision-analysis', 'finance-investment', 'status quo'),
+                ('knowledge-survey', 'search', 'general', 'retractions'),
+                ('mechanism', 'systems-thinking', 'economics-business', 'time delays'),
+                ('forecasting', 'scenario-analysis', 'software-ai', 'leading signals'),
+                ('feasibility', 'first-principles', 'scientific-research', 'minimum pilot'),
             ]:
                 with self.subTest(flow=flow):
                     def read(part):
@@ -170,7 +172,7 @@ class Kit(unittest.TestCase):
 
     def test_audit_scope(self):
         audit = (SKILLS/'sugar-audit/SKILL.md').read_text(encoding='utf8')
-        for term in ('没有 Git 差异', '部分审计', '人工抽样', '未覆盖项', 'sugar-review', 'sugar-codebase'):
+        for term in ('does not require a Git diff', 'partial audit', 'manual samples', 'uncovered items', 'sugar-review', 'sugar-codebase'):
             self.assertIn(term, audit)
 
     def test_go_lists_suite(self):
@@ -262,7 +264,7 @@ class Kit(unittest.TestCase):
     def test_platform_independent_guidance(self):
         for path in SKILLS.rglob('*.md'):
             text = path.read_text(encoding='utf8')
-            self.assertNotRegex(text, r'飞书|Obsidian|Zotero|lark-cli|tasklist-task-add')
+            self.assertNotRegex(text, r'飞书|Feishu|Obsidian|Zotero|lark-cli|tasklist-task-add')
             self.assertNotRegex(text, r'\*\*[SUGAR](?: [^*]+)?\*\*')
         self.assertFalse((SKILLS/'sugar-implement/references/personal.md').exists())
 

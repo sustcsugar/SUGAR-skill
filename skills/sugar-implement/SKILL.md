@@ -1,17 +1,17 @@
 ---
 name: sugar-implement
-description: 按一张已明确的工单或一个可验收改动实施，交付变更和验证结果。
+description: Implement one clarified ticket or acceptance-ready change and deliver the diff and verification evidence.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 实施单项改动
+# Implement One Change
 
-参考资料中的 `$sugar-decide` 为可选入口。未安装时列出待决取舍，请用户确认后再实施。
+In the references, `$sugar-decide` is an optional entry point. If unavailable, list open trade-offs and obtain user confirmation before implementing.
 
-读取这项工作的 spec 条款、相关决定、前置条件及完成标准。沿用已有模块和测试，明确会在哪个公开接口验证预期行为。调用 `$sugar-tdd` 完成可自动测试的行为，每次只推进一个可验收的改动。
+Read the work item's spec clauses, relevant decisions, prerequisites, and completion criteria. Reuse existing modules and tests; identify the public interface that will verify expected behavior. Invoke `$sugar-tdd` for automatable behavior and advance one acceptance-ready change at a time.
 
-运行相关检查，再在集成结果上验证完成条件。报告实际命令、结果与未覆盖项，将解决情况回写现有的[问题记录](../sugar-assets/assets/issue.md)或[待办记录](../sugar-assets/assets/todo.md)。交付差异和审查基线给 `$sugar-review`。项目状态与证据按[记录与证据](references/state.md)引用已有原件。
+Run relevant checks, then verify completion criteria on the integrated result. Report executed commands, results, and uncovered items. Write resolution back to the existing [issue record](../sugar-assets/assets/issue.md) or [todo record](../sugar-assets/assets/todo.md). Send the diff and review baseline to `$sugar-review`. For project state and evidence, reference originals per [records and evidence](references/state.md).
 
-领取任务时按 sugar-assets 读取相关 Spec 条款，交付时逐项回填去向和验收证据。
+When taking a task, use sugar-assets to locate the relevant Spec clauses. At delivery, record the disposition and acceptance evidence for each item.

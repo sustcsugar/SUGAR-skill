@@ -1,32 +1,32 @@
-# SUGAR 项目记录位置
+# SUGAR Project Record Locations
 
-约定文件为工作项目根目录的 `.sugar/project.md`。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。
+The convention file is `.sugar/project.md` at the working project root. Fill it in within each project; all paths are relative to that root. The table below is a format example.
 
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+| Mechanism | User choice | Canonical entry | Detail location or convention |
 |---|---|---|---|
-| TODO | 沿用 | planning/tasks.md | 在同一文件的“进行中”和“完成”小节更新 |
-| ISSUE | 沿用 | engineering/issues/README.md | engineering/issues/ 下每个问题一份 Markdown |
-| ADR | 迁移完成 | docs/adr/ADR-index.md | docs/adr/ADR-编号.md，保留原编号 |
+| TODO | Reuse | planning/tasks.md | Update the "In Progress" and "Done" sections in the same file |
+| ISSUE | Reuse | engineering/issues/README.md | One Markdown file per issue under engineering/issues/ |
+| ADR | Migration complete | docs/adr/ADR-index.md | docs/adr/ADR-<number>.md; preserve original IDs |
 
-每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。
+Record only confirmed choices. Use "Reuse", "Use default", "Migration complete", or "Deferred". Default locations may be created on first record write. For deferred items, state the currently readable entry and open questions. For external trackers, record a stable URL or project identifier and explain how to locate items. Record locations and usage conventions only.
 
-## 其他技能如何使用
+## How other skills use this file
 
-读写项目记录前，先查工作项目根目录的 `.sugar/project.md`，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。
+Before reading or writing project records, inspect `.sugar/project.md` at the working project root, select the row for the mechanism, and follow its canonical entry, detail location, and existing format. For a single-file register, update the original file. When an index and details are separate, update both. Templates suggest fields; the project's confirmed storage convention governs.
 
-若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 `$sugar-check` 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。
+If the file or row is missing, inspect project documentation and actual records first. When custom locations or multiple candidates appear, delegate confirmation to `$sugar-check`. Suggest default directories only when the project truly has no corresponding mechanism. For deferrals, broken paths, or configuration-evidence conflicts, report the specific discrepancy and write only after confirmation. Reuse the existing authorization for external systems within the current task.
 
-## 其他资产
+## Other assets
 
-同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：
+The same table may optionally include SPEC, GLOSSARY, architecture archives, and work, outputs, reports, cache, and tmp. Reuse each actual location independently; for omitted rows, inspect the existing project through the skill entry point before deciding. For run directories, record the category root, strip the `sugar-` prefix from the skill name, and append the task name. Example:
 
-| 机制 | 用户选择 | 权威入口 | 详情位置或写法 |
+| Mechanism | User choice | Canonical entry | Detail location or convention |
 |---|---|---|---|
-| SPEC | 沿用 | design/specs/ | 每个功能一个文件 |
-| GLOSSARY | 沿用 | GLOSSARY.md | 更新现有词条 |
-| outputs | 沿用 | build/figures/ | 绘图传 --outputs build/figures |
+| SPEC | Reuse | design/specs/ | One file per feature |
+| GLOSSARY | Reuse | GLOSSARY.md | Update existing entries |
+| outputs | Reuse | build/figures/ | Pass --outputs build/figures to diagram commands |
 
-共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。
+Do not store personal absolute paths, replies, or secrets in shared settings. By default, suggest the following Git rules as needed; adapt them to actual directories in existing projects. Verify tracked files separately, because ignore rules do not affect them.
 
 ```gitignore
 /.sugar/work/
@@ -36,12 +36,12 @@
 /.sugar/tmp/
 ```
 
-## 启用 Spec 登记工具
+## Enable specification intake
 
-先核对现有 Spec、归档、Task 和索引布局。经项目确认后，在 .sugar/project.md 加一个配置块。enabled 设为 true 表示选择该流程；每次写入仍需当前授权。省略路径时用项目默认位置，沿用实际位置时显式填写。
+Check the current spec, archive, task and index layout first. Once the project confirms its choice, add one block to `.sugar/project.md`. Set `enabled` to true to opt in. Each write still needs current authorization. Omit paths to use project defaults or specify the actual locations.
 
 ```sugar-spec
 {"enabled": true, "specs": "docs/specs", "tasks": "docs/todos", "indexes": "docs/specs"}
 ```
 
-specs 指向包含活跃和归档文件的共同目录，tasks 指向既有本地镜像的一票一文件目录，indexes 可指向单独的生成视图目录。已存在的表格与配置块应一致。非默认编号、索引独有历史或自定义记录结构先从原入口核对；参见 [Spec 登记与生命周期](spec-lifecycle.md)。
+Use a common parent of active and archived specs for `specs`. Set `tasks` to the existing local directory with one file per task. Use `indexes` to select a separate location for generated views. Keep any existing settings table consistent with this block. Check nonstandard numbering, history retained only in indexes, and custom record formats at their original sources before proceeding. See [specification intake and lifecycle](spec-lifecycle.md).

@@ -1,37 +1,37 @@
 ---
 name: sugar-check
-description: 盘点新旧项目的 TODO、ISSUE、ADR、规格、术语与运行资产位置，预览和清理指定缓存或临时文件，与用户确认沿用或迁移，并保存项目约定供其他 SUGAR 技能读取。
+description: Inventory TODO, ISSUE, ADR, spec, glossary, and run-asset locations in new or existing projects; preview and clean selected cache or temporary files; confirm reuse or migration with the user; and save project conventions for other SUGAR skills.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 检查项目记录约定
+# Verify Project Record Conventions
 
-从用户指定的工作项目根目录开始，先读已有的 `.sugar/project.md`、项目说明、贡献指南及相关目录约定。只要求盘点时，交付报告即可。
+Start at the working project root specified by the user. Read existing `.sugar/project.md`, project documentation, contribution guides, and relevant directory conventions first. If only an inventory was requested, deliver the report.
 
-## 找到正在使用的记录
+## Find active records
 
-逐项查 TODO、ISSUE、ADR。先按项目说明定位，再查候选文件名、标题、编号、索引链接和仓库引用。读一个实际条目确认用途，同时留意单文件清单、分模块目录、外部工单及自定义语言的等效机制。排除依赖、构建副本、示例和技能模板。空目录只说明目录存在；源码里的 TODO 注释本身不能证明有项目级台账。
+Inspect TODO, ISSUE, and ADR in turn. Locate them through project documentation first, then candidate filenames, headings, IDs, index links, and repository references. Read one actual entry to confirm purpose. Also check single-file registers, module directories, external trackers, and equivalent mechanisms in custom languages. Exclude dependencies, build copies, examples, and skill templates. An empty directory only proves existence; TODO comments in source do not prove a project-level register.
 
-给出一张表，每行列机制、状态、实际入口、详情写法和证据。状态可写“已有”“部分具备”“检查范围内未发现”“待核实”。单文件机制可完整可用。多个候选列出各自用途；无法读取外部系统时注明证据来自哪份项目说明。按用户需要可同样检查 spec、术语表等约定。
+Provide a table with columns for mechanism, status, actual entry, detail convention, and evidence. Status values may be "Established", "Partial", "Not found in inspected scope", or "Unverified". A single-file mechanism may be fully usable. List the distinct purpose of each candidate when several exist; when an external system cannot be read, state which project document is the evidence. Inspect spec, glossary, and other conventions similarly when requested.
 
-## 让用户决定位置
+## Let the user decide locations
 
-- **尚无机制。** 逐项建议 `docs/todos/TODO-index.md`、`docs/issues/ISSUE-index.md`、`docs/adr/ADR-index.md` 和同目录的同号详情。说明哪些要补，由用户决定采用、指定别处或暂缓。空项目可以先记录约定，等有首条记录再建索引。
-- **已用自定义约定。** 列出现址、建议目标、涉及的条目和引用，然后问：“这些记录要继续用现址，还是迁移到建议目录？各类可以分别选择。” 等待明确答复。用户已明确要求沿用或已有有效选择时，直接应用该决定。
-- **沿用。** 将实际索引、详情路径或单文件写法，以及“沿用”写入项目设置。继续在原位置读写。项目已采用默认布局时也可记录已确认的位置。
-- **迁移。** 按用户确认的机制和范围移动记录、保留编号、修正索引和入链。先核对目标冲突和未提交修改；冲突需要取舍时暂停对应项。核验条目数量、编号和链接后再将设置切到新址。失败或部分完成时报告实际位置及待处理项，保留最后确认可用的入口。
-- **暂缓。** 记录用户选择及待确认点，保留当前记录位置。单纯没有回复时只报告待决事项。
+- **No mechanism yet.** Suggest `docs/todos/TODO-index.md`, `docs/issues/ISSUE-index.md`, `docs/adr/ADR-index.md`, and same-directory numbered details for each applicable item. State what must be added and let the user choose the default, another location, or deferral. An empty project may record conventions first and create indexes once the first entry exists.
+- **Custom convention in use.** List current locations, proposed targets, affected entries, and references, then ask: "Should these records stay at their current locations or migrate to the proposed directories? Each type can be chosen separately." Wait for an explicit reply. If the user already requested reuse or a valid choice exists, apply that decision directly.
+- **Reuse.** Record the actual index, detail path, or single-file convention together with "Reuse" in project settings. Continue reading and writing in place. Explicitly confirmed default locations may also be recorded.
+- **Migrate.** For user-confirmed mechanisms and scope, move records, preserve IDs, and fix indexes and inbound links. Check target conflicts and uncommitted changes first; pause any item whose conflict requires a decision. Verify entry counts, IDs, and links before switching settings to new locations. On failure or partial completion, report actual locations and remaining work, keeping the last confirmed usable entry.
+- **Deferred.** Record the user's choice and open points, preserving current record locations. If the user simply does not reply, report only the pending decision.
 
-## 保存和复查
+## Save and recheck
 
-沿用[项目设置格式](../sugar-assets/references/project-settings.md)，在工作项目的 `.sugar/project.md` 更新已确认的行，保留其他行和用户自定义说明。只有新文件才需创建父目录。写后重新读取设置，核对三个机制的选择和路径。再次检查时复用有效约定，只就变动、冲突或缺项询问。交付检查表、已保存的设置位置，以及仍需用户判断的事项。
+Follow the [project settings format](../sugar-assets/references/project-settings.md). Update confirmed rows in the working project's `.sugar/project.md` while preserving other rows and user-authored notes. Create parent directories only for new files. Re-read settings after writing and verify all three mechanism choices and paths. On later checks, reuse valid conventions and ask only about changes, conflicts, or gaps. Deliver the checklist, saved settings location, and remaining user decisions.
 
-## 资产盘点和清理
+## Asset inventory and cleanup
 
-检查规格、项目术语表、架构归档及五类运行目录，按项目设置逐项记录已确认的例外。对已有根目录术语文件优先原位更新。检查 Git 是否已跟踪运行数据，提醒私有会话泄露风险。仅在用户同意时为实际运行目录添加精确忽略规则。
+Inspect specs, the project glossary, architecture archives, and the five run directories; record confirmed exceptions from project settings per item. Prefer updating an existing root glossary in place. Check whether Git tracks run data and warn about private-session leakage. Add precise ignore rules for actual run directories only with user consent.
 
-从项目根运行 `python <本技能>/scripts/assets.py`，只读列出默认运行目录。过期仅作提示。自定义目录按项目约定单独检查。清理前核实来源、版本控制状态及可重建性；仅对获授权的单个文件用 `--file .sugar/cache/architecture-ic/demo/diagram.scene.json` 预览，再用相同参数追加 `--apply 预览摘要`。不清除工作数据、报告、成果或未知文件。
+Run `python <this-skill>/scripts/assets.py` from the project root to list default run directories read-only. Staleness is advisory only. Inspect custom directories separately under project conventions. Before cleanup, verify origin, version-control state, and rebuildability. For an authorized single file only, preview with `--file .sugar/cache/architecture-ic/demo/diagram.scene.json`, then append `--apply <preview-digest>` using the same arguments. Do not delete work data, reports, deliverables, or unknown files.
 
-项目选择启用 Spec 登记时，按 sugar-assets 核对原入口、现有编号和生成索引位置。
+When a project enables Spec intake, follow sugar-assets to verify the existing entry points, reserved IDs, and generated index location.

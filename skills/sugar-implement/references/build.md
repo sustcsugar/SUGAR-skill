@@ -1,9 +1,9 @@
-# build · 构建可用增量
+# build - Build a Usable Increment
 
-1.  用一个可演示的使用场景起步。“谁在什么输入下遇到什么困难，交付后能完成什么”。记录必须保持的旧行为、非目标、支持环境、验收及失败模式。区分原型、可交付版本、发布。
-2.  沿入口、数据、状态所有者、外部接口、输出走通现状。查已有术语和决策。对兼容、迁移、性能等有疑问时做一次可丢弃探针，先写问题与判据。原型的成功只回答该问题。
-3.  用 [规格模板](../../sugar-assets/assets/spec.md) 固化接口、正常/异常路径、数据不变量和验收。高代价选项按 决策讨论（`$sugar-decide`） 处理。先做贯通输入到可见输出的最薄一条，再扩到异常、迁移与兼容。每票链接相关 AC、D、证据和回退点。
-4.  能自动测时先运行失败样例确认失败原因，再最小实现，重构后重跑。界面改动检查真实交互、窄屏、空数据、键盘和错误恢复。硬件按设计约束选择断言、仿真和回归。文档用新读者能否依文复现检查。记录受影响接口与重复执行后果。
-5.  在集成结果上先逐条核验规格，再按 [review](review.md) 复核质量。补迁移、使用和已知限制。区分本地通过、可提交、已合并、已部署和业务有效。发布需在授权内，发布后读回关键状态。
+1. Start with one demonstrable use case: who encounters what difficulty on which input, and what they can do after delivery. Record preserved behavior, non-goals, supported environments, acceptance, and failure modes. Distinguish prototype, releasable version, and release.
+2. Trace the entry point, data, state owners, external interfaces, and outputs. Check existing terms and decisions. For uncertainties in compatibility, migration, or performance, run a disposable probe after stating question and criterion. Prototype success answers only that question.
+3. Use the [spec template](../../sugar-assets/assets/spec.md) to fix interfaces, normal and error paths, data invariants, and acceptance. Route costly options through decision discussion (`$sugar-decide`). First deliver the thinnest path from input to visible output, then extend to errors, migration, and compatibility. Link each ticket to AC, D, evidence, and rollback point.
+4. When automatable, run a failing example to confirm the failure reason, implement minimally, then rerun after refactoring. For UI changes, verify real interaction, narrow viewports, empty data, keyboard use, and error recovery. For hardware, select assertions, simulation, and regression by design constraints. Validate documentation by reproducing it as a new reader. Record affected interfaces and repeat-run effects.
+5. On the integrated result, verify each spec clause first, then review quality per [review](review.md). Add migration, usage, and known limitations. Distinguish local pass, committable, merged, deployed, and business-effective. Release only with authorization; read back key state afterward.
 
-接口被不同票赋予不同含义 → 停受影响写入，重新核实事实并统一词义，重新排列任务依赖。测试本身过时 → 先核对 AC 和版本，再修夹具。时间盒耗尽 → 保留可验收切片，报告余项与新的选择。
+Conflicting ticket semantics -> halt affected writes, re-verify facts, unify terms, and reorder task dependencies. Stale tests -> verify AC and version first, then fix fixtures. Timebox exhausted -> retain an acceptance-ready slice and report the remainder and revised options.

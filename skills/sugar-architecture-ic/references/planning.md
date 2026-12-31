@@ -1,8 +1,8 @@
-# 绘图前的三次决策
+# Three Decisions Before Drawing
 
-## 1 先确认范围
+## 1 Confirm Scope First
 
-以下 confirm 命令的点号替换为实际工作目录，analyze 的输入也使用该目录内路径。在独立工作目录写 modules.json。按模块定义合并实例，列出顶层、外部端点和内部模块。向用户展示表格，列为模块类型、实例 ID 或范围、数量、职责、来源、待确认项。汇总类型数与实例总数，列出本次省略范围。询问“是否同意按此模块清单继续？可直接指出增删项。” 到此停止，不构建拓扑或画图。修订后重新展示。得到明确同意才把 approved 改为 true，保存用户答复。变更清单时递增 revision，清除批准，旧拓扑失效。
+In the confirm commands below, replace the dot with the actual working directory; analyze inputs also use paths in that directory. Write modules.json in an independent working directory. Merge instances by module definition and list top level, external endpoints, and internal modules. Present a table to the user with columns for module type, instance ID or range, count, responsibility, source, and open questions. Summarize type count and total instance count, and list omitted scope. Ask: "Do you approve continuing with this module inventory? You may add or remove items directly." Stop here; do not build topology or draw. Present the inventory again after revisions. Set approved to true only after explicit consent and save the user's reply. Increment revision when the inventory changes, clear approval, and invalidate old topology.
 
 ```json
 {"revision":1,"approved":false,"modules":[
@@ -10,9 +10,9 @@
  {"type":"PIPE","instances":["p0","p1"]}]}
 ```
 
-## 2 固化结构并选择图和布局
+## 2 Fix Structure and Select Drawing and Layout
 
-在同目录写 topology.json。每个实例一个稳定 ID，不含点号。唯一根的 parent 为 null。包含关系无环，信号允许反馈。以设计资料核实每条有向边，注明来源，未知连接列为待确认，禁止从相邻位置推导。以下为格式示例，views 起初留空，选择后填写。
+Write topology.json in the same directory. Give each instance one stable ID without dots. The unique root has parent null. Containment is acyclic; signals may feed back. Verify every directed edge against design material and cite its source; list unknown connections as open questions and never infer them from adjacency. The following is a format example; leave views empty initially and fill after selection.
 
 ```json
 {"revision":1,"nodes":[{"id":"top","parent":null},{"id":"p0","parent":"top"},{"id":"p1","parent":"top"}],
@@ -20,40 +20,39 @@
  "views":{"main":{"drawing":"datapath","layout":"pipeline","nodes":["p0","p1"],"edges":["d"],"repeat":{"PIPE":"all"}}}}
 ```
 
-向用户展示包含树摘要和关键数据流。分别列出适合当前目标的绘图类型、布局选择，各给一个推荐和具体理由，允许组合或自定义。等待选择。用户已经指定的项目标为已选。
+Present a containment-tree summary and key data flows to the user. Separately list suitable drawing types and layout choices for the goal, each with one recommendation and concrete rationale; allow combinations or custom choices. Wait for selection. Mark items already specified by the user as selected.
 
-| 用户目标 | 绘图类型候选 | 布局候选 |
+| User goal | Drawing-type candidates | Layout candidates |
 |---|---|---|
-| 系统边界与资源 | SoC 总览、IP 内部结构、AMBA 互联 | 嵌套分组、总线横排、分区 panel |
-| 并行计算 | GPU/SM 阵列、运算单元详图 | 网格、多视图局部放大 |
-| 逐拍数据流 | 数据通路、流水级图 | 横排、pipeline 多泳道 |
-| 多路合成 | 有序归约、合成单元详图 | reduction 平衡树、分区 panel |
-| 时序与更新 | 像素时序、CDC 握手 | timing 周期矩阵、分区 panel |
+| System boundaries and resources | SoC overview, IP internals, AMBA interconnect | Nested groups, bus row, panel partition |
+| Parallel compute | GPU/SM array, compute-unit detail | Grid, multi-view local magnification |
+| Per-cycle dataflow | Datapath, pipeline-stage diagram | Row, multilane pipeline |
+| Multiway composition | Ordered reduction, composition-unit detail | Balanced reduction tree, panel partition |
+| Timing and updates | Pixel timing, CDC handshake | Timing cycle matrix, panel partition |
 
-## 3 分析重复并询问
+## 3 Analyze Repetition and Ask
 
-运行 `node bin/hwdiagram.mjs analyze modules.json topology.json`。按返回类型核实实例是否同构、顺序是否有意义。逐组确认以下表达，记录在 representation 中。可编辑 HTML 支持切换。逐组列出数量、推荐及理由，询问选择，可一次批量回复。无重复则跳过。以八路计算单元为例：
+Run `node bin/hwdiagram.mjs analyze modules.json topology.json`. For each returned type, verify whether instances are isomorphic and whether order is meaningful. Confirm representation group by group and record it in representation. Editable HTML supports switching. For each group, present count, recommendation, and rationale; ask for a choice and accept one batched reply. Skip when there are no repeated instances. For eight compute lanes, for example:
 
-- 堆叠实例，概览节省空间，标出 ×8。
-- 首尾实例与省略号，保留编号方向及中间实例范围。
-- 阵列加局部放大，适合解释并行性和单路运算。
-- 全部展开，适合逐路核对。
+- Stacked instances: save space in overviews and mark x8.
+- First and last instances with ellipsis: retain numbering direction and the range of intermediate instances.
+- Array with local magnification: explain parallelism and one lane's operation.
+- Fully expanded: inspect each lane individually.
 
-记录每个视图的 repeat。也可选单块聚合或阵列。按[实例表达](representation.md)配置映射。确认展示方式后才可生成 IR。
+Record repeat per view. Single aggregated blocks or arrays are also valid. Configure mappings per [instance representation](representation.md). Generate IR only after representation is confirmed.
 
-## 确认凭据
+## Confirmation Evidence
 
-在工作目录运行 CLI，下列命令中的尖括号要替换为真实回复及其上下文来源。每次用户答复后立即记录对应步骤，不预填、不代答。view 在填写视图后记录，repeat 在填入重复实例选择后记录。没有重复实例时自动跳过最后一步。view 中的 drawing 和 layout 分别与 drawing.type 和 layout.type 一致。
+Run the CLI in the working directory. Replace angle brackets in the commands below with actual replies and their context source. Record each step immediately after the user's reply; never prefill or answer on the user's behalf. Record view after filling views, and repeat after filling repeated-instance choices. Automatically skip the last step when there are no repeated instances. drawing and layout in view must match drawing.type and layout.type respectively.
 
 ```sh
-node bin/hwdiagram.mjs confirm . inventory --source "<来源>" --answer "<原话>"
-node bin/hwdiagram.mjs confirm . view --view main --source "<来源>" --answer "<原话>"
-node bin/hwdiagram.mjs confirm . repeat --view main --source "<来源>" --answer "<原话>"
+node bin/hwdiagram.mjs confirm . inventory --source "<source>" --answer "<verbatim reply>"
+node bin/hwdiagram.mjs confirm . view --view main --source "<source>" --answer "<verbatim reply>"
+node bin/hwdiagram.mjs confirm . repeat --view main --source "<source>" --answer "<verbatim reply>"
 ```
 
-session.json 留在工作目录，可能包含私人答复。摘要用于识别变更，无法鉴别答复者身份。finalize 新图默认 author，--mode rebuild 只接受此前交付的同一输入，内置 examples 自动为 fixture。validate 默认 inspect，仅供检查，不能代替审批。版本或内容变化后重开受影响的决定。命令示例中的 bin 路径应替换为安装路径。
+Keep session.json in the working directory; it may contain private replies. The summary identifies changes but cannot authenticate the respondent. New drawings default to author in finalize; --mode rebuild accepts only the same previously delivered input; built-in examples automatically use fixture. validate defaults to inspect and is for checking only, not approval. Reopen affected decisions after version or content changes. Replace bin paths in command examples with installed paths.
 
-## 编译
+## Compilation
 
-各图稿与两个 JSON 同目录，顶层 viewId 对应 views 键。用拓扑选出 nodes 和按图稿顺序排列的 edges。v1 用端口全名和展开 ID，v2 折叠块的 members 列出全部真实实例，自动归约节点也列入 nodes，自动树边由有序 inputs 与独立约束验证。详图另建视图，共用原 ID。省略的内部边保留在总拓扑并注明原因。运行 validate 和 finalize，拓扑冲突先追查资料，禁止反向照抄图稿覆盖拓扑。交付清单、拓扑和图稿。旧的独立 IR 可直接复验。
-
+Place each drawing beside the two JSON files; its top-level viewId matches a views key. Select nodes and edges in drawing order from topology. For v1, use full port names and expanded IDs. For v2, members of collapsed blocks list all real instances; automatically reduced nodes also appear in nodes, and automatic tree edges are verified from ordered inputs and independent constraints. Detail views use separate views with shared original IDs. Omitted internal edges remain in the master topology with a stated reason. Run validate and finalize. Resolve topology conflicts from source material first; never copy a drawing backward to overwrite topology. Deliver inventory, topology, and drawing. Legacy standalone IR may be verified directly.

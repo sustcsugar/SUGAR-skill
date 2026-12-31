@@ -1,3 +1,3 @@
-# 结论置信程度
+# Conclusion Confidence
 
-逐项选择。很高，多项高质量直接独立证据一致且关键替代解释已排查。高，充分且局限影响小。中等，有合理依据但存在关键假设或冲突。低，有限证据且依赖推断。很低，主要为猜测。无法判断，缺乏形成判断的必要信息。写明理由、限制和更新证据。区分事实可信与足以行动，不转换为无依据的百分比。
+Select per judgment. Very high: multiple high-quality, direct, independent sources agree and key alternatives are excluded. High: sufficient evidence with small impact from limitations. Moderate: reasonable basis but key assumptions or conflicts remain. Low: limited evidence relying on inference. Very low: mainly conjecture. Indeterminate: necessary information is missing. State rationale, limits, and updating evidence. Distinguish factual confidence from action sufficiency; do not convert to unsupported percentages.

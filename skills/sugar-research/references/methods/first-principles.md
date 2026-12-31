@@ -1,7 +1,7 @@
-# 第一性原理
+# First Principles
 
-需要解释上限、瓶颈或重构方案时使用。已有足够依据时复用原结果。
+Use when explaining an upper bound, bottleneck, or redesign. Reuse existing results when support is sufficient.
 
-从可验证事实、守恒关系、资源预算或制度约束起步，把人为惯例和硬约束分开。建立最小可计算模型，逐项检查单位、极端情况、瓶颈和忽略因素。用独立观测对照预测。
+Start from verifiable facts, conservation laws, resource budgets, or institutional constraints; separate conventions from hard limits. Build a minimal computable model and check units, edge cases, bottlenecks, and omitted factors. Test predictions against independent observations.
 
-列决定变量、可测预测、验证范围和模型失效条件，区分已验证机制与解释性假说。
+List determining variables, measurable predictions, validation scope, and failure conditions. Separate verified mechanisms from explanatory hypotheses.

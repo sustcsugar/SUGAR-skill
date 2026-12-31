@@ -1,7 +1,7 @@
-# 跨领域整合
+# Interdisciplinary Integration
 
-一个领域留下实质解释缺口时使用。已有足够依据时复用原结果。
+Use when one field leaves a material explanatory gap. Reuse existing results when support is sufficient.
 
-按缺口选择视角。自然科学看规律，数学看误差，工程看约束，经济和管理看供需、激励及组织能力，心理社会看行为文化，历史看路径，政治法律看权力制度，伦理哲学看价值前提，系统与博弈看反馈和策略均衡，地理环境看资源空间。
+Select perspectives by the gap. Natural science examines laws; mathematics, error; engineering, constraints; economics and management, supply and demand, incentives, and organizational capacity; psychology and sociology, behavior and culture; history, path dependence; politics and law, power and institutions; ethics and philosophy, value premises; systems and game theory, feedback and strategic equilibrium; geography and environment, resources and space.
 
-每个视角说明增加的证据或约束。比较微观与宏观、短期与长期、定义和单位。类比必须说明共同机制、迁移条件及失效处，删去不改变解释的视角。
+For each perspective, state the added evidence or constraint. Compare micro and macro, short and long term, definitions, and units. Analogies must state shared mechanisms, transfer conditions, and failure points. Remove perspectives that do not change the explanation.

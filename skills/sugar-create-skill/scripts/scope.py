@@ -39,20 +39,20 @@ def legacy_config_path():
 
 def migrate_config(dest, apply):
     if os.getenv('SUGAR_CONFIG_HOME'):
-        raise ValueError('自定义数据目录已生效，迁移默认配置前请取消 SUGAR_CONFIG_HOME')
+        raise ValueError('SUGAR_CONFIG_HOME is active; unset it before migrating the default configuration')
     old = legacy_config_path()
     guard(old)
     if not old.exists():
-        print('没有待迁移的旧配置')
+        print('No legacy configuration to migrate')
         return
     if dest.exists():
-        raise ValueError('新旧配置同时存在，请先核对内容，未覆盖或删除任何文件')
+        raise ValueError('Both configurations exist; review them first. No files were overwritten or deleted.')
     raw = old.read_bytes()
     data = json.loads(raw.decode('utf-8'))
     if not isinstance(data, dict):
-        raise ValueError('旧配置应为 JSON 对象')
+        raise ValueError('Legacy configuration must be a JSON object')
     validate({**DEFAULTS, **data.get('skill_creation', {})})
-    print('迁移旧版个人配置到 ~/.sugar/config.json，校验通过后删除旧文件')
+    print('Migrate the legacy personal configuration to ~/.sugar/config.json; delete the legacy file after validation')
     if not apply:
         return
     dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -61,7 +61,7 @@ def migrate_config(dest, apply):
         output.flush()
         os.fsync(output.fileno())
     if dest.read_bytes() != raw or old.read_bytes() != raw:
-        raise ValueError('配置校验失败，已保留旧文件')
+        raise ValueError('Configuration validation failed; legacy file retained')
     old.unlink()
 
 
@@ -70,7 +70,7 @@ def relative(value, *, parent=False):
             or ':' in value or '\\' in value or not Path(value).parts
             or any(part != '..' and part.endswith((' ', '.')) for part in Path(value).parts)
             or (not parent and '..' in Path(value).parts)):
-        raise ValueError('请使用以 / 分隔的相对目录')
+        raise ValueError('Use a relative directory separated by /')
     return Path(value)
 
 
@@ -78,14 +78,14 @@ def guard(path):
     for entry in [*reversed(path.parents), path]:
         if entry.is_symlink() or (os.path.lexists(entry) and
                 getattr(entry.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError(f'拒绝链接或重解析点 {entry.name}')
+            raise ValueError(f'Refusing link or reparse point {entry.name}')
 
 
 def read_json(path):
     guard(path)
     data = json.loads(path.read_text(encoding='utf8'))
     if not isinstance(data, dict):
-        raise ValueError('配置或注册表应为 JSON 对象')
+        raise ValueError('Configuration and registry must be JSON objects')
     return data
 
 
@@ -116,9 +116,9 @@ def suite_root(project, settings):
         for root in (project, *project.parents, *Path(__file__).resolve().parents):
             if is_suite(root):
                 return root
-        raise ValueError('未找到 SUGAR 源码，请设置 SUGAR_ROOT 或 config --suite-root')
+        raise ValueError('SUGAR source not found; set SUGAR_ROOT or use config --suite-root')
     if not is_suite(root):
-        raise ValueError('套件目录缺少 skills.json、skills 或 tools/check.py')
+        raise ValueError('Suite directory is missing skills.json, skills, or tools/check.py')
     return root
 
 
@@ -132,11 +132,11 @@ def configure(args, path, data, settings):
             relative(args.suite_root, parent=True)
         root = Path(args.suite_root).resolve()
         if not is_suite(root):
-            raise ValueError('请指定 SUGAR 源码根目录')
+            raise ValueError('Specify a valid SUGAR source root')
         try:
             settings['suite_root'] = Path(os.path.relpath(root, Path.home())).as_posix()
         except ValueError:
-            raise ValueError('跨盘符请使用 auto 并通过 SUGAR_ROOT 指定套件位置') from None
+            raise ValueError('Across drives, use auto and set the suite location with SUGAR_ROOT') from None
     validate(settings)
     data['skill_creation'] = settings
     print(json.dumps(data, ensure_ascii=False, indent=2))
@@ -148,9 +148,9 @@ def validate(settings):
     if settings['personal_path']=='skills':
         settings['personal_path']='.agents/skills'
     if settings['personal_path']!='.agents/skills':
-        raise ValueError('个人技能统一使用 .agents/skills，相对用户主目录')
+        raise ValueError('Personal skills always use .agents/skills relative to the user home directory')
     if settings['default_scope'] not in (*SCOPES, 'ask'):
-        raise ValueError('无效的 default_scope')
+        raise ValueError('Invalid default_scope')
     for key in ('project_path', 'personal_path'):
         relative(settings[key])
     if settings['suite_root'] != 'auto':
@@ -160,7 +160,7 @@ def validate(settings):
 def skill_name(name):
     if (len(name) > 64 or not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', name)
             or re.fullmatch('con|prn|aux|nul|com[1-9]|lpt[1-9]', name)):
-        raise ValueError('技能名应为可移植的小写字母、数字和单连字符组合，最多 64 字符')
+        raise ValueError('Skill names must use portable lowercase letters, digits, and single hyphens, up to 64 characters')
     return name
 
 
@@ -174,7 +174,7 @@ def folder(scope, name, project, settings):
         root = suite_root(project, settings)/'skills'
     root = Path(os.path.abspath(root))
     if scope != 'suite' and root.name == 'skills' and is_suite(root.parent):
-        raise ValueError('不能把套件源码目录当作个人或项目目录')
+        raise ValueError('Cannot use the suite source directory as a personal or project directory')
     path = root/skill_name(name)
     guard(path)
     return path
@@ -194,7 +194,7 @@ def snapshot(source):
             elif path.is_file():
                 result[key] = hashlib.sha256(path.read_bytes()).digest()
             else:
-                raise ValueError('只支持普通文件')
+                raise ValueError('Only regular files are supported')
     return result
 
 
@@ -202,7 +202,7 @@ def document(args, name, source):
     if source is None:
         description = args.description.strip()
         if not description or not args.body.strip() or len(description.splitlines()) != 1:
-            raise ValueError('请提供单行描述和非空正文')
+            raise ValueError('Provide a single-line description and non-empty body')
         return ('---\nname: '+name+'\ndescription: '+json.dumps(description, ensure_ascii=False)
                 +'\ndisable-model-invocation: true\n---\n\n'+args.body.strip()+'\n')
     body = (source/'SKILL.md').read_text(encoding='utf-8-sig')
@@ -210,7 +210,7 @@ def document(args, name, source):
     if (not sep or not header.startswith('---\n') or not content.strip()
             or not re.search(r'(?m)^description:[ \t]*\S', header)
             or re.findall(r'(?m)^name:[ \t]*(.*)$', header) != [args.name]):
-        raise ValueError('源 SKILL.md 的名称、描述或正文无效')
+        raise ValueError('Source SKILL.md has an invalid name, description, or body')
     if name != args.name:
         header = re.sub(r'(?m)^name:.*$', 'name: '+name, header)
         content = re.sub(r'\$'+re.escape(args.name)+r'(?![\w-])', '$'+name, content)
@@ -226,16 +226,16 @@ def plan_dependencies(graph, source, dest, scope, project, settings):
         guard(origin)
         target = folder(scope, name, project, settings)
         if target == dest or origin in target.parents:
-            raise ValueError(f'依赖目录冲突 {name}')
+            raise ValueError(f'Dependency directory conflict: {name}')
         expected = snapshot(origin)
         if Path('SKILL.md') not in expected:
-            raise ValueError(f'依赖缺少 SKILL.md {name}')
+            raise ValueError(f'Dependency is missing SKILL.md: {name}')
         if target.exists():
             if snapshot(target) != expected:
-                raise ValueError(f'已有不同内容的依赖 {name}')
-            print('复用依赖', name)
+                raise ValueError(f'Existing dependency has different content: {name}')
+            print('Reuse dependency', name)
         else:
-            print('准备复制依赖', name)
+            print('Prepare dependency copy', name)
             pending.append((origin, target, expected))
     return pending
 
@@ -246,7 +246,7 @@ def run(args):
     if args.command == 'migrate-config':
         return migrate_config(path, args.apply)
     if not path.exists() and not os.getenv('SUGAR_CONFIG_HOME') and legacy_config_path().is_file():
-        raise ValueError('检测到旧配置，请先运行 migrate-config 预览，再加 --apply 迁移')
+        raise ValueError('Legacy configuration detected; run migrate-config to preview, then rerun with --apply')
     data = read_json(path) if path.exists() else {}
     settings = {**DEFAULTS, **data.get('skill_creation', {})}
     if args.command == 'config':
@@ -254,15 +254,15 @@ def run(args):
     validate(settings)
     project = Path(args.project).resolve()
     if not project.is_dir() or PureWindowsPath(args.project).anchor:
-        raise ValueError('请提供已存在的项目相对目录')
+        raise ValueError('Provide an existing relative project directory')
     scope = args.scope or settings['default_scope']
     if scope == 'ask':
-        raise ValueError('请用 --scope 选择 project、personal 或 suite')
+        raise ValueError('Use --scope to select project, personal, or suite')
     name = skill_name(args.name)
     source = files = None
     if args.command == 'migrate':
         if args.origin == scope:
-            raise ValueError('请选择不同的源与目标范围')
+            raise ValueError('Select different source and destination scopes')
         source = folder(args.origin, name, project, settings)
         files = snapshot(source)
         name = skill_name(args.rename or name)
@@ -270,20 +270,20 @@ def run(args):
         name = 'sugar-'+name
     dest = folder(scope, name, project, settings)
     if dest.exists() or (source and (source in dest.parents or dest in source.parents)):
-        raise ValueError('目标已存在或目录嵌套，禁止覆盖')
+        raise ValueError('Destination exists or directories are nested; overwriting is forbidden')
     text = document(args, name, source)
     registry = None
     pending = []
     if scope == 'suite':
         if '<!-- SUGAR assets -->' in text:
-            raise ValueError('请先将旧版内嵌约定改为按需调用 sugar-assets')
+            raise ValueError('Replace the legacy embedded convention with an on-demand sugar-assets call first')
         registry = dest.parents[1]/'skills.json'
         manifest = read_json(registry)
         if name in manifest['skills']:
-            raise ValueError('技能已注册')
+            raise ValueError('Skill is already registered')
         required = calls_assets(text)
         if required and 'sugar-assets' not in manifest['skills']:
-            raise ValueError('套件缺少 sugar-assets')
+            raise ValueError('Suite is missing sugar-assets')
         manifest['skills'][name] = {'required': ['sugar-assets']} if required else {}
     if source and args.origin == 'suite':
         registry_path = source.parents[1]/'skills.json'
@@ -297,17 +297,17 @@ def run(args):
             if ((vendor.exists() and args.name in read_json(vendor))
                     or args.name in dependencies
                     or any(args.name in group for group in manifest['bundles'].values())):
-                raise ValueError('上游技能或仍被引用，不能移除。可保留源副本')
+                raise ValueError('Upstream skill is still referenced; cannot remove it. A source copy may be retained.')
             registry = registry_path
     bases = {'project': f"PROJECT/{settings['project_path']}",
              'personal': f"HOME/{settings['personal_path']}", 'suite': 'SUGAR_ROOT/skills'}
     if source:
-        print(f'来源 {bases[args.origin]}/{args.name}')
-    print(f'目标 {bases[scope]}/{name}')
+        print(f'Source {bases[args.origin]}/{args.name}')
+    print(f'Destination {bases[scope]}/{name}')
     if source:
-        print('校验后删除源目录' if args.move else '保留源目录')
+        print('Delete source directory after validation' if args.move else 'Keep source directory')
     if registry:
-        print('同步 skills.json；请继续核对导航、文档、依赖和测试')
+        print('Sync skills.json; then review navigation, docs, dependencies, and tests')
     if not args.apply:
         return
     created = []
@@ -317,13 +317,13 @@ def run(args):
             created.append(target)
             shutil.copytree(origin, target, dirs_exist_ok=True, symlinks=True)
             if snapshot(target) != expected or snapshot(origin) != expected:
-                raise ValueError(f'依赖校验失败 {target.name}')
+                raise ValueError(f'Dependency validation failed: {target.name}')
         dest.mkdir(parents=True, exist_ok=False)
         created.append(dest)
         if source:
             shutil.copytree(source, dest, dirs_exist_ok=True, symlinks=True)
             if snapshot(dest) != files:
-                raise ValueError('副本校验失败')
+                raise ValueError('Copy validation failed')
         if not source or name != args.name or scope == 'suite':
             (dest/'SKILL.md').write_bytes(text.encode())
         if source:
@@ -331,7 +331,7 @@ def run(args):
             if name != args.name or scope == 'suite':
                 files_after[Path('SKILL.md')] = hashlib.sha256(text.encode()).digest()
             if snapshot(dest) != files_after or snapshot(source) != files:
-                raise ValueError('迁移校验失败')
+                raise ValueError('Migration validation failed')
         if registry:
             save_json(registry, manifest)
     except Exception:
@@ -340,7 +340,7 @@ def run(args):
         raise
     if source and args.move:
         if snapshot(source) != files:
-            raise ValueError('源文件已变化，已保留两份，请复核注册表')
+            raise ValueError('Source files changed; both copies retained. Review the registry.')
         shutil.rmtree(source)
 
 
@@ -371,7 +371,7 @@ def main():
         run(args)
     except (ValueError, TypeError, KeyError, OSError, shutil.Error) as exc:
         parser.error(str(exc))
-    print('已保存' if args.apply else '预览，未写入')
+    print('Saved' if args.apply else 'Preview only; nothing written')
 
 
 if __name__ == '__main__':

@@ -1,18 +1,18 @@
-# 查看器、配色与印刷验收
+# Viewer, Color, and Print Acceptance
 
-**视觉主题决定图形如何设计，颜色方式决定色彩如何呈现，质量约束决定结果如何验收，编辑权限决定用户能够执行哪些操作，输出格式决定最终如何交付。**
+**Visual theme determines how graphics are designed; color mode determines how color is rendered; quality constraints determine acceptance; edit permission determines available operations; output format determines final delivery.**
 
-所有配置共享一份硬件语义、一个场景模型和同一个交互界面。任何主题均支持编辑，任何架构图均支持印刷预览，任何交付形式均不得改变硬件设计事实。
+All configurations share one hardware semantics, one scene model, and one interactive interface. Every theme supports editing, every architecture diagram supports print preview, and no delivery format may alter hardware design facts.
 
-## 默认绘图
+## Default diagrams
 
-总览按真实层次组织功能区，共享互联用横贯一行的总线表示。默认 paper 根据直接子模块数量最多的类型设置浅色分区和同色深标题，数量相同时取声明顺序靠前的类型。内部子块优先用浅灰，保留显式改色。展开已确认的代表实例，其余实例沿用选定表达。首尾省略保留成员 ID 和展开所需的位置。
+For overviews, put related modules in a group and use a bus row for an actual shared interconnect. The default paper rendering uses a subdued region and a matching dark title based on the most common direct child type (first declared wins ties). Inner blocks are neutral unless explicitly recolored. Expand the confirmed representative and retain the chosen representation for its peers. Ordered omission keeps member IDs and positions available for expansion.
 
-数据通路按通道顺序声明 FIFO 端口，连接真实的 MAC、乘法器和加法器引脚。分格只示意 FIFO 访问方式。MAC 内部乘积送入加法器，不额外生成拓扑节点。自动布局先尝试紧凑网格，仅在整组端口能保持顺序且间隔足够时对齐。固定引脚和手工画布坐标保持不变，标签空间不足时允许增大间距。仅给已确认的主路径设置已有的 `main`，默认以红色突出数据线、蓝色虚线突出控制线。交付前在浏览器核对标签、箭头和交叉，印刷前检查灰度。
+For datapaths, declare FIFO ports in lane order and connect real MAC, multiply and add pins. FIFO cells illustrate queue access only. A MAC shows its internal product feeding the sum, never extra graph nodes. Automatic layout tries a compact grid and aligns facing port banks when the entire bank fits in order. Fixed pins and manual canvas coordinates stay put. Leave room for a larger routing gap when labels need it. Use existing `main` only for confirmed priority paths. The default marks data in red and control in dashed blue. Check labels, arrows and crossings in the browser and inspect grayscale before printing.
 
-## 推荐配置
+## Recommended Configuration
 
-默认只生成一份可编辑 HTML。下例显式启用批量导出，适用于已确认的 version 3 图稿。
+Generate only one editable HTML by default. The example below explicitly enables batch export for a confirmed version 3 drawing.
 
 ```json
 {
@@ -32,25 +32,25 @@
 }
 ```
 
-- 视觉设计包含 theme 和 colorMode。color 保持主题配色，grayscale 将矢量填充与描边转换为灰度，bw 以 128 为阈值二值化并对深色背景反相。后者可能合并类别，需检查符号、线型和文字。mono 是一种主题，可以继续选择输出方式。
-- 交付配置包含 permission 和 export。html 页默认 editable，permission 设为 readonly 时只提供浏览功能。export 中的 readonly 始终生成只读副本。两种权限都能平移、缩放、切换实例表达、筛选图层、选主题和颜色、预览、打印、下载 SVG 与 PNG。
-- 编辑页“导出”菜单中的“导出只读页”保留当前视图。只读页保存副本时保持只读。**离线 HTML 为了切换视图会内嵌 IR。只读仅限制界面操作，不能保护设计机密。** 对外分享前审查内容，必要时仅发送审核过的静态图。
-- 选择“印刷预览”可按设计版宽、85 mm、180 mm 或自定义宽度检查。屏幕采用每英寸 96 CSS 像素，物理显示尺寸受显示器和系统缩放影响。预览时所有导出共用当前版宽，HTML 和 IR 的 quality.printWidthPt 保存该值。退出预览后恢复图稿版宽。若当前版宽违反已配置的强制质量约束，请调整后重新导出。打印时关闭页眉页脚并使用实际大小。
+- Visual design comprises theme and colorMode. color preserves theme colors; grayscale converts vector fills and strokes to gray; bw thresholds at 128 and inverts dark backgrounds. bw may merge categories, so inspect symbols, line styles, and text. mono is a theme and can still use any output mode.
+- Delivery configuration comprises permission and export. HTML pages default to editable; permission: readonly restricts them to viewing. readonly in export always generates a read-only copy. Both permissions support pan, zoom, instance-representation switching, layer filtering, theme/color selection, preview, printing, and SVG/PNG download.
+- "Export read-only page" in an editable page's Export menu preserves the current view. Saving a copy from a read-only page keeps it read-only. **Offline HTML embeds IR to switch views. Read-only restricts UI operations but does not protect confidential design data.** Review content before external sharing; when necessary, send only a reviewed static image.
+- Print preview checks the design width, 85 mm, 180 mm, or a custom width. Screens use 96 CSS pixels per inch; physical size depends on display and system scaling. During preview, all exports share the current width, and HTML and IR quality.printWidthPt store that value. Exiting preview restores the drawing width. If the current width violates enforced quality constraints, adjust and re-export. Disable headers and footers and use actual size when printing.
 
-## Academic 规范
+## Academic Specification
 
-白底、深色文字和低饱和填充。优先使用 Arial、Helvetica，中文回退到 Microsoft YaHei。标题与模块名加粗，说明文字保持较低层级。自动布局中标题、常规模块名、实例单元名和说明分别采用 22、16、14、12 个设计单位，最终字号按版宽换算为 pt。使用直角模块、清晰折角，数据通路用实线箭头，控制通路用虚线，接口以加粗双向线或总线符号表示。图内不加阴影和渐变。周期标注遵循 T1、T2、T3。输出矢量图时保留文本。
+White background, dark text, and low-saturation fills. Prefer Arial and Helvetica, with Microsoft YaHei as the Chinese fallback. Bold titles and module names; keep descriptive text at lower visual hierarchy. Automatic layout uses 22, 16, 14, and 12 design units for the title, regular module name, instance cell name, and description respectively; final font size converts to pt at the target width. Use right-angle modules and clean elbows; solid arrows for data paths, dashed lines for control, and bold bidirectional lines or bus symbols for interfaces. Add no shadows or gradients inside figures. Label cycles as T1, T2, T3. Preserve text in vector output.
 
-主题不强制改变布局、编辑权限、出版门槛和导出列表。印刷验收通过 quality.publication 开启，按目标尺寸检查字号、线宽、画面高度与交叉，并在 finalize 中复核浏览器文字边界。默认阈值为项目建议，投稿前按目标期刊核实。
+Themes never force changes to layout, edit permission, publication gates, or export lists. Enable print acceptance with quality.publication; check font size, stroke width, figure height, and crossings at the target size, and recheck browser text bounds in finalize. Default thresholds are project recommendations; verify against the target journal before submission.
 
-## 灰度自动检查
+## Automatic Grayscale Check
 
-每次编译按可见模块类别和主题配色做静态检查。report.gray 列出 levels、issues、policy 和 ok。灰度取 round(0.2126R + 0.7152G + 0.0722B)，范围为 0 至 255。纯黑白检查使用二值化结果。
+Each compilation statically checks visible module categories against theme colors. report.gray lists levels, issues, policy, and ok. Grayscale is round(0.2126R + 0.7152G + 0.0722B), range 0 to 255. Pure black-and-white checks use thresholded output.
 
-| 检查 | 默认判据 | 修正建议 |
+| Check | Default criterion | Remedy |
 |---|---|---|
-| GRAY_FILL | 两类填充灰度差至少 12 | 拉开明度差，增加标签、不同轮廓或线型 |
-| GRAY_CONTRAST | 主文字与背景、模块填充的对比度至少 4.5 | 调整文字或填充 |
-| GRAY_CONTRAST | 边框与填充、导线与背景的对比度至少 3 | 加深边框或调整背景 |
+| GRAY_FILL | Fill grayscale difference between two categories is at least 12 | Increase lightness separation; add labels, distinct outlines, or line styles |
+| GRAY_CONTRAST | Contrast of primary text against background and module fill is at least 4.5 | Adjust text or fill |
+| GRAY_CONTRAST | Contrast of border against fill and wire against background is at least 3 | Darken borders or adjust background |
 
-对比度按灰度值转换到线性亮度后计算亮暗比，分子分母各加 0.05。grayPolicy 默认为 warn，error 会阻止不合格交付。minGrayDelta 可取 0 至 255。quality.grayscale 请求浏览器预览，export 中的 gray 独立保留灰度 PNG。该检查估算类别配色风险，不测量每个实际像素、叠色、纹理或印刷设备，还须人工复核。纯黑白图中刻意共用填充时应保证形状与标注明确。
+Contrast converts grayscale values to linear luminance and computes the light/dark ratio, adding 0.05 to numerator and denominator. grayPolicy defaults to warn; error blocks noncompliant delivery. minGrayDelta accepts 0 to 255. quality.grayscale requests browser preview; gray in export independently saves a grayscale PNG. This check estimates category-color risk; it does not measure every actual pixel, overprint, texture, or printing device, so manual review remains required. When pure black-and-white output intentionally shares fills, keep shapes and labels unambiguous.

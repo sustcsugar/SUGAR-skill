@@ -1,24 +1,26 @@
 ---
 name: sugar-assets
-description: 确定项目记录、运行数据和交付物的存放位置，处理写入、归档与清理边界。
+description: Define storage locations, write boundaries, archival, and cleanup for project records, run data, and deliverables.
 ---
 
-# 项目资产约定
+# Project Asset Conventions
 
-根据当前任务确定适用目录、写入范围和结束时要核对的文件。由其他技能调用时，按调用方的技能名和任务归类，将约定交回调用方执行。同一任务范围内复用已确认的位置。单独咨询时只说明适用规则。
+Keep the project’s working language and existing records. Accept both English and Chinese metadata. Preserve identifiers, user text, filenames and links when applying a template to an existing project.
 
-仅讨论或盘点时在对话交付。写前先查用户指定位置、项目根的 `.sugar/project.md`、项目说明与实际文件，沿用已有入口、格式及外部系统。按[项目设置](references/project-settings.md)定位记录。冲突、暂缓或失效时先确认，未经同意不迁移、不覆盖无关文件、不修改 Git 忽略规则。
+Determine the applicable directories, write scope, and end-of-task verification set for the current task. When another skill invokes this one, classify assets by the caller's skill name and task, then return the conventions for the caller to apply. Reuse confirmed locations within the same task. For standalone consultation, state applicable rules only.
 
-- 每个项目只维护一份 `GLOSSARY.md`，默认放在项目根目录。项目约定、专业词义和出处合并到同一条目，跨领域差异在表内注明。无约定时，TODO、ISSUE、ADR 分别使用 `docs/todos/TODO-index.md`、`docs/issues/ISSUE-index.md`、`docs/adr/ADR-index.md` 和同目录的同号详情，规格放 `docs/specs/`。首次有内容时创建，正式代码和测试遵循项目结构。
-- 运行数据按项目根下 `.sugar/<类别>/<技能>/<任务>/` 隔离，技能去掉 sugar- 前缀，新任务使用唯一目录。work 留可恢复源稿和私有会话，outputs 放待交付成果，reports 放报告，cache 仅放可重建数据，tmp 或系统临时目录放一次性文件。个人配置留在用户目录。只将确认归档的成果移交项目，分享前检查嵌入数据和隐私。
-- 结束时核对新增和改动，清理本次创建且可丢弃的临时文件，不跟随链接、不清其他任务，保留未交付源稿和用户修改；说明成果路径和遗留项。建议仅忽略上述五类运行目录，保留共享设置可提交。
+Deliver in chat for discussion or inventory only. Before writing, inspect user-specified locations, `.sugar/project.md` at the project root, project documentation, and actual files; preserve existing entry points, formats, and external systems. Locate records via [project settings](references/project-settings.md). Confirm conflicts, deferrals, or invalid locations first. Do not migrate, overwrite unrelated files, or modify Git ignore rules without consent.
 
-持久化项目记录统一使用 SPEC、TODO、ISSUE、ADR 和项目唯一 GLOSSARY.md。任务交接、验证结果和流程改进更新对应的既有条目，并引用原始证据。日志、排期输入和绘图 IR 按其业务用途保存，避免复制为另一套状态记录。
+- Maintain exactly one `GLOSSARY.md` per project, at the project root by default. Merge project conventions, technical definitions, and sources into one entry; note cross-domain differences in the table. Without a project convention, use `docs/todos/TODO-index.md`, `docs/issues/ISSUE-index.md`, `docs/adr/ADR-index.md`, and same-directory numbered details for TODO, ISSUE, and ADR; place specs in `docs/specs/`. Create files when first populated. Formal code and tests follow the project structure.
+- Isolate run data under `.sugar/<category>/<skill>/<task>/` at the project root. Strip the `sugar-` prefix from skill names and use a unique directory per new task. `work` holds recoverable drafts and private sessions; `outputs` holds deliverables; `reports` holds reports; `cache` holds rebuildable data only; `tmp` or the system temporary directory holds disposable files. Keep personal configuration in the user directory. Transfer only confirmed archived results into the project; inspect embedded data and privacy before sharing.
+- At completion, verify additions and changes, remove disposable temporary files created by this task, never follow links or clear other tasks, and preserve undelivered drafts and user modifications. Report artifact paths and remaining items. Suggest ignoring only the five run categories while keeping shared settings committable.
 
-## 共享模板
+Persistent project records use SPEC, TODO, ISSUE, ADR, and the single project `GLOSSARY.md`. Task handoffs, verification evidence, and process improvements update existing relevant entries and reference raw evidence. Store logs, schedule inputs, and diagram IR by their operational purpose rather than duplicating them into another state record.
 
-按需使用[规格](assets/spec.md)、[决策](assets/decision.md)、[问题](assets/issue.md)和[待办](assets/todo.md)模板，优先沿用已有格式。
+## Shared templates
 
-## 需求登记与验收
+Use the [spec](assets/spec.md), [decision](assets/decision.md), [issue](assets/issue.md), and [todo](assets/todo.md) templates as needed, preferring existing formats.
 
-登记、分流、授权、编号、归档和索引统一按 [Spec 登记与生命周期](references/spec-lifecycle.md)。按任务只读相应章节和候选记录。
+## Requirement intake and acceptance
+
+Use the [Spec lifecycle](references/spec-lifecycle.md) for routing, authorization, numbering, archiving, and indexing. Read the relevant sections and candidate records for the current task.

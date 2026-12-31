@@ -1,9 +1,9 @@
-# 多轮检索
+# Multi-Round Search
 
-需要外部研究且获准联网时使用。已有足够依据时复用原结果。
+Use for external research when web access is authorized. Reuse existing results when support is sufficient.
 
-低风险单事实优先定向查询发布机构和原句，能在已取得的原文定位时停止。先区分文本、结构化数据与错误响应。记录已查 URL 和缺口，只有缺段、版本变化或矛盾时才重取，注明原因。
+For a low-risk single fact, query the issuing body and exact wording first; stop once the original text is located in retrieved material. First distinguish text, structured data, and error responses. Record URLs checked and gaps; refetch only when passages are missing, versions changed, or sources conflict, and state why.
 
-多轮研究先用中英文、原始语言、专业同义词、历史称谓与版本号建立资料地图。沿参考文献向前找原始研究、档案、数据集、标准、源码、监管披露，再向后查复现、后续研究、勘误、撤稿与更新。补搜失败、负面结果、争议和例外，必要时换数据库或语种。不限首页，摘要只作线索。
+For multi-round research, build a source map using English, Chinese, original-language terms, specialist synonyms, historical names, and version numbers. Trace references backward to original studies, archives, datasets, standards, source code, and regulatory disclosures; trace forward to replications, follow-up studies, errata, retractions, and updates. Search specifically for failures, negative results, disputes, and exceptions; switch databases or languages if needed. Do not stop at the first page; treat abstracts as leads only.
 
-记录实际检索日期、关键词、渠道、纳入与排除理由、访问深度和未覆盖资料。关键缺口无法填补时降低断言强度。
+Record actual search dates, keywords, channels, inclusion and exclusion reasons, access depth, and uncovered material. Lower claim strength when critical gaps remain.

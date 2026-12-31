@@ -1,7 +1,7 @@
-# 消费产品
+# Consumer Products
 
-核具体地区、型号、批次、固件、售价、保修与实际用途。查官方参数、独立实测、故障和长期体验。
+Verify specific region, model, batch, firmware, price, warranty, and actual use. Check official specifications, independent tests, failures, and long-term experience.
 
-对齐工况与测试方法，辨认赞助、返佣、送测和极端用户自选反馈。没有销量分母时不从投诉数推断故障率。
+Align operating conditions and test methods. Identify sponsorship, referral commissions, review samples, and self-selected extreme-user feedback. Do not infer failure rate from complaint counts without a sales denominator.
 
-按使用场景列购买、耗材、能耗、维修和替换总成本及不适用条件。
+For each use case, list purchase, consumables, energy, repair, and replacement lifecycle costs, plus conditions where the product does not apply.

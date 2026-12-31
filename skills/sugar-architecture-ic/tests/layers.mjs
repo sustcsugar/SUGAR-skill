@@ -11,9 +11,19 @@ try{
   for(const f of process.argv.slice(2)){
     await page.goto(pathToFileURL(resolve(f)).href)
     assert.deepEqual(errors,[])
+    await page.setViewportSize({width:1560,height:900})
     const menu=page.locator('header details')
+    assert.ok(await page.locator('header').evaluate(el=>el.offsetHeight<80),'keep a single toolbar row')
     await menu.locator('summary').click()
     assert.equal(await menu.locator('input').count(),8)
+    const viewport=page.viewportSize()
+    for(const width of [340,390,viewport.width]){
+      await page.setViewportSize({width,height:viewport.height})
+      await page.waitForFunction(()=>{
+        const rect=document.querySelector('header details[open]>div').getBoundingClientRect()
+        return rect.width>0&&rect.left>=0&&rect.right<=innerWidth&&rect.top>=0&&rect.bottom<=innerHeight
+      })
+    }
     const selector=key=>'[data-layer="'+key+'"]'
     const toggle=key=>menu.locator('[data-toggle="'+key+'"]')
     for(const key of ['module','net','clock','wire','description','heading','note','guide']){

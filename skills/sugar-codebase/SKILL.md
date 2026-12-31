@@ -1,13 +1,13 @@
 ---
 name: sugar-codebase
-description: 检查模块接口和可测试性，提出有证据的项目结构改进候选。
+description: Inspect module interfaces and testability, and propose evidence-backed project-structure improvements.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 核验代码结构
+# Evaluate Code Structure
 
-从最近的改动、反复修改的模块或用户指出的痛点开始。先读项目术语和 ADR，再沿一个实际调用场景查找理解成本或测试困难。例如同一业务规则分散在哪些位置，接口能否让测试直接观察结果。
+Start from recent changes, frequently modified modules, or pain points named by the user. Read project terminology and ADRs first, then follow one real call scenario to find comprehension costs or testing friction. For example, identify where one business rule is scattered or whether an interface lets tests observe outcomes directly.
 
-为每个有证据的候选列出涉及文件、当前摩擦、可能的结构调整、收益和代价。用一个调用示例或简图说明改前改后。用户选中后再讨论具体接口，有明确跟进需求时按[问题模板](../sugar-assets/assets/issue.md)或[待办模板](../sugar-assets/assets/todo.md)留档。
+For each evidence-backed candidate, list affected files, current friction, potential structural change, benefits, and costs. Illustrate before and after with one call example or sketch. Discuss concrete interfaces only after the user selects a candidate; when follow-up work is explicit, record it with the [issue template](../sugar-assets/assets/issue.md) or [todo template](../sugar-assets/assets/todo.md).

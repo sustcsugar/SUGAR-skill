@@ -1,4 +1,4 @@
-"""检查源码与离线包中的真实留档样本能否沿索引查阅。"""
+"""Verify that real archived record samples in the source and offline package are reachable through their indexes."""
 import re
 import unittest
 from pathlib import Path

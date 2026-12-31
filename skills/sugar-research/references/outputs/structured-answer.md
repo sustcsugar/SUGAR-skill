@@ -1,3 +1,3 @@
-# 结构化回答
+# Structured Answer
 
-先给答案与把握，再用必要的背景、事实与证据说明关键机制、分歧和适用边界。最后列最有价值的待验证项。数据密集用表，关系复杂用因果图或时间线。
+Lead with answer and confidence, then use necessary background, facts, and evidence to explain key mechanisms, disagreements, and applicability boundaries. End with the most valuable items awaiting verification. Use tables for data-dense material and causal diagrams or timelines for complex relationships.

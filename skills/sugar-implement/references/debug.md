@@ -1,14 +1,14 @@
-# debug · 故障定位和修复
+# debug - Diagnose and Fix Failures
 
-1. **定终点**。写“在环境 B、输入 I 下，预期 X，实际 Y”。区分复现、定位、止损、修复、放行。只要求定位就不改工程。确认可用的重放时长、许可与数据级别。
-2. **建基线**。保全原始日志和异常时间，记录版本、命令、输入、环境差分。先校验观察手段。把最后正常和首次异常放在一条时间线上，区分最早被观察的偏离和真正成因。间歇失败记录总次数、失败次数和抽样条件。无法重放时明确证据上限。
-3. **选实验**。列出解释 H1、竞争解释 H2、各自预测、能区分它们的一次试验、预算、停止条件。优先检查能排除一整类解释且成本低的边界。决定止损时另记未查明的原因。
-4. **执行**。保留控制组，一次改变一个条件，比较首处分歧及下游症状。结果相同就更新假设，勿重复同一补丁。确认允许修复后，先留下会失败的回归，再改最小范围，重测原输入、相邻负例、受影响路径。需要撤改对照时只在隔离副本进行。
-5. **出证据链**。写“现象 ← 直接原因 ← 上游条件”，每条箭头附位置、预测与观察。分别标明已证实、支持、待证、已排除的范围。仅能说明相关时不报根因。定位完成可以与尚未修复同时成立。
+1. **Set the endpoint.** Write: "In environment B, with input I, expected X, actual Y." Distinguish reproduction, localization, mitigation, fix, and release. If only localization is requested, do not modify the system. Confirm available replay duration, permission, and data classification.
+2. **Establish a baseline.** Preserve raw logs and anomaly timestamps; record version, command, input, and environment diff. Validate the observation method first. Put last-good and first-bad on one timeline; separate earliest observed deviation from actual cause. For intermittent failures, record total runs, failure count, and sampling conditions. State the evidence ceiling when replay is impossible.
+3. **Select an experiment.** List hypothesis H1, competing hypothesis H2, predictions, one discriminating test, budget, and stop condition. Prioritize cheap boundaries that exclude a whole class of explanations. When stopping as mitigation, record unresolved causes separately.
+4. **Execute.** Keep a control, vary one condition, and compare first divergence and downstream symptoms. If results are unchanged, update the hypothesis; do not repeat the same patch. Once a fix is authorized, add a failing regression first, change the minimum scope, and retest the original input, adjacent negatives, and affected paths. Run revert experiments only in isolated copies.
+5. **Produce an evidence chain.** Write "symptom <- direct cause <- upstream condition"; attach location, prediction, and observation to each arrow. Label proven, supported, pending, and excluded separately. Report root cause only when demonstrated, not merely correlated. Localization may be complete while the fix remains pending.
 
-## 数字 IC 分支
+## Digital IC Branch
 
-- 锁定设计与验证环境版本、网表与时延文件匹配关系、工艺/电压/温度角、工具参数、随机种子、时间单位和检查器。保留失败用例和已知正常对照。仿真资料只给有访问权的执行者。
-- 从首个错误报告回溯到接口采样边沿，在统一时标上记周期、层级信号、预期和实值。先核复位释放、时钟关系、有效握手、未知态起点、断言前提和采样时区。核查时延标注日志及未覆盖实例。把设计、激励、监视器、配置分开验证。
-- 前仿通过只能缩小范围。关闭检查、忽略未知态或更换随机种子后转绿，只能作为隔离观察。复验需恢复原条件，并明确覆盖的角、种子和回归集。无许可时提交离线定位与精确重放请求，不声称已跑。
-- 假如断言先报错而波形在更早周期已经异常，重新核实事实并更新故障窗口。若证据显示规格互相矛盾，重新确定范围并明确采用哪份基线。
+- Pin design and verification environment versions, netlist-to-timing-file matching, process/voltage/temperature corners, tool flags, random seed, time unit, and checkers. Retain the failing case and known-good control. Share simulation material only with authorized executors.
+- Trace the first error back to the interface sampling edge; record cycle, hierarchical signal, expected value, and actual value on one time base. Check reset release, clock relationships, valid handshakes, unknown-state origin, assertion premises, and sampling region. Audit latency-annotation logs and uncovered instances. Verify design, stimulus, monitors, and configuration separately.
+- A passing pre-simulation run only narrows scope. Turning green after disabling checks, ignoring unknowns, or changing seeds is isolation evidence only. Retest under original conditions and state covered corners, seeds, and regression set. Without permission, deliver offline localization and an exact replay request; do not claim execution.
+- If an assertion fails after an earlier waveform anomaly, re-verify facts and update the failure window. If evidence shows contradictory specifications, re-scope and state which baseline governs.

@@ -134,6 +134,18 @@ class SpecLifecycleTest(unittest.TestCase):
         self.write("docs/todos/TASK-008.md", "# Broken\nRelated ISSUE or spec clause: SPEC-999\n")
         self.assertIn("missing specs", self.run_cli("validate", ok=False))
 
+    def test_indexing_preserves_legacy_chinese_sources(self):
+        self.configure()
+        spec = "docs/specs/SPEC-015.md"
+        task = "docs/todos/TODO-015.md"
+        self.write(spec, "# SPEC-015 · 原有规格\n\n## 原始诉求摘要\n\n保留历史输入。\n")
+        self.write(task, "# TODO-015 · 修复\n状态：已完成\n类型：bug\n对应 spec 条款：SPEC-015\n")
+        source = {p: (self.root / p).read_bytes() for p in (spec, task)}
+        self.run_cli("sync", "--write")
+        self.assertEqual(source, {p: (self.root / p).read_bytes() for p in source})
+        self.assertEqual(self.run_cli("query", "原有规格")["specs"][0]["tasks"], ["TODO-015"])
+        self.assertIn("已完成", (self.specs / "SPEC-index.md").read_text(encoding="utf-8"))
+
     def test_concurrency_and_collision(self):
         self.configure()
         self.write("docs/specs/archive/SPEC-005-old.md", "# Retained legacy record\n")

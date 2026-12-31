@@ -1,3 +1,3 @@
-# 比较矩阵
+# Comparison Matrix
 
-先说哪种条件下差异最重要。按[对照表](../../assets/comparison-table.md)统一指标、单位和方向，标记不可比及未知项。末尾写交换优先级后是否反转。
+First state under which conditions differences matter most. Use the [comparison table](../../assets/comparison-table.md) to align metrics, units, and direction; mark incomparable and unknown items. End by stating whether changing priorities reverses the result.

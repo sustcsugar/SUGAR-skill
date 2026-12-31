@@ -53,7 +53,7 @@ class InstallPaths(unittest.TestCase):
   self.assertTrue(self.target.exists())
   self.assertFalse(self.legacy.exists())
   self.legacy.mkdir(parents=True)
-  with self.assertRaisesRegex(ValueError,'旧目录'):self.cli('--update','--apply')
+  with self.assertRaisesRegex(ValueError,'Legacy directory'):self.cli('--update','--apply')
  def test_update_rollback(self):
   self.cli('--apply')
   old=install.fingerprints(self.target)

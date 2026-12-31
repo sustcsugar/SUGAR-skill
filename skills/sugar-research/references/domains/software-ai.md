@@ -1,7 +1,7 @@
-# 软件与人工智能
+# Software and Artificial Intelligence
 
-核对官方文档、源码提交、发行说明与问题记录。固定版本、硬件、依赖、数据、参数和随机种子。
+Verify official documentation, source commits, release notes, and issue records. Pin version, hardware, dependencies, data, parameters, and random seeds.
 
-对比等预算、同任务下的独立基准。查评测污染、指标偏向、样本覆盖、重复运行波动、尾延迟、失败率和资源费。
+Compare independent benchmarks at equal budget on the same task. Check evaluation contamination, metric bias, sample coverage, run-to-run variance, tail latency, failure rates, and resource cost.
 
-区分演示、基准和生产能力，交代稳定性、维护、成本及最小复现步骤。标明哪些已实跑。
+Separate demos, benchmarks, and production capability. State stability, maintenance, cost, and minimal reproduction steps. Mark what was actually executed.

@@ -1,7 +1,7 @@
-# 金融与投资
+# Finance and Investment
 
-核最新公告、财报、审计意见和监管披露，固定估值日、币种、合并范围与会计口径。
+Check the latest announcements, financial statements, audit opinions, and regulatory disclosures. Fix valuation date, currency, consolidation scope, and accounting basis.
 
-核收入确认、非经常项、应收存货、自由现金流、债务期限和稀释。比较周期与同行，反推价格隐含增长并改变折现率。回测排查前视、幸存者和交易成本。
+Verify revenue recognition, non-recurring items, receivables and inventory, free cash flow, debt maturity, and dilution. Compare cycles and peers; back out implied growth from price and vary discount rates. Audit backtests for look-ahead bias, survivorship bias, and trading costs.
 
-分清企业质量与买入价格，列下行、流动性、永久损失和假设失效点。收益推演注明情景。
+Separate business quality from purchase price. List downside, liquidity, permanent-loss, and assumption-failure points. Mark return projections as scenarios.

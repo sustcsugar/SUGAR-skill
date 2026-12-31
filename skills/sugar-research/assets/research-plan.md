@@ -1,3 +1,3 @@
-|问题 Q|目的和范围|已有材料|候选解释|关键反证|查证顺序|预算与停止条件|
+| Question Q | Purpose and scope | Existing material | Candidate explanations | Key counter-evidence | Verification order | Budget and stop condition |
 |---|---|---|---|---|---|---|
 | | | | | | | |

@@ -1,15 +1,15 @@
 ---
 name: sugar-review
-description: 按固定基线审查变更，分别报告规格符合性和项目标准问题。
+description: Review changes against a fixed baseline, reporting spec compliance and project-standard issues separately.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 审查代码
+# Review Code
 
-锁定一个能解析的提交、分支或共同祖先，检查到当前工作区的变更，包含有关的未跟踪文件。找到对应的 spec、工单、验收例子与仓库标准。
+Pin one resolvable commit, branch, or merge base and inspect changes through the current working tree, including relevant untracked files. Locate the matching spec, tickets, acceptance examples, and repository standards.
 
-分别检查两件事。对照 spec 找遗漏、越界和行为偏差；对照项目标准找质量与维护问题。每个发现给出位置、预期、实际情况和依据，区分已复现与待验证。缺少规格或标准时说明对应审查的证据边界。交付两组发现及已运行的检查。需要持续跟踪的发现，用共享的 [ISSUE 模板](../sugar-assets/assets/issue.md) 在已确认的位置记录问题。默认布局下同步索引和同号详情；同一问题已有记录时补上本轮证据。
+Check two concerns separately. Compare against the spec for omissions, scope creep, and behavioral deviations; compare against project standards for quality and maintainability issues. For each finding, give location, expectation, actual behavior, and basis; distinguish reproduced from unverified findings. When a spec or standard is missing, state the corresponding evidence boundary. Deliver both finding sets and executed checks. For findings requiring follow-up, record an issue at the confirmed location using the shared [ISSUE template](../sugar-assets/assets/issue.md). With the default layout, synchronize the index and same-number detail; append current evidence when an issue record already exists.
 
-按 sugar-assets 回指偏差涉及的 Spec 条款和既有 Task，逐项列未验收内容。
+Follow sugar-assets to link deviations to affected Spec clauses and existing Tasks. List each item whose acceptance remains outstanding.

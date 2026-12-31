@@ -23,7 +23,7 @@ class ScopeTest(unittest.TestCase):
         self.config = self.root/'config'/'config.json'
         self.personal = self.root/'home'/'.agents/skills'
         self.project = self.root/'.agents'/'skills'
-        self.suite = self.root/'套件'
+        self.suite = self.root/'suite'
         (self.suite/'tools').mkdir(parents=True)
         (self.suite/'tools/check.py').touch()
         (self.suite/'skills').mkdir()
@@ -44,11 +44,11 @@ class ScopeTest(unittest.TestCase):
         self.assertFalse(self.config.exists())
         self.cli('config', '--default', 'project', '--apply')
         self.assertNotIn(str(self.root), self.config.read_text())
-        args = ('create', 'audit', '--description', '检查版本', '--body', '比较标签与清单。')
+        args = ('create', 'audit', '--description', 'Check version', '--body', 'Compare tags and manifest.')
         self.cli(*args)
         self.assertFalse(self.project.exists())
         self.cli(*args, '--apply')
-        self.assertIn('比较标签', (self.project/'audit/SKILL.md').read_text(encoding='utf8'))
+        self.assertIn('Compare tags', (self.project/'audit/SKILL.md').read_text(encoding='utf8'))
         self.cli(*args, '--apply', fail=True)
 
     def test_platform_paths(self):
@@ -85,16 +85,16 @@ class ScopeTest(unittest.TestCase):
                     dest.unlink()
 
     def test_suite_asset_dependency_is_explicit(self):
-        self.cli('create', 'assets', '--scope', 'suite', '--description', '资产约定',
-                 '--body', '约定正文', '--apply')
+        self.cli('create', 'assets', '--scope', 'suite', '--description', 'Asset conventions',
+                 '--body', 'Convention body', '--apply')
         call = 'Call the Skill tool for "sugar-assets".'
-        self.cli('create', 'audit', '--scope', 'suite', '--description', '检查版本',
+        self.cli('create', 'audit', '--scope', 'suite', '--description', 'Check version',
                  '--body', call, '--apply')
         skills = json.loads(self.registry.read_text())['skills']
         self.assertEqual(skills['sugar-assets'], {})
         self.assertEqual(skills['sugar-audit']['required'], ['sugar-assets'])
         text = (self.suite/'skills/sugar-audit/SKILL.md').read_text(encoding='utf8')
-        self.assertNotIn('约定正文', text)
+        self.assertNotIn('Convention body', text)
         self.assertIn(call, text)
 
     def test_copy_suite_dependencies(self):
@@ -126,9 +126,9 @@ class ScopeTest(unittest.TestCase):
 
     def test_bound_suite_and_references(self):
         with patch.dict(os.environ, {'SUGAR_ROOT': ''}), patch.object(Path, 'home', return_value=self.root):
-            self.assertEqual(scope.suite_root(self.root, {'suite_root': '套件'}), self.suite.resolve())
-        self.cli('create', 'audit', '--scope', 'suite', '--description', '检查版本',
-                 '--body', '检查标签。', '--apply')
+            self.assertEqual(scope.suite_root(self.root, {'suite_root': 'suite'}), self.suite.resolve())
+        self.cli('create', 'audit', '--scope', 'suite', '--description', 'Check version',
+                 '--body', 'Check tags.', '--apply')
         data = json.loads(self.registry.read_text())
         data['bundles']['example'] = ['sugar-audit']
         self.registry.write_text(json.dumps(data))
@@ -153,8 +153,8 @@ class ScopeTest(unittest.TestCase):
         self.assertEqual(json.loads(self.registry.read_text())['skills'], {})
 
     def test_migration(self):
-        self.cli('create', 'audit', '--scope', 'project', '--description', '检查版本',
-                 '--body', '核实版本。', '--apply')
+        self.cli('create', 'audit', '--scope', 'project', '--description', 'Check version',
+                 '--body', 'Verify version.', '--apply')
         source = self.project/'audit'
         (source/'asset').write_bytes(b'example')
         args = ('migrate', 'audit', '--from', 'project', '--to', 'personal')
@@ -173,8 +173,8 @@ class ScopeTest(unittest.TestCase):
         self.assertTrue((self.personal/'sugar-audit/SKILL.md').exists())
 
     def test_copy_and_move_out_of_suite(self):
-        self.cli('create', 'audit', '--scope', 'suite', '--description', '核对',
-                 '--body', '调用 $sugar-audit', '--apply')
+        self.cli('create', 'audit', '--scope', 'suite', '--description', 'Verify',
+                 '--body', 'Call $sugar-audit', '--apply')
         self.cli('migrate', 'sugar-audit', '--from', 'suite', '--to', 'project',
                  '--rename', 'local-audit', '--move', '--apply')
         text = (self.project/'local-audit/SKILL.md').read_text(encoding='utf8')
@@ -185,8 +185,8 @@ class ScopeTest(unittest.TestCase):
 
     def test_guardrails(self):
         for name in ('../escape', 'con', 'a/b', 'x--y'):
-            self.cli('create', name, '--scope', 'project', '--description', '检查',
-                     '--body', '正文', '--apply', fail=True)
+            self.cli('create', name, '--scope', 'project', '--description', 'Check',
+                     '--body', 'Body', '--apply', fail=True)
         for path in ('../escape', str(self.root), '.. /escape'):
             self.cli('config', '--project-path', path, '--apply', fail=True)
         self.assertFalse(self.project.exists())
@@ -206,6 +206,6 @@ class ScopeTest(unittest.TestCase):
         self.personal.parent.mkdir(parents=True)
         old=self.root/'home/.codex/skills/audit'
         old.mkdir(parents=True)
-        self.cli('create','audit','--scope','personal','--description','核查',
-                 '--body','正文','--apply',fail=True)
+        self.cli('create','audit','--scope','personal','--description','Verify',
+                 '--body','Body','--apply',fail=True)
         self.assertFalse((self.personal/'audit').exists())

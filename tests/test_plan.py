@@ -1,4 +1,4 @@
-"""在套件根目录运行 python3 tests/test_plan.py。仅使用标准库和内存样例。"""
+"""Run python3 tests/test_plan.py from the suite root. Standard library and in-memory samples only."""
 import importlib.util
 import json
 import random
@@ -37,89 +37,101 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertEqual(p.stderr, b"")
         report = p.stdout.decode("utf-8").replace("\r\n", "\n")
-        for exact in ["下界 205 分钟", "结束 14:35", "最晚收工 15:15",
-                      "11:35–12:00、13:30–13:55", "T-1 → T-2 → T-5 → T-6"]:
+        for exact in ["lower bound: 205 minutes", "work ends 14:35", "latest planned finish 15:15",
+                      "11:35-12:00, 13:30-13:55", "T-1 -> T-2 -> T-5 -> T-6"]:
             self.assertIn(exact, report)
         self.tasks.reverse()
         self.assertEqual(report.strip(), planner.schedule(self.obj)[0])
 
+    def test_chinese_titles_and_resources_are_preserved(self):
+        names = dict(zip(self.obj["resources"], ["工程师", "仿真器", "分析代理"], strict=True))
+        self.obj["resources"] = list(names.values())
+        for task in self.tasks:
+            task["resources"] = [names[r] for r in task["resources"]]
+        self.tasks[0]["title"] = "固定版本、角点与复现命令"
+        p = invoke("-", json.dumps(self.obj, ensure_ascii=False).encode("utf-8"))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        output = p.stdout.decode("utf-8")
+        for expected in ("工程师", "仿真器", self.tasks[0]["title"], "14:35", "T-1 -> T-2 -> T-5 -> T-6"):
+            self.assertIn(expected, output)
+
     def test_blocked_propagation(self):
-        self.tasks[1].update(status="blocked", reason="等待许可证")
+        self.tasks[1].update(status="blocked", reason="Waiting for license")
         p = invoke("-", json.dumps(self.obj).encode())
         self.assertEqual(p.returncode, 1)
         report = p.stdout.decode("utf-8").replace("\r\n", "\n")
-        for exact in ["未排入 3 项", "等待许可证", "等待 T-2", "等待 T-5", "10:45–11:35"]:
+        for exact in ["3 unscheduled", "Waiting for license", "Waiting for T-2", "Waiting for T-5", "10:45-11:35"]:
             self.assertIn(exact, report)
 
     def test_done_occupies_no_time(self):
         self.tasks[0]["status"] = "done"
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 0)
-        self.assertIn("下界 185 分钟", report)
-        self.assertIn("09:30–11:05", report)
+        self.assertIn("lower bound: 185 minutes", report)
+        self.assertIn("09:30-11:05", report)
         for task in self.tasks:
             task["status"] = "done"
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 0)
-        self.assertIn("下界 0 分钟", report)
-        self.assertIn("预计结束 —", report)
+        self.assertIn("lower bound: 0 minutes", report)
+        self.assertIn("work ends -", report)
 
     def test_no_split_across_lunch(self):
         self.tasks[4]["split"] = False
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 0)
-        self.assertIn("13:30–14:20", report)
-        self.assertIn("结束 15:00", report)
+        self.assertIn("13:30-14:20", report)
+        self.assertIn("work ends 15:00", report)
 
     def test_missing_contiguous_slot(self):
         self.tasks[1]["minutes"] = 136
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 1)
-        self.assertIn("缺连续空档", report)
-        self.assertIn("未排入 3 项", report)
+        self.assertIn("No contiguous slot", report)
+        self.assertIn("3 unscheduled", report)
 
     def test_deadline_and_buffer(self):
         self.obj["deadline"] = "14:34"
         self.obj["buffer"] = 0
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 1)
-        self.assertIn("超总截止", report)
-        self.assertNotIn("侵入缓冲", report)
+        self.assertIn("Past overall deadline", report)
+        self.assertNotIn("Uses buffer", report)
         self.obj.update(deadline="14:35", buffer=0)
         self.assertEqual(planner.schedule(self.obj)[1], 0)
         self.obj["buffer"] = 1
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 1)
-        self.assertIn("侵入缓冲", report)
-        self.assertNotIn("超总截止", report)
+        self.assertIn("Uses buffer", report)
+        self.assertNotIn("Past overall deadline", report)
         self.obj.update(deadline="13:35", buffer=10)
-        self.assertIn("最晚收工 11:55", planner.schedule(self.obj)[0])
+        self.assertIn("latest planned finish 11:55", planner.schedule(self.obj)[0])
 
     def test_due_priority(self):
         self.tasks[3]["due"] = "10:40"
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 0)
-        self.assertIn("09:50–10:40", report)
+        self.assertIn("09:50-10:40", report)
         self.tasks[3]["due"] = "10:39"
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 1)
-        self.assertIn("超任务截止 10:39", report)
+        self.assertIn("Past task deadline 10:39", report)
 
     def test_interrupt_case_from_guide(self):
         self.obj["windows"][0][0] = "10:45"
         self.tasks[0]["status"] = self.tasks[2]["status"] = "done"
         self.tasks[1]["minutes"] = 40
-        self.tasks.append(dict(id="T-7", title="插单", minutes=35, due="11:20",
-                               resources=["分析代理"]))
+        self.tasks.append(dict(id="T-7", title="Interrupt", minutes=35, due="11:20",
+                               resources=["Analysis Agent"]))
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 1)
-        self.assertIn("13:30–14:20", report)
-        self.assertIn("未排入 1 项", report)
+        self.assertIn("13:30-14:20", report)
+        self.assertIn("1 unscheduled", report)
         self.tasks[3]["split"] = True
         report, code = planner.schedule(self.obj)
         self.assertEqual(code, 0)
-        self.assertIn("11:20–12:00、13:30–13:40", report)
-        self.assertIn("结束 15:10", report)
+        self.assertIn("11:20-12:00, 13:30-13:40", report)
+        self.assertIn("work ends 15:10", report)
 
     def test_bad_input(self):
         for obj, field, item in [
@@ -129,7 +141,7 @@ class ScheduleTests(unittest.TestCase):
             (self.tasks[1], "minutes", True), (self.tasks[1], "split", "false"),
             (self.tasks[1], "id", "T-1"), (self.tasks[1], "status", "done"),
             (self.tasks[2], "after", ["T-8"]), (self.tasks[2], "after", ["T-1", "T-1"]),
-            (self.tasks[2], "resources", ["未声明"]), (self.tasks[2], "status", "blocked"),
+            (self.tasks[2], "resources", ["Undeclared"]), (self.tasks[2], "status", "blocked"),
             (self.tasks[2], "unknown", 99),
         ]:
             with self.subTest(field=field, value=item):
@@ -147,9 +159,9 @@ class ScheduleTests(unittest.TestCase):
                 p = invoke("-", raw)
                 self.assertEqual(p.returncode, 2)
                 self.assertEqual(p.stdout, b"")
-                self.assertIn("输入错误", p.stderr.decode())
+                self.assertIn("Invalid input", p.stderr.decode())
                 self.assertNotIn(b"Traceback", p.stderr)
-        self.assertIn("依赖成环", p.stderr.decode())
+        self.assertIn("Dependency cycle", p.stderr.decode())
 
     def test_random_dag_feasibility(self):
         rng = random.Random(41)
@@ -172,11 +184,11 @@ class ScheduleTests(unittest.TestCase):
                     continue
                 k, _, _, _, periods, _ = row[2:-2].split(" | ")
                 task = tasks[k]
-                if periods == "—":
+                if periods == "-":
                     self.assertEqual(code, 1)
                     continue
                 times = set()
-                for a, b in re.findall(r"(\d\d:\d\d)–(\d\d:\d\d)", periods):
+                for a, b in re.findall(r"(\d\d:\d\d)-(\d\d:\d\d)", periods):
                     times.update(range(planner.clock(a), planner.clock(b)))
                 self.assertEqual(len(times), task["minutes"])
                 self.assertTrue(times <= windows)

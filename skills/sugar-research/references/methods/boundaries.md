@@ -1,7 +1,7 @@
-# 适用边界
+# Applicability Boundaries
 
-需要推广到新对象或时期时使用。已有足够依据时复用原结果。
+Use when generalizing to new subjects or periods. Reuse existing results when support is sufficient.
 
-固定其余因素，逐项替换人群、地域、版本、规模、工况、制度和时期。看证据是否覆盖、作用机制是否保持，找反转阈值、失效例和有效期限。
+Hold other factors fixed and vary population, region, version, scale, operating conditions, institutions, and period one at a time. Check whether evidence covers the change and whether the mechanism persists. Identify reversal thresholds, failure cases, and validity periods.
 
-逐结论列成立、部分成立、失效与未知条件。区分必要条件与提高成功率的因素，指出最敏感变量。
+For each conclusion, list conditions under which it holds, holds partially, fails, or is unknown. Separate necessary conditions from factors that raise success probability, and identify the most sensitive variable.

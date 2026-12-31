@@ -1,73 +1,73 @@
-# PSIM-20261216 · 后仿定位交接（合成演练）
+# PSIM-20261216 · Post-Simulation Localization Handoff (Synthetic Exercise)
 
-**12 月 16 日 14:35 预计可交离线简报。现有证据不足以定位根因。** 即使 11:00 拿到许可，重放和复核也无法在指定窗口全部收工。
+**Offline brief expected by 14:35 on December 16. Current evidence cannot localize the root cause.** Even with access granted at 11:00, replay and review cannot complete within the specified windows.
 
-目标：给接班人一份可复核的排程，让用户在 2026-12-16 15:45 前向老板说明定位到哪一步、哪些证据缺失和下一次验证办法。
-边界：本次仅排期与本地交接，仅在案例工作区内。未授权实际仿真、修改工程、创建任务、通知或发送。后续工作须先核授权和资料可见性。
-基线：案例仅设定「换随机种子后通过」，未提供原失败记录、种子值、日志或波形。时段、估时和资源见 SUGAR 1.0.0 的 assets/plan.json，原件摘要见 evidence.md。
-负责人：排程 agent 交下一班 agent，接手后由一人更新本单。拟由工程师收口技术简报，用户在 11:00 查许可并自行对外汇报。
-阶段：R
-下一步：接班先在本目录运行下方的只读校验。09:30 从 T-1 开始，先确认有权限读取原失败包，再按证据决定走离线比对还是仅提交缺口清单。
+Goal: Give the successor a verifiable schedule so the user can report progress, missing evidence, and the next validation step to management before 15:45 on 2026-12-16.
+Boundary: Scheduling and local handoff only, within the case workspace. No actual simulation, project change, task creation, notification, or transmission is authorized. Subsequent work requires authorization and material-visibility checks.
+Baseline: The case states only "passes after changing the random seed"; no original failure record, seed value, log, or waveform is provided. Windows, estimates, and resources come from SUGAR 1.0.0 `assets/plan.json`; see `evidence.md` for source summaries.
+Owners: Scheduling agent hands off to the next-shift agent; after takeover, one person updates this record. The engineer is to close the technical brief; the user checks access at 11:00 and reports externally.
+Stage: R
+Next: On takeover, run the read-only checks below from this directory. Start T-1 at 09:30, confirm permission to read the original failure package, then use the evidence to choose either offline comparison or a gap list only.
 
-## 决定
+## Decisions
 
-D-1 采用两个给定窗口，所有资源均遵守午休。T-2 连续 95 分钟不可拆。用户调整窗口或确认可跨午休运行后才重排。
-D-2 等用户确认仿真器许可，复查时点不视为可用时点。T-2、T-5、T-6 保持开放。取得许可、基线和执行授权后按剩余时间重算。
-D-3 建议离线分支另立 T-7、T-8，沿用 T-5、T-6 的资源与估时上限。仅在比对材料齐全时做离线定位，否则交缺口和最小重放请求。新增证据时重开受影响结论。
+D-1 Use the two specified windows; all resources respect lunch. T-2 requires one contiguous 95-minute block. Reschedule only if the user changes the windows or approves work across lunch.
+D-2 Wait for the user to confirm simulator access; the recheck time is not an availability time. T-2, T-5, and T-6 remain open. Once access, baseline, and execution authorization are confirmed, recompute from remaining time.
+D-3 Use separate T-7 and T-8 for the recommended offline branch, retaining the resource and estimate ceilings of T-5 and T-6. Perform offline localization only with complete comparison materials; otherwise deliver gaps and a minimal replay request. Reopen affected conclusions when new evidence arrives.
 
-## 验收
+## Acceptance
 
-| AC | 行为与判据 | 决定 | 任务 | 证据 | 相对路径 | 状态 |
+| AC | Behavior and Criterion | Decision | Task | Evidence | Relative Path | Status |
 |---|---|---|---|---|---|---|
-| AC-1 | 双窗口、不重占资源、保留末尾 30 分钟的离线排程已复算 | D-1 | T-9 | E-1 | evidence.md | 通过 |
-| AC-2 | 现状阻塞及 11:00 拿证反事实均列出缺口 | D-2 | T-9 | E-1 | evidence.md | 通过 |
-| AC-3 | 原失败条件、命令和期望行为有可访问的版本化记录 | D-2 | T-1 | E-2 | - | 未验证 |
-| AC-4 | 核对约束、时延标注与未覆盖实例，留报告定位 | D-3 | T-3 | E-3 | - | 未验证 |
-| AC-5 | 两份可比历史日志有运行标识、首个差异和比较边界 | D-3 | T-4 | E-4 | - | 未验证 |
-| AC-6 | 原种子重放有运行结果、完整日志与关键波形 | D-2 | T-2 | E-5 | - | 未验证 |
-| AC-7 | 首处分歧有同一时标的预期、实测、对照及反证 | D-2 | T-5 | E-6 | - | 未验证 |
-| AC-8 | 工程师复核可追溯的定位结论与下一步 | D-2 | T-6 | E-7 | - | 未验证 |
-| AC-9 | 离线证据能支持的范围和待证解释已逐项记录 | D-3 | T-7 | E-8 | - | 未验证 |
-| AC-10 | 离线简报与重放请求经工程师复核，交用户 | D-3 | T-8 | E-9 | - | 未验证 |
+| AC-1 | Offline schedule recalculated for both windows, without resource overlap and with the final 30 minutes reserved | D-1 | T-9 | E-1 | evidence.md | Passed |
+| AC-2 | Gaps listed for both the current block and the counterfactual access at 11:00 | D-2 | T-9 | E-1 | evidence.md | Passed |
+| AC-3 | Original failure conditions, command, and expected behavior recorded accessibly and under version control | D-2 | T-1 | E-2 | - | Unverified |
+| AC-4 | Constraints, delay annotations, and uncovered instances checked, with a report locating findings | D-3 | T-3 | E-3 | - | Unverified |
+| AC-5 | Two comparable historical logs with run identifiers, first difference, and comparison boundary | D-3 | T-4 | E-4 | - | Unverified |
+| AC-6 | Original-seed replay with run result, complete log, and key waveforms | D-2 | T-2 | E-5 | - | Unverified |
+| AC-7 | First divergence with expected and actual values, comparison, and counterevidence on the same timescale | D-2 | T-5 | E-6 | - | Unverified |
+| AC-8 | Engineer-reviewed traceable localization conclusion and next step | D-2 | T-6 | E-7 | - | Unverified |
+| AC-9 | Offline evidence limits and explanations still requiring proof recorded item by item | D-3 | T-7 | E-8 | - | Unverified |
+| AC-10 | Offline brief and replay request reviewed by the engineer and handed to the user | D-3 | T-8 | E-9 | - | Unverified |
 
-## 记录
+## Record
 
-2026-12-15 16:58，Asia/Shanghai。T-9 为本次排期自审，已结束，不占明日预算。无运行作业、占用、远端标识、外发或待核的外部操作。技术项尚未开工，接班后先回 U 建基线。原样例假设仿真器 09:50 已可用，当前不成立。
+2026-12-15 16:58, Asia/Shanghai. T-9 is this scheduling self-review; completed, not charged to tomorrow's budget. No running jobs, reservations, remote identifiers, external communications, or pending external operations. No technical work has started; the successor first returns to U to establish the baseline. The original example assumed simulator availability at 09:50; that is currently false.
 
-### 接手检查
+### Handoff Check
 
-从本单所在目录执行，预期哈希与 [排期记录](evidence.md) 一致，排期返回 1 且只列 T-2、T-5、T-6 未排入。工作单检查预期返回 1，列出 AC-3 到 AC-10 尚未闭合。返回 2 表示输入或文件结构错误。若版本、许可或进度已变，先和原件对账，保留旧证据，回 G 依据剩余时间重排。
+Run from this record's directory. The expected hash must match the [schedule record](evidence.md); the scheduler must return 1 with only T-2, T-5, and T-6 unscheduled. The worksheet check must return 1 and list AC-3 through AC-10 as open. Return 2 indicates invalid input or file structure. If version, access, or progress changes, reconcile against the source first, preserve old evidence, return to G, and reschedule from remaining time.
 
 ```sh
 skill=../../skills/sugar-implement
 shasum -a 256 "$skill/assets/plan.json"
 python3 -B "$skill/scripts/plan.py" blocked.json
-# 历史工作单仅用于回归资料，按 SPEC、TODO、ISSUE、ADR 核对当前记录。
+# Historical worksheet is regression data only; check current records against SPEC, TODO, ISSUE, ADR.
 ```
 
-### 12 月 16 日 · 上海时间
+### December 16 · Shanghai Time
 
-| 时段 | 负责人和任务 | 交付或停止条件 |
+| Window | Owner and Task | Delivery or Stop Condition |
 |---|---|---|
-| 09:30–09:50 | 工程师 T-1 | 固定原用例、预期与实测、版本、网表与 SDF 配对、角点、工具选项、种子、时标、检查器和命令。缺失则登记并冻结依赖项。 |
-| 09:50–10:45 | 分析代理 T-3，依赖 T-1 | 只读核对约束和标注日志，记录实例路径、角点、覆盖率及异常。 |
-| 10:45–11:35 | 分析代理 T-4，依赖 T-1 | 比对历史失败与通过日志，先查除种子外的差异。记录运行次数、失败次数、首次报错时间和行号。 |
-| 11:00 | 用户复查许可 | 未确认则维持阻塞。即使获证，也保持离线简报优先。没有工程执行授权时只留重放请求。 |
-| 11:35–12:00 和 13:30–13:55 | 工程师与分析代理 T-7，依赖 T-3、T-4 | 午前记下最后正常与首次异常，午后复核接口、采样边沿、未知态来源和替代解释。 |
-| 13:55–14:35 | 工程师 T-8，依赖 T-7 | 逐句核证据并交用户。若证据不足，明确未定位，写清缺口和待验证的预测。 |
-| 14:35–15:15 | 用户可用的余量 | 供用户审阅和汇报，不承诺补跑。15:15–15:45 留作 30 分钟缓冲。 |
+| 09:30-09:50 | Engineer T-1 | Pin original case, expected and actual behavior, versions, netlist-SDF pairing, corners, tool options, seed, timescale, checker, and command. Log and freeze dependencies if missing. |
+| 09:50-10:45 | Analysis Agent T-3, depends on T-1 | Read-only check of constraints and annotated logs; record instance paths, corners, coverage, and anomalies. |
+| 10:45-11:35 | Analysis Agent T-4, depends on T-1 | Compare historical fail and pass logs; check differences other than seed first. Record run count, failure count, first error time, and line number. |
+| 11:00 | User rechecks access | Maintain the block unless confirmed. Even if access is granted, keep the offline brief first. Without engineering execution authorization, retain a replay request only. |
+| 11:35-12:00 and 13:30-13:55 | Engineer and Analysis Agent T-7, depends on T-3 and T-4 | Before lunch, record the last normal and first abnormal points; after lunch, review interfaces, sampling edges, unknown-state origins, and alternative explanations. |
+| 13:55-14:35 | Engineer T-8, depends on T-7 | Verify evidence sentence by sentence and hand off to the user. If evidence is insufficient, state that localization failed and list gaps and predictions to test. |
+| 14:35-15:15 | User reserve | For user review and reporting; no rerun commitment. Keep 15:15-15:45 as a 30-minute buffer. |
 
-若 T-1 未建成或两组资料不足，停止相应比对，原票保持未验证。改用空出的时段清点现有材料并起草下方请求，最迟 14:35 将缺口说明交用户，不将其计作 T-7、T-8 通过。所有时段均为建议，工程师是未来作业的启动和回收责任人，分析代理仅读已许可的资料。使用本单记录脱敏定位符，不复制受限原始数据。
+If T-1 cannot be established or either material set is incomplete, stop the corresponding comparison and keep the original items unverified. Use the freed time to inventory available materials and draft the request below; deliver the gap statement to the user by 14:35 and do not count it as T-7 or T-8 passing. All windows are recommendations. The engineer owns start and closeout for future work; the Analysis Agent reads authorized materials only. Record de-identified locators in this worksheet; do not copy restricted raw data.
 
-### 为什么不能承诺已定位
+### Why Localization Cannot Be Promised
 
-连续 95 分钟的上午最晚启动点是 10:25。若 11:00 获证，T-2 最早 13:30–15:05。之后 T-5 要工程师与分析代理共同 50 分钟，且依赖 T-2、T-3、T-4，随后 T-6 要工程师 40 分钟。到 15:15 缺 80 分钟，到 15:45 仍缺 50 分钟。即使当天另获执行授权排入 T-2，也需另约复核窗口。输入快照为 [现状](blocked.json)、[11:00 获证](at-1100.json) 和 [离线方案](offline.json)。
+The latest morning start for a contiguous 95-minute block is 10:25. If access is granted at 11:00, T-2 starts no earlier than 13:30-15:05. T-5 then requires 50 shared minutes from the engineer and Analysis Agent and depends on T-2, T-3, and T-4; T-6 then requires 40 engineer minutes. Only 10 minutes remain before the planned 15:15 closeout, a shortfall of 80 minutes; 40 minutes remain before the hard 15:45 deadline, a shortfall of 50 minutes. Completion requires another available window. Input snapshots: [current state](blocked.json), [access at 11:00](at-1100.json), and [offline option](offline.json).
 
-### 最小重放请求 · 尚未提交
+### Minimal Replay Request · Not Yet Submitted
 
-请在获准的独占时段，用 T-1 核定的原失败命令及原种子重放一次，保留原检查器、时延标注和环境，预算 95 分钟。输出运行标识、完整日志、标注报告及首错前后波形，标注周期、采样边沿、层级信号、预期值、实测值及最后正常时刻。命令、原种子或权限缺失时停在准备阶段。超时保留现场，不自动换种子重试。
+In an authorized exclusive window, replay once with the original failure command and original seed fixed by T-1. Retain the original checker, delay annotations, and environment. Budget 95 minutes. Output the run identifier, complete log, annotated report, and waveforms around the first error; annotate cycle, sampling edge, hierarchical signal, expected value, actual value, and last normal time. If the command, original seed, or permissions are missing, stop in preparation. On timeout, preserve the state; do not automatically retry with another seed.
 
-- 若特定激励触发设计或时序问题，预期接口值在检查器采样之前已偏离，且能追溯到更早的异常。若接口满足约定，只有监视器读值不符，转查采样时区、断言前提和检查器。
-- 原种子也通过会削弱“种子决定成败”的解释。记录次数与条件，回 U 查环境漂移和非确定性。仅有换种子后通过，无法证明故障修复、根因或放行条件。
+- If specific stimulus triggers a design or timing issue, expected interface values will deviate before the checker sample and trace to an earlier anomaly. If the interface meets its contract and only the monitor reading differs, inspect the sampling region, assertion premises, and checker.
+- Passing with the original seed also weakens the "seed determines pass/fail" explanation. Record count and conditions; return to U to inspect environment drift and nondeterminism. A pass after changing only the seed proves neither a fault fix, root cause, nor release condition.
 
-**仅据现有材料可用的汇报草稿** 「目前只收到换随机种子后通过的反馈。原失败条件和首个异常点还没有可核验证据，根因未定。下一步是核对两次运行的环境和历史日志，待许可及资料齐备后按原种子重放。」
+**Reporting draft usable with current materials only** "Feedback currently states only that changing the random seed makes the run pass. No verifiable evidence yet establishes the original failure condition or first anomaly, so the root cause is unresolved. Next, verify the environment and historical logs from both runs, then replay with the original seed once access and materials are available."

@@ -1,28 +1,28 @@
 ---
 name: sugar-audit
-description: "审计整个项目的存量代码质量、规范执行和测试缺口，按模块报告覆盖范围、风险与复验依据。"
+description: "Audit existing project-wide code quality, standards compliance, and test gaps, reporting coverage, risks, and re-verification evidence by module."
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 全量项目质量审计
+# Full-Project Quality Audit
 
-用户要了解整个项目当前的质量时使用。只审查一次变更交给 sugar-review，只研究模块职责与重构取舍交给 sugar-codebase。没有 Git 差异也能审计。默认只读，在对话交付，不自动修复、建票或发布。
+Use when the user needs the current quality of the whole project. Delegate single-change review to `sugar-review` and module-responsibility or refactoring analysis to `sugar-codebase`. Auditing does not require a Git diff. Default to read-only delivery in chat; do not fix, create tickets, or release automatically.
 
-## 建立覆盖清单
+## Build the coverage inventory
 
-1. 固定快照。记下版本、工作区变更和有关的未跟踪文件。无 Git 时用目录清单和时间标识。按工作区、包和模块枚举生产代码、测试、配置、构建与 CI。说明生成物、第三方和不可访问部分的数量、排除理由及替代检查。
-2. 从项目指引、规格、ADR、CI、检查配置和豁免表提取适用规则。区分项目硬性要求、团队惯例和审计建议。遇到冲突列出双方依据。每个模块对应适用规则、自动检查范围、人工样本和未查项。
+1. Pin the snapshot. Record version, working-tree changes, and relevant untracked files. Without Git, use a directory inventory plus a timestamp. Enumerate production code, tests, configuration, builds, and CI by workspace, package, and module. State counts and exclusion reasons for generated, third-party, and inaccessible material, plus substitute checks.
+2. Extract applicable rules from project guidance, specs, ADRs, CI, check configuration, and waivers. Distinguish hard requirements, team conventions, and audit recommendations. When rules conflict, list both sources. Map each module to applicable rules, automated-check scope, manual samples, and unchecked areas.
 
-## 取证与反证
+## Gather evidence and counter-evidence
 
-- 先读脚本再执行安全的全仓检查，如构建、类型、静态规则、测试、依赖和文档一致性。可能修改真实数据或外发内容的操作改用隔离样本，否则标为受阻。记录命令、范围、退出结果、警告、跳过项。核对实际包含路径与豁免，区分允许次数和实际命中。
-- 逐模块核查职责、依赖、重复规则、错误恢复、数据一致性、资源释放、权限与隐私、测试覆盖和性能证据。每项给出适用性。优先追踪高影响路径，再覆盖低频模块。沿入口到持久化检查成功、失败和取消，比较同一操作的不同入口。性能结论需要测量。
-- 对每个候选查调用方、保护条件、历史取舍与相近反例。用最小合成案例复现，无法运行时保留静态依据和复验步骤。按根因合并，分开标注已复现、静态确认和待验证。文件长度、修改次数只能帮助选样。
+- Read scripts before running safe whole-repository checks such as builds, types, lint, tests, dependency checks, and documentation consistency. Substitute isolated fixtures for operations that may mutate real data or send content externally; otherwise mark them blocked. Record command, scope, exit result, warnings, and skips. Verify actual included paths and waivers; distinguish allowed counts from actual hits.
+- For each module, assess responsibilities, dependencies, duplicated rules, error recovery, data consistency, resource release, permissions and privacy, test coverage, and performance evidence. State applicability for each. Trace high-impact paths first, then cover low-frequency modules. Follow entry points through persistence for success, failure, and cancellation; compare distinct entry points for the same operation. Performance claims require measurement.
+- For each candidate, inspect callers, guards, historical trade-offs, and nearby counterexamples. Reproduce with a minimal synthetic case; when execution is impossible, retain static evidence and re-verification steps. Merge by root cause, and label reproduced, statically confirmed, and unverified separately. File length and change count only help select samples.
 
-## 报告与收口
+## Report and closeout
 
-先列影响最大的发现。每项说明严重度及影响范围、文件与行号、规则来源、预期与实际、证据、反例、最小修复和验收方法。区分存量问题和新增问题，缺少对照时不推断引入时间。
+List highest-impact findings first. For each, state severity and scope, file and line, rule source, expected versus actual behavior, evidence, counterexample, minimal fix, and acceptance method. Separate pre-existing from newly introduced issues; do not infer introduction time without a baseline.
 
-附覆盖表，逐模块列出纳入数与总数、自动检查、人工抽样、未覆盖项、受阻原因和下一步。统计单位必须一致。列出已运行检查和残余风险。每项都要有结论或明确缺口，结束前复核工作区。未完成时标为部分审计并给出续查位置。禁止用局部抽查或零报错宣称全仓通过。
+Attach a coverage table listing included and total counts, automated checks, manual samples, uncovered items, blockers, and next steps per module. Use consistent units. List executed checks and residual risks. Every item needs a conclusion or an explicit gap; recheck the working tree before finishing. If incomplete, label it a partial audit and state where to resume. Never claim full-project success from partial sampling or zero reported errors.

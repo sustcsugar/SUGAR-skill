@@ -14,7 +14,7 @@
     "license": null,
     "sha256": {
       "ADR-FORMAT.md": "df82176fc741c1e6314222f1589fdff904a3c5d2b71ca6d7f45b89d147051108",
-      "GLOSSARY-FORMAT.md": "8c6c554a005fa63274bc7717b60cb03a9fd8dded75146ea7c545d2a584591543",
+      "GLOSSARY-FORMAT.md": "e83bae2be6a85e076f8da82543af30109b886af19ac14896924835cc66dd5310",
       "SKILL.md": "d5f59478b769f6c68dcf9b190bec1894e1abc9db51afe6dfb7dbefcb5c808a20",
       "agents/openai.yaml": "facef6ec8cfb225e6bd8ef16b0aa8a1341a76e7fab9cd06717a88b2e4587ad3e"
     }

@@ -1,7 +1,7 @@
-# 情景推演
+# Scenario Analysis
 
-未来影响决策时使用。已有足够依据时复用原结果。
+Use when future outcomes affect decisions. Reuse existing results when support is sufficient.
 
-选历史参考类与基础概率，列趋势、核心驱动、限制、转折点和中断事件。构造内部一致的乐观、基准、悲观情景，必要时加入低概率高损失分支。
+Select historical reference classes and base rates; list trends, key drivers, limits, turning points, and disruptions. Construct internally consistent optimistic, baseline, and pessimistic scenarios, adding low-probability/high-loss branches when needed.
 
-每个情景列前提、结果区间、主要风险、领先信号、期限及重估触发器。无可校准数据和模型不报精确概率。
+For each scenario, list premises, outcome range, principal risks, leading signals, horizon, and reassessment triggers. Do not report precise probabilities without calibratable data and a model.

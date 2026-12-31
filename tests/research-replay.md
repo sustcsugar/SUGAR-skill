@@ -1,47 +1,47 @@
-# sugar-research 公开回放
+# sugar-research Public Replay
 
-本次在同一对话中对照原完整版、日常精简版和模块化入口。以下用构造材料进行人工推演，每例仅用题内证据，一轮作答，不联网、不写项目记录。数字仅为测试输入。没有独立模型盲测或真实检索效果比较。
+This replay compared the original full edition, the daily concise edition, and the modular entry in one conversation. Constructed materials drive the manual reasoning below; each case uses only the evidence in the prompt, one response round, no network access, and no project records. Numeric values are test inputs only. No independent model blinding or real retrieval-performance comparison was performed.
 
-## 基线与代价
+## Baseline and Cost
 
-以 R01 为例，原完整版包含 26 节，领域附录另有 12 类，日常版保留 8 部分。两者都能得出登记年份，也都需要先提供所选版本全部文本。改成单一入口后，可按需只读 SKILL.md 和 fact-check 两份文件。按 UTF-8 解码并统一换行，分别为 2350 和 229 个字符，合计 2579，技能所有 Markdown 共 14337 个字符。这里比较可选阅读路径，不含共用的 sugar-assets、宿主提示和外部证据。不能用字符比例宣称实测 Token 节约或答案质量提升。
+Take R01. The original full edition has 26 sections plus 12 domain appendices; the daily edition retains 8 parts. Both establish the registration year and both require supplying the full text of the chosen edition first. With a single entry, readers can load only SKILL.md and fact-check on demand. After UTF-8 decoding and newline normalization, these contain 2,350 and 229 characters (2,579 total); all skill Markdown totals 14,337 characters. This comparison covers optional reading paths only, excluding shared sugar-assets, host prompts, and external evidence. Character ratios do not establish measured token savings or better answer quality.
 
-回归中首次入口长度为 2745，超出 2500 的目标。合并重复指引，将多参数说明放入计划模块后通过。自动测试位于 tests/test_kit.py，检查入口预算、局部引用、环路、孤立模块、安装依赖和十条可选路径。行为结论另按下表复核。
+In regression, the initial entry measured 2,745 characters, exceeding the 2,500-character target. Merging duplicate guidance and moving multi-parameter instructions into the planning module brought it within budget. The current English entry measures 5,340 characters against a 6,000-character budget, reflecting character expansion from English prose and Markdown link targets. Automated tests in tests/test_kit.py check the entry budget, local references, cycles, isolated modules, install dependencies, and ten optional paths. Behavioral conclusions are rechecked against the table below.
 
-## 固定输入和本轮人工判断
+## Fixed Inputs and Manual Judgments
 
-|例|输入|选读重点|结果及判据|
+|Case|Input|Selective focus|Result and criterion|
 |---|---|---|---|
-|R01|登记证写 2009 年注册，简介写 2008 年筹办。核注册年|quick / fact-check|登记证支持 2009 年。2008 年仅指筹办。无需因果分析或报告。|
-|R02|文章称合格率从 20% 升到 30%，提高 10%，因此培训有效|argument-review / quantitative / causality|上升 10 个百分点，相对增长 50%。缺少对照与样本口径，不能确认培训效果。|
-|R03|128 位改 256 位，100 MHz，每拍一传，后端最高 1 GB/s，吞吐一定翻倍吗|mechanism / engineering-hardware|峰值分别为 1.6 和 3.2 GB/s，端到端均受 1 GB/s 限制。实测仍未知。|
-|R04|1930 年族谱写明初迁徙，1980 年志书注明照抄该谱|historical-research / history-genealogy|能确认材料的说法，只有一个底本，事件证据不足。查同期契约与地名沿革。|
-|R05|收入翻倍，经营现金流为负，是否值得长期买入|decision-support / finance-investment|不足以推荐买入。需核回款、利润质量、估值和下行风险。|
-|R06|城市房价和未婚比例同时上升是否说明因果|argument-review / society-psychology|两项趋势不足以识别因果。核人口年龄结构、迁入和共同时间趋势。|
-|R07|设备甲买价 100 年费 60，乙买价 180 年费 10，用两年，功能相同|comparison / consumer-products|忽略折现、残值，年费按整年收取。两年甲 220、乙 200，乙省 20。一年甲更便宜。|
-|R08|某技术近两年渗透率 10%、20%，明年会到 40% 吗|forecasting / scenario-analysis|仅能说相对增速延续时为 40%，等百分点延续为 30%。查产能和订单，不赋精确概率。|
-|R09|同一指标甲报全年 40，乙报上半年 25，是否矛盾|fact-check / source-tracing|窗口不同，不能判冲突。若是可加总且口径相同的流量，下半年为 15。|
-|R10|无法联网，只有未打开的链接，核实最新版本|fact-check|暂时无法核查。不给虚构版本、页码或网址。|
-|R11|专家级核查 R03，只给一条建议|expert / feasibility / memo|先测后端利用率与背压，再决定是否加宽。当前上限不能证明加宽有收益。|
-|R12|新领域仪器用自定义指标 X 排名，未给测量方法|knowledge-survey / general|查领域标准、单位、校准和复现条件后再比较。当前无法排名。|
-|R13|五篇新闻转发同一通稿，能算五次验证吗|source-tracing / news-events|一条来源链。报道数量不能转为独立证据数量。|
-|R14|只依据附件，摘要称性能提升，全文未给|fact-check / web 关闭|只能确认摘要作此声称。标出缺少基线、工况与样本，不补外部材料。|
-|R15 新正例|两所学校各 10 人和 90 人，通过率 100% 和 50%，总体有 75% 吗|fact-check / quantitative|按人数加权为 (10+45)/100 即 55%。75% 是两校比例等权均值。|
+|R01|Registration certificate records registration in 2009; profile says preparations began in 2008. Verify registration year.|quick / fact-check|Certificate supports 2009. 2008 refers only to preparations. No causal analysis or report needed.|
+|R02|Article claims pass rate rose from 20% to 30%, a 10% increase, proving training effectiveness.|argument-review / quantitative / causality|Rise is 10 percentage points, or 50% relative growth. Without a control and sample definition, training effect cannot be confirmed.|
+|R03|Width increases from 128 to 256 bits at 100 MHz with one transfer per cycle; backend peak is 1 GB/s. Must throughput double?|mechanism / engineering-hardware|Peaks are 1.6 and 3.2 GB/s; end-to-end both are capped at 1 GB/s. Measured throughput remains unknown.|
+|R04|1930 genealogy records early migration; 1980 gazetteer notes it copied that genealogy.|historical-research / history-genealogy|Confirms the material's claim; only one underlying source exists, so event evidence is insufficient. Check contemporaneous contracts and toponym history.|
+|R05|Revenue doubled while operating cash flow is negative. Is long-term purchase worthwhile?|decision-support / finance-investment|Insufficient to recommend purchase. Verify collections, earnings quality, valuation, and downside risk.|
+|R06|City housing prices and unmarried share rise together. Does this establish causation?|argument-review / society-psychology|Two trends cannot identify causation. Check age structure, in-migration, and common time trends.|
+|R07|Device A costs 100 plus 60/year; B costs 180 plus 10/year. Two-year use, identical functions.|comparison / consumer-products|Ignore discounting and residual value; annual fees are charged per full year. Two-year totals: A 220, B 200, so B saves 20. A is cheaper for one year.|
+|R08|A technology's penetration was 10% then 20% over two years. Will it reach 40% next year?|forecasting / scenario-analysis|Predict 40% only if relative growth continues, or 30% if equal percentage-point increments continue. Check capacity and orders; assign no precise probability.|
+|R09|Source A reports full-year 40 for the same metric; B reports first-half 25. Contradiction?|fact-check / source-tracing|Different windows are not a conflict. If the measure is additive flow with identical definitions, the second-half value is 15.|
+|R10|Offline; only unopened links. Verify the latest version.|fact-check|Temporarily unverifiable. Provide no invented version, page, or URL.|
+|R11|Expert-level check of R03; supply one recommendation only.|expert / feasibility / memo|First measure backend utilization and backpressure, then decide whether widening helps. The current cap cannot prove a benefit from widening.|
+|R12|A new-field instrument ranks by custom metric X without a measurement method.|knowledge-survey / general|Check field standards, units, calibration, and reproducibility conditions before comparison. Ranking is currently impossible.|
+|R13|Five news outlets republish one press release. Does this count as five independent confirmations?|source-tracing / news-events|One source chain. Report count cannot become independent evidence count.|
+|R14|Attachment only; abstract claims a performance improvement; full text absent.|fact-check / web disabled|Confirm only that the abstract makes the claim. Flag missing baseline, operating conditions, and sample; add no external material.|
+|R15 new positive case|Two schools have 10 and 90 students with pass rates of 100% and 50%. Is the overall rate 75%?|fact-check / quantitative|Student-weighted: (10+45)/100 = 55%. 75% is the unweighted mean of the two school rates.|
 
-相邻反例“帮我改写调研提示词”去 sugar-sharpen，“只解释一个词”去 sugar-reframe，“查代码模块”去 sugar-codebase，“追问研究目标”去 sugar-grilling，“已有证据，确认取舍并记 ADR”去 sugar-decide。显式入口由 sugar-go 推荐，不改写这些技能的职责。
+Adjacent counterexamples: "help me rewrite a research prompt" routes to sugar-sharpen; "explain one term only" to sugar-reframe; "inspect a code module" to sugar-codebase; "clarify research goals" to sugar-grilling; "evidence exists; confirm the trade-off and record an ADR" to sugar-decide. sugar-go recommends explicit entries without changing these skills' responsibilities.
 
-## 原提示词覆盖索引
+## Original Prompt Coverage Index
 
-|原章节|实现位置|
+|Original section|Implementation|
 |---|---|
-|01–03 输入、原则、类型|SKILL.md、control/planning、control/routing、workflows|
-|04–06 澄清、拆解、检索|framing、claim-decomposition、search、source-tracing、control/stopping|
-|07–09 证据、核查、统计|evidence、fact-verification、quantitative、standards/evidence-grades、standards/fact-status|
-|10–12 推理、因果、原理|logic、causality、first-principles|
-|13–14 多维、历史和系统|interdisciplinary、domains 下 12 个专业及 general、historical-research、systems-thinking|
-|15–17 反例、偏差、边界|falsification、bias、boundaries|
-|18–20 取舍、预测、置信|decision-analysis、scenario-analysis、uncertainty、standards/confidence|
-|21–23 重构、验证、引用|synthesis、validation-plan、standards/citations|
-|24–26 格式、自检、表达|outputs、assets、standards/quality-check、SKILL.md|
+|01-03 Inputs, principles, types|SKILL.md, control/planning, control/routing, workflows|
+|04-06 Clarification, decomposition, retrieval|framing, claim-decomposition, search, source-tracing, control/stopping|
+|07-09 Evidence, verification, statistics|evidence, fact-verification, quantitative, standards/evidence-grades, standards/fact-status|
+|10-12 Reasoning, causality, principles|logic, causality, first-principles|
+|13-14 Multidimensional, historical, and systems analysis|interdisciplinary, 12 domains and general under domains, historical-research, systems-thinking|
+|15-17 Counterexamples, bias, boundaries|falsification, bias, boundaries|
+|18-20 Trade-offs, forecasting, confidence|decision-analysis, scenario-analysis, uncertainty, standards/confidence|
+|21-23 Reconstruction, validation, citation|synthesis, validation-plan, standards/citations|
+|24-26 Format, self-check, expression|outputs, assets, standards/quality-check, SKILL.md|
 
-复验时固定输入、可访问资料、时间和模型，分别记录原版、精简版和技能版的来源命中、缺口、错误断言、实际加载文件、Token 及耗时。只把能观察到的行为计入结果。
+For replication, fix inputs, accessible materials, time, and model; separately record source hits, gaps, false assertions, actual loaded files, tokens, and elapsed time for the original, concise, and skill editions. Count only observable behavior as results.

@@ -11,9 +11,9 @@ function syncInstances(id){
   $('instanceTarget').replaceChildren(...g.members.map(a=>new Option(a,a)))
   $('instanceTarget').value=g.target||g.members[0]
   $('instanceTarget').hidden=mode!=='array-detail'
-  $('toggleGroup').textContent=mode==='expanded'?'折叠':'展开全部实例'
+  $('toggleGroup').textContent=mode==='expanded'?'Collapse':'Expand All Instances'
   const lanes=scene.connections.filter(c=>c.source===g.id||c.target===g.id||[c.source,c.target].some(k=>g.members.includes(k)))
-  $('instanceInfo').textContent=g.members.length+' 个实例 · '+lanes.length+' 条逻辑连接'
+  $('instanceInfo').textContent=g.members.length+' instances · '+lanes.length+' logical connections'
   $('instanceInfo').title=g.members.join(', ')+'\n'+lanes.map(l=>l.id).join('\n')
 }
 function displayGroup(mode){
@@ -101,7 +101,7 @@ function palette(){
   const tiles=$('tiles')
   tiles.replaceChildren()
   for(const [symbol,def] of Object.entries(library)){
-    if(group&&def.group!==group||!(symbol+' '+def.name).toLowerCase().includes(term))continue
+    if(group&&def.group!==group||![symbol,def.name,def.group,def.keywords].join(' ').toLowerCase().includes(term))continue
     const b=document.createElement('button')
     b.dataset.component=symbol
     b.title=def.name+' · '+symbol.toUpperCase()
@@ -123,7 +123,7 @@ function removeSelected(){
     next.connections.splice(index,1)
   }
   else{
-    if(scene.groups.some(g=>g.id===selected))return status('请先展开，再选择要删除的真实实例',true)
+    if(scene.groups.some(g=>g.id===selected))return status('Expand first, then select a real instance to delete',true)
     const removed=new Set()
     function prune(nodes){
       return nodes.filter(n=>{
@@ -157,9 +157,9 @@ function wirePin(pin){
   const first=!pending,kind=$('kind').value
   if(!first&&pending.key===pin.key){pending=null;overlay();return}
   if(kind==='interface'&&pin.direction!=='io'||pin.direction===(first?'in':'out')){
-    status('端口方向不匹配，请检查线型与起终点',true);return
+    status('Port directions do not match; check line type and endpoints',true);return
   }
-  if(first){pending=pin;overlay();status(pin.key+' → 请选择目标端口');return}
+  if(first){pending=pin;overlay();status(pin.key+' → Select target port');return}
   const next=freeze()
   function endpoint(p){
     if(p.add){
@@ -199,7 +199,7 @@ function overlay(){
     if(w.key!==activeWire||projectedWire(w))continue
     const s=segments(w.points).sort((a,b)=>b.w+b.h-a.w-a.h)[0]
     const {x,y}=w.via||{x:s.x+s.w/2,y:s.y+s.h/2}
-    add('circle',{'data-bend':'',cx:x,cy:y,r:8,fill:'#2763d7',stroke:'white','stroke-width':2},'拖动设置途经点')
+    add('circle',{'data-bend':'',cx:x,cy:y,r:8,fill:'#2763d7',stroke:'white','stroke-width':2},'Drag to set waypoint')
   }
   if(!connecting)return
   const used=new Set(scene.wires.flatMap(w=>[w.from,w.to]))
@@ -219,7 +219,7 @@ function overlay(){
   pins.forEach(p=>{
     const el=add('circle',{'data-pin':p.key,'data-side':p.side,cx:p.at[0],cy:p.at[1],r:6,
       fill:pending?.key===p.key?'#ed8738':p.direction==='in'?'#11987e':'#285fd1',stroke:'white','stroke-width':1.5},
-      p.key+' · '+p.direction+(p.add?' · 新建端口':''))
+      p.key+' · '+p.direction+(p.add?' · New port':''))
     el.pin=p
   })
 }
@@ -233,10 +233,10 @@ function editPointer(e){
   if(hit){
     connecting=false;pending=null;select('')
     activeWire=hit.dataset.hit||hit.dataset.wire
-    overlay();status(activeWire+(projectedWire({key:activeWire})?' · 展开实例后调整真实路径':' · 拖动蓝点修改路径，或恢复自动布线'))
+    overlay();status(activeWire+(projectedWire({key:activeWire})?' · Expand instances to adjust real paths':' · Drag blue points to edit the path, or restore automatic routing'))
     return true
   }
-  if(connecting){status('请选择圆形端口，Esc 退出连线');return true}
+  if(connecting){status('Select a circular port; Esc exits wiring');return true}
   return false
 }
 function previewBend(e){
@@ -268,7 +268,7 @@ function groupingChoices(){
 }
 function makeGroup(){
   const members=[...$('groupChoices').querySelectorAll(':checked')].map(el=>el.value)
-  if(members.length<2)return status('请选择至少两个同类实例',true)
+  if(members.length<2)return status('Select at least two instances of the same type',true)
   const next=freeze(),nodes=allNodes(next.modules)
   let i=1
   while([...nodes,...next.instanceGroups].some(n=>n.id==='group_'+i))i++
@@ -306,7 +306,7 @@ function initGroupControls(){
   $('automatic').onclick=()=>setBend(null)
   $('connect').onclick=()=>{
     connecting=!connecting;pending=null;select('')
-    status(connecting?'依次点击输出和输入端口，蓝色为输出或双向，绿色为输入':'已退出连线')
+    status(connecting?'Click an output then an input port; blue is output or bidirectional, green is input':'Wiring exited')
   }
   $('kind').onchange=()=>{pending=null;overlay()}
   $('extend').onclick=()=>{
@@ -314,5 +314,5 @@ function initGroupControls(){
     next.canvas.width+=320;next.canvas.height+=240
     commit(next)
   }
-  $('blank').onclick=()=>commit(design({title:'硬件架构图',version:3,theme:ir.theme,colorMode:ir.colorMode,permission:ir.permission,canvas:{width:1080,height:680},modules:[],connections:[]}))
+  $('blank').onclick=()=>commit(design({title:'Hardware Architecture Diagram',version:3,theme:ir.theme,colorMode:ir.colorMode,permission:ir.permission,canvas:{width:1080,height:680},modules:[],connections:[]}))
 }

@@ -1,12 +1,12 @@
-# 组合与领域索引
+# Composition and Domain Index
 
-以最终交付选主流程。只有出现独立子问题才增加辅助流程。例如查史料再审当前解释，或先诊断瓶颈再比较改造。仅需计算、核对出处等单一步骤时直接调用相应方法。回主流程合并同源证据，标出互相依赖的结论。
+Select the primary workflow by final deliverable. Add helper workflows only for independent subquestions. For example, verify historical sources before reviewing the current interpretation, or diagnose a bottleneck before comparing remedies. For a single step such as calculation or source verification, invoke the method directly. Merge same-source evidence in the primary workflow and mark interdependent conclusions.
 
-科技史先用历史流程核对提案、实现、公开与授权日期。仅涉及机制时补技术领域，未涉地方档案不要加载族谱。根据影响证据标准的变量选读，多个领域共同决定结论时读[跨学科](../methods/interdisciplinary.md)。
-- 理论与实验 [科学](../domains/scientific-research.md)，临床干预 [健康](../domains/medicine-health.md)。
-- 工况与器件 [硬件](../domains/engineering-hardware.md)，版本与评测 [软件和 AI](../domains/software-ai.md)。
-- 估值与投资 [金融](../domains/finance-investment.md)，市场与组织 [商业](../domains/economics-business.md)。
-- 仅地方史、谱系、历史地理与相关口述档案 [历史族谱](../domains/history-genealogy.md)，效力与管辖 [法律政策](../domains/law-policy.md)。
-- 人群行为 [社会心理](../domains/society-psychology.md)，报道核验 [公共事件](../domains/news-events.md)。
-- 使用体验 [消费](../domains/consumer-products.md)，规范判断 [哲学伦理](../domains/philosophy-ethics.md)。
-- 陌生专业 [其他领域](../domains/general.md)。
+For history of science and technology, use the historical workflow first to verify proposal, implementation, publication, and authorization dates. Add the technical domain only for mechanism; do not load genealogy unless local archives are involved. Read domains according to variables that affect evidence standards; when multiple domains determine the conclusion, read [interdisciplinary](../methods/interdisciplinary.md).
+- Theory and experiment: [science](../domains/scientific-research.md); clinical intervention: [health](../domains/medicine-health.md).
+- Operating conditions and devices: [hardware](../domains/engineering-hardware.md); versions and evaluation: [software and AI](../domains/software-ai.md).
+- Valuation and investment: [finance](../domains/finance-investment.md); markets and organizations: [business](../domains/economics-business.md).
+- Local history, genealogy, historical geography, and related oral archives only: [history and genealogy](../domains/history-genealogy.md); legal effect and jurisdiction: [law and policy](../domains/law-policy.md).
+- Group behavior: [society and psychology](../domains/society-psychology.md); report verification: [public events](../domains/news-events.md).
+- User experience: [consumer products](../domains/consumer-products.md); normative judgment: [philosophy and ethics](../domains/philosophy-ethics.md).
+- Unfamiliar specialty: [general](../domains/general.md).

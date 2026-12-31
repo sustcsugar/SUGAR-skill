@@ -56,7 +56,7 @@ function canonicalViewValue(value) {
 }
 
 export function updateViewLayout(state, ir) {
-  if (JSON.stringify(canonicalViewValue(viewModel(ir))) !== JSON.stringify(canonicalViewValue(state.model))) throw Error('布局编辑不能改变硬件模型')
+  if (JSON.stringify(canonicalViewValue(viewModel(ir))) !== JSON.stringify(canonicalViewValue(state.model))) throw Error('Layout editing cannot change the hardware model')
   return {...state,layouts:{...state.layouts,[state.active]:{...viewPresentation(ir),baseline:state.layouts[state.active].baseline||structuredClone(viewPresentation(ir)),...(state.layouts[state.active].interactions?{interactions:structuredClone(state.layouts[state.active].interactions)}:{})}}}
 }
 
@@ -64,7 +64,7 @@ export function switchViewLayout(state, type) {
   if (!['grid','pipeline','hierarchy','array','bus','panel','free','reduction','timing'].includes(type)) throw Error('Unknown layout '+type)
   const old = state.layouts[state.active]
   const existing = state.layouts[type]
-  if (!existing && ['panel','free','reduction','timing'].includes(type)) throw Error('该布局需要先配置 '+type)
+  if (!existing && ['panel','free','reduction','timing'].includes(type)) throw Error('Configure this layout first: '+type)
   const presentation = existing || panelBackedLayout(state,type) || {
     layout:{type},
     ...(old.theme===undefined?{}:{theme:old.theme}),
@@ -90,23 +90,23 @@ function namedResult(state, name, views) {
 
 export function createNamedView(state,name,copy=false) {
   name=name.trim()
-  if(!name||['__proto__','constructor','prototype'].includes(name))throw Error('无效视图名称')
+  if(!name||['__proto__','constructor','prototype'].includes(name))throw Error('Invalid view name')
   const views=namedViews(state)
-  if(Object.hasOwn(views,name))throw Error('视图名称已存在')
+  if(Object.hasOwn(views,name))throw Error('View name already exists')
   views[name]=copy?activeNamedView(state):{active:'grid',layouts:{grid:initialPresentation(panelBackedLayout(state,'grid')||{layout:{type:'grid'}})}}
   return namedResult(state,name,views)
 }
 
 export function selectNamedView(state,name) {
   const views=namedViews(state)
-  if(!Object.hasOwn(views,name))throw Error('视图不存在')
+  if(!Object.hasOwn(views,name))throw Error('View does not exist')
   return namedResult(state,name,views)
 }
 
 export function removeNamedView(state,name) {
   const views=namedViews(state)
-  if(Object.keys(views).length===1)throw Error('至少保留一个视图')
-  if(!Object.hasOwn(views,name))throw Error('视图不存在')
+  if(Object.keys(views).length===1)throw Error('Keep at least one view')
+  if(!Object.hasOwn(views,name))throw Error('View does not exist')
   delete views[name]
   return namedResult(state,name===state.name?Object.keys(views)[0]:state.name,views)
 }
@@ -116,16 +116,16 @@ export function layoutCandidate(state,type) {
   if(type==='panel'){
     function leaves(m){return m.modules?.length?m.modules.flatMap(leaves):[m.id]}
     const regions=state.model.modules.map(m=>({id:m.id,label:m.label,members:leaves(m)}))
-    return {type,reason:'需要确认区域归属及排列',regions,order:regions.flatMap(r=>r.members)}
+    return {type,reason:'Confirm region membership and ordering',regions,order:regions.flatMap(r=>r.members)}
   }
-  return {type,reason:'需要确认阶段顺序',order:state.model.modules.map(module=>module.id)}
+  return {type,reason:'Confirm stage order',order:state.model.modules.map(module=>module.id)}
 }
 
 export function confirmViewLayout(state,candidate) {
   const expected=layoutCandidate(state,candidate.type)
-  if(!expected||JSON.stringify(candidate.order)!==JSON.stringify(expected.order))throw Error('布局候选已变化，请重新确认')
+  if(!expected||JSON.stringify(candidate.order)!==JSON.stringify(expected.order))throw Error('Layout candidates changed; confirm again')
   if(candidate.type==='panel'){
-    if(JSON.stringify(candidate.regions)!==JSON.stringify(expected.regions))throw Error('Panel 区域候选已变化')
+    if(JSON.stringify(candidate.regions)!==JSON.stringify(expected.regions))throw Error('Panel region candidates changed')
     const max=Math.max(...candidate.regions.map(r=>r.members.length),1)
     const width=Math.max(640,max*220+50)
     const height=Math.max(180,candidate.regions.length*150+55)
@@ -179,15 +179,15 @@ export function organizeViewLayout(state,ids=null,reset=false){
 export function assignPanelMember(state,id,region){
   const current=state.layouts[state.active]
   const layout=structuredClone(current.layout)
-  if(layout.type!=='panel'||!layout.panels?.length)throw Error('当前布局没有分区')
-  if(!Number.isInteger(region)||!layout.panels[region]||layout.panels[region].layout!=='panel')throw Error('请选择普通模块分区；流水线分区需要阶段配置')
+  if(layout.type!=='panel'||!layout.panels?.length)throw Error('Current layout has no panels')
+  if(!Number.isInteger(region)||!layout.panels[region]||layout.panels[region].layout!=='panel')throw Error('Select a regular module panel; pipeline panels require stage configuration')
   let source
   for(const panel of layout.panels){
     if(!panel.blocks)continue
     const index=panel.blocks.findIndex(ref=>(typeof ref==='string'?ref:ref.id)===id)
     if(index>=0){source=panel.blocks[index];panel.blocks.splice(index,1);break}
   }
-  if(!source)throw Error('当前模块需要先确认阶段归属')
+  if(!source)throw Error('Confirm stage assignment for the current module first')
   const target=layout.panels[region]
   target.blocks??=[]
   const ref=typeof source==='string'?{id:source}:source
@@ -205,7 +205,7 @@ export function assignPanelMember(state,id,region){
 }
 
 export function expandViewArea(state,dx,dy){
-  if(!Number.isFinite(dx)||!Number.isFinite(dy)||dx<0||dy<0||dx+dy===0)throw Error('无效扩容尺寸')
+  if(!Number.isFinite(dx)||!Number.isFinite(dy)||dx<0||dy<0||dx+dy===0)throw Error('Invalid expansion size')
   const current=state.layouts[state.active]
   const presentation=structuredClone(current)
   if(presentation.layout.type==='panel'||presentation.layout.panels?.length){
@@ -214,7 +214,7 @@ export function expandViewArea(state,dx,dy){
   }else if(presentation.canvas){
     presentation.canvas.width+=dx
     presentation.canvas.height+=dy
-  }else throw Error('自动排布请使用整理布局')
+  }else throw Error('Use Arrange Layout for automatic placement')
   const next={...state,layouts:{...state.layouts,[state.active]:presentation}}
   return {state:next,ir:materializeView(state.model,presentation)}
 }
@@ -290,13 +290,13 @@ export function fallbackPanelLayout(state,type){
 
 
 export function defineDisplayGroup(state,id,label,members){
-  if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id)||typeof label!=='string'||!label.trim()||!Array.isArray(members)||!members.length||new Set(members).size!==members.length)throw Error('无效展示分组')
+  if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id)||typeof label!=='string'||!label.trim()||!Array.isArray(members)||!members.length||new Set(members).size!==members.length)throw Error('Invalid display group')
   const current=state.layouts[state.active]
   const layout=structuredClone(current.layout)
   const known=new Set()
   function visit(modules){for(const m of modules){known.add(m.id);if(m.modules)visit(m.modules)}}
   visit(state.model.modules)
-  if(known.has(id)||members.some(m=>!known.has(m)))throw Error('展示分组 ID 或成员无效')
+  if(known.has(id)||members.some(m=>!known.has(m)))throw Error('Invalid display group ID or member')
   layout.groups=[...(layout.groups||[]).filter(g=>g.id!==id),{id,label,members}]
   const hierarchy={...current.hierarchy,expanded:{...current.hierarchy?.expanded,[id]:true}}
   const presentation={...current,layout,hierarchy}

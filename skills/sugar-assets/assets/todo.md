@@ -1,40 +1,40 @@
-# 待办记录模板
+# TODO Record Template
 
-先按[项目设置](../references/project-settings.md)定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。
+First locate records via [project settings](../references/project-settings.md). The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.
 
-先查项目的 `docs/todos/TODO-index.md`。同一事项更新原编号；首次记录取下一个编号，如 `TODO-001`。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。
+Check `docs/todos/TODO-index.md` first. Update the existing ID for the same topic; for a new record, take the next number, such as `TODO-001`. Reuse the project's record directory. Put the two blocks below into the index and the same-number detail file, and update both when status changes.
 
-## 索引
-首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。
+## Index
+For a new table, copy the header; for an existing index, append one row only. Replace the example ID and summary with this record.
 
 ```markdown
-| 编号 | 摘要 | 状态 |
+| ID | Summary | Status |
 |---|---|---|
-| [TODO-001](TODO-001.md) | 具体动作 | 当前状态 |
+| [TODO-001](TODO-001.md) | Concrete action | Current status |
 ```
 
-## 详情
-将下段保存为同目录的 `TODO-001.md`，替换标题和字段。
+## Detail
+Save the block below as `TODO-001.md` in the same directory, replacing the title and fields.
 
 ```markdown
-# TODO-编号 · 用动词描述一项可完成的动作
+# TODO-<number> · <a completable action stated with a verb>
 
-状态：待办 / 进行中 / 已完成
+Status: To do / In progress / Done
 
-类型：
+Type:
 
-对应 ISSUE 或 spec 条款：
+Related ISSUE or spec clause:
 
-前置或阻塞（如有）：
+Prerequisites or blockers (if any):
 
-## 要交付什么
-说明这张票要产生的结果。涉及并行实施时注明写入范围。
+## Deliverable
+State the outcome this ticket must produce. For parallel work, specify the write scope.
 
-## 怎样算完成
-给出一个可观察的完成条件和核对方法。
+## Definition of done
+Provide one observable completion condition and how to verify it.
 
-## 完成结果
-实际交付物、验证结论和证据位置：
+## Outcome
+Actual deliverables, verification conclusions, and evidence locations:
 ```
 
-使用 [Spec 生命周期](../references/spec-lifecycle.md)工具时，已有 Task 的类型可填 bug 或 optimization，同一行的关联字段填 SPEC-编号及适用条款。
+For [Spec lifecycle](../references/spec-lifecycle.md) indexing, use bug or optimization for the type and list SPEC IDs with applicable clauses on the same relation line.

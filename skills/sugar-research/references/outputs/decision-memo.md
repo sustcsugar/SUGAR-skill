@@ -1,5 +1,5 @@
-# 决策备忘
+# Decision Memo
 
-开头写在何种目标、约束下建议什么。列关键证据与置信程度、备选及放弃理由、代价和最坏情况。最后给立即可做的可逆步骤、暂停条件、验证门槛及重估信号。不要假定用户已经批准。
+Open with what is recommended under which objectives and constraints. List key evidence and confidence, alternatives and rejection reasons, costs, and worst case. End with immediately actionable reversible steps, pause conditions, validation gates, and reassessment signals. Do not assume user approval.
 
-有篇幅上限时只写三段短句，第一段结论与依据，第二段合并核心计算和敏感性结果，末段写试验条件与通过门槛。每段最多两句。标题、引用和换行均计入总长，正文目标为上限的三分之二。优先删重复背景、额外推导和装饰标记，保留用户要求的数值、证据与限制。
+Under a length cap, write only three short paragraphs: conclusion and basis; consolidated core calculations and sensitivity; test conditions and pass thresholds. Use at most two sentences per paragraph. Count headings, citations, and line breaks toward total length; target two-thirds of the cap for body text. Cut repeated context, extra derivations, and decorative markup first; retain user-required numbers, evidence, and limitations.

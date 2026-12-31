@@ -13,25 +13,25 @@
   "deadline": "15:45",
   "buffer": 30,
   "resources": [
-    "工程师",
-    "仿真器",
-    "分析代理"
+    "Engineer",
+    "Simulator",
+    "Analysis Agent"
   ],
   "tasks": [
     {
       "id": "T-1",
-      "title": "固定版本、角点、种子和复现命令",
+      "title": "Pin version, corners, seed, and reproduction command",
       "minutes": 20,
       "resources": [
-        "工程师"
+        "Engineer"
       ]
     },
     {
       "id": "T-3",
-      "title": "只读核对约束与延迟标注报告",
+      "title": "Read-only check of constraints and annotated delay report",
       "minutes": 55,
       "resources": [
-        "分析代理"
+        "Analysis Agent"
       ],
       "after": [
         "T-1"
@@ -39,10 +39,10 @@
     },
     {
       "id": "T-4",
-      "title": "只读比对历史通过和失败日志",
+      "title": "Read-only diff of historical pass/fail logs",
       "minutes": 50,
       "resources": [
-        "分析代理"
+        "Analysis Agent"
       ],
       "after": [
         "T-1"
@@ -50,11 +50,11 @@
     },
     {
       "id": "T-7",
-      "title": "离线比对并记录证据上限、反证和缺口",
+      "title": "Offline comparison: record evidence ceiling, counterevidence, and gaps",
       "minutes": 50,
       "resources": [
-        "工程师",
-        "分析代理"
+        "Engineer",
+        "Analysis Agent"
       ],
       "after": [
         "T-3",
@@ -64,10 +64,10 @@
     },
     {
       "id": "T-8",
-      "title": "复核离线简报和重放请求，交用户",
+      "title": "Review offline brief and replay request for user handoff",
       "minutes": 40,
       "resources": [
-        "工程师"
+        "Engineer"
       ],
       "after": [
         "T-7"

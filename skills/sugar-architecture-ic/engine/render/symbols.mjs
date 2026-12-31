@@ -90,7 +90,7 @@ export function drawSymbol(n,p,text,rect){
       if(i<2)extra+=line('M'+(x0+18)+' '+y0+'h'+(step-18))
     }
     extra+=line('M10 '+y0+'H14 M23 4H'+(23+2*step))
-  }else if(def.group==='复合门'){
+  }else if(def.glyph==='compound'){
     // Two grouped inputs feed the final inverting gate.
     const aoi=k.startsWith('aoi'),four=left.length===4
     start=16;end=100
@@ -143,7 +143,7 @@ export function drawSymbol(n,p,text,rect){
     if(k==='amp')extra=mark(50,36,'A',17)
     if(k.startsWith('clk'))extra=pulse(37,41)
     if(k==='tbuf')extra=mark(58,33,'EN',10)
-  }else if(def.group==='时序与寄存器'){
+  }else if(def.glyph==='sequential'){
     shape=square()
     if(k==='sdff')extra+=mark(60,15,'SE',10)
     if(k==='reg')extra+=line('M31 6V66')
@@ -172,7 +172,7 @@ export function drawSymbol(n,p,text,rect){
     const t=pinHeight(i,left.length)
     leads+=line(`M${-dx} ${t}H${k==='dffn'&&i===1?16:start}`)
   })
-  if(inv||def.group==='复合门'){extra+=dot(end+5,36);end+=10}
+  if(inv||def.glyph==='compound'){extra+=dot(end+5,36);end+=10}
   right.forEach((_,i)=>{leads+=line(`M${end} ${pinHeight(i,right.length)}H${120+dx}`)})
   if(def.pins.some(a=>a.side==='top'))leads+=line(`M60 ${-dy-8}V${top}`)
   return `<g transform="translate(${x+dx} ${y+dy+8})">

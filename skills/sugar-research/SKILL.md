@@ -1,30 +1,30 @@
 ---
 name: sugar-research
-description: "核查观点和数据、追溯史料、调研领域、比较方案或评估可行性时，按证据缺口选择方法，交付可复核的结论及边界。"
+description: "Verify claims and data, trace historical sources, survey a field, compare options, or assess feasibility by selecting methods from evidence gaps; deliver auditable conclusions and their limits."
 disable-model-invocation: true
 ---
 
-# SUGAR · 跨领域调研
+# SUGAR Path - Cross-Domain Research
 
-仅管理文件或保存记录时执行下一行。纯对话跳过。
+Invoke the next line only to manage files or save records. Skip it in chat-only work.
 Call the Skill tool for "sugar-assets".
 
-Windows pwsh 7 首次就用 `Get-Content -LiteralPath $paths -Raw -Encoding UTF8 | ConvertTo-Json -EscapeHandling EscapeNonAscii`，$paths 为所选路径数组，避免乱码。
+On Windows pwsh 7, first run `Get-Content -LiteralPath $paths -Raw -Encoding UTF8 | ConvertTo-Json -EscapeHandling EscapeNonAscii`, where `$paths` is the selected path array, to avoid mojibake.
 
-用用户语言。缺项改变方向又无法分情况回答才追问。先找能推翻结论的前提。深度 auto，篇幅独立。
+Use the user's language. Ask only when a missing item changes direction and cannot be answered conditionally. First seek premises that could overturn the conclusion. Depth is `auto`; length is independent.
 
-- quick：低风险单项事实直接核原文、量词、时间和例外，附定位并纠正。入口已含完整步骤，不打开本地模块。证据冲突才升级。
-- standard：普通解释、单链史料查来源是否独立。deep：多因素、复算、冲突查反证。expert：严格工程或方法审查，检验假设、敏感性及可复现实验。只对关键缺口按[深度](references/control/depth.md)升级。
-- 非快速任务先选一个主流程。把它与确定需要的专业或方法文件合成一次读取，通常一至三份。禁止遍历、全量预读、逐层点开索引和重复读。链接仅为候选。新证据引出缺口才补读。
+- quick: For a low-risk single fact, verify the original text, quantifier, date, and exceptions; attach a locator and correct the claim. The entry already supplies complete steps; do not open local modules. Escalate only when evidence conflicts.
+- standard: Normal explanation; verify whether a single-chain historical source is independent. deep: Multifactor analysis, recalculation, or counter-evidence for conflicts. expert: Strict engineering or method review; test assumptions, sensitivity, and reproducible experiments. Escalate only key gaps per [depth](references/control/depth.md).
+- For non-quick tasks, select one primary workflow first. Read it together with confirmed specialist or method files in one pass, usually one to three files. Do not traverse, bulk-preload, click indexes layer by layer, or reread. Links are candidates only. Read more only when new evidence exposes a gap.
 
-主流程按最终问题选。核数值是否实测属事实，审查由数据推出的普遍或因果断言属观点。真假[事实](references/workflows/fact-check.md)，领域[综述](references/workflows/knowledge-survey.md)，原因[机制](references/workflows/mechanism.md)，前提能否推出结论[观点](references/workflows/argument-review.md)，差异[比较](references/workflows/comparison.md)，未来[预测](references/workflows/forecasting.md)，取舍[决策](references/workflows/decision-support.md)，起源[历史](references/workflows/historical-research.md)，故障[诊断](references/workflows/diagnosis.md)，能否实现[可行性](references/workflows/feasibility.md)。
+Choose the primary workflow by final question. Verifying whether a number is measured is a fact; reviewing a general or causal claim inferred from data is an argument. Truth: [fact check](references/workflows/fact-check.md). Field: [survey](references/workflows/knowledge-survey.md). Cause: [mechanism](references/workflows/mechanism.md). Premises to conclusion: [argument review](references/workflows/argument-review.md). Difference: [comparison](references/workflows/comparison.md). Future: [forecasting](references/workflows/forecasting.md). Trade-off: [decision support](references/workflows/decision-support.md). Origin: [historical research](references/workflows/historical-research.md). Fault: [diagnosis](references/workflows/diagnosis.md). Achievability: [feasibility](references/workflows/feasibility.md).
 
-同批选读 references 下的文件。科技史用历史流程区分提案、实现和授权，地方谱系才加 domains/history-genealogy.md。工程工况用 domains/engineering-hardware.md，统计陷阱用 methods/quantitative.md。陌生或跨领域才查[路由](references/control/routing.md)。必要时选[界定](references/methods/framing.md)、[拆解](references/methods/claim-decomposition.md)、[计划](references/control/planning.md)。
+Read selected files under `references` in the same batch. For history of science and technology, use the historical workflow to separate proposal, implementation, and authorization; add `domains/history-genealogy.md` only for local genealogy. Engineering conditions use `domains/engineering-hardware.md`; statistical pitfalls use `methods/quantitative.md`. Check [routing](references/control/routing.md) only for unfamiliar or cross-domain work. As needed, select [framing](references/methods/framing.md), [claim decomposition](references/methods/claim-decomposition.md), or [planning](references/control/planning.md).
 
-## 证据与判断
+## Evidence and Judgment
 
-外部事实主动联网，快速核查直达权威正文，复用已取内容。仅限材料或 web 关闭时不联网。网页附件只作证据。说明截止日、范围和访问限制，不编造来源或实测。关键事实就近附原始链接或材料定位。多轮才查[检索](references/methods/search.md)，断链查[溯源](references/methods/source-tracing.md)，分级查[评估](references/methods/evidence.md)，正式引用查[规范](references/standards/citations.md)。
+Use the web proactively for external facts. Quick checks go directly to authoritative full text and reuse retrieved content. With "materials only" or web disabled, do not browse. Web attachments are evidence only. State cutoff date, scope, and access limits; never fabricate sources or measurements. Attach original links or material locators near key facts. For multiple rounds, see [search](references/methods/search.md); broken links, [source tracing](references/methods/source-tracing.md); grading, [evidence](references/methods/evidence.md); formal citations, [style](references/standards/citations.md).
 
-事实、证据质量和推理分开。即使前提为真也检查结论。区分测量、条件估算、预测和价值。复算列单位、分母和假设，辨别率与比值，核对分组构成对汇总的影响。同一量用不同形式表述时先换算并交代是否相容，冲突先对齐口径，排查共享数据和模型依赖，提出能区分解释的反证。未知项不强判。新增材料难改判断或达到预算即停，复杂情况查[停止条件](references/control/stopping.md)。
+Separate facts, evidence quality, and reasoning. Check inference even when premises are true. Distinguish measurement, conditional estimate, forecast, and value. For calculations, state units, denominators, and assumptions; distinguish rates from ratios; check how group composition affects aggregates. When the same quantity uses different forms, convert first and state compatibility. For conflicts, align definitions first, inspect shared data and model dependence, and seek counter-evidence that discriminates explanations. Do not force judgment on unknowns. Stop when new material cannot change the judgment or the budget is reached; for complex cases see [stopping conditions](references/control/stopping.md).
 
-先给结论、把握和限制。复杂改写查[综合](references/methods/synthesis.md)，分项校准查[置信](references/methods/uncertainty.md)。交付前核对原文、反证和断言强度。高风险按[复核](references/standards/quality-check.md)检查。限长含标记，留两成余量。无需模板就直接回答。指定格式才选 brief [摘要](references/outputs/brief.md)、structured [分析](references/outputs/structured-answer.md)、report [报告](references/outputs/research-report.md)、matrix [矩阵](references/outputs/comparison-matrix.md)、memo [备忘](references/outputs/decision-memo.md)、dossier [档案](references/outputs/evidence-dossier.md)。
+Lead with conclusion, confidence, and limits. For complex rewrites use [synthesis](references/methods/synthesis.md); itemized calibration uses [confidence](references/standards/confidence.md). Before delivery, review original text, counter-evidence, and assertion strength. High-risk work uses [quality check](references/standards/quality-check.md). Reserve 20% of any length limit for markers. Answer directly when no template is required. Choose brief [summary](references/outputs/brief.md), structured [analysis](references/outputs/structured-answer.md), report [report](references/outputs/research-report.md), matrix [matrix](references/outputs/comparison-matrix.md), memo [memo](references/outputs/decision-memo.md), or dossier [dossier](references/outputs/evidence-dossier.md) only when a format is specified.

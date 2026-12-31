@@ -1,39 +1,39 @@
 ---
 name: sugar-to-tickets
-description: 将已确认的 spec 或实施计划拆成可独立验收、有真实前置依赖的工作票，核对需求覆盖、就绪状态及实施入口。
+description: Split a confirmed spec or implementation plan into independently acceptable work tickets with real prerequisites, verifying requirement coverage, readiness, and implementation entry points.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# SPEC 拆票
+# Split a SPEC into Tickets
 
-## 确定输入
+## Identify inputs
 
-读取已确认的 spec、验收编号、项目标准、已有 TODO 和相关代码入口。复用已有票，避免重复创建。区分已确认范围、非目标、真正待决项和已完成行为。单个足够明确的行为可只建一张票。仅要求讨论、术语澄清或改写提示词时不建实施票。
+Read the confirmed spec, acceptance IDs, project standards, existing TODOs, and relevant code entry points. Reuse existing tickets instead of creating duplicates. Separate confirmed scope, non-goals, truly open items, and completed behavior. One sufficiently clear behavior may need only one ticket. Do not create implementation tickets when the user asks only for discussion, terminology clarification, or prompt rewriting.
 
-## 拆票
+## Split tickets
 
-- 优先从可观察的端到端行为拆分，每票交付一个可单独验证的结果。记录必要的数据、实现、交互和测试路径，避免仅按技术层拆票造成接缝无人负责。
-- 确实降低后续改动成本、建立共享契约或保证迁移可验证的前置重构可以单列，并指定独立完成条件。
-- 每票记录稳定编号、行为摘要、spec 和验收编号、写入范围、公开测试入口、可观察通过条件、前置票、剩余阻塞及状态。沿用项目 [TODO 模板](../sugar-assets/assets/todo.md)，关联已有 ISSUE。
-- 按生产者与使用者之间的接口、数据或行为契约判断真实依赖。写入范围重叠是并行调度冲突，不自动等于业务依赖。核对连接路径归属、重复实现、遗漏验收和依赖环，修复后按前置票优先编号或排列。
-- 区分可自主执行与确需用户决定、外部授权或不可用资源的票，记录阻塞证据和解除条件。常规实施细节自行处理。
+- Prefer observable end-to-end behavior, with each ticket delivering one independently verifiable result. Record necessary data, implementation, interaction, and test paths; avoid layer-only splits that leave seams unowned.
+- A prerequisite refactor may stand alone when it genuinely lowers later change cost, establishes a shared contract, or makes migration verifiable; give it an independent completion criterion.
+- Each ticket records a stable ID, behavior summary, spec and acceptance IDs, write scope, public test entry, observable pass condition, prerequisite tickets, remaining blockers, and status. Reuse the project [TODO template](../sugar-assets/assets/todo.md) and link existing ISSUEs.
+- Determine real dependencies by interface, data, or behavioral contracts between producer and consumer. Overlapping write scope is a parallel-scheduling conflict, not automatically a business dependency. Check connection-path ownership, duplicated implementations, missing acceptance items, and dependency cycles; after fixing them, number or order prerequisite tickets first.
+- Separate autonomously executable tickets from those requiring user decisions, external authorization, or unavailable resources. Record blocker evidence and release conditions. Handle routine implementation details directly.
 
-## 判断就绪
+## Determine readiness
 
-读取当前记录和验证证据。已完成且有核对证据的前置票才算满足。行为、写入范围与验收入口明确、所有真实前置票已完成、没有剩余阻塞时进入就绪集合；否则记录具体阻塞。依赖环不能标记就绪。
+Read current records and verification evidence. A prerequisite counts as satisfied only when completed with verification evidence. A ticket enters the ready set when behavior, write scope, and acceptance entry are clear, all real prerequisites are complete, and no blockers remain; otherwise record the concrete blocker. Tickets in a dependency cycle cannot be marked ready.
 
-缺票自动建立至少一条可执行的端到端票，并继续补齐整份规格。输出编号、对应验收、前置依赖、状态及第一个就绪动作。孤立的待决票不应阻断其他就绪票。
+For missing tickets, create at least one executable end-to-end ticket and continue completing the full spec. Output IDs, matching acceptance items, prerequisites, status, and the first ready action. An isolated pending ticket must not block other ready tickets.
 
-## 记录和交接
+## Record and hand off
 
-按 sugar-assets 定位既有 TODO 入口，依赖顺序写入并同步索引与详情。只要求拆票时交付清单和记录位置。用户已授权实施整份规格时，将可执行票立即交给 sugar-implement-spec，由其持续实施；拆票和准备检查不是实施结束条件。新行为取舍、外部发布或真实授权阻塞才需要必要确认。未明确授权对外发布时使用本地记录。
+Locate the existing TODO entry via `sugar-assets` and write in dependency order, synchronizing index and detail. When only ticket splitting is requested, deliver the list and record locations. When implementation of the full spec is authorized, immediately pass executable tickets to `sugar-implement-spec` for continuous execution; ticket splitting and preparation checks do not end implementation. Seek confirmation only for new behavioral trade-offs, external release, or genuine authorization blockers. Use local records unless external publication is explicitly authorized.
 
-验证所有 spec 需求及验收都有对应票，每票能核对原始证据，标明实际完成与未验证项。
+Verify that every spec requirement and acceptance item maps to a ticket, that each ticket can be checked against raw evidence, and that actual completion is distinguished from unverified items.
 
-## 参考
+## References
 
-借鉴 Matt Pocock 的 [to-tickets](https://github.com/mattpocock/skills/blob/main/docs/engineering/to-tickets.md) 的端到端切片与依赖记录，[Superpowers](https://github.com/obra/superpowers) 的小步验证和 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的可检查交接。采用 SUGAR 本地记录及授权规则。
+Draw on end-to-end slicing and dependency recording from Matt Pocock's [to-tickets](https://github.com/mattpocock/skills/blob/main/docs/engineering/to-tickets.md), small-step verification from [Superpowers](https://github.com/obra/superpowers), and inspectable handoffs from [pstack](https://github.com/cursor/plugins/tree/main/pstack). Apply SUGAR local-record and authorization rules.
 
-拆票交接按 sugar-assets 逐项注明原需求、已有或新增 Task、暂缓与未写原因。
+At handoff, use sugar-assets to list each original request, its existing or new Task, and the reason for deferring or leaving an item unrecorded.

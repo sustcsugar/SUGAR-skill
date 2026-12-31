@@ -1,7 +1,7 @@
-# 反例与竞争解释
+# Counterexamples and Rival Explanations
 
-有争议、强断言或多个候选原因时使用。已有足够依据时复用原结果。
+Use with controversy, strong claims, or multiple candidate causes. Reuse existing results when support is sufficient.
 
-先构建最有力的支持与反对论证，不歪曲原意。主动找反常、失败、同条件不同结果及极端案例。核实反例是否真的落在量词和条件内。区分推翻普遍命题与改变发生概率。
+First construct the strongest supporting and opposing arguments without distorting the original. Actively seek anomalies, failures, differing outcomes under the same conditions, and extreme cases. Verify whether counterexamples fall within the quantifiers and conditions. Distinguish refuting a universal proposition from changing its probability.
 
-按假说列支持、反证、解释覆盖、未解释现象和区分实验。按证据权重排序，给足以改变判断的新证据和成本最低的检验。
+For each hypothesis, list support, counter-evidence, explanatory coverage, unexplained phenomena, and discriminating tests. Rank by evidential weight and identify evidence sufficient to change judgment plus the lowest-cost test.

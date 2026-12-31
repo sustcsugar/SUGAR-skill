@@ -1,24 +1,24 @@
-# 合成同步实验
+# Synthetic Synchronization Experiment
 
-目标：区分身份冲突与回执丢失，核对本地模拟的三类行为
-边界：只跑离线串行模型，无真实系统写入
-基线：sync_lab.py，指纹见 observed.txt 第一行
-负责人：实验执行者
-阶段：R
-下一步：结束教学实验。实际使用前另查并发、接收端能力与去重有效期。
+Goal: Distinguish identity collision from receipt loss and verify three local-simulation behaviors.
+Boundary: Offline serial model only; no real-system writes.
+Baseline: `sync_lab.py`; fingerprint on the first line of `observed.txt`.
+Owner: Experiment operator
+Stage: R
+Next: Close the instructional experiment. Before real use, separately verify concurrency, receiver capabilities, and deduplication validity period.
 
-## 决定
+## Decision
 
-D-1 用库标识与来源任务标识共同识别对象，接收端按键返回已有记录，限实验环境。
+D-1 Identify objects by both library identifier and source task identifier. The receiver returns the existing record by key; experiment environment only.
 
-## 验收
+## Acceptance
 
-| AC | 行为与判据 | 决定 | 任务 | 证据 | 相对路径 | 状态 |
+| AC | Behavior and Criterion | Decision | Task | Evidence | Relative Path | Status |
 |---|---|---|---|---|---|---|
-| AC-1 | 同名不碰撞且改名保留既有标识 | D-1 | T-3 | E-3 | observed.txt | 通过 |
-| AC-2 | 重启和丢回执后重放不重复创建 | D-1 | T-3 | E-3 | observed.txt | 通过 |
-| AC-3 | 缺能力与无效输入拒绝创建，未知状态可恢复 | D-1 | T-3 | E-3 | observed.txt | 通过 |
+| AC-1 | Same-name objects do not collide, and renaming preserves the existing identifier | D-1 | T-3 | E-3 | observed.txt | Passed |
+| AC-2 | Replaying after restart or receipt loss does not duplicate creation | D-1 | T-3 | E-3 | observed.txt | Passed |
+| AC-3 | Missing capability and invalid input reject creation; unknown state is recoverable | D-1 | T-3 | E-3 | observed.txt | Passed |
 
-## 记录
+## Record
 
-T-1 → E-1 第 3–16 行。T-2 → E-2 第 18–31 行。T-2 仍有重复创建，回 U 查写入与回执顺序。T-3 → E-3 第 33–46 行。此处只记录集成版验收。
+T-1 -> E-1 lines 3-16. T-2 -> E-2 lines 18-31. T-2 still duplicates creation; return to U to inspect write and receipt order. T-3 -> E-3 lines 33-46. This record covers integrated acceptance only.

@@ -1,3 +1,3 @@
-# 证据质量
+# Evidence Quality
 
-按证据与具体主张的关系分级，注明主要理由和限制。A 强，直接相关、方法可靠且重要限制少。B 较强，可靠但存在明确限制。C 一般，可参考但有明显缺陷。D 弱，主要提供线索。E 无法核实、存在严重缺陷或没有有效支持。分别记来源可信度、独立性、支持方向。权威身份不能自动提高等级。
+Grade evidence by its relationship to a specific claim; state primary rationale and limits. A strong: directly relevant, methodologically sound, few major limits. B fairly strong: reliable with clear limits. C fair: useful reference with obvious flaws. D weak: mainly a lead. E unverifiable: severe defects or no valid support. Record source credibility, independence, and direction separately. Authoritative status does not automatically raise a grade.

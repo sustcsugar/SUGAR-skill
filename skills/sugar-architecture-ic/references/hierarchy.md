@@ -1,13 +1,13 @@
-# 子系统浏览
+# Subsystem Browsing
 
-见[可编译示例](../examples/soc/hierarchy.json)。在 IR v3 自动布局的端口图上添加 `"hierarchy":{"initialDepth":1,"expanded":{"front":true}}`。根为 L0，L1 显示一级分区。expanded 按稳定 group ID 覆盖深度。省略 hierarchy 保留原行为。嵌套 group.modules 可以容纳不同类型和重复实例。按功能编组时保留原始叶节点 ID 和 RTL 映射，连接仍指向真实端口。每个实例只归属一次。
+See the [compilable example](../examples/soc/hierarchy.json). Add `"hierarchy":{"initialDepth":1,"expanded":{"front":true}}` to an IR v3 automatically laid-out port diagram. The root is L0; L1 shows first-level partitions. expanded overrides depth by stable group ID. Omitting hierarchy preserves existing behavior. Nested group.modules may contain different types and repeated instances. Functional grouping preserves original leaf IDs and RTL mappings; connections still point to real ports. Each instance belongs to exactly one group.
 
-双击分区或点右上角图标切换，子分支状态保留。工具栏「层级」可搜索分区、定位、切换深度或恢复打开时状态。批量切换深度会清除分支覆盖。重复实例沿用「实例」控件。编辑模式提供撤销和重做。只读页允许切换视图。
+Double-click a partition or click the top-right icon to toggle it; child-branch state is retained. The toolbar "Hierarchy" control can search partitions, locate them, switch depth, or restore the initial open state. Batch depth changes clear per-branch overrides. Repeated instances use the existing "Instances" control. Edit mode provides undo and redo. Read-only pages allow view switching.
 
-自动布局根据可见树重新计算全图，固定画布保留原框。隐藏内部连接，跨界端口投影至折叠分区，保留每条连接，不合并总线。冲突时保留上次有效视图。存在折叠分区时通过编辑 IR 修改拓扑，避免把隐藏节点冻结为不完整画布。Panel 的功能分组也可参与层级交互。使用 layout.groups 表达展示分组，真实硬件组仍来自 modules 的嵌套；Panel 区域引用真实叶节点。折叠时保留网络端点和内部位置，复杂网络若因空间或路由冲突失败，保留上一有效图。
+Automatic layout recomputes the complete diagram from the visible tree; a fixed canvas preserves existing boxes. Internal connections are hidden, cross-boundary ports project to collapsed partitions, and every connection is retained without bus merging. On conflict, keep the last valid view. When partitions are collapsed, edit IR to change topology; avoid freezing hidden nodes into an incomplete canvas. Panel functional groups may also participate in hierarchy interaction. Use layout.groups for display groups; real hardware groups still come from nested modules. Panel regions reference real leaf nodes. Collapse preserves net endpoints and internal positions; if a complex network fails due to space or routing conflicts, keep the previous valid diagram.
 
-在“导出”菜单中选择“保存 IR”或“另存 HTML” 保留层级状态。HTML 包含隐藏设计数据。对外分享前核查静态 SVG、PNG 或打印 PDF 中的标签和元数据。
+Choose "Save IR" or "Save HTML" from the Export menu to retain hierarchy state. HTML contains hidden design data. Before external sharing, inspect labels and metadata in static SVG, PNG, or printed PDF.
 
-## 多布局工作区
+## Multi-Layout Workspace
 
-新绘制的共享设计图在 IR 顶层设置 workspace: true。导航提供视图管理下拉菜单、布局选择、层级与实例交互独立开关。整理区域、整理布局和重置布局位于编辑工具栏，扩大区域仅在当前布局空间不足时显示。每个布局独立保存位置、路径、折叠、实例表达以及展示分组，切换或撤销都不修改真实网络。Panel 的跨界网络重新布线，完整 HTML 保存可见和隐藏设计；SVG/PNG/PDF 反映导出时所见画面。
+Set workspace: true at the top level of newly drawn shared-design diagrams. Navigation provides a view-management dropdown, layout selector, and independent hierarchy and instance controls. Tidy regions, Tidy layout, and Reset layout live in the edit toolbar; Expand region appears only when the current layout lacks space. Each layout independently stores positions, routes, collapse state, instance representation, and display groups; switching or undoing never modifies real networks. Panel cross-boundary networks reroute; full HTML preserves visible and hidden design, while SVG/PNG/PDF reflects the visible view at export.

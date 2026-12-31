@@ -1,52 +1,58 @@
 ---
 name: sugar-architecture-ic
-description: 从设计说明、RTL 层次或 JSON IR 绘制芯片硬件架构图、GPU/NPU 计算阵列、SoC 总线、IP 内部模块、逻辑门、触发器、时钟单元及数据通路。支持论文插图、广播网络、接口聚合、流水线、归约树、分层视图和出版质量检查。默认生成可离线编辑、保存及导出 SVG/PNG 的 HTML。适用于硬件结构与互联图，不用于软件流程图或物理版图。
+description: "Draw chip hardware architecture diagrams, GPU/NPU compute arrays, SoC buses, IP internals, logic gates, flip-flops, clock cells, and datapaths from design notes, RTL hierarchy, or JSON IR. Supports publication figures, broadcast networks, interface aggregation, pipelines, reduction trees, hierarchical views, and publication-quality checks. Generates offline-editable, savable HTML that exports SVG/PNG by default. For hardware structure and interconnect diagrams, not software flowcharts or physical layouts."
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 硬件架构图编译器
+# Hardware Architecture Diagram Compiler
 
-## 资产位置
+## Asset Location
 
-从工作项目根运行，bin 使用安装目录绝对路径。默认将模块、拓扑、会话、约束和输入 IR 一起保存在 `.sugar/work/architecture-ic/<任务>/`，下文的设计文件均相对此工作目录。任务名用唯一英文数字短名，可含连字符或下划线。每次交付选新任务名，按[检查与交付](references/quality.md)传入已有项目的目录约定。图鉴也使用独立成果目录。
+Run from the project root; use the absolute installed path for bin. By default, save modules, topology, session, constraints, and input IR together under `.sugar/work/architecture-ic/<task>/`; design files below are relative to this working directory. Use a unique short alphanumeric task name; hyphens or underscores are allowed. Choose a new task name for each delivery and pass existing project directory conventions per [checks and delivery](references/quality.md). The catalog also uses a separate artifact directory.
 
-## 新绘和结构变更的必经步骤
+## Runtime Check and Fallback
 
-需求含糊、术语冲突或用户要求深入澄清时，显式使用 `$sugar-grill-with-docs`，由该入口协调独立技能 `$sugar-grilling` 和 `$sugar-domain-modeling`。把以下确认节点作为访谈轮次。独立安装时按 planning.md 逐轮给出推荐并等待答复。统一 HTML 页面的文字和连线筛选见 [图层规则](references/layers.md)。
+Before the first CLI command, check `node --version`; Node.js 18+ is required. The offline HTML is still produced by a Node compiler, and instance analysis, confirmation recording, validation, finalization, and catalog generation all need Node. If Node is missing or older than 18, report the failed check and stop the compilation workflow: do not hand-author SVG, fabricate editable HTML, claim validation or export, or silently install a runtime. You may retain requirements and open questions, or provide a clearly labeled Mermaid/ASCII sketch for discussion only; it is not a skill deliverable. Continue after the user supplies a Node 18+ binary or explicitly authorizes installing it.
 
-先读 [模块确认与拓扑](references/planning.md)。第一轮只汇总模块清单并请求确认，未获明确同意立即停止。之后落盘包含树和有向连接，展示绘图类型与布局候选及推荐理由，再分析重复实例并逐组询问呈现方式。等用户选定后才写图稿。所有视图共用拓扑。已有明确决定可复用，仅改样式无需重新确认。
+If Node is available but Playwright or Chromium is missing, the compiler can still generate editable HTML, SVG, and IR when no browser or raster gate is requested. State that browser measurement and PDF/PNG/grayscale export are unavailable, leave `browser` unchecked, and do not mark publication or browser-quality gates as passed. Request Playwright and Chromium only when those checks or exports are required.
 
-时钟周期统一显示 T1、T2、T3…，首个采样点为 T1，间隔按编号之差计算。内部 edge、firstEdge、start 和区间索引从 0 起。跨图同步更新图注及断言，不改 RTL 信号名。
+## Required Steps for New Drawings and Structural Changes
 
-## 实例表达与详图
+When requirements are ambiguous, terminology conflicts, or the user requests deeper clarification, explicitly use `$sugar-grill-with-docs`; that entry coordinates the independent skills `$sugar-grilling` and `$sugar-domain-modeling`. Treat the confirmation gates below as interview rounds. For standalone installation, present a recommendation and wait for a reply at each round per planning.md. For text and connection filtering in the unified HTML page, see [layer rules](references/layers.md).
 
-向用户使用“堆叠实例、首尾实例与省略号、阵列加局部放大、阵列、单块聚合、全部展开”，内部字段仅写入 IR。读取 [实例表达配置](references/representation.md)。按选定策略使用自动布局，在 scene.visuals 核对源实例，检查详图是否回退到独立分图。项目原则见 [README](README.md)。
+First read [module confirmation and topology](references/planning.md). In round one, present only the module inventory and request confirmation; stop immediately without explicit consent. Then record the containment tree and directed connections on disk, present drawing-type and layout candidates with recommendation rationale, analyze repeated instances, and ask group by group how to represent them. Write the drawing only after the user chooses. All views share one topology. Reuse existing explicit decisions; style-only changes require no reconfirmation.
 
-## 编译配置
+Display clock cycles uniformly as T1, T2, T3...; the first sample is T1, and intervals are differences between cycle numbers. Internal edge, firstEdge, start, and interval indexes are zero-based. Update captions and assertions consistently across views without changing RTL signal names.
 
-先读 [统一 IR](references/unified.md)。新稿统一使用 Hardware Architecture IR version 3。共享设计的可交互架构图启用 workspace: true；多个命名视图共享真实拓扑，各布局独立保存展示状态，可在 HTML 内切换并另存。分别确定绘图类型、布局、实例表达、主题、质量约束和导出列表。不要要求用户选择工程或论文模式。根据用途推荐组合，允许修改任一维度。编辑与印刷可以同时交付。按 [视觉与交付规范](references/appearance.md) 分别选择 theme、colorMode、permission 和 export。印刷图核对 report.gray 和目标版宽。只读 HTML 内嵌设计数据，分享前核实披露范围。
+## Instance Representation and Detail Views
 
-用户要求印刷、多视图分解或有序归约时，参考 [版面和出版检查](references/publication.md)。按目标版宽验证，保留原始图稿，明确人工复核状态。
+Use the user-facing terms "stacked instances", "first and last instances with ellipsis", "array with local magnification", "array", "single aggregated block", and "fully expanded"; write internal fields only to IR. Read [instance representation settings](references/representation.md). Apply automatic layout according to the selected strategy; verify source instances in scene.visuals and check whether details fall back to a standalone diagram. For project principles, see [README](README.md).
 
-## 绘制与交付
+## Compilation Configuration
 
-使用 Node.js 18+，基础 SVG 和 HTML 无需安装依赖，浏览器测量与 PDF、PNG 导出需要 Playwright 和 Chromium。以下命令用本技能目录下的绝对路径替换 bin/hwdiagram.mjs，输入输出相对当前工作目录。每份图使用独立输出目录，保留输入 IR。
+First read [unified IR](references/unified.md). New drawings use Hardware Architecture IR version 3 consistently. Enable workspace: true for interactive architecture diagrams of shared designs; multiple named views share the real topology, each layout stores its own display state, and views can be switched and saved separately in HTML. Determine drawing type, layout, instance representation, theme, quality constraints, and export list independently. Do not ask users to choose an engineering or publication mode. Recommend a combination for the purpose and allow any dimension to change. Editing and print delivery may be combined. Select theme, colorMode, permission, and export separately per [visual and delivery specification](references/appearance.md). For print figures, verify report.gray and the target width. Read-only HTML embeds design data; verify disclosure scope before sharing.
 
-组件可用 rotation（顺时针 0、90、180、270、360）和 mirror（none、horizontal、vertical）指定方向。先旋转后镜像，保持逻辑端口名称和声明顺序。
+For print, multi-view decomposition, or ordered reduction, see [layout and publication checks](references/publication.md). Validate at the target width, preserve the original drawing, and state manual review status explicitly.
 
-绘制具体单元时先查 [组件与引脚](references/components.md)，明确器件种类后设置 symbol。绘制 FIFO、数据 Buffer、Stack、移位寄存器或桶形移位器时，按[存储与移位图例](references/components.md)区分访问顺序和时钟边界。用 `node bin/catalog.mjs 输出目录` 生成可搜索的离线图鉴和全部单件 SVG。参考 [数据通路](examples/cells/datapath.json) 与 [时钟通路](examples/cells/clock.json)。
+## Drawing and Delivery
 
-要求从零编辑时编译 [空白画布](examples/cells/blank.json)。多级 AMBA 互联参考 [协议桥示例](examples/soc/amba.json)，使用 bus 类型和对应 symbol，聚合双向接口用 interface。处理浏览器保存的 IR 时保留 canvas、box、via 和展开后的实例 ID，详见 [编辑与保存](references/authoring.md)。
+Use Node.js 18+. Basic SVG and HTML require no installed dependencies; browser measurement plus PDF and PNG export require Playwright and Chromium. In the commands below, replace bin/hwdiagram.mjs with the absolute path under this skill directory; inputs and outputs are relative to the current working directory. Use a separate output directory per drawing and retain input IR.
 
-1. 从已确认的 modules.json 和 topology.json 读取当前视图。标明概念示意或资料来源，未知位宽、协议和数量不补猜。若连接关系缺失，先做明确标注的结构视图，说明哪些内容尚未确认。不能用示例填充项目事实。
-2. 阅读 [IR 与布局约定](references/authoring.md)，按需参考 [GPU 层级和阵列](examples/gpu/architecture.json)、[SoC 总线](examples/soc/architecture.json)、[DMA 数据通路](examples/dma/architecture.json)。字段见 [Schema](schemas/architecture.schema.json)。写 UTF-8 JSON 到 design.json，不手写 SVG。
-3. 默认仅生成一份可编辑 HTML，省略 export 和 permission。运行 `node bin/hwdiagram.mjs finalize .sugar/work/architecture-ic/demo/design.json --task demo`。只有用户要求额外交付或批量回归时才设置 export 或 --export。非零退出时按 [检查与交付](references/quality.md) 修复 IR 并重跑。不得靠删边、虚构端口、改变数据方向、缩小字体绕过检查。
-4. 对照原始资料复核实例数、连接端点与方向。能使用浏览器时查看目标尺寸下的图，检查标签、箭头、共享范围和跨线。区分程序检查、浏览器检查与人工复核。
-5. 默认只返回可编辑 HTML 链接，说明未确定信息。用户微调确认后从页面顶部的“导出”菜单按需导出只读页、SVG、PDF、PNG 和 IR。CLI 再交付时使用已保存的最新 IR，禁止从未编辑的旧输入重建最终文件。编辑时用“另存 HTML”保存可重新打开的副本，用“保存 IR”保留可编译的修改。若用户提供修改后的 IR，保留 edits 和 theme 再编译。
+Components may set orientation with rotation (clockwise 0, 90, 180, 270, 360) and mirror (none, horizontal, vertical). Rotate before mirroring; preserve logical port names and declaration order.
 
-开发验证运行本目录 tests 下所有 *.test.mjs。新图交付前按 planning.md 分阶段写入 session.json，重新编译已交付图使用 --mode rebuild。浏览器集成测试依赖 Playwright，详见检查与交付。
+Before drawing a specific cell, check [components and pins](references/components.md) and set symbol only after identifying the device class. For FIFO, data buffer, stack, shift register, or barrel shifter, distinguish access order and clock boundaries per [storage and shift legends](references/components.md). Use `node bin/catalog.mjs <output-directory>` to generate a searchable offline catalog and all single-component SVGs. See [datapath](examples/cells/datapath.json) and [clock path](examples/cells/clock.json).
 
-## 子系统浏览
+Compile [blank canvas](examples/cells/blank.json) when starting from an empty editable drawing. For multilevel AMBA interconnect, see the [protocol bridge example](examples/soc/amba.json); use bus type with the matching symbol and interface for aggregated bidirectional interfaces. When processing browser-saved IR, preserve canvas, box, via, and expanded instance IDs; see [editing and saving](references/authoring.md).
 
-用户需要系统概览和逐层展开时，按[层级交互](references/hierarchy.md)在模块清单中列一级分区、职责和接口，保留内部实例映射。确认分区后使用嵌套 group 与 hierarchy，顶层概览默认 L1。分别验证折叠、部分展开、全部展开以及保存后重开。
+1. Read the current view from confirmed modules.json and topology.json. Label conceptual or source-derived content; never invent unknown widths, protocols, or counts. When connectivity is missing, first produce a clearly marked structural view and state what remains unconfirmed. Do not populate project facts from examples.
+2. Read [IR and layout conventions](references/authoring.md), consulting [GPU hierarchy and arrays](examples/gpu/architecture.json), [SoC bus](examples/soc/architecture.json), and [DMA datapath](examples/dma/architecture.json) as needed. Fields are defined in [Schema](schemas/architecture.schema.json). Write UTF-8 JSON to design.json; do not hand-author SVG.
+3. Generate only one editable HTML by default; omit export and permission. Run `node bin/hwdiagram.mjs finalize .sugar/work/architecture-ic/demo/design.json --task demo`. Set export or --export only for extra deliverables requested by the user or batch regression. On non-zero exit, fix the IR per [checks and delivery](references/quality.md) and rerun. Never bypass checks by deleting edges, inventing ports, changing data direction, or shrinking text.
+4. Verify instance counts, connection endpoints, and directions against source material. When a browser is available, inspect the diagram at target size for labels, arrows, shared scope, and crossings. Distinguish programmatic checks, browser checks, and manual review.
+5. By default, return only the editable HTML link and state unresolved information. After user fine-tuning and confirmation, export read-only pages, SVG, PDF, PNG, and IR as needed from the top "Export" menu. For CLI re-delivery, use the latest saved IR; never rebuild final files from stale unedited input. During editing, use "Save HTML" to keep a reopenable copy and "Save IR" to retain compilable changes. If the user supplies modified IR, preserve edits and theme when recompiling.
+
+For development verification, run all *.test.mjs under tests in this directory. Before delivering a new drawing, write session.json in stages per planning.md; recompile delivered drawings with --mode rebuild. Browser integration tests require Playwright; see checks and delivery.
+
+## Subsystem Browsing
+
+When the user needs a system overview with progressive expansion, list first-level partitions, responsibilities, and interfaces in the module inventory per [hierarchy interaction](references/hierarchy.md), preserving internal instance mappings. After partitions are confirmed, use nested groups and hierarchy; the top-level overview defaults to L1. Verify collapsed, partially expanded, fully expanded, and reopened states separately.

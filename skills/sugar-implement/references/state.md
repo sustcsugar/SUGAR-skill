@@ -1,19 +1,19 @@
-# 记录与证据
+# Records and Evidence
 
-先读取 sugar-assets 的项目设置约定，沿用项目已确认的记录位置和格式。
+Read sugar-assets project settings first; reuse confirmed record locations and formats.
 
-| 信息 | 权威记录 |
+| Information | Authoritative record |
 |---|---|
-| 需求、接口与验收条件 | SPEC |
-| 任务、依赖、进展与下一步 | TODO |
-| 缺陷、失败证据与复验结果 | ISSUE |
-| 已确认的重要取舍及理由 | ADR |
-| 术语与项目定义 | 项目唯一 GLOSSARY.md |
+| Requirements, interfaces, acceptance criteria | SPEC |
+| Tasks, dependencies, progress, next step | TODO |
+| Defects, failure evidence, retest results | ISSUE |
+| Confirmed material trade-offs and rationale | ADR |
+| Terms and project definitions | The project's single `GLOSSARY.md` |
 
-只创建当前任务确实需要的记录，复用已有编号和条目。每个任务引用对应的 SPEC 条款、ADR 和验证日志。同一状态只在其权威记录中更新。
+Create only records required by the current task; reuse existing identifiers and entries. Each task references its SPEC clauses, ADRs, and verification logs. Update each state only in its authoritative record.
 
-日志、波形、命令输出与截图按项目约定保存，在 TODO 或 ISSUE 中记录相对路径、输入、版本、命令、预期、实际结果和未验证项。证据文件存在不能证明验收通过。重新验证后保留旧结果并说明失效原因。
+Store logs, waveforms, command output, and screenshots per project convention. In TODO or ISSUE, record relative paths, inputs, versions, commands, expected results, actual results, and unverified items. Existence of evidence does not prove acceptance. After retesting, preserve old results and state why they were invalidated.
 
-跨会话时更新已有 TODO 的当前进展、未决项、运行中的作业及下一步，引用原件和证据。恢复时核对版本、权限与当前实物，再执行最小检查。
+Across sessions, update the existing TODO with current progress, open items, running jobs, and next step; cite originals and evidence. On resume, verify version, authority, and current artifacts, then run the smallest check.
 
-流程改进由 sugar-refine 处理，问题和反例归 ISSUE，行动归 TODO，已确认的重要方法取舍归 ADR。纯讨论在对话交付。
+Route process improvement to sugar-refine, issues and counterexamples to ISSUE, actions to TODO, and confirmed method trade-offs to ADR. Deliver pure discussion in chat.

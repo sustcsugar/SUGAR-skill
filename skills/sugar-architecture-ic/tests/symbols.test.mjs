@@ -63,3 +63,19 @@ test('storage access, clocked shifts and combinational shifts stay distinct',()=
   assert.deepEqual(library.shift_register.pins.map(p=>p.id),['D','Q','CLK'])
   assert.deepEqual(library.barrel_shifter.pins.map(p=>p.id),['A','Y','SHAMT'])
 })
+
+test('catalog translations do not change compound gates or register geometry',()=>{
+  const render=k=>svg(compile(input(k),schema).scene,read('themes/paper.json'),true)
+  const compound=['aoi21','oai21','aoi22','oai22']
+  for(const k of [...compound,'reg','dff','dffn','dffr','latch','tff','jkff','sdff']){
+    const def=library[k],group=def.group
+    const reference=render(k)
+    if(compound.includes(k))assert.match(reference,/<circle/,k)
+    try{
+      def.group='分类名称'
+      assert.equal(render(k),reference,k)
+    }finally{
+      def.group=group
+    }
+  }
+})

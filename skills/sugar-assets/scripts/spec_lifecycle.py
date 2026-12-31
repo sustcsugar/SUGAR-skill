@@ -202,7 +202,7 @@ def create_draft(root, directory, args):
         row = {"id": identifier, "uid": uuid.uuid4().hex, "key": key,
                "title": title, "state": "draft", "archived": False}
         marker = json.dumps(row, ensure_ascii=False).replace("--", r"\u002d\u002d")
-        body = f"# {identifier} · {title}\n\n<!-- sugar-spec {marker} -->\n\n## 原始诉求摘要\n\n{summary}\n"
+        body = f"# {identifier} · {title}\n\n<!-- sugar-spec {marker} -->\n\n## Original request\n\n{summary}\n"
         try:
             atomic_write(path, body, create=True)
         except FileExistsError:
@@ -214,23 +214,23 @@ def create_draft(root, directory, args):
 
 
 def markdown_view(data, directory, root, archived):
-    title = "归档规格" if archived else "活跃规格"
+    title = "Archived specifications" if archived else "Active specifications"
     lines = [GENERATED, "", f"# {title}", "",
-             "| 编号 | 功能 | 状态 | 关联任务 |", "|---|---|---|---|"]
+             "| ID | Feature | State | Linked tasks |", "|---|---|---|---|"]
     linked = {task["id"]: task for task in data["linked_tasks"]}
     for row in data["specs"]:
         if row.get("archived", False) != archived:
             continue
-        progress = ", ".join(f"{identifier} ({linked[identifier]['status'] or '未知'})"
+        progress = ", ".join(f"{identifier} ({linked[identifier]['status'] or 'Unknown'})"
                              for identifier in row["tasks"])
         lines.append(f"| {view_link(row, directory, root)} | {cell(row['title'])} | "
-                     f"{row['state'] or '旧记录'} | {cell(progress)} |")
+                     f"{row['state'] or 'Legacy'} | {cell(progress)} |")
     if not archived:
-        lines.extend(["", "## 独立 Bug 与优化", "", "| 编号 | 事项 | 类型 | 状态 |",
+        lines.extend(["", "## Independent bugs and optimizations", "", "| ID | Task | Type | Status |",
                       "|---|---|---|---|"])
         for row in data["independent_tasks"]:
             lines.append(f"| {view_link(row, directory, root)} | {cell(row['title'])} | "
-                         f"{row['kind']} | {cell(row['status'] or '未知')} |")
+                         f"{row['kind']} | {cell(row['status'] or 'Unknown')} |")
     return "\n".join(lines) + "\n"
 
 

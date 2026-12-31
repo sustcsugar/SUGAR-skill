@@ -1,34 +1,34 @@
-# 问题记录模板
+# Issue Record Template
 
-先按[项目设置](../references/project-settings.md)定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。
+First locate records via [project settings](../references/project-settings.md). The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.
 
-先查项目的 `docs/issues/ISSUE-index.md`。同一事项更新原编号；首次记录取下一个编号，如 `ISSUE-001`。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。
+Check `docs/issues/ISSUE-index.md` first. Update the existing ID for the same topic; for a new record, take the next number, such as `ISSUE-001`. Reuse the project's record directory. Put the two blocks below into the index and the same-number detail file, and update both when status changes.
 
-## 索引
-首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。
+## Index
+For a new table, copy the header; for an existing index, append one row only. Replace the example ID and summary with this record.
 
 ```markdown
-| 编号 | 摘要 | 状态 |
+| ID | Summary | Status |
 |---|---|---|
-| [ISSUE-001](ISSUE-001.md) | 问题摘要 | 当前状态 |
+| [ISSUE-001](ISSUE-001.md) | Issue summary | Current status |
 ```
 
-## 详情
-将下段保存为同目录的 `ISSUE-001.md`，替换标题和字段。
+## Detail
+Save the block below as `ISSUE-001.md` in the same directory, replacing the title and fields.
 
 ```markdown
-# ISSUE-编号 · 问题标题
+# ISSUE-<number> · <issue title>
 
-状态：待核实 / 处理中 / 已解决
+Status: Open / In progress / Resolved
 
-## 现象与证据
-触发条件、预期、实际结果和原始材料位置。明确改进按 [Spec 生命周期](../references/spec-lifecycle.md)分流到 Spec 或 Task，已有 Issue 可作证据。
+## Symptoms and evidence
+Trigger conditions, expectations, actual results, and raw material locations. Route explicit improvements to a Spec or Task using the [Spec lifecycle](../references/spec-lifecycle.md). Link existing issues as evidence.
 
-## 影响与解决条件
-谁受到影响？从哪个入口观察到什么变化，就可以关闭该问题？
+## Impact and closure criteria
+Who is affected? What observable change at which entry point permits closing this issue?
 
-## 关联与结果
-相关 spec 条款、ADR 或 TODO：
+## Relations and outcome
+Related spec clauses, ADRs, or TODOs:
 
-解决后补验证结果和证据位置：
+After resolution, add verification results and evidence locations:
 ```

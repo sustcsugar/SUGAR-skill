@@ -1,6 +1,6 @@
 interface:
   display_name: "sugar-where-is-my-token"
-  short_description: "用简表和占比条查 DSH 与 Orca 任务的 Token、缓存和 MCP 开销"
-  default_prompt: "$sugar-where-is-my-token 只统计当前工作区今天 DSH 的 Token 消耗，按模型显示占比。"
+  short_description: "Review local DSH and Orca token, cache and MCP usage in compact tables"
+  default_prompt: "$sugar-where-is-my-token Show today's DSH usage for the current workspace only, grouped by model."
 policy:
   allow_implicit_invocation: false

@@ -1,11 +1,11 @@
-# 决策支持
+# Decision Support
 
-明确谁承担后果、目标与硬约束，纳入维持现状。先排除不可行项，区分事实和偏好。
+Clarify who bears consequences, objectives, and hard constraints; include status quo. Eliminate infeasible options first and separate facts from preferences.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [多目标取舍](../methods/decision-analysis.md)
-- [环境不确定](../methods/scenario-analysis.md)
-- [可低成本试验](../methods/validation-plan.md)
+- [Multi-objective trade-offs](../methods/decision-analysis.md)
+- [Environmental uncertainty](../methods/scenario-analysis.md)
+- [Low-cost testing](../methods/validation-plan.md)
 
-完成条件：按目标给建议、备选、最坏损失与暂缓条件。需共识或 ADR 时交 sugar-decide。
+Completion: give a recommendation by objective, alternatives, worst-case loss, and conditions for deferral. Hand off to sugar-decide when consensus or an ADR is required.

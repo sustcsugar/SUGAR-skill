@@ -33,7 +33,7 @@ class ResearchTests(unittest.TestCase):
     def test_evidence(self):
         name='references/workflows/fact-check.md'
         content=(run.SKILL/name).read_text('utf8')
-        for raw,expected in [(content,[name]),(json.dumps([content]),[name]),('乱码�',[]),('',[])]:
+        for raw,expected in [(content,[name]),(json.dumps([content]),[name]),('corrupted�',[]),('',[])]:
             event=dict(type='command_execution',id='a',command='Get-Content '+name,
                        aggregated_output=raw,exit_code=0)
             item=run.observe([dict(type='item.completed',item=event)])['reads'][0]
@@ -41,7 +41,7 @@ class ResearchTests(unittest.TestCase):
             self.assertIn(name,item['mentioned'])
 
     def test_metrics_and_counterexample(self):
-        row=dict(case='web',arm='skill',answer='standard / 历史溯源',thread='abc',code=0,
+        row=dict(case='web',arm='skill',answer='standard / historical-research',thread='abc',code=0,
                  reads=[dict(bulk=False,encoding_loss=False,verified=['references/workflows/historical-research.md'],exit=0)],
                  usage=dict(input_tokens=300,cached_input_tokens=210,output_tokens=50),
                  seconds=1,repeat=1,web=[])
@@ -58,7 +58,7 @@ class ResearchTests(unittest.TestCase):
         self.assertFalse(score.evaluate(row)['valid'])
 
     def test_inline_and_batched_reads(self):
-        row=dict(case='usb',arm='skill',answer='quick / 事实核查',thread='T',code=0,
+        row=dict(case='usb',arm='skill',answer='quick / fact-check',thread='T',code=0,
                  reads=[],usage=dict(input_tokens=900,cached_input_tokens=600,output_tokens=50),
                  seconds=1,repeat=1,web=[])
         self.assertTrue(score.evaluate(row)['inline'])

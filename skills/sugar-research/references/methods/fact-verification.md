@@ -1,7 +1,7 @@
-# 逐项核查
+# Itemized Verification
 
-可验证事实需要正式判定时使用。已有足够依据时复用原结果。
+Use when verifiable facts require a formal verdict. Reuse existing results when support is sufficient.
 
-逐字比对原句和证据覆盖的对象、程度、发生时间、有效期、地域、样本和上下文。查更正、反证及口径。对“所有”找一个有效反例，对“普遍”查分母与代表性。个案存在无法证明普遍或原因。
+Compare the original sentence with evidence word for word: subject, degree, timing, validity period, geography, sample, and context. Check corrections, counter-evidence, and definitions. For "all", find one valid counterexample; for "generally", check denominator and representativeness. Existence of a case cannot prove a general rule or cause.
 
-按[事实状态](../standards/fact-status.md)给每条原句、依据、限制和可成立的改写。区别没有找到与找到相反证据。
+Assign each original sentence, basis, limitation, and defensible rewrite a [fact status](../standards/fact-status.md). Distinguish "not found" from "contrary evidence found".

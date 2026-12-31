@@ -1,13 +1,13 @@
-# 历史溯源
+# Historical Source Research
 
-科技史以同期提案、实验记录、版本公告、许可原文和机构回顾分列构想、实现、首次公开、标准化、授权。核作者、原始日期与再版日期，区分发明、发布和传播。查技术源流无需地名考证。
+For history of science and technology, separate conception, implementation, first public disclosure, standardization, and authorization using contemporaneous proposals, experiment logs, release notices, original licenses, and institutional retrospectives. Check author, original date, and reprint date; distinguish invention, release, and diffusion. Technical source lineage does not require local-place verification.
 
-地方史、家族史才读[地方与谱系](../domains/history-genealogy.md)。并列事件发生、记录形成、后世编修三个时间。找最早可追溯版本，结合当时制度和地理，标明关键转折与路径依赖。
+Read [local and genealogical history](../domains/history-genealogy.md) only for local or family history. Present event time, record-creation time, and later compilation time separately. Find the earliest traceable version, relate it to contemporaneous institutions and geography, and mark key turning points and path dependence.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [版本异文](../methods/source-tracing.md)
-- [有争议的记载](../methods/fact-verification.md)
-- [竞争解释](../methods/falsification.md)
+- [Textual variants](../methods/source-tracing.md)
+- [Disputed records](../methods/fact-verification.md)
+- [Rival explanations](../methods/falsification.md)
 
-完成条件：交时间线、独立史料、缺环和可安全引用的表述。最早存世记录不等于起源。
+Completion: deliver a timeline, independent sources, missing links, and safely citable wording. The earliest extant record is not necessarily the origin. Trace the common archetype and mark derivation.

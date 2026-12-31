@@ -1,58 +1,57 @@
-# 单日排期字段与结果
+# Single-Day Schedule Fields and Results
 
-以技能目录为起点，运行 `python3 scripts/plan.py assets/plan.json`。复制样例到获准的工作区再编辑。输出 Markdown，不修改日程。
+From the skill directory, run `python3 scripts/plan.py assets/plan.json`. Copy the sample to an authorized workspace before editing. The tool prints Markdown and does not modify a calendar.
 
-| 退出码 | 读法 | 行动 |
+| Exit code | Interpretation | Action |
 |---|---|---|
-| 0 | 所有待办在所填约束内排入，或全都标为已完成 | 核对估时、授权、占用和验收条件，再决定是否承诺 |
-| 1 | 存在阻塞、缺少空档、突破缓冲或超过截止 | 保留表格，先查看第一条异常和受影响依赖，再重排 |
-| 2 | 输入无效，如引用缺失、成环、时间重叠、字段拼错 | 从标准错误读取原因，修正输入再算 |
+| 0 | All pending tasks fit within the constraints, or all tasks are marked done | Verify estimates, authorization, occupancy, and acceptance before committing |
+| 1 | Blocked task, missing slot, buffer violation, or deadline overrun | Keep the table; inspect the first exception and affected dependencies, then reschedule |
+| 2 | Invalid input, such as missing reference, cycle, overlapping window, or misspelled field | Read stderr, correct the input, and rerun |
 
-### 输入契约
+### Input Contract
 
-用 `assets/plan.json` 作为可运行样本。文件最外层是一个对象，字段区分大小写。未知字段和重复键会报错。以下时刻都按同一天、同一当地时区解释，写为两位小时和分钟，取值从 `00:00` 到 `23:59`。开始包含，结束不包含，所以 10:00 结束的任务允许下一项在 10:00 开始。
+Use `assets/plan.json` as a runnable sample. The top level is an object; keys are case-sensitive. Unknown keys and duplicate keys are errors. All times refer to one local day, use two-digit hours and minutes, and range from `00:00` to `23:59`. Starts are inclusive and ends exclusive, so a task ending at 10:00 allows the next task to start at 10:00.
 
-| 计划字段 | 内容和约束 |
+| Plan field | Content and constraints |
 |---|---|
-| `date` | 必填，YYYY-MM-DD，有效公历日期。工具不读取当前时间，重排时应自行裁掉过去的时段 |
-| `windows` | 必填，非空数组，如 `[["09:30","12:00"],["13:30","15:45"]]`。窗口同日、递增、不重叠，所有资源共用。相邻且无间隙的时段视为连续 |
-| `deadline` | 必填，全局最晚完成时刻。截止前必须有工作分钟。窗口可以延伸到截止后，方便观察超时规模 |
-| `buffer` | 可选，截止前保护的工作分钟，默认 0，非负整数且小于截止前容量。午休不计入保护时间 |
-| `resources` | 必填，所有可用资源的名称数组，非空、唯一。每个名字代表容量为 1 的独占资源，如「工程师」「仿真器」「分析代理」 |
-| `tasks` | 必填，非空任务对象数组。每项沿用任务票编号，调度结果通过编号回查规格和证据 |
+| `date` | Required, `YYYY-MM-DD`, valid Gregorian date. The tool does not read the current time; trim past periods during rescheduling |
+| `windows` | Required non-empty array, for example `[["09:30","12:00"],["13:30","15:45"]]`. Windows are same-day, increasing, non-overlapping, and shared by all resources. Adjacent windows with no gap are continuous |
+| `deadline` | Required global latest completion time. At least one working minute must precede it. Windows may extend past it to show overrun size |
+| `buffer` | Optional working minutes protected before the deadline; default `0`; non-negative integer smaller than pre-deadline capacity. Breaks do not count as buffer |
+| `resources` | Required non-empty array of unique available resource names. Each name represents one exclusive capacity-1 resource, such as Engineer, Simulator, or Analysis Agent |
+| `tasks` | Required non-empty array of task objects. Keep ticket IDs so results can be traced to specs and evidence |
 
-| 任务字段 | 内容和约束 |
+| Task field | Content and constraints |
 |---|---|
-| `id` | 必填，唯一。1–64 个字符，以英文字母或数字开头，后续也允许连字符和下划线 |
-| `title` | 必填，单行工作名称。标题、资源名和阻塞原因均为 1–200 个可打印字符，首尾无空格 |
-| `minutes` | 必填，正整数。待办填剩余占用分钟，已完成项保留原估时。排队、启动、切换和交接如需时间，应并入估时或单列任务 |
-| `resources` | 必填，从计划资源中选一个或多个，无重复。执行期间同时占用全部所列资源。机器无人值守时只列机器，另排启动检查和结果复核 |
-| `after` | 可选，默认 `[]`，前置任务编号数组。全部前置完成后才可开工。仅表达实际依赖，资源竞争交给资源字段处理 |
-| `split` | 可选，默认 `false`，要求连续空档。`true` 允许在空档间暂停，包括跨午休或跨其他资源占用。工具可以按分钟拆开，不会为恢复上下文自动加时 |
-| `due` | 可选，单项最晚完成时刻。默认沿用总截止。晚于总截止不会推迟总截止 |
-| `status` | 可选，默认 `todo`。`done` 表示本轮前已完成，所有前置亦应为 `done`。`blocked` 表示依赖外部条件且暂无法预测解锁时间 |
-| `reason` | 仅在 `blocked` 时必填，写清缺什么、谁能解除、下次检查时刻。解除后改回 `todo` 并移除此字段 |
+| `id` | Required and unique. 1-64 characters, starting with an ASCII letter or digit; later characters may also include hyphens and underscores |
+| `title` | Required single-line work name. Title, resource names, and blocked reason use 1-200 printable characters with no leading or trailing whitespace |
+| `minutes` | Required positive integer. Enter remaining occupancy for pending work; retain original estimate for completed work. Include queueing, startup, switching, or handoff time in the estimate or as separate tasks |
+| `resources` | Required selection of one or more plan resources without duplicates. All listed resources stay occupied during execution. If a machine runs unattended, list only the machine and schedule startup checks and result review separately |
+| `after` | Optional, default `[]`; prerequisite task IDs. Work may start only after all prerequisites finish. Express real dependencies only; resource contention belongs in `resources` |
+| `split` | Optional, default `false`; requires one contiguous slot. `true` allows pauses between slots, including across lunch or other resource use. The tool may split by minute and adds no context-switch time automatically |
+| `due` | Optional per-task latest completion time. Defaults to the global deadline. A later `due` never extends the global deadline |
+| `status` | Optional, default `todo`. `done` means completed before this run and requires all prerequisites to be `done`. `blocked` means an external dependency with unpredictable release time |
+| `reason` | Required only for `blocked`: state what is missing, who can unblock it, and the next check time. After release, set back to `todo` and remove this field |
 
-例如，仿真许可证不可用时，给 T-2 增加 `"status":"blocked","reason":"等待许可证，工程师 11:00 复查"`。T-2、T-5、T-6 都会被标为未排入。T-3 与 T-4 仍可推进。原因中的时刻只供人阅读，工具不会自动唤醒或预测解锁。
+For example, when a simulation license is unavailable, add `"status":"blocked","reason":"Awaiting license; engineer rechecks at 11:00"` to T-2. T-2, T-5, and T-6 are reported unscheduled. T-3 and T-4 can still proceed. The time in `reason` is for human readers; the tool neither wakes nor predicts release.
 
-### 从算例读懂三个数字
+### Three Numbers in the Sample
 
-1. **依赖链下界为 205 分钟。** 把任务看成有向无环图（Directed Acyclic Graph，DAG），箭头指向依赖它的任务。忽略资源冲突、空档和外部等待，未完任务中最长的一条依赖链是 T-1 → T-2 → T-5 → T-6，合计 20 + 95 + 50 + 40。存在外部阻塞时仍计入未完工作的估时，此时下界不能用于承诺完成时刻。
-2. **可行排程占用 215 个工作分钟。** 09:30 固定复现条件，09:50 仿真器开始 95 分钟重放。同期分析代理串行查约束 55 分钟、对历史日志 50 分钟。11:25 仿真已结束，仍需等分析代理到 11:35。T-5 由人和代理共同核查，午休前后各做 25 分钟，13:55 开始 T-6，14:35 预计交接。这里的 215 是扣除休息后的经过时间。若计算全部任务估时之和则是 310 分钟，两者口径不同。
-3. **排程余量为 40 个工作分钟。** 上午 150 分钟加下午 135 分钟，合计 285。为 15:45 截止预留 30 分钟，计划收工线在 15:15。扣除 215 后还有 40 分钟普通余量。30 分钟留给异常处置，避免在计划阶段重复分配。
+1. **Dependency-chain lower bound: 205 minutes.** Treat tasks as a directed acyclic graph (DAG) with arrows toward dependent tasks. Ignoring resource contention, breaks, and external waits, the longest remaining chain is T-1 -> T-2 -> T-5 -> T-6, totaling 20 + 95 + 50 + 40 minutes. External blocks still count in the unfinished-work estimate, so this bound cannot promise a completion time.
+2. **Feasible schedule occupancy: 215 working minutes.** At 09:30, lock reproduction conditions. At 09:50, the simulator starts a 95-minute replay. In parallel, the analysis agent serially checks constraints for 55 minutes and compares historical logs for 50 minutes. The simulation ends at 11:25, but T-5 must await the analysis agent until 11:35. T-5 uses both the engineer and agent for 25 minutes before lunch and 25 after; T-6 starts at 13:55 and hands off at 14:35. These 215 minutes are elapsed working time excluding breaks. The sum of all task estimates is 310 minutes, a different measure.
+3. **Schedule slack: 40 working minutes.** Morning 150 minutes plus afternoon 135 minutes equals 285. Reserving 30 minutes before the 15:45 deadline sets a planned cutoff of 15:15. Subtracting 215 leaves 40 ordinary minutes. The 30-minute reserve is for exception handling and is not double-counted during planning.
 
-工具先检查依赖环，再从截止向前倒推各项最迟完成位置。每次从前置已处理的任务中优先选择最迟完成位置更早者，同位时优先剩余依赖链较长者，再按编号字典序决定。给它分配所有相关资源共同可用的最早空档，后续任务仍可补入更早的空隙。只要先决任务未能排入，下游就会等待。这个启发式算法结果可重复。无法排入时，调整顺序或资源可能产生可行解。
+The tool checks dependency cycles first, then computes latest-completion positions backward from the deadline. Among tasks whose prerequisites are processed, it selects the earlier latest-completion position; ties prefer the longer remaining dependency chain, then lexicographic ID. It assigns the earliest slot available to all required resources; later tasks may fill earlier gaps. Any unscheduled prerequisite holds downstream work. This heuristic is deterministic. When infeasible, changing order or resources may yield a feasible result.
 
-### 10:45 收到一项急单
+### Urgent Work Arrives at 10:45
 
-先保留旧计划和已产出的证据，再做以下更改。重排所需信息来自实际进度，不凭原计划自动打勾。
+Preserve the old plan and emitted evidence before making these changes. Rescheduling uses actual progress, not automatic checkoff from the old plan.
 
-1. 把上午窗口的开始改为 `10:45`。T-1、T-3 已验收，标为 `done`。T-2 仍在重放，剩余 40 分钟，把其 `minutes` 改为 40。此例没有其他任务竞争仿真器，重算后仍须确认 T-2 紧接当前时刻。
-2. 在 `tasks` 追加 `{"id":"T-7","title":"急单核对","minutes":35,"resources":["分析代理"],"due":"11:20"}`。第一次重算，急单占用代理到 11:20。T-4 需要连续 50 分钟，只能移到 13:30–14:20，T-6 失去连续空档。退出码为 1。
-3. 核对 T-4 是否可以把日志按运行批次分两次检查。仅在分段不会漏掉跨批次信息、恢复成本已计入时，给 T-4 设 `"split":true`。它会排在 11:20–12:00 和 13:30–13:40。T-5、T-6 随后于 15:10 完成计划内工作，余量缩至 5 分钟。退出码为 0。
-4. 若无法分段，明确急单与原交付谁优先，在权限内调整容量或交付范围。保留原验收标准、被移出的任务及影响。涉及对外承诺变化时由承诺人决定。不要靠调低估时、删验收步骤或把阻塞项标为完成来获得绿色结果。
+1. Change the morning window start to `10:45`. T-1 and T-3 are accepted, so mark them `done`. T-2 is still replaying with 40 minutes remaining; set its `minutes` to 40. No other task competes for the simulator here; after recalculation, still verify that T-2 starts at the current time.
+2. Append `{"id":"T-7","title":"Urgent review","minutes":35,"resources":["Analysis Agent"],"due":"11:20"}` to `tasks`. T-4 needs one 50-minute contiguous block, so it moves to 13:30-14:20 and T-6 loses its contiguous slot. Exit code is 1.
+3. Check whether T-4 can inspect logs by run batch in two parts. Set `"split":true` only if splitting loses no cross-batch information and recovery cost is included. T-4 then occupies 11:20-12:00 and 13:30-13:40. T-5 and T-6 finish planned work at 15:10, leaving 5 minutes of slack. Exit code is 0.
+4. If splitting is impossible, decide whether urgent work or the original delivery takes priority, then adjust capacity or scope within authority. Preserve original acceptance criteria, displaced tasks, and impact. Commitment owners decide external commitment changes. Never lower estimates, delete acceptance steps, or mark blocked work done merely to turn the result green.
 
-### 使用边界
+### Usage Boundaries
 
-跨日项目按里程碑维护总依赖图，再按日选取可开工任务。此工具不处理跨夜连续仿真、不同资源的独立日历、固定开始时刻、运行中的锁定任务、随机时长分布或自动求最优解。已有任务正在占用资源时，要检查重算结果是否保持实际占用。若无法表达真实不可用时段，使用更保守的共同窗口或另行人工核排。在涉及许可证、人工授权或发版窗口时，实际状态优先。计划里的「已排入」只说明时间与资源约束通过，任务是否完成仍由验收证据决定。
-
+For multi-day work, keep the overall dependency graph at milestone level, then choose startable tasks per day. This tool does not model overnight simulations, separate calendars per resource, fixed start times, locked running tasks, random durations, or optimal scheduling. When tasks already hold resources, verify that recomputation preserves actual occupancy. If real unavailable periods cannot be expressed, use a more conservative shared window or schedule manually. Actual state governs licenses, human authorization, and release windows. "Scheduled" only means time and resource constraints pass; acceptance evidence determines completion.

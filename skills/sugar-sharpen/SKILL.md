@@ -1,13 +1,13 @@
 ---
 name: sugar-sharpen
-description: 改写用户已有的任务提示词，补足原始材料、验证方法与完成条件。
+description: Rewrite an existing user prompt to supply source material, verification method, and completion criteria.
 disable-model-invocation: true
 ---
 
-# 改写提示词
+# Sharpen a Prompt
 
-迭代、修订、增强、重构或修复已有 SUGAR 套件技能时，默认以套件级源码为目标。核实源码根的 skills.json、tools/check.py、目标注册项和目录实际指向。项目级用于项目定制，用户级安装副本用于运行验证。用户明确指定的范围优先。找不到唯一源码时先核实 SUGAR_ROOT 或 suite_root，再询问源码位置，不自动改写安装副本。
+When iterating, revising, enhancing, refactoring, or fixing existing SUGAR suite skills, target suite-level source by default. Verify `skills.json`, `tools/check.py`, the target registry entry, and actual directory references at the source root. Project scope is for project customization; personal installed copies are for runtime verification. An explicit scope takes precedence. When source cannot be uniquely identified, check `SUGAR_ROOT` or `suite_root`, then ask for the source location; never rewrite an installed copy automatically.
 
-从用户原话和刚确认的取舍起步。找出哪处措辞会让两个执行者做出不同的结果，查清可用的原始材料，例如一段失败日志或两个业务样本。
+Start from the user's original wording and the trade-offs just confirmed. Identify wording that would make two executors produce different results. Locate available source material, such as a failure log or two business samples.
 
-给出一条可直接发送的提示词，写明目标、原始输入、适用的方法、范围和可观察的完成条件。能由实验决定的方案写进提示词，请执行者用结果推荐；只有用户能做的选择保留为待定。用一句话说明改写后解决了哪处歧义，把提示词交还给用户。
+Provide one ready-to-send prompt specifying the goal, raw inputs, applicable method, scope, and observable completion criteria. Include choices that experiments can decide and ask the executor to recommend from results; leave only user-owned choices open. Explain in one sentence which ambiguity the rewrite resolves, then return the prompt to the user.

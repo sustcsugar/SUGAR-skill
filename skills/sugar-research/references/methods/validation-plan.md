@@ -1,7 +1,7 @@
-# 后续验证
+# Follow-Up Validation
 
-存在影响行动的未知量时使用。已有足够依据时复用原结果。
+Use when unknown quantities affect action. Reuse existing results when support is sufficient.
 
-按翻转结论的可能性、损失、信息价值和验证成本排序。列最值得找的原件、样本或可实施实验，指定对照、观察指标、判据、资源和重估时机。
+Rank by probability of reversing the conclusion, loss, information value, and validation cost. List the most valuable original documents, samples, or executable experiments; specify controls, observed metrics, decision criteria, resources, and reassessment timing.
 
-先给成本最低的区分试验，说明不同结果如何改变行动。长期指标给监测期限。需留档用[验证表](../../assets/validation-plan.md)。
+Give the lowest-cost discriminating test first and explain how each result changes action. Set monitoring horizons for long-term metrics. For records, use the [validation plan](../../assets/validation-plan.md).

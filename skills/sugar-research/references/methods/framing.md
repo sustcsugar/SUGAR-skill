@@ -1,7 +1,7 @@
-# 界定问题
+# Problem Framing
 
-提问暗含答案、目标或术语有歧义时使用。已有足够依据时复用原结果。
+Use when a question embeds an answer, goal, or ambiguous term. Reuse existing results when support is sufficient.
 
-并列原问与中性表述。用反例检查错误二分、预设原因和缺失比较对象。把“有效、显著、最好、普遍、安全”转成对象、指标、单位、时间窗、基准与阈值。比对通俗义、专业义、学科差异和相邻概念，说明采用哪一个。
+State the original question alongside a neutral formulation. Use counterexamples to check false dichotomies, presupposed causes, and missing comparators. Convert "effective", "significant", "best", "general", and "safe" into subject, metric, unit, time window, baseline, and threshold. Compare colloquial, technical, disciplinary, and adjacent meanings; state which one applies.
 
-保留原意，写出可检验问题、纳入排除范围和可能改变答案的边界。无关歧义不追问。
+Preserve intent and write a testable question, inclusion and exclusion scope, and boundaries that could change the answer. Do not ask about irrelevant ambiguity.

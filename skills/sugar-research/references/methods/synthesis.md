@@ -1,7 +1,7 @@
-# 重构结论
+# Conclusion Reconstruction
 
-需要修正说法或综合研究时使用。已有足够依据时复用原结果。
+Use when correcting a claim or synthesizing research. Reuse existing results when support is sufficient.
 
-并列原话、直接支持部分、应删除或修改的部分、必要限定和不能推出的内容。可修复则给严谨完整版本与通俗表述，根本错误则明确否定并给有证据的替代解释。
+Place the original statement beside directly supported parts, required deletions or revisions, necessary qualifiers, and unsupported inferences. If repairable, provide a rigorous complete version and a plain-language version; if fundamentally wrong, reject it explicitly and give an evidence-based alternative.
 
-开放问题整合为当前最佳答案，保留无法消除的分歧。每项判断指回证据，修正后的命题不能冒充原命题已获证实。
+Synthesize open questions into the current best answer while preserving irreducible disagreement. Link every judgment to evidence. A revised proposition must not be presented as if the original had been confirmed.

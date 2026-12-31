@@ -13,38 +13,38 @@
   "deadline": "15:45",
   "buffer": 30,
   "resources": [
-    "工程师",
-    "仿真器",
-    "分析代理"
+    "Engineer",
+    "Simulator",
+    "Analysis Agent"
   ],
   "tasks": [
     {
       "id": "T-1",
-      "title": "固定版本、角点、种子和复现命令",
+      "title": "Pin version, corners, seed, and reproduction command",
       "minutes": 20,
       "resources": [
-        "工程师"
+        "Engineer"
       ]
     },
     {
       "id": "T-2",
-      "title": "单种子重放并保留日志与波形",
+      "title": "Replay one seed and retain logs and waveforms",
       "minutes": 95,
       "resources": [
-        "仿真器"
+        "Simulator"
       ],
       "after": [
         "T-1"
       ],
       "status": "blocked",
-      "reason": "尚未取得仿真器许可，12 月 16 日 11:00 用户复查，时间不等于获准"
+      "reason": "Simulator access not yet granted; user rechecks on December 16 at 11:00; a recheck time is not authorization"
     },
     {
       "id": "T-3",
-      "title": "只读核对约束与延迟标注报告",
+      "title": "Read-only check of constraints and annotated delay report",
       "minutes": 55,
       "resources": [
-        "分析代理"
+        "Analysis Agent"
       ],
       "after": [
         "T-1"
@@ -52,10 +52,10 @@
     },
     {
       "id": "T-4",
-      "title": "只读比对历史通过和失败日志",
+      "title": "Read-only diff of historical pass/fail logs",
       "minutes": 50,
       "resources": [
-        "分析代理"
+        "Analysis Agent"
       ],
       "after": [
         "T-1"
@@ -63,11 +63,11 @@
     },
     {
       "id": "T-5",
-      "title": "对齐首处分歧，记录反证和缺口",
+      "title": "Align first divergence and record counterevidence and gaps",
       "minutes": 50,
       "resources": [
-        "工程师",
-        "分析代理"
+        "Engineer",
+        "Analysis Agent"
       ],
       "after": [
         "T-2",
@@ -78,10 +78,10 @@
     },
     {
       "id": "T-6",
-      "title": "复核证据并交接下一项实验",
+      "title": "Review evidence and hand off next experiment",
       "minutes": 40,
       "resources": [
-        "工程师"
+        "Engineer"
       ],
       "after": [
         "T-5"

@@ -1,7 +1,7 @@
-# 社会与心理
+# Society and Psychology
 
-核原问卷、抽样框、样本权重、响应率、文化背景与研究时期。
+Check original questionnaires, sampling frames, sample weights, response rates, cultural context, and study period.
 
-检查题项诱导、量表效度、自报误差、社会期许、复现与群体异质性。比较年龄、时期、世代和选择机制，区分相关与因果。
+Check leading items, scale validity, self-report error, social desirability, replication, and group heterogeneity. Compare age, period, cohort, and selection mechanisms; distinguish correlation from causation.
 
-给分组结果和外推限制，群体均值不能直接预测个人，跨文化前确认测量可比性。
+Give subgroup results and generalization limits. Group means do not directly predict individuals; confirm measurement comparability before cross-cultural comparison.

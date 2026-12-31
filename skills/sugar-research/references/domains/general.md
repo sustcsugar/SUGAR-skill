@@ -1,7 +1,7 @@
-# 未列专业领域
+# Unlisted Specialties
 
-先查该领域方法指南、标准组织、专业词义、主流资料库和代表性争议。
+First check field method guides, standards bodies, specialist terminology, major literature databases, and representative disputes.
 
-确认研究单位、可接受的验证方法、典型偏差与反例。迁移相邻领域方法前核对对象、机制和边界。
+Confirm unit of analysis, accepted validation methods, typical biases, and counterexamples. Before transferring methods from an adjacent field, verify subject, mechanism, and boundaries.
 
-说明采用的专业标准及理由，标准不明时保留判断，列出所需专家或实验。
+State the specialist standard used and why. When standards are unclear, retain judgment and list required experts or experiments.

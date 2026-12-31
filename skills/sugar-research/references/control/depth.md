@@ -1,10 +1,10 @@
-# 调整查证深度
+# Adjust Verification Depth
 
-以单个主张为单位。根据错误代价、时效、冲突、溯源难度和用途选择。用户明确限定成本时，标出压缩后无法排除的风险。
+Apply per claim. Select by error cost, timeliness, conflict, source-tracing difficulty, and use. When the user limits cost, state risks that compressed depth cannot exclude.
 
-- D1 quick 核对关键原文、日期、对象、明显矛盾和数量级。遇到只有转述的情况，报告暂不能确认。
-- D2 standard 加查独立印证、主要反例、关键计算与推理，说明主要局限。
-- D3 deep 对关键主张维护证据关联，换语言和检索方向追根，比较最强反方、替代解释及边界，逐项说明可信程度。
-- D4 expert 在 D3 基础上复核研究设计、可复现性、参数敏感性及足以证伪的检验。缺数据时交付验证路径，不能把设计写成实测。
+- D1 quick: Check key original text, date, object, obvious contradiction, and order of magnitude. If only secondary reports exist, state that confirmation is pending.
+- D2 standard: Add independent corroboration, major counterexamples, key calculations, and reasoning; state major limits.
+- D3 deep: Maintain evidence links for key claims, search across languages and directions, compare strongest opposition, alternative explanations, and boundaries, and rate confidence item by item.
+- D4 expert: On D3, review study design, reproducibility, parameter sensitivity, and falsifying tests. When data is missing, deliver a verification path; never present design as measurement.
 
-先排查定义与版本。口径错位只补数值复核，因果争议只补因果识别。缺口解决后回原深度。无法在预算内解决时保留分支结论。
+Check definitions and versions first. Misaligned definitions require only numerical re-verification; causal disputes require only causal identification. Return to the original depth after closing the gap. If budget is insufficient, retain branched conclusions.

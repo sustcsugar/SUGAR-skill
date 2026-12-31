@@ -1,9 +1,9 @@
-# learn · 学习与迁移
+# learn - Learning and Transfer
 
-1.  把“想懂”翻译成“能解释、能判读、能独立完成或能迁移”之一。利用已知基础，目标清楚时直接讲。
-2.  先找导致误解的最小差异，用可靠材料校正。从已有知识搭桥，指出类比失效点。
-3.  选一个小问题、一项可观察行为与一道换条件的题。按可用时段安排讲解、练习、隔日回忆。一次性解释可只给一道可选练习。
-4.  先演示最小过程，再解释因果，给易混反例。练习先出题，答案和理由放后面。答错时区分术语、模型、应用三类缺口，补最小前置后换题复测。
-5.  分开“已交付讲解”“已观察到正确复述”“在新情境独立成功”。用户没有答题时后两项待观察，不要求先入库或答题才交付。仅在明确要求时按个人规则保存。
+1. Translate "want to understand" into one of: explain, interpret, perform independently, or transfer. Build on known foundations; explain directly when the goal is clear.
+2. Find the smallest gap causing misunderstanding and correct it with reliable material. Bridge from existing knowledge and state where analogies fail.
+3. Select one small problem, one observable behavior, and one transfer question. Schedule explanation, practice, and next-day recall within available time. A one-off explanation may include a single optional exercise.
+4. Demonstrate the minimal procedure first, then explain causality and give common counterexamples. Pose practice before answers and rationale. On error, classify the gap as terminology, model, or application; repair the minimum prerequisite and retest with a new problem.
+5. Separate explanation delivered, correct recall observed, and independent success in a new context. Without user answers, the latter two remain unobserved; do not require recording or answering before delivery. Persist under personal rules only when explicitly requested.
 
-示例：讲握手接口时先说明本例规定上升沿双方为 1 才计一次。四拍有效信号为 1、1、1、0，就绪为 0、1、1、1。让读者标出成交拍，再将第 3 拍就绪改 0。答案为第 2、3 拍，变化后仅第 2 拍。问为什么等待拍不能算成交。
+Example: For a handshake interface, define that a transfer occurs on a rising edge only when both valid and ready are 1. Four cycles have valid 1, 1, 1, 0 and ready 0, 1, 1, 1. Ask the reader to mark transfer cycles, then set ready to 0 in cycle 3. Answer: cycles 2 and 3; after the change, only cycle 2. Ask why waiting cycles do not count.

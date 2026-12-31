@@ -1,7 +1,7 @@
-# 系统结构
+# System Structure
 
-存在耦合、延迟或长期影响时使用。已有足够依据时复用原结果。
+Use with coupling, delays, or long-term effects. Reuse existing results when support is sufficient.
 
-画参与者、资源流、目标与激励，注明谁获益谁承担成本。沿影响路径区分直接效果、二阶反应和行为适应。查正负反馈、时间延迟、临界点、规模效应、非线性、局部最优与整体损失。
+Map actors, resource flows, goals, and incentives; identify who benefits and who bears costs. Along impact paths, distinguish direct effects, second-order responses, and behavioral adaptation. Check reinforcing and balancing feedback, time delays, tipping points, scale effects, nonlinearity, local optima, and aggregate losses.
 
-对短期和长期分别列连锁后果、外部性与意外风险，区分观测事实和模型推演，给可监测指标。
+For short and long horizons, list cascading consequences, externalities, and unintended risks. Separate observed facts from model inference and provide monitorable indicators.

@@ -1,3 +1,3 @@
-|主张 C|原句及类型|假设 A|重要性与依赖|验证方法|证据 E|核查状态|修正表述|结论 R 与置信程度|
+| Claim C | Original statement and type | Assumption A | Importance and dependencies | Verification method | Evidence E | Verification status | Revised wording | Conclusion R and confidence |
 |---|---|---|---|---|---|---|---|---|
 | | | | | | | | | |

@@ -35,7 +35,7 @@ def guard_skill_path(path):
     """Reject links before resolving, including broken links and Windows junctions."""
     for p in [*reversed(path.parents),path]:
         if p.is_symlink() or (os.path.lexists(p) and getattr(p.lstat(),'st_file_attributes',0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError(f'拒绝链接或目录联接 {p}')
+            raise ValueError(f'Refusing link or directory junction {p}')
 
 
 def canonical_destination(path):
@@ -58,4 +58,4 @@ def check_legacy_entry(name, destination):
     for root in roots:
         p=root/name
         if root!=personal_skills() and os.path.lexists(p):
-            raise ValueError(f'旧目录仍有技能入口 {p}，先移出技能目录备份，再安装到 .agents/skills')
+            raise ValueError(f'Legacy directory still contains skill entry {p}; move it out for backup before installing to .agents/skills')

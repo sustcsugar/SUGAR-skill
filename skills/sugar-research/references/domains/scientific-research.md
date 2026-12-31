@@ -1,7 +1,7 @@
-# 科学与学术
+# Science and Academia
 
-先用领域共识、系统综述和 Meta 分析找研究谱系，再读关键原始论文、数据集、预注册与撤稿勘误。
+Map the research lineage using field consensus, systematic reviews, and meta-analyses first, then read key primary papers, datasets, preregistrations, and retractions or errata.
 
-比较实验对照、随机化、盲法、效应量、异质性、发表偏倚与独立复现。同一数据重复分析只算一个观测来源。
+Compare experimental controls, randomization, blinding, effect sizes, heterogeneity, publication bias, and independent replication. Repeated analyses of the same data count as one observational source.
 
-把可证伪预测与实际观测对照，分别交代共识、前沿争议和可复现实验条件。
+Compare falsifiable predictions with actual observations. State consensus, frontier disputes, and conditions for reproducible experiments separately.

@@ -1,3 +1,3 @@
-# 交付前复核
+# Pre-Delivery Review
 
-对照原问题逐项检查是否误读、遗漏关键事实、混淆预测与价值、忽略口径和时间。抽回每项核心结论到原文，检查断链、共享样本、单方材料和过期版本。假定前提为真再查逻辑、混杂、替代解释和边界。对不同立场执行相同标准，复算重要数字。发现问题回到对应主张修正或降级。最后检查限制是否显眼、建议能否执行、敏感内容是否获准披露，删除重复章节。
+Against the original question, check for misreading, omitted key facts, confusion of forecast with value, and ignored definitions or timing. Trace each core conclusion back to original text; check broken links, shared samples, one-sided material, and stale versions. Assume premises are true, then test logic, confounding, alternative explanations, and boundaries. Apply equal standards to opposing positions and recalculate important numbers. Correct or downgrade affected claims. Finally check that limits are prominent, recommendations are actionable, sensitive content is authorized, and duplicate sections are removed.

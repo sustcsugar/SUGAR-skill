@@ -1,15 +1,15 @@
-# 接入 SUGAR 源码
+# Integrate with SUGAR Source
 
-1. 先读仓库 AGENTS.md、docs/engineering.md 和相邻技能。原生流程技能沿用以下头部格式，替换名称和描述。若目标受 vendor/manifest.json 管理，先按上游迁移规则核对，定制流程放在独立技能中。
+1. Read repository `AGENTS.md`, `docs/engineering.md`, and adjacent skills first. Native workflow skills use this header format with name and description replaced. If the target is governed by `vendor/manifest.json`, verify it under upstream migration rules first and place customizations in a separate skill.
 
    ```yaml
    ---
    name: sugar-example
-   description: 用户要求核对发版清单与版本标签是否一致时使用。
+   description: Use when the user requests verification that release manifest and tag versions match.
    disable-model-invocation: true
    ---
    ```
 
-2. scope.py 写入时自动登记或移除 skills.json 条目。核对 skills 中的名称，独立技能用空对象。需要读写项目记录、管理运行文件或交付成果时，在正文开头单独写一行 `Call the Skill tool for "sugar-assets".`。scope.py 据此登记必需依赖。纯对话或已有下游技能负责资产约定时无需重复调用。只把运行必需的技能列入 required，增强能力列入 optional。检查单独安装时的降级行为。组合包按用途调整。
-3. 在 skills/sugar-go/SKILL.md 加入用户意图、推荐条件和相邻边界。同步 README.md、docs/package-readme.md、docs/guide/04.md 和相关章节。更新 tools/ui.js 的技能、入口和关联项，检查 tools/art/page.html 的数量。用 python tools/build.py 重建手册。
-4. 在 tests/test_kit.py 和 tools/site-test.cjs 更新清单与交互测试，补充针对新行为的案例。用 python tools/install.py --skill sugar-example 预览依赖。运行 python tools/check.py --quick，涉及页面时再跑 python tools/check.py --full 和 node tools/site-test.cjs。发布验证按工程指南另行执行。
+2. `scope.py` registers or removes the `skills.json` entry automatically. Verify the name under `skills`; use an empty object for a standalone skill. When the skill reads or writes project records, manages run files, or produces deliverables, add `Call the Skill tool for "sugar-assets".` as a separate opening line in the body. `scope.py` registers the required dependency from it. Pure conversation, or cases where a downstream skill owns asset conventions, need not repeat the call. Put only runtime-required skills in `required` and enhancements in `optional`. Check standalone degradation. Adjust bundles by purpose.
+3. Add user intent, recommendation criteria, and adjacent boundaries to `skills/sugar-go/SKILL.md`. Synchronize `README.md`, `docs/package-readme.md`, `docs/guide/04.md`, and related sections. Update skills, entries, and associations in `tools/ui.js`, and verify counts in `tools/art/page.html`. Rebuild the handbook with `python tools/build.py`.
+4. Update the manifest and interaction tests in `tests/test_kit.py` and `tools/site-test.cjs`, adding cases for the new behavior. Preview dependencies with `python tools/install.py --skill sugar-example`. Run `python tools/check.py --quick`; when pages are involved, also run `python tools/check.py --full` and `node tools/site-test.cjs`. Run release verification separately per the engineering guide.

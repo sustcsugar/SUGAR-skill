@@ -1,7 +1,7 @@
-# 推理有效性
+# Inference Validity
 
-从前提推出结论时使用。已有足够依据时复用原结果。
+Use when deriving conclusions from premises. Reuse existing results when support is sufficient.
 
-用 P 前提、A 隐含条件、C 中间与最终结论表示可复核的推导。先假定前提全真，构造前提成立而结论不成立的情形。检查必要与充分、可能与必然、局部与整体、事实与应然、理论与实践。
+Represent auditable reasoning with P for premises, A for implicit assumptions, and C for intermediate and final conclusions. Assume all premises are true, then construct a case where they hold and the conclusion fails. Check necessary versus sufficient, possible versus necessary, part versus whole, fact versus norm, and theory versus practice.
 
-定位具体断点与后果。仅在符合定义时指出循环论证、诉诸权威或多数、稻草人、错误二分、滑坡、以偏概全、概念偷换、错误类比、事后归因、选择性举证、诉诸无知或合成分割。给出补足该步需要的条件。
+Locate the specific break and its consequences. Name circular reasoning, appeal to authority or majority, straw man, false dichotomy, slippery slope, hasty generalization, equivocation, false analogy, post hoc attribution, selective evidence, appeal to ignorance, or composition/division only when definitions fit. State what is needed to complete the step.

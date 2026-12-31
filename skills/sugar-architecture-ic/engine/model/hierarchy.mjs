@@ -10,7 +10,7 @@ export function visibleHierarchy(logical,config){
       tree.push({id:n.id,label:n.label,parent:n.parent,depth,open,count:n.children.length,kind:config.displayGroups?.includes(n.id)?"display":"hardware",members:n.children.map(child=>child.id)})
       if(!owner&&!open){
         owner=n
-        n.detail=n.children.length+' 个子模块'
+        n.detail=n.children.length+' submodules'
       }
     }
     if(owner&&owner!==n)hidden.set(n.id,owner)
@@ -52,7 +52,7 @@ export function projectPanelHierarchy(blocks,edges,groups,config){
     const w=Math.max(...children.map(b=>b.x+b.w))-x,h=Math.max(...children.map(b=>b.y+b.h))-y
     const members=[...new Set(children.flatMap(b=>b.members||[b.id]))]
     const aliases=[...new Set(children.map(b=>b.id))]
-    const anchor=children[0];const proxy={id:g.id,label:g.label+' · '+(g.kind==='hardware'?'硬件':'展示'),type:'base',x:anchor.x,y:anchor.y,w:Math.max(anchor.w,120),h:Math.max(anchor.h,64),members,aliases,ports:[],font:anchor.font,descriptionFont:anchor.descriptionFont,panelGroup:true}
+    const anchor=children[0];const proxy={id:g.id,label:g.label+' · '+(g.kind==='hardware'?'Hardware':'Display'),type:'base',x:anchor.x,y:anchor.y,w:Math.max(anchor.w,120),h:Math.max(anchor.h,64),members,aliases,ports:[],font:anchor.font,descriptionFont:anchor.descriptionFont,panelGroup:true}
     for(const id of [...members,...aliases])owners.set(id,proxy)
     closed.push(proxy)
   }

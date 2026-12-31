@@ -1,13 +1,13 @@
 ---
 name: sugar-tdd
-description: 通过公开接口逐个实施行为，每次先观察测试因预期原因失败，再做最小实现。
+description: Implement behavior one slice at a time through public interfaces, observing each test fail for the expected reason before making the minimal change.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 测试先行
+# Test First
 
-与用户对齐本次要验证的公开接口。读 spec 中一个具体的输入、动作与预期结果，写一条从该接口观察行为的测试。期望值取自业务例子或已确认的规则。
+Agree with the user on the public interface to verify. Read one concrete input, action, and expected outcome from the spec, then write a test that observes behavior through that interface. Derive the expectation from a business example or confirmed rule.
 
-先运行测试，确认失败指向缺失行为。测试已经通过时，核实现有行为或换用确实能区分新旧实现的样本。完成最小改动，再跑同一测试并检查受影响回归。记下结果，进入下一个行为。
+Run the test first and confirm the failure identifies missing behavior. If it already passes, verify existing behavior or choose a sample that distinguishes the old implementation from the new one. Make the minimal change, rerun the same test, and check affected regressions. Record the result, then proceed to the next behavior.

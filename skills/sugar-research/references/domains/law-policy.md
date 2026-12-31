@@ -1,7 +1,7 @@
-# 法律与公共政策
+# Law and Public Policy
 
-确定司法管辖、主体身份、行为日期与适用事项。核对官方有效文本、效力层级、修订、生效、过渡、例外和废止。
+Identify jurisdiction, actor status, act date, and applicable matter. Verify official operative text, hierarchy of authority, amendments, commencement, transition, exceptions, and repeal.
 
-逐项比对构成要件与已知事实，分开条文、司法解释、判例适用性、执行实践和政策实际效果。
+Compare statutory elements with known facts item by item. Separate text, judicial interpretation, precedent applicability, enforcement practice, and actual policy effect.
 
-给条款定位、适用条件、缺失事实及需要专业确认的部分。政策目标不能证明效果。
+Give provision locators, applicability conditions, missing facts, and points requiring professional confirmation. Policy intent does not establish effect.

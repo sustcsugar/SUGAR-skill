@@ -1,3 +1,3 @@
 interface:
   display_name: "sugar-implement"
-  short_description: "按一张已明确的工单或一个可验收改动实施，交付变更和验证结果。"
+  short_description: "Implement one clarified ticket or acceptance-ready change and deliver the diff and verification evidence."

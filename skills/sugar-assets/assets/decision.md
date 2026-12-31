@@ -1,43 +1,43 @@
-# 决策记录模板
+# Decision Record Template
 
-先按[项目设置](../references/project-settings.md)定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。
+First locate records via [project settings](../references/project-settings.md). The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.
 
-先查项目的 `docs/adr/ADR-index.md`。同一事项更新原编号；首次记录取下一个编号，如 `ADR-001`。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。
+Check `docs/adr/ADR-index.md` first. Update the existing ID for the same topic; for a new record, take the next number, such as `ADR-001`. Reuse the project's record directory. Put the two blocks below into the index and the same-number detail file, and update both when status changes.
 
-## 索引
-首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。
+## Index
+For a new table, copy the header; for an existing index, append one row only. Replace the example ID and summary with this record.
 
 ```markdown
-| 编号 | 摘要 | 状态 |
+| ID | Summary | Status |
 |---|---|---|
-| [ADR-001](ADR-001.md) | 决定摘要 | 当前状态 |
+| [ADR-001](ADR-001.md) | Decision summary | Current status |
 ```
 
-## 详情
-将下段保存为同目录的 `ADR-001.md`，替换标题和字段。
+## Detail
+Save the block below as `ADR-001.md` in the same directory, replacing the title and fields.
 
 ```markdown
-# ADR-编号 · 决定标题
+# ADR-<number> · <decision title>
 
-状态：已采纳 / 被替代
+Status: Accepted / Superseded
 
-决定者与日期：
+Decision owner and date:
 
-适用范围：
+Scope:
 
-## 要决定什么
-触发情境、硬约束，以及推迟决定的代价。
+## What must be decided
+Triggering context, hard constraints, and the cost of deferring the decision.
 
-## 事实与判断
-列出原始证据和观察结果。分别写明从中作出的判断，以及尚未验证的假设。
+## Facts and judgments
+List raw evidence and observations. Separately state judgments drawn from them and unverified assumptions.
 
-## 选择与理由
-比较可行选项，记录选择理由、代价和重开条件。
+## Options and rationale
+Compare viable options and record the chosen rationale, costs, and reopen conditions.
 
-## 影响的 spec 条款
-| 条款编号与链接 | 原先的约定 | 本次改变 |
+## Affected spec clauses
+| Clause ID and link | Previous agreement | Change |
 |---|---|---|
 | | | |
 
-讨论早于 spec 时，先记录预期影响，形成 spec 后补链接。
+When discussion precedes the spec, record expected impact first and add links once the spec exists.
 ```

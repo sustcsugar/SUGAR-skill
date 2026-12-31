@@ -1,7 +1,7 @@
-# 新闻与事件
+# News and Events
 
-分列发生、拍摄、发布与更正时间及时区。找原始声明、完整音视频、同期独立报道和后续调查。
+Separate time of occurrence, capture, publication, and correction, including time zones. Find original statements, complete audio/video, contemporaneous independent reports, and follow-up investigations.
 
-检查素材最早出处、剪辑上下文、旧图复用、位置线索、当事人立场及通稿转载。未检验元数据时不得声称鉴定。
+Check earliest provenance, edit context, reused old footage, location clues, actor positions, and syndicated press releases. Do not claim authentication without examining metadata.
 
-按截止时点分开确认事实、单方说法、未知和已更正内容。
+At the cutoff, separate confirmed facts, one-sided claims, unknowns, and corrected content.

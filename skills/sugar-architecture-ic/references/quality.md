@@ -1,18 +1,24 @@
-# 检查与交付
+# Checks and Delivery
 
-validate input.json 只检查，finalize input.json out.html 通过后默认只写一份可编辑 HTML，显式指定 export 或 --export 时才批量输出。可编辑 HTML 包含规范化 IR，分享前检查是否含项目敏感字段。SVG 不含编辑界面。浏览器的 PNG 是完整画布的双倍分辨率。
+validate input.json checks only. On success, finalize input.json out.html writes one editable HTML by default and batch-exports only with explicit export or --export. Editable HTML contains normalized IR; inspect for project-sensitive fields before sharing. SVG contains no editing UI. Browser PNG is double resolution over the full canvas.
 
-从项目根运行 `finalize 输入路径 --task demo`，成果位于 .sugar/outputs/architecture-ic/demo/，报告和灰度图在 reports，场景、布局和视觉数据在 cache，按返回的 artifacts 列表交付。可按已确认设置追加 `--outputs build/figures --reports qa --cache build/cache`，三者是项目内的分类根，自动追加 architecture-ic/demo/。工作路径直接由输入文件决定。CLI 不解析自然语言设置。若已有脚本约定同目录输出，保留显式 HTML 路径，注意会覆盖同名前缀文件。
+## Environment Preflight
 
-- S_ 开头的错误指向字段，核对 Schema。M_ 检查 ID、分组与编辑目标。
-- P_ 检查实例索引、端口复用、方向、角色、已声明协议和位宽。接口不匹配应回查设计说明。未声明的属性没有被验证。
-- G_BOUNDARY / G_SPACING 检查偏移和父框留白。优先撤销最近的偏移。
-- R_NO_PATH / R_CONTACT 检查端口顺序和出线边，将关联模块放到相邻行，按关键连线顺序安排 connections。正交路由按输入顺序选路，间距从 64 到 208 分四次重试，不保证任意图可布通。交叉计数为内部十字交叉，无逻辑连接。
-- T_LABEL_SPACE / T_OVERLAP 检查标签和间距，扩展模块宽度或改用含义相同的短名。
-- 失败时保持原始设计事实，最多手动调整三轮，仍失败则给出具体未通过项。不要把旧文件当成新产物。
+Check `node --version` before `analyze`, `confirm`, `validate`, `finalize`, or `catalog`. Node.js 18+ is a hard requirement for the compiler; offline HTML does not remove it. If Node is missing or older than 18, report the failed check and stop rather than creating an unverified substitute or hand-authored SVG. A Mermaid/ASCII sketch is allowed only as a labeled discussion aid, not as a compiled or validated deliverable. Do not install Node without user authorization.
 
-CLI 使用估算字宽，报告 browser 为 unchecked。浏览器用实际 SVG 文本边界复查宽度。缩放较小时放大复核。程序无法证明 RTL 等价性、所有视觉冲突均已消除或显示器上的可读性。
+When Node is present but Playwright or Chromium is missing, `finalize` can still emit editable HTML, SVG, and IR if no browser or raster gate is requested. Leave `report.browser` unchecked and report PDF, PNG, grayscale, and browser measurements as blocked. A successful estimated-width CLI check is not a browser or publication pass.
 
-## 浏览器集成测试
+Run `finalize <input-path> --task demo` from the project root. Artifacts go under .sugar/outputs/architecture-ic/demo/: reports and grayscale images in reports, scene/layout/visual data in cache. Deliver the returned artifacts list. Append `--outputs build/figures --reports qa --cache build/cache` when consistent with confirmed settings; these are project-relative category roots, automatically suffixed with architecture-ic/demo/. Working paths derive directly from the input file. The CLI does not parse natural-language settings. When an existing script convention writes alongside the input, preserve the explicit HTML path, noting it overwrites same-prefix files.
 
-从技能目录用 finalize 加 --export html,scene,svg 分别将 examples 下 gpu、soc、dma 的 architecture.json 编译到独立临时目录中的 gpu.html、soc.html、dma.html。提供可解析的 playwright 模块和可选 CHROME_PATH，运行 `node tests/browser.cjs 临时目录`。测试在该目录写入预览和 edited.* 下载副本，检查主题、拖动、改名、另存、重开及导出。
+- Errors prefixed S_ identify fields; check Schema. M_ checks IDs, grouping, and edit targets.
+- P_ checks instance indexes, port reuse, direction, role, declared protocols, and widths. Interface mismatches require checking design material. Undeclared properties are not verified.
+- G_BOUNDARY / G_SPACING check offsets and parent-frame padding. Prefer undoing the most recent offset.
+- R_NO_PATH / R_CONTACT check port order and exit edges; place related modules on adjacent rows and order connections by critical routes. Orthogonal routing selects paths in input order and retries spacing four times from 64 to 208; arbitrary diagrams are not guaranteed routable. Crossing counts count interior transversal intersections without a logical connection.
+- T_LABEL_SPACE / T_OVERLAP check labels and spacing; widen modules or use shorter equivalent names.
+- On failure, preserve original design facts. Allow up to three manual adjustment rounds; if still failing, report the specific failed items. Never mistake stale files for new artifacts.
+
+The CLI uses estimated text width and reports browser as unchecked. The browser rechecks width with actual SVG text bounds. Zoom in for review at small scales. Programs cannot prove RTL equivalence, eliminate every visual conflict, or guarantee readability on every display.
+
+## Browser Integration Tests
+
+From the skill directory, use finalize with --export html,scene,svg to compile gpu, soc, and dma architecture.json under examples into gpu.html, soc.html, and dma.html in independent temporary directories. With a resolvable playwright module and optional CHROME_PATH, run `node tests/browser.cjs <temp-dir>`. The test writes preview and edited.* download copies in that directory and checks theme, dragging, renaming, Save As, reopening, and export.

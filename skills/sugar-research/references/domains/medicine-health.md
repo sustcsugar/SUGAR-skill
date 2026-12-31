@@ -1,7 +1,7 @@
-# 医学健康
+# Medicine and Health
 
-明确人群、干预、对照、结局与随访期，核实当地现行指南、系统综述、试验与安全通报。
+Define population, intervention, comparator, outcomes, and follow-up period. Verify current local guidelines, systematic reviews, trials, and safety notices.
 
-区分体外、动物、人体观察与临床试验，查失访、替代终点、基线风险、绝对与相对风险、效果区间和临床意义。罕见伤害另查监测数据。
+Distinguish in vitro, animal, observational human, and clinical-trial evidence. Check attrition, surrogate endpoints, baseline risk, absolute versus relative risk, effect intervals, and clinical significance. For rare harms, also check surveillance data.
 
-并列获益、伤害、禁忌、适用人群与未知项。个体条件不足时指出需由临床人员确认的因素。
+Present benefits, harms, contraindications, applicable populations, and unknowns side by side. When individual details are insufficient, identify factors requiring clinician confirmation.

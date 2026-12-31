@@ -1,7 +1,7 @@
-# 证据评估
+# Evidence Assessment
 
-关键证据影响结论时使用。已有足够依据时复用原结果。
+Use when key evidence drives the conclusion. Reuse existing results when support is sufficient.
 
-分别审查作者专业性、直接接触、资助、审核、方法透明度，以及证据直接性、设计、样本、完整性、可复现性、时效、外推和独立印证。官方声明可证明其说过什么，效果另查。涉及动机时读[偏差](bias.md)。
+Assess author expertise, direct access, funding, review, and methodological transparency, together with directness, design, sample, completeness, reproducibility, currency, generalizability, and independent corroboration. An official statement can establish what was said; verify effects separately. For motives, read [bias](bias.md).
 
-逐条记录支持、反对或仅背景，按[证据等级](../standards/evidence-grades.md)给理由。留档用[证据表](../../assets/evidence-table.md)。
+Record each item as supporting, opposing, or background only, and justify it using [evidence grades](../standards/evidence-grades.md). For records, use the [evidence table](../../assets/evidence-table.md).

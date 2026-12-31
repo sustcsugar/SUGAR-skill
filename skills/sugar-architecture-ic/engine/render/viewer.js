@@ -19,7 +19,7 @@ function size(){
   el.style.height=scene.height*ratio+'px'
   for(const k of ['plus','minus','fit'])$(k).disabled=preview
   updateProof()
-  $('zoom').title=ratio<1?'小字可能较难阅读，点击 ＋ 放大':'当前显示比例'
+  $('zoom').title=ratio<1?'Small text may be hard to read; click + to zoom in':'Current display scale'
   $('zoom').textContent=Math.round(100*ratio)+'%'
 }
 function select(id){
@@ -32,7 +32,7 @@ function select(id){
     item.setAttribute('aria-pressed',item.dataset.focus===id)
   if(readonly||preview)return
   stage.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('active',g.dataset.id===id))
-  $('selection').textContent=n?n.id:'拖动模块或选中后用方向键微调'
+  $('selection').textContent=n?n.id:'Drag modules or use arrow keys after selection'
   $('span').hidden=!canFreeze()||n?.type!=='bus'||!!n.members
   $('span').value=n?.slot?.w||0
   $('rotation').value=n?.rotation||0
@@ -46,13 +46,13 @@ function draw(next,record=true,viewCandidate=viewState){
   $("expandArea").hidden=true
   let acceptedView=viewCandidate
   if(viewCandidate&&!readonly){try{acceptedView=updateViewLayout(viewCandidate,next)}catch(error){status(error.message,true);return false}}
-  if(!readonly&&next.permission==='readonly'){status('请用“导出只读页”创建只读副本',true);return false}
+  if(!readonly&&next.permission==='readonly'){status('Use “Export Read-Only Page” to create a read-only copy',true);return false}
   if(readonly&&next!==initial)next={...initial,theme:next.theme,colorMode:next.colorMode,display:next.display,hierarchy:next.hierarchy}
   const result=compile(next,schema,contract)
   if(!result.ok){
     const err=result.errors[0]
     showExpansionHint(result.errors,next,viewCandidate)
-    status('调整未应用 · '+err.code+' · '+err.subject,true)
+    status('Change not applied · '+err.code+' · '+err.subject,true)
     return false
   }
   const theme=next.theme||'paper',p=paletteFor(theme)
@@ -62,7 +62,7 @@ function draw(next,record=true,viewCandidate=viewState){
   const overflow=[...stage.querySelectorAll('text')].find(t=>t.getBBox().width>Number(t.dataset.limit)+.5)
   if(overflow&&scene){
     stage.innerHTML=previous
-    status('文字超宽 · '+overflow.textContent,true)
+    status('Text overflow · '+overflow.textContent,true)
     return false
   }
   if(record){redoStack.length=0;undoStack.push({ir,viewState});if(undoStack.length>100)undoStack.shift()}
@@ -77,7 +77,7 @@ function draw(next,record=true,viewCandidate=viewState){
   $('groups').hidden=editing||!scene.groups.length
   if(!scene.groups.length&&!editing)$('shelf').hidden=true
   $('colorMode').value=scene.colorMode
-  $('quality').textContent=result.gray.ok?'质量检查':'灰度提醒 · '+result.gray.issues.length
+  $('quality').textContent=result.gray.ok?'Check':'Grayscale warning · '+result.gray.issues.length
   document.title=scene.title
   for(const [k,v] of Object.entries({ink:p.ink,bg:p.bg,muted:p.muted,rule:p.group[1],surface:p.group[0]}))document.body.style.setProperty('--'+k,v)
   $('theme').value=typeof theme==='object'?'custom':theme
@@ -97,7 +97,7 @@ function draw(next,record=true,viewCandidate=viewState){
   pending=null
   select(scene.blocks.some(b=>b.id===selected)?selected:'')
   if(editing)palette()
-  status(scene.blocks.length+' 个可见块   ·   '+scene.connections.length+' 条逻辑连接   ·   '+result.crossings+' 处交叉   ·   '+(overflow?'文字超宽 '+overflow.textContent:'几何检查通过'),!!overflow)
+  status(scene.blocks.length+' visible blocks   ·   '+scene.connections.length+' logical connections   ·   '+result.crossings+' crossings   ·   '+(overflow?'Text overflow '+overflow.textContent:'Geometry checks passed'),!!overflow)
   for(const k of ['save','snapshot','raster','vector','json','pdf','print'])if($(k))$(k).disabled=!!overflow
   return true
 }
@@ -137,7 +137,7 @@ $('edit').onclick=()=>{
   $('shelf').classList.toggle('browsing',!editing)
   $('tools').hidden=$('shelf').hidden=!editing
   connecting=false;pending=null;palette()
-  $('edit').textContent=editing?'完成编辑':'编辑布局'
+  $('edit').textContent=editing?'Done':'Edit'
   $('edit').setAttribute('aria-pressed',editing)
   stage.classList.toggle('editing',editing)
   select('');size();if(editing&&!scale)editAutoScale=ratio
@@ -252,7 +252,7 @@ function download(ext,data,type){
 // handles and drag previews are deliberately absent from the exported SVG.
 function snapshot(access=permission){
   if(drag||bend||pending){
-    status('请先完成当前拖动或连线，再导出',true)
+    status('Finish the current drag or connection before exporting',true)
     return
   }
   const next=design({...ir,permission:readonly?'readonly':access,export:['html'],
@@ -262,7 +262,7 @@ function snapshot(access=permission){
   if(!result.ok){
     const err=result.errors[0]
 
-    status('当前版宽未通过检查 · '+err.code+' · '+err.subject+'，请调整版宽或退出预览',true)
+    status('Current page width failed checks · '+err.code+' · '+err.subject+'; adjust the page width or exit preview',true)
     return
   }
   return {ir:next,svg:render(result.scene),width:result.scene.width,height:result.scene.height}
@@ -316,8 +316,8 @@ onExport('raster',async data=>{
     await img.decode()
     canvas.width=data.width*2;canvas.height=data.height*2
     canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
-    canvas.toBlob(blob=>blob?download('png',blob):status('图片过大，请导出 SVG',true))
-  }catch{status('PNG 导出失败，请导出 SVG',true)}
+    canvas.toBlob(blob=>blob?download('png',blob):status('Image too large; export SVG',true))
+  }catch{status('PNG export failed; export SVG',true)}
   finally{URL.revokeObjectURL(img.src)}
 })
 function printPage(data){
@@ -352,10 +352,10 @@ function updateProof(){
   $('pageSize').textContent='@page{margin:0;size:'+w+'pt '+h+'pt}'
   document.body.style.setProperty('--pageWidth',w+'pt')
   const risks=[]
-  if(font<(q.minFontPt??8))risks.push('字号不足')
-  if(stroke<(q.minStrokePt??.5))risks.push('线宽不足')
-  if(h>(q.maxHeightPt??650))risks.push('高度超限')
-  const msg='最小字号 '+font.toFixed(2)+' pt · 线宽 '+stroke.toFixed(2)+' pt · '+(risks.join('、')||'尺寸通过')
+  if(font<(q.minFontPt??8))risks.push('Font size too small')
+  if(stroke<(q.minStrokePt??.5))risks.push('Stroke too narrow')
+  if(h>(q.maxHeightPt??650))risks.push('Height exceeds limit')
+  const msg='Minimum font size '+font.toFixed(2)+' pt · Stroke width '+stroke.toFixed(2)+' pt · '+(risks.join(', ')||'Dimensions passed')
   $('proofInfo').textContent=msg
   $('proofInfo').classList.toggle('bad',!!risks.length)
 }
@@ -364,7 +364,7 @@ function toggleProof(){
   stage.querySelectorAll('.active').forEach(n=>n.classList.remove('active'))
   preview=!preview
   $('proof').hidden=!preview
-  $('proofToggle').textContent=preview?'退出预览':'印刷预览'
+  $('proofToggle').textContent=preview?'Exit Preview':'Preview'
   $('proofToggle').setAttribute('aria-pressed',preview)
   document.body.classList.toggle('preview',preview)
   $('shelf').hidden=true
@@ -388,11 +388,11 @@ $('paperWidth').onchange=e=>{
 
 $('quality').onclick=()=>{
   const g=report.gray
-  const rows=['整图 · '+$('paperWidth').value+' mm · '+report.crossings+' 处交叉',$('proofInfo').textContent,
-    '灰度值（0 黑，255 白）',Object.entries(g.levels).map(([k,v])=>k+' '+v).join('   '),
-    ...g.issues.map(i=>(i.code==='GRAY_FILL'?'填充灰度差':'对比度')+' · '+i.subject+' · '+i.value+' < '+i.min),
-    g.ok?'灰度配色检查通过':'建议拉开明度差，补充标签或不同线型。',
-    '检查基于主题色。纯黑白输出会移除填充色差，请复核标签与线型。']
+  const rows=['Full drawing · '+$('paperWidth').value+' mm · '+report.crossings+' crossings',$('proofInfo').textContent,
+    'Grayscale values (0 black, 255 white)',Object.entries(g.levels).map(([k,v])=>k+' '+v).join('   '),
+    ...g.issues.map(i=>(i.code==='GRAY_FILL'?'Fill grayscale separation':'Contrast')+' · '+i.subject+' · '+i.value+' < '+i.min),
+    g.ok?'Grayscale palette check passed':'Increase lightness separation, add labels, or use distinct line types.',
+    'Checks use theme colors. Monochrome output removes fill differences; verify labels and line types.']
   $('checks').textContent=rows.join('\n')
   $('qualityDialog').showModal()
 }
@@ -418,7 +418,7 @@ function branchTree(){
     row.style.margin='6px 0 0 '+(n.depth-1)*14+'px'
     toggle.textContent=n.open?'−':'+'
     toggle.setAttribute('aria-expanded',n.open)
-    focus.textContent=n.label+' · '+n.count+(n.kind==='display'?' · 展示':n.kind==='hardware'?' · 硬件':'')
+    focus.textContent=n.label+' · '+n.count+(n.kind==='display'?' · Display':n.kind==='hardware'?' · Hardware':'')
     focus.dataset.focus=n.id
     focus.setAttribute('aria-pressed',selected===n.id)
     focus.title=n.id
@@ -441,8 +441,8 @@ function syncHierarchy(){
   $('branches').hidden=!tree.length
   if(!tree.length)return
   const depth=$('depth'),max=Math.max(...tree.map(n=>n.depth))+1
-  depth.replaceChildren(new Option('显示层级',''))
-  for(let i=1;i<=max;i++)depth.add(new Option(i===1?'全部折叠':i===max?'全部展开':'展开至 L'+i,i))
+  depth.replaceChildren(new Option('Display Depth',''))
+  for(let i=1;i<=max;i++)depth.add(new Option(i===1?'Fully Collapsed':i===max?'Fully Expanded':'Expand to L'+i,i))
   for(const n of tree){
     const g=stage.querySelector('[data-id="'+CSS.escape(n.id)+'"]'),b=scene.blocks.find(v=>v.id===n.id)
     if(!g||!b)continue
@@ -463,7 +463,7 @@ $('depth').onchange=e=>{
   if(viewInteractionEnabled(viewState,'hierarchy')&&e.target.value&&!commit({...ir,hierarchy:{initialDepth:Number(e.target.value)}}))syncHierarchy()
 }
 $('branchReset').onclick=()=>viewInteractionEnabled(viewState,'hierarchy')&&commit({...ir,hierarchy:viewState?.layouts[viewState.active]?.baseline?.hierarchy??initial.hierarchy??{}})
-$('access').textContent=readonly?'只读':''
+$('access').textContent=readonly?'Read-Only':''
 const instanceShelf=$('shelf')
 instanceShelf.classList.add('browsing')
 for(const child of [...instanceShelf.children]){
@@ -472,7 +472,7 @@ for(const child of [...instanceShelf.children]){
 }
 if(readonly){
   for(const id of ['edit','tools','sourceDialog','json','ungroup','snapshot'])$(id).remove()
-  $('save').textContent='保存只读副本'
+  $('save').textContent='Save Read-Only Copy'
   initGroupControls()
 }else initEditor()
 draw(ir,false)
@@ -490,14 +490,14 @@ $('layoutSelect').onchange=e=>{
   try{
     const current=viewState?updateViewLayout(viewState,ir):createViewState(ir)
     const candidate=layoutCandidate(current,e.target.value)
-    if(candidate&&!confirm(candidate.reason+'：'+(candidate.regions?candidate.regions.map(r=>r.label+' ['+r.members.join(', ')+']').join('；'):candidate.order.join(' → ')))){e.target.value=old?.active||'';return}
+    if(candidate&&!confirm(candidate.reason+': '+(candidate.regions?candidate.regions.map(r=>r.label+' ['+r.members.join(', ')+']').join('; '):candidate.order.join(' → ')))){e.target.value=old?.active||'';return}
     let next=candidate?confirmViewLayout(current,candidate):switchViewLayout(current,e.target.value)
     let fallback=false
     if(!compile(next.ir,schema,contract).ok){
       const alternative=fallbackPanelLayout(current,e.target.value)
-      if(alternative&&compile(alternative.ir,schema,contract).ok&&confirm('自动布线未通过，使用基于已确认路径的备选排布？')){next=alternative;fallback=true}
+      if(alternative&&compile(alternative.ir,schema,contract).ok&&confirm('Automatic routing failed. Use an alternate arrangement based on confirmed paths?')){next=alternative;fallback=true}
     }
-    if(!draw(next.ir,true,next.state))e.target.value=old?.active||'';else if(fallback)status('已应用备选排布，原始网络保持完整')
+    if(!draw(next.ir,true,next.state))e.target.value=old?.active||'';else if(fallback)status('Alternate arrangement applied; the original network remains intact')
   }catch(error){status(error.message,true);e.target.value=old?.active||''}
 }
 if(readonly)$('layoutSelect').disabled=true
@@ -508,7 +508,7 @@ function syncNamedViews(){
   list.replaceChildren(...names.map(name=>new Option(name,name)))
   list.value=viewState?.name||'Overview'
   list.disabled=readonly
-  $('viewMenuButton').textContent='视图 · '+list.value
+  $('viewMenuButton').textContent='View · '+list.value
   $('deleteView').disabled=readonly||names.length===1
 }
 function namedAction(action){
@@ -518,7 +518,7 @@ function namedAction(action){
     let result=action(current)
     if(result&&result.state.name!==current.name&&!Object.hasOwn(current.views||{},result.state.name)&&!compile(result.ir,schema,contract).ok){
       const alternative=fallbackPanelLayout(current,result.state.active)
-      if(alternative&&compile(alternative.ir,schema,contract).ok&&confirm('自动布线未通过，使用基于已确认路径的备选排布？')){
+      if(alternative&&compile(alternative.ir,schema,contract).ok&&confirm('Automatic routing failed. Use an alternate arrangement based on confirmed paths?')){
         result={ir:alternative.ir,state:{...result.state,layouts:{...result.state.layouts,[result.state.active]:alternative.state.layouts[alternative.state.active]}}}
       }
     }
@@ -527,8 +527,8 @@ function namedAction(action){
 }
 function viewAction(action){closeViewMenu();namedAction(action)}
 $('viewSelect').onchange=e=>viewAction(state=>selectNamedView(state,e.target.value))
-$('newView').onclick=()=>viewAction(state=>{const name=prompt('新建视图名称');return name?createNamedView(state,name):null})
-$('copyView').onclick=()=>viewAction(state=>{const name=prompt('复制视图名称');return name?createNamedView(state,name,true):null})
+$('newView').onclick=()=>viewAction(state=>{const name=prompt('New view name');return name?createNamedView(state,name):null})
+$('copyView').onclick=()=>viewAction(state=>{const name=prompt('Copy view name');return name?createNamedView(state,name,true):null})
 $('deleteView').onclick=()=>viewAction(state=>removeNamedView(state,state.name))
 if(readonly)for(const id of ['newView','copyView','deleteView'])$(id).disabled=true
 
@@ -537,7 +537,7 @@ function workspaceDirty(){return !!viewState&&JSON.stringify(viewState)!==savedW
 function syncSaveState(){
   const el=$('saveState')
   el.hidden=!viewState||readonly
-  el.textContent=workspaceDirty()?'未保存':'已保存'
+  el.textContent=workspaceDirty()?'Unsaved':'Saved'
 }
 window.addEventListener('beforeunload',event=>{
   if(!readonly&&workspaceDirty()){event.preventDefault();event.returnValue=''}
@@ -567,7 +567,7 @@ for(const [id,kind] of [['allowHierarchy','hierarchy'],['allowInstances','instan
 if(!readonly)$('organizeRegion').onclick=()=>namedAction(state=>{
   const group=scene.hierarchy?.find(g=>g.id===selected)
   const instance=scene.groups.find(g=>g.id===selected)
-  if(!selected){status('请先选择区域或模块',true);return null}
+  if(!selected){status('Select an area or module first',true);return null}
   return organizeViewLayout(state,group?.members||instance?.members||[selected])
 })
 if(!readonly)$('organizeLayout').onclick=()=>namedAction(state=>organizeViewLayout(state))
@@ -575,33 +575,33 @@ if(!readonly)$('resetLayout').onclick=()=>namedAction(state=>organizeViewLayout(
 
 
 if($('moveRegion'))$('moveRegion').onclick=()=>namedAction(state=>{
-  if(!selected){status('请先选择模块',true);return null}
+  if(!selected){status('Select a module first',true);return null}
   const panels=ir.layout.panels||[]
-  const answer=prompt('选择目标分区序号：'+panels.map((p,i)=>(i+1)+' '+(p.heading||p.layout)).join('；'))
+  const answer=prompt('Select target panel index: '+panels.map((p,i)=>(i+1)+' '+(p.heading||p.layout)).join('; '))
   return answer?assignPanelMember(state,selected,Number(answer)-1):null
 })
 if($('resizeBlock'))$('resizeBlock').onclick=()=>{
   const node=scene.blocks.find(b=>b.id===selected)
-  if(!node||node.panelGroup){status('请选择普通模块',true);return}
-  const answer=prompt('输入宽度、高度，以逗号分隔',node.w+','+node.h)
+  if(!node||node.panelGroup){status('Select a regular module',true);return}
+  const answer=prompt('Enter width and height, separated by a comma',node.w+','+node.h)
   if(!answer)return
   const [w,h]=answer.split(',').map(Number)
-  if(!Number.isFinite(w)||!Number.isFinite(h)||w<40||h<25){status('无效尺寸',true);return}
+  if(!Number.isFinite(w)||!Number.isFinite(h)||w<40||h<25){status('Invalid size',true);return}
   change({w,h})
 }
 if($('routePath'))$('routePath').onclick=()=>{
-  const id=prompt('选择真实连接 ID：'+ir.connections.map(e=>e.id||e.from+' → '+e.to).join('、'))
+  const id=prompt('Select a real connection ID: '+ir.connections.map(e=>e.id||e.from+' → '+e.to).join(', '))
   if(!id)return
   const next=structuredClone(ir),edge=next.connections.find(e=>e.id===id||e.from+' → '+e.to===id)
-  if(!edge){status('连接不存在',true);return}
+  if(!edge){status('Connection does not exist',true);return}
   const panel=ir.layout?.type==='panel'
-  const answer=prompt(panel?'输入正交途经点数组，例如 [[120,80],[120,140]]；留空恢复自动路径':'输入途经点 JSON，例如 {"x":120,"y":80}；留空恢复自动路径',edge.via?JSON.stringify(edge.via):'')
+  const answer=prompt(panel?'Enter an orthogonal waypoint array, e.g. [[120,80],[120,140]]; leave blank to restore automatic routing':'Enter waypoint JSON, e.g. {"x":120,"y":80}; leave blank to restore automatic routing',edge.via?JSON.stringify(edge.via):'')
   if(answer===null)return
-  try{if(answer)edge.via=JSON.parse(answer);else delete edge.via;draw(next)}catch(error){status('无效途经点 '+error.message,true)}
+  try{if(answer)edge.via=JSON.parse(answer);else delete edge.via;draw(next)}catch(error){status('Invalid waypoint '+error.message,true)}
 }
 
 $('expandArea').onclick=()=>namedAction(state=>{
-  const answer=prompt('扩大当前画布宽度、高度，以逗号分隔','120,120')
+  const answer=prompt('Expand current canvas width and height, separated by a comma','120,120')
   if(!answer)return null
   const [dx,dy]=answer.split(',').map(Number)
   return expandViewArea(state,dx,dy)
@@ -619,13 +619,13 @@ $('legacyFile').onchange=async e=>{
     if(file.name.toLowerCase().endsWith('.html')){
       const doc=new DOMParser().parseFromString(text,'text/html')
       const encoded=doc.getElementById('payload')?.textContent
-      if(!encoded)throw Error('旧 HTML 没有可解析的设计数据')
+      if(!encoded)throw Error('Legacy HTML contains no parseable design data')
       payload=JSON.parse(encoded)
     }else payload=JSON.parse(text)
     const result=migrateLegacyView(payload.ir||payload)
-    if(workspaceDirty()&&!confirm('当前配置尚未保存，是否导入新设计？'))return
-    if(draw(result.ir,true,result.state))status('已导入图稿，保留原布局')
-  }catch(error){status('导入失败 · '+error.message,true)}
+    if(workspaceDirty()&&!confirm('The current configuration is unsaved. Import the new design?'))return
+    if(draw(result.ir,true,result.state))status('Drawing imported; original layout retained')
+  }catch(error){status('Import failed · '+error.message,true)}
   finally{e.target.value=''}
 }
 
@@ -633,11 +633,11 @@ $('legacyFile').onchange=async e=>{
 
 
 if($('defineGroup'))$('defineGroup').onclick=()=>namedAction(state=>{
-  const id=prompt('展示分组 ID，例如 video_group')
+  const id=prompt('Display group ID, e.g. video_group')
   if(!id)return null
-  const label=prompt('展示分组名称',id)
+  const label=prompt('Display group name',id)
   if(!label)return null
-  const entries=prompt('模块 ID，以逗号分隔',selected||'')
+  const entries=prompt('Module IDs, separated by commas',selected||'')
   if(!entries)return null
   return defineDisplayGroup(state,id,label,entries.split(',').map(x=>x.trim()).filter(Boolean))
 })

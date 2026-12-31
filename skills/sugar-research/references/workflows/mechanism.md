@@ -1,11 +1,11 @@
-# 机制解释
+# Mechanistic Explanation
 
-定义输入和可观察结果，列中间变量与可测预测。逐环寻找支持，不以故事连贯性替代验证。
+Define inputs and observable outcomes; list intermediate variables and testable predictions. Seek support at each link; do not substitute narrative coherence for validation.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [基础约束](../methods/first-principles.md)
-- [声称产生效果](../methods/causality.md)
-- [有反馈](../methods/systems-thinking.md)
+- [Fundamental constraints](../methods/first-principles.md)
+- [Claimed effect](../methods/causality.md)
+- [Feedback present](../methods/systems-thinking.md)
 
-完成条件：展示能解释哪些现象、尚未验证的环节及区分机制的观察。
+Completion: state which phenomena the mechanism explains, unverified links, and observations that discriminate between mechanisms.

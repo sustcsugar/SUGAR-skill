@@ -1,3 +1,3 @@
-# 完整调研报告
+# Full Research Report
 
-按摘要、核心分析、复核材料三层写。用[报告模板](../../assets/research-report.md)选择相关章节，删掉无关项。引用贴近主张，摘要保留可能改变行动的例外。长报告可附证据编号索引。
+Write in three layers: summary, core analysis, and verification material. Use the [report template](../../assets/research-report.md) to select relevant sections and omit irrelevant ones. Keep citations close to claims and retain exceptions that could change action in the summary. Long reports may include an evidence-number index.

@@ -1,7 +1,7 @@
-# 追溯来源
+# Source Tracing
 
-转述、截图或多篇资料互相引用时使用。已有足够依据时复用原结果。
+Use with paraphrases, screenshots, or sources that cite one another. Reuse existing results when support is sufficient.
 
-从准确引文、表号或记录编号反查最早可核版本，比较原文前后段、限定语、译文、修订和发布时间。画出引用方向，循环引用、转载、共享样本、同一通稿或共同资助分别标注。找到原始数据后检查是否与声称的测量对象一致。
+From an exact quotation, table number, or record identifier, trace back to the earliest verifiable version. Compare surrounding text, qualifiers, translations, revisions, and publication dates. Map citation direction and separately mark circular citation, republication, shared samples, a common press release, or common funding. Once original data is found, check whether it measures the claimed construct.
 
-按独立数据源分组。唯一原始来源如实说明，不以转引次数加权。断链标到最后可核节点。
+Group by independent data source. State when only one original source exists; do not weight by citation count. For broken links, cite the last verifiable node.

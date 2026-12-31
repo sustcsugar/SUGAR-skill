@@ -1,18 +1,18 @@
-# 论文图工作流
+# Publication Figure Workflow
 
-按已确认的硬件拓扑创建输入，使用统一 IR，将 quality.publication 设为 true。每个视图只回答一个问题。先从设计说明独立整理 contracts 下的约束，再写布局。缺失的参数需标为假设，不要由图形反推设计。保留原始文件，输出到新目录。
+Create input from confirmed hardware topology, use unified IR, and set quality.publication to true. Each view answers one question. Derive constraints under contracts independently from design material before writing layout. Mark missing parameters as assumptions; never reverse-engineer design from graphics. Preserve source files and output to a new directory.
 
-## 建模
+## Modeling
 
-- 总览展示 panel 中的模块、分区、注释和网络。用 members 折叠同构实例，连接仍可引用成员 ID。展开图另存一份，维持实例次序。用 named 同名标签表达跨区低频控制，明确驱动端和接收端。
-- broadcast 展开时使用左侧驱动、右侧接收的一条主干，分支点带圆点。多个接收同一值的端口才可广播。独立数据通道用 bundle 或 interface 聚合，标明 lanes、单通道位宽和 fields。读请求与返回分开注明方向。不要把重复通道误标成共享总线。
-- pipeline 按 stages 的 edge 和 weight 分配列，用 lanes 的 cells 指定 col 和 span。数据和有效标记对齐，跨拍操作占多列。局部细节用单独 panel。
-- reduction 按输入顺序两两归约，输入数须为二次幂。配置 columns 和 pitch，保持操作数的设计次序。
-- timing 对齐事件列和各行持续区间。分开描述像素拍、跨域握手及生效条件。异步等待不能推定为固定数量的像素周期。
+- Overview: show modules, partitions (panel), notes, and nets. Collapse isomorphic instances with members while connections still reference member IDs. Save an expanded diagram separately, preserving instance order. Use equal named labels to express low-frequency cross-region control and identify driver and receiver.
+- For broadcast expansion, use one trunk from a left-hand driver to right-hand receivers, with dots at branch points. Only ports receiving the same value may share a broadcast. Group independent data channels with bundle or interface and state lanes, per-lane width, and fields. Label read requests and returns with separate directions. Never mislabel repeated channels as a shared bus.
+- Pipeline: assign columns by stage edge and weight; set col and span in lanes[].cells. Align data and valid markers; multi-cycle operations span multiple columns. Put local detail in a separate panel.
+- Reduction: reduce pairwise in input order; input count must be a power of two. Set columns and pitch and preserve operand design order.
+- Timing: align event columns and duration intervals per row. Describe pixel cycles, CDC handshakes, and validity conditions separately. Never assume asynchronous waits equal a fixed number of pixel cycles.
 
-## 编译与验收
+## Compilation and Acceptance
 
-从项目根运行，bin、tests 使用技能绝对路径，输入与约束替换为工作文件路径。使用 Node.js 18+。validate 不需要浏览器。finalize 需要 Node 能加载 playwright 和可用的 Chromium，可用 CHROME_PATH 指定浏览器路径。
+Run from the project root; use absolute skill paths for bin and tests, and working-file paths for inputs and constraints. Use Node.js 18+. validate needs no browser. finalize requires Node to load playwright and an available Chromium; set CHROME_PATH when needed.
 
 ```sh
 node bin/hwdiagram.mjs validate design.json --contract contract.json
@@ -20,15 +20,14 @@ node bin/hwdiagram.mjs finalize design.json --task demo --contract contract.json
 node tests/representation.test.mjs
 ```
 
-约束文件用于检查指定成员、路径、标签、网络位宽和顺序。缺少约束时不可宣称已验证设计完整性。几何检查关注主路径逆行和交叉、文字及模块重叠，浏览器阶段复核实际文字边界。按最终版宽检查字号至少 8 pt、线宽至少 0.5 pt，主路径零交叉，严格基准要求全部零交叉。以上为本项目阈值。遇到超限先拆视图、调列宽或调整连线，勿靠缩字过关。
+Constraint files check specified membership, paths, labels, net widths, and order. Without constraints, never claim design completeness was verified. Geometry checks cover main-path backtracking and crossings, text and module overlap; the browser phase rechecks actual text bounds. At final width, verify font size at least 8 pt, stroke at least 0.5 pt, zero main-path crossings, and zero crossings of all kinds for strict baselines. These are project thresholds. When limits are exceeded, first split views, adjust column widths, or reroute; never shrink text to pass.
 
-逐张查看实际版宽的 PDF 和灰度图，确认标签、箭头、位宽和层次，记录人工结论。报告中的 pending 表示机器检查不替代人工验收。更换版宽或字体后重新检查。投稿使用独立 PDF，合订本用于审阅。编辑后保存 IR 并重新执行 finalize。此流程不执行 RTL 等价验证或时序签核。
+Inspect each PDF and grayscale image at actual width; confirm labels, arrows, widths, and hierarchy and record the manual verdict. pending in the report means automated checks do not replace manual acceptance. Recheck after changing width or fonts. Use standalone PDFs for submission and a combined PDF for review. After edits, save IR and rerun finalize. This workflow does not perform RTL equivalence verification or timing signoff.
 
+## Shared Component Library
 
-## 共享组件库
+Declare symbols in modules and reference IDs from layout.panels[].blocks or pipeline cells. Use symbols from the [component library](components.md), with paper theme graphics, fonts, and ports. type may be omitted; when present it must match the component. Measure before rotation: width at least 120; fixed-pin devices at least 104 high, or 132 with one description line. Storage components are recommended at 86 high, or 104 with a description. After setting rotation and mirror, 90 and 270 swap outer width and height. Reserve 8 units above and below AMBA arrows.
 
-在 modules 声明符号并从 layout.panels[].blocks 或流水线单元引用 ID，使用 [组件库](components.md)的 symbol，使用 paper 主题的图形、字体与端口。type 可省略，填写时须与组件一致。以旋转前的尺寸计算，宽度至少 120，固定引脚器件高度至少 104，有一行说明时至少 132。存储组件建议高 86，有说明时高 104。设置 rotation 和 mirror 后，90° 和 270° 需交换外框宽高。AMBA 箭头上下各预留 8 单位。
+In partitioned layouts, a single entry in lines serves as the description; reserve detail for local magnification. A block cannot specify both symbol and representation. Prefer repeated-instance representation in overviews and symbols in separate detail views. See [ten storage and shift components](../examples/cells/storage-paper.json).
 
-分区布局以 lines 的单项作为说明，detail 留给局部放大。一个块不能同时指定 symbol 与 representation。建议在概览使用重复实例表达，在独立详图展示符号。参考[十种存储和移位组件](../examples/cells/storage-paper.json)。
-
-固定引脚的连线写作 `{"id":"data","from":"u_sr","fromPin":"Q","to":"u_mux","toPin":"B"}`。引脚名决定旋转后的接入边，不再指定偏移。未填引脚名时，按 ports 指定边（默认右出、左入）匹配唯一方向正确的引脚。无固定引脚的宏沿用 ports 和偏移。广播到多个同型引脚时共用 toPin。浏览器按变换后的外接框检查标签边界与碰撞。
+Connections for fixed pins use `{"id":"data","from":"u_sr","fromPin":"Q","to":"u_mux","toPin":"B"}`. Pin name determines the entry edge after rotation; no offset is specified. Without pin names, match the unique correctly directed pin on the edge specified by ports (right output and left input by default). Macros without fixed pins continue to use ports and offsets. Broadcast to multiple same-type pins shares toPin. The browser checks label bounds and collisions against transformed bounding boxes.

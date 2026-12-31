@@ -1,3 +1,3 @@
-|证据 E|关联 C 与方向|出处及定位|时间与版本|原文和范围|样本与方法|同源组|质量及理由|限制或缺口 G|
+| Evidence E | Related C and direction | Source and locator | Date and version | Original text and scope | Sample and method | Same-source group | Quality and rationale | Limit or gap G |
 |---|---|---|---|---|---|---|---|---|
 | | | | | | | | | |

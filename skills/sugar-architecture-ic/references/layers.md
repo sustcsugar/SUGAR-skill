@@ -1,16 +1,16 @@
-# HTML 图层
+# HTML Layers
 
-两种 HTML 在工具栏的“图层”中提供独立复选框。默认全部显示。切换只改变可见性，保持位置、拓扑和完整图的校验结果。
+Both HTML types provide independent checkboxes under "Layers" in the toolbar. All layers are visible by default. Toggling changes visibility only; positions, topology, and full-diagram validation results remain intact.
 
-| 分类 | 内容 |
+| Category | Contents |
 |---|---|
-| 基础连线 | 数据、控制、接口、箭头、分支点 |
-| 连线标注 | 网络名称、连线上标出的位宽与通道数 |
-| 模块名称 | 实例名、单元缩写、器件内文字 |
-| 功能描述 | 模块副行、时序区间内容 |
-| 时钟周期 | T1 等周期编号、周期范围及带周期信息的整行 |
-| 标题与分区 | 主标题、面板标题、副标题和时序行名 |
-| 注释 | 其他说明、图例和自由文字 |
-| 放大引导线 | 不承载硬件信号的详图指引 |
+| Base connections | Data, control, interface, arrows, branch dots |
+| Connection annotations | Net names, bit widths, and channel counts labeled on connections |
+| Module names | Instance names, cell abbreviations, text inside devices |
+| Functional descriptions | Module sublines, timing interval content |
+| Clock cycles | T1 and other cycle numbers, cycle ranges, and complete lines containing cycle information |
+| Titles and partitions | Main titles, panel titles, subtitles, and timing row names |
+| Notes | Other annotations, legends, and free text |
+| Magnification leaders | Detail-view pointers that carry no hardware signal |
 
-分区中以斜线或中点隔开的周期后缀可单独隐藏，其他混合文字周期匹配优先。需独立开关的文字拆成不同文本行。分区 notes 的第十项可填 net、module、description、clock、heading 或 note，第九项为 owner，无归属填 null。编辑器保存 HTML 和导出 SVG、PNG 保留所选可见性，保存 IR 保留全部设计数据。静态文件编译输出默认全量。
+Cycle suffixes separated by slashes or midpoints in partitions can be hidden independently; other mixed-text cycle matches take priority. Split text requiring independent switches into separate lines. The tenth item of a partition's notes entry may be net, module, description, clock, heading, or note; the ninth is owner, or null when unowned. Saving HTML from the editor and exporting SVG or PNG preserve selected visibility; saving IR preserves all design data. Static file compilation is fully visible by default.

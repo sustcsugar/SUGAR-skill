@@ -1,19 +1,19 @@
 ---
 name: sugar-refine
-description: 从一次工作复盘找出值得改进的地方，用具体案例验证流程改动。
+description: Identify worthwhile improvements from a work retrospective and validate process changes with concrete cases.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# SUGAR · 从复盘改进工作方法
+# SUGAR · Improve the Workflow Through Retrospective
 
-迭代、修订、增强、重构或修复已有 SUGAR 套件技能时，默认以套件级源码为目标。核实源码根的 skills.json、tools/check.py、目标注册项和目录实际指向。项目级用于项目定制，用户级安装副本用于运行验证。用户明确指定的范围优先。找不到唯一源码时先核实 SUGAR_ROOT 或 suite_root，再询问源码位置，不自动改写安装副本。
+When iterating, revising, enhancing, refactoring, or fixing existing SUGAR suite skills, target suite-level source by default. Verify `skills.json`, `tools/check.py`, the target registry entry, and actual directory references at the source root. Project scope is for project customization; personal installed copies are for runtime verification. An explicit scope takes precedence. When source cannot be uniquely identified, check `SUGAR_ROOT` or `suite_root`, then ask for the source location; never rewrite an installed copy automatically.
 
-读本次工作的原始记录、spec、相关 ISSUE 和审查意见。从一个具体损失开始，例如重复澄清了同一个概念，或者测试全绿却漏掉一条规格。分清事实、推测的原因与可验证的改进。
+Read raw records from this work, the spec, relevant ISSUEs, and review comments. Start from one concrete loss, such as clarifying the same concept repeatedly or passing all tests while missing a spec item. Separate facts, inferred causes, and verifiable improvements.
 
-复盘时检查导航、工具、自动检查与工作约定。挑出一项成本合适的改进，写明会改变什么、最小复现场景、相近反例及成功的判据。明确改进按 sugar-assets 分流到 Spec 或既有 Task，原有 ISSUE 可链接作证据。采用索引布局时，索引链接到同号详情。用户只需复盘时，交付建议和证据即可。
+Inspect navigation, tools, automated checks, and working conventions during the retrospective. Choose one proportionate improvement; state what changes, the minimal reproduction, a nearby counterexample, and the success criterion. Route explicit improvements to a Spec or an existing Task according to sugar-assets. Existing ISSUE records can be linked as evidence. In an indexed layout, link the index to the same-number detail. When only a retrospective is requested, deliver recommendations and evidence.
 
-若改进需要反复调用，给出已有技能的缺口或独立新技能的用途。用户明确要求落地时，将原请求、损失证据、最小复现、反例和成功判据交给 `$sugar-create-skill`。只要复盘时停在建议。未安装时交付这些材料及一条可复制的 `$sugar-create-skill` 请求，说明需先安装。验证后将结果与原损失对照。
+If the improvement requires repeated invocation, state the gap in an existing skill or the purpose of a new standalone skill. When the user explicitly requests implementation, pass the original request, loss evidence, minimal reproduction, counterexample, and success criterion to `$sugar-create-skill`. During retrospective-only work, stop at recommendations. If that skill is not installed, deliver these inputs plus a copyable `$sugar-create-skill` request and state that installation is required. After verification, compare the result with the original loss.
 
-比较方法的两个版本时，在现有 ISSUE 中记录固定输入、预算、原始结果、代价和失败案例。无法独立盲评时标注为公开回放。试用行动归 TODO，已确认的发布与撤回取舍归 ADR，引用原始证据。
+When comparing two method versions, record fixed inputs, budget, raw results, costs, and failures in the existing ISSUE. Label it a public replay when independent blind evaluation is impossible. Trials belong in TODOs; confirmed release and rollback trade-offs belong in ADRs; cite raw evidence.

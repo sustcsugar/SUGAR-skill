@@ -1,3 +1,3 @@
-# 证据档案
+# Evidence Dossier
 
-按[主张](../../assets/claim-table.md)编号关联[证据](../../assets/evidence-table.md)。原文、译文和推断分别标明，同源项归组。逐条写核查状态、修正、证据等级、结论把握、未查材料与下一步。
+Link each [claim](../../assets/claim-table.md) number to [evidence](../../assets/evidence-table.md). Label original text, translation, and inference separately; group same-source items. For each item, state verification status, correction, evidence grade, conclusion confidence, unchecked material, and next step.

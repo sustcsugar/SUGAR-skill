@@ -1,12 +1,12 @@
-# 可行性研究
+# Feasibility Study
 
-定义成功阈值和资源上限，分别检查理论成立、技术实现、经济承受、制度许可与持续运维。找最先违反的约束。
+Define success thresholds and resource ceilings. Verify theoretical validity, technical implementation, economic affordability, institutional permission, and sustained operation separately. Find the first binding constraint.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [理论极限](../methods/first-principles.md)
-- [预算计算](../methods/quantitative.md)
-- [方案取舍](../methods/decision-analysis.md)
-- [试点](../methods/validation-plan.md)
+- [Theoretical limits](../methods/first-principles.md)
+- [Budget calculation](../methods/quantitative.md)
+- [Option trade-offs](../methods/decision-analysis.md)
+- [Pilot](../methods/validation-plan.md)
 
-完成条件：逐项列已满足、受阻、待验证条件，给可行范围和最小试点。原型成功不能替代量产验证。
+Completion: list conditions met, blocked, or awaiting validation; give the feasible range and minimum pilot. Prototype success does not replace production validation.

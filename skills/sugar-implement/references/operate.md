@@ -1,7 +1,7 @@
-# operate · 事务与同步
+# operate - Transactions and Synchronization
 
-1.  区分建议排程、生成草案、真实创建、更新、发送。核对目标系统、账户、时区、接收方、截止、授权范围。排期和举例不触发实际写入。
-2.  查同一业务标识、既有状态、重复对象、权限和本地规则。冲突不按标题去重。用户已授权且输入明确，不重复询问。
-3.  列“当前 → 目标 → 差异 → 副作用 → 验收 → 失败恢复”。为一次逻辑操作保存稳定标识和步骤状态。先预览大批量范围。外部操作先读 [项目环境](environment.md)。
-4.  查重、执行最小变更、保存返回标识、回读。复合操作逐步记账。超时先查状态，未确认是否成功前不得盲重放。可证明尚未发生且授权仍有效时才按安全条件补做。部分成功只补缺步。删除、通知、花费和扩大共享范围分别核对授权。
-5.  对照清单成员关系、日期、数量、对象标识及异常项，报告已完成、部分完成或待核，给出回执与恢复入口。创建任务不等于任务内容已办完。敏感字段打码。流程复用时提取标准操作规程和失败分支。
+1. Distinguish a proposed schedule, generated draft, actual create, update, and send. Verify target system, account, time zone, recipients, deadline, and authorization scope. Scheduling and examples do not trigger writes.
+2. Check the same business identifier, existing state, duplicate objects, permission, and local rules. Never deduplicate conflicts by title. If the user authorized the action and input is unambiguous, do not re-ask.
+3. List "current -> target -> diff -> side effect -> acceptance -> recovery." Save a stable identifier and step state for each logical operation. Preview bulk scope. Read [project environment](environment.md) before external action.
+4. Deduplicate, apply the minimum change, save returned identifiers, and read back. Record composite operations step by step. On timeout, inspect first; never blindly replay while outcome is unknown. Replay only when not applied and authorization remains valid. After partial success, complete only missing steps. Recheck authorization separately for deletion, notification, spend, and wider sharing.
+5. Reconcile list membership, dates, counts, object identifiers, and exceptions. Report complete, partial, or pending with receipts and recovery entry. Task creation does not mean task content is complete. Mask sensitive fields. Extract SOPs and failure branches when reusing a workflow.

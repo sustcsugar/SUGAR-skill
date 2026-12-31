@@ -1,4 +1,4 @@
-"""SUGAR 单日排期。仅使用标准库，只读输入并打印 Markdown。"""
+"""SUGAR single-day scheduler. Standard library only; reads input and prints Markdown."""
 import argparse
 import bisect
 import datetime
@@ -18,23 +18,23 @@ def check(ok, reason):
 def unique_keys(pairs):
     obj = {}
     for key, value in pairs:
-        check(key not in obj, f"JSON 字段重复 {key!r}")
+        check(key not in obj, f"Duplicate JSON key {key!r}")
         obj[key] = value
     return obj
 
 
 def fields(obj, required, optional, label):
-    check(isinstance(obj, dict), f"{label} 应为对象")
+    check(isinstance(obj, dict), f"{label} must be an object")
     missing = sorted(required - obj.keys())
     extra = sorted(obj.keys() - required - optional)
-    check(not missing, f"{label} 缺字段 {missing}")
-    check(not extra, f"{label} 未知字段 {extra}")
+    check(not missing, f"{label} missing fields {missing}")
+    check(not extra, f"{label} unknown fields {extra}")
 
 
 def clock(value):
     check(isinstance(value, str) and
           re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", value),
-          f"时间 {value!r} 应使用 00:00 至 23:59")
+          f"Time {value!r} must be between 00:00 and 23:59")
     return int(value[:2]) * 60 + int(value[3:])
 
 
@@ -49,65 +49,65 @@ def word(s):
 
 def names(items, label, empty=False):
     check(isinstance(items, list) and (items or empty) and all(map(word, items)),
-          f"{label} 应是名称数组，请检查空值、空白或控制字符")
-    check(len(set(items)) == len(items), f"{label} 中出现重复值")
+          f"{label} must be an array of names without empty values, surrounding whitespace, or control characters")
+    check(len(set(items)) == len(items), f"{label} contains duplicate values")
     return set(items)
 
 
 def parse(obj):
-    fields(obj, {"date", "windows", "deadline", "resources", "tasks"}, {"buffer"}, "计划")
+    fields(obj, {"date", "windows", "deadline", "resources", "tasks"}, {"buffer"}, "Plan")
     date = obj["date"]
     check(isinstance(date, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date),
-          "date 应为 YYYY-MM-DD")
+          "date must use YYYY-MM-DD")
     try:
         datetime.date.fromisoformat(date)
     except ValueError:
-        raise ValueError("date 不是有效日期") from None
+        raise ValueError("date is not a valid calendar date") from None
     slots = []
-    check(isinstance(obj["windows"], list) and obj["windows"], "windows 不能为空")
+    check(isinstance(obj["windows"], list) and obj["windows"], "windows must not be empty")
     for w in obj["windows"]:
-        check(isinstance(w, list) and len(w) == 2, "每个窗口应为 [开始, 结束]")
+        check(isinstance(w, list) and len(w) == 2, "Each window must be [start, end]")
         start, stop = map(clock, w)
         check(start < stop and (not slots or start > slots[-1]),
-              "窗口必须同日、正向、有序、无重叠")
+              "Windows must be same-day, positive-length, ordered, and non-overlapping")
         slots.extend(range(start, stop))
     end = clock(obj["deadline"])
     capacity = bisect.bisect_left(slots, end)
     reserve = obj.get("buffer", 0)
-    check(capacity > 0, "截止前没有工作时间")
+    check(capacity > 0, "No working time before the deadline")
     check(type(reserve) is int and 0 <= reserve < capacity,
-          f"buffer 应为非负整数且小于截止前的 {capacity} 个工作分钟")
+          f"buffer must be a non-negative integer smaller than the {capacity} working minutes before the deadline")
     limit = capacity - reserve
     pool = names(obj["resources"], "resources")
-    check(isinstance(obj["tasks"], list) and obj["tasks"], "tasks 应为非空数组")
+    check(isinstance(obj["tasks"], list) and obj["tasks"], "tasks must be a non-empty array")
     tasks = {}
     for idx, t in enumerate(obj["tasks"], 1):
         fields(t, {"id", "title", "minutes", "resources"},
-               {"after", "split", "due", "status", "reason"}, f"任务 {idx}")
+               {"after", "split", "due", "status", "reason"}, f"Task {idx}")
         k = t["id"]
         check(isinstance(k, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", k),
-              f"任务 {idx} 的 id 需为字母数字开头的短标识")
-        check(k not in tasks, f"任务 id 重复 {k}")
-        check(word(t["title"]), f"{k} 的 title 无效")
+              f"Task {idx} id must be a short identifier starting with an alphanumeric character")
+        check(k not in tasks, f"Duplicate task id {k}")
+        check(word(t["title"]), f"{k} has an invalid title")
         check(type(t["minutes"]) is int and t["minutes"] > 0,
-              f"{k} 的 minutes 必须是正整数")
+              f"{k} minutes must be a positive integer")
         used = names(t["resources"], f"{k} resources")
-        check(used <= pool, f"{k} 使用未声明资源 {sorted(used - pool)}")
+        check(used <= pool, f"{k} uses undeclared resources {sorted(used - pool)}")
         names(t.get("after", []), f"{k} after", empty=True)
-        check(type(t.get("split", False)) is bool, f"{k} 的 split 必须是布尔值")
+        check(type(t.get("split", False)) is bool, f"{k} split must be a boolean")
         status = t.get("status", "todo")
-        check(status in ("todo", "done", "blocked"), f"{k} 的 status 无效")
+        check(status in ("todo", "done", "blocked"), f"{k} status is invalid")
         if status == "blocked":
-            check(word(t.get("reason")), f"{k} 阻塞时必须给出 reason")
+            check(word(t.get("reason")), f"{k} must provide reason when blocked")
         else:
-            check("reason" not in t, f"{k} 非阻塞任务应去掉 reason")
+            check("reason" not in t, f"{k} non-blocked task must omit reason")
         tasks[k] = dict(t, after=t.get("after", []), status=status,
                         due=clock(t.get("due", obj["deadline"])))
     for k, t in tasks.items():
         for p in t["after"]:
-            check(p in tasks, f"{k} 的前置任务 {p!r} 不存在")
+            check(p in tasks, f"{k} prerequisite {p!r} does not exist")
             check(t["status"] != "done" or tasks[p]["status"] == "done",
-                  f"{k} 标记已完成，但前置 {p} 未完成")
+                  f"{k} is marked done but prerequisite {p} is not done")
     return slots, tasks, capacity, limit
 
 
@@ -132,7 +132,7 @@ def order(tasks, children, rank):
             if degree[c] == 0:
                 heapq.heappush(ready, (rank(c), c))
     left = sorted(k for k in tasks if degree[k])
-    check(not left, f"依赖成环，涉及环或其下游 {left}")
+    check(not left, f"Dependency cycle involving {left}")
     return result
 
 
@@ -144,7 +144,7 @@ def priorities(tasks, slots, limit):
         t = tasks[k]
         if t["status"] == "done":
             continue
-        # 仅考虑依赖的最迟完成时刻，按工作分钟计。
+        # Latest completion permitted by dependencies, measured in working minutes.
         bound = min(limit, bisect.bisect_left(slots, t["due"]))
         longest[k] = t["minutes"]
         for c in sorted(children[k]):
@@ -201,50 +201,50 @@ def schedule(obj):
         parents = [p for p in t["after"] if p in missing]
         if t["status"] == "done":
             finish[k] = 0
-            label.append("已完成，未占时")
+            label.append("Completed; no time used")
         else:
             if t["status"] == "blocked":
-                label.append("外部阻塞 " + safe(t["reason"]))
+                label.append("External block: " + safe(t["reason"]))
             if parents:
-                label.append("等待 " + "、".join(parents))
+                label.append("Waiting for " + ", ".join(parents))
             if not label:
                 start = max((finish[p] for p in t["after"]), default=0)
                 blocks = segments(t, slots, start, busy)
                 if not blocks:
-                    label.append("窗口容量不足" if t.get("split") else "缺连续空档")
+                    label.append("Insufficient window capacity" if t.get("split") else "No contiguous slot")
             if not blocks:
                 missing[k] = True
-                flags.add("未排入")
+                flags.add("unscheduled")
             else:
                 for a, b in blocks:
                     for r in t["resources"]:
                         busy[r].update(range(a, b))
                 finish[k] = blocks[-1][1]
                 if finish[k] > deadline:
-                    label.append("超总截止")
+                    label.append("Past overall deadline")
                 if finish[k] > t["due"] and t["due"] < deadline:
-                    label.append("超任务截止 " + fmt(t["due"]))
+                    label.append("Past task deadline " + fmt(t["due"]))
                 if finish[k] > cutoff and capacity > limit:
-                    label.append("侵入缓冲")
+                    label.append("Uses buffer")
                 flags.update(label)
-        spans = "、".join(f"{fmt(a)}–{fmt(b)}" for a, b in blocks)
-        resources = "、".join(map(safe, t["resources"]))
+        spans = ", ".join(f"{fmt(a)}-{fmt(b)}" for a, b in blocks)
+        resources = ", ".join(map(safe, t["resources"]))
         row = (f"| {k} | {safe(t['title'])} | {resources} | {t['minutes']} | "
-               f"{spans or '—'} | {'，'.join(label) or '已排入'} |")
+               f"{spans or '-'} | {'; '.join(label) or 'Scheduled'} |")
         rows.append((blocks[0][0] if blocks else (-1 if k in finish else 1440), k, row))
     last = max(finish.values(), default=0)
     text = [
-        f"## {obj['date']} 单日排期（当地时间）", "",
-        f"- 截止 {fmt(deadline)}，截止前 {capacity} 个工作分钟，"
-        f"预留 {capacity - limit} 分钟，计划最晚收工 {fmt(cutoff)}。",
-        f"- 剩余依赖链下界 {bound} 分钟（{' → '.join(path) or '无未完任务'}）。"
-        "忽略资源冲突、休息和外部等待。",
-        f"- 状态为{'需调整（' + '、'.join(sorted(flags)) + '）' if flags else '可排'}。"
-        f"排入部分预计结束 {fmt(last) if last else '—'}，未排入 {len(missing)} 项。",
-        "", "| 编号 | 工作 | 资源 | 估时（分） | 计划时段 | 判断 |",
+        f"## {obj['date']} Single-Day Schedule (local time)", "",
+        f"- Deadline {fmt(deadline)}; {capacity} working minutes before deadline; "
+        f"buffer {capacity - limit} minutes; latest planned finish {fmt(cutoff)}.",
+        f"- Remaining dependency-chain lower bound: {bound} minutes "
+        f"({' -> '.join(path) or 'no unfinished tasks'}). Ignores resource contention, breaks, and external waits.",
+        f"- Status: {'needs adjustment (' + ', '.join(sorted(flags)) + ')' if flags else 'schedulable'}. "
+        f"Scheduled work ends {fmt(last) if last else '-'}; {len(missing)} unscheduled.",
+        "", "| ID | Work | Resources | Estimate (min) | Planned Window | Assessment |",
         "|---|---|---|---:|---|---|",
         *(row for _, _, row in sorted(rows)), "",
-        "按约束估排，未创建日历或任务。标为已完成的工作未在此核验。",
+        "Estimate only; no calendar or task was created. Completed work was not verified.",
     ]
     return "\n".join(text), int(bool(flags))
 
@@ -254,19 +254,19 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""样本见 ../assets/plan.json，详情见 ../references/schedule.md（相对本脚本）。
-任务必填 id、title、minutes、resources。可选 after、split、due、status。
-status 默认为 todo。done 已验收。blocked 须给 reason，阻塞沿 after 传播。
-due 为单项 HH:MM 截止。split 默认 false，连续任务不能跨窗口。
-退出 0 可排，1 未排入、阻塞、侵入缓冲或超时，2 输入错误。""")
-    parser.add_argument("input", help="UTF-8 JSON 路径，或 - 从标准输入读取")
+        epilog="""Sample: ../assets/plan.json; details: ../references/schedule.md (relative to this script).
+Required task fields: id, title, minutes, resources. Optional: after, split, due, status.
+status defaults to todo. done means accepted. blocked requires reason and propagates along after.
+due is a per-task HH:MM deadline. split defaults to false; contiguous work cannot cross windows.
+Exit 0: schedulable; 1: unscheduled, blocked, buffer use, or overrun; 2: invalid input.""")
+    parser.add_argument("input", help="UTF-8 JSON path, or - to read standard input")
     args = parser.parse_args()
     try:
         raw = sys.stdin.buffer.read() if args.input == "-" else Path(args.input).read_bytes()
         obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_keys)
         result, code = schedule(obj)
     except (ValueError, OSError, RecursionError) as exc:
-        print(f"输入错误，未排期。{exc}", file=sys.stderr)
+        print(f"Invalid input; nothing scheduled. {exc}", file=sys.stderr)
         return 2
     print(result)
     return code

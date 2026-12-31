@@ -1,50 +1,52 @@
 ---
 name: sugar-go
-description: SUGAR 使用指导。根据用户想得到的结果和已有进展，推荐下一步技能，说明必要的先后关系，并给出可直接使用的请求。
+description: SUGAR usage guide. Recommend the next skill from the user's desired outcome and current progress, explain necessary ordering, and provide a ready-to-send request.
 disable-model-invocation: true
 ---
 
-# 帮用户选下一步
+# Help the User Choose the Next Step
 
-迭代、修订、增强、重构或修复已有 SUGAR 套件技能时，默认以套件级源码为目标。核实源码根的 skills.json、tools/check.py、目标注册项和目录实际指向。项目级用于项目定制，用户级安装副本用于运行验证。用户明确指定的范围优先。找不到唯一源码时先核实 SUGAR_ROOT 或 suite_root，再询问源码位置，不自动改写安装副本。
+Accept requests in the user’s language, including Chinese. Preserve names, quoted text, record IDs and existing project terminology. Respond in that language unless the user asks for a different one.
 
-读用户这句话和前面的讨论，找出三件事：这次希望拿到什么，手上已经有什么，眼下还有哪件事会改变下一步。现成的决定、提示词、spec、工作票、代码差异和审查结论都可以作为起点。用户说“只讨论”“只改提示词”“先审查”时，以这个终点为准。
+When iterating, revising, enhancing, refactoring, or fixing existing SUGAR suite skills, target suite-level source by default. Verify `skills.json`, `tools/check.py`, the target registry entry, and actual directory references at the source root. Project scope is for project customization; personal installed copies are for runtime verification. An explicit scope takes precedence. When source cannot be uniquely identified, check `SUGAR_ROOT` or `suite_root`, then ask for the source location; never rewrite an installed copy automatically.
 
-先用下表定位候选。已安装时读取同级目录 `../<技能名>/SKILL.md`，核实输入和实际交付。仅安装导航时按表推荐，注明所缺技能和安装方式，避免把未安装的入口当作已可调用。只查会改变推荐的项目材料。按用户想拿到的结果选一个首选入口。若只安装了部分套件，先核实候选与必需依赖是否可用；缺少时说明缺项，优先给出可用的等效入口。仅当两种解释会导向不同技能、且上下文无法区分时，问一个具体问题。例如用户只说“帮我看看这个项目”，可以问“你想找模块设计上的问题，还是确认项目里 TODO、ISSUE、ADR 放在哪里？”
+Read the user's message and prior discussion to identify three things: the desired outcome, available material, and the one open issue that would change the next step. Existing decisions, prompts, specs, work tickets, diffs, and review findings are all valid starting points. When the user says "discuss only", "edit only the prompt", or "review first", treat that as the endpoint.
 
-| 用户当前想得到什么 | 推荐与判据 |
+Use the table to locate candidates. When installed, read sibling `../<skill-name>/SKILL.md` to verify inputs and actual deliverables. With only the navigation skill installed, follow the table but name missing skills and how to install them; never present an uninstalled entry as callable. Inspect only project material that could change the recommendation. Choose one primary entry based on the desired outcome. If only part of the suite is installed, verify candidate and required dependencies first; describe gaps and prefer an available equivalent. Ask one concrete question only when two interpretations lead to different skills and context cannot distinguish them. For example, when the user says only "look at this project", ask whether they want module-design issues or the locations of TODO, ISSUE, and ADR records.
+
+| Desired outcome now | Recommendation and criterion |
 |---|---|
-| “追问我，把整套想法问透”，只在对话里讨论 | 用 `$sugar-grill-me` 启动分轮访谈。每轮一起问前置条件已明确的问题，给出建议，等回答后再展开。若只装了 `$sugar-grilling`，可直接用它完成同一访谈。 |
-| 设计其他技能时复用分轮提问规则 | 直接复用 sugar-grilling。它是两个访谈入口共用的追问方法，用户只需启动一次访谈。 |
-| “边问边记”，把项目共识留给后续协作者 | 用 `$sugar-grill-with-docs`，需要 sugar-grilling 和 `$sugar-domain-modeling`。术语确定后更新词表，遇到难逆、缺少上下文难懂且有真实取舍的决定再提议写 ADR。 |
-| 核对已有术语、概念边界或维护 ADR | 用 sugar-domain-modeling，对照项目代码和具体反例澄清定义。只想学习外部专业词时用 sugar-reframe。 |
-| 比较具体选项，做一个取舍 | 用 `$sugar-decide` 比较选项。业务规则未定，即使已经写了很长的提示词，也先讨论会改变方案的问题。 |
-| 核查观点、追溯来源、调研领域、评估可行性或比较方案证据 | 用 `$sugar-research` 给出来源、反证、适用边界与置信程度。只学词用 sugar-reframe，只改提示词用 sugar-sharpen，调查仓库用 sugar-codebase，已有证据要做取舍并留 ADR 用 sugar-decide。 |
-| “用你自己的话说说我想做什么” | 想确认助手是否理解了你的目标和要解决的问题时，用 `$sugar-in-your-own-words`，复述后就停。要改写提示词用 `$sugar-sharpen`，要找专业术语用 `$sugar-reframe`。 |
-| 一条能发给代理的提示词 | 用 `$sugar-sharpen`。目标已知，主要缺原始材料、范围或验证方式。 |
-| 专业词义、出处，或用准确的词重述问题 | 用 `$sugar-reframe`。用户只想学词时，到词义和重述为止。 |
-| 把已谈妥的方案留给实施者 | 用 `$sugar-spec` 整理行为、范围和验收例子。用户要草案时，可显式保留待决项。 |
-| 将已确认 spec 拆成有依赖关系、可独立验收的票 | 用 $sugar-to-tickets 核对覆盖、前置依赖、写入范围和就绪状态；若已授权实施则直接衔接 sugar-implement-spec。 |
-| 完成一个行为或一张票 | 用 `$sugar-implement`。用户专门想针对一个公开行为练习或运行测试先行循环时，直接用 `$sugar-tdd`。 |
-| 交付整份规格，协调多张有依赖的票 | 用 `$sugar-implement-spec`。若用户这次只领其中一张，推荐 sugar-implement。两种实施方式已包含测试先行。 |
-| 判断一份变更是否符合需求和项目标准 | 用 `$sugar-review`。带上比较基线和对应 spec。 |
-| 全量审计项目存量代码质量和规范覆盖 | 用 `$sugar-audit`。按模块列证据和未查项，无需变更基线。 |
-| 调查模块职责、接口和可测试性 | 用 `$sugar-codebase`。从具体结构摩擦或频繁修改的模块切入。 |
-| 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | 用 `$sugar-architecture-ic` 生成可编辑 HTML 和 SVG。 |
-| 编写或整理 Verilog RTL 和自检 testbench 的声明、例化和缩进 | 用 `$sugar-verilog-style` 提供排版规范和只读检查。涉及微架构、功能验证或覆盖率时用 `$sugar-digital-ic`。 |
-| 设计、验证或审查数字 IC RTL、SystemVerilog、SVA 或 UVM | 用 `$sugar-digital-ic` 结合项目规格、接口契约、编码规则、豁免与工具证据进行判断。 |
-| 创建、修订或跨范围迁移技能 | 用 `$sugar-create-skill`。明确要求把对话做成技能时可直接开始；只想找出返工原因时先复盘。 |
-| 核算本机 DSH 用量、Orca 任务和闲置 MCP 工具 | 显式调用 `$sugar-where-is-my-token`，只读统计指定范围。排除密钥、账户账单和配置修改。 |
-| 从一次返工或遗漏中改进工作方式 | 用 `$sugar-refine`。带上本次经过、实际损失和已有证据。 |
-| 了解记录放哪里、临时文件如何隔离或交付后如何清理 | 用 `$sugar-assets` 确定适用约定。实际盘点、迁移或清理交给 sugar-check。 |
-| 盘点项目是否采用 TODO、ISSUE、ADR，或询问目录迁移 | 用 `$sugar-check` 盘点实际入口，确认沿用或迁移，并记录项目选择。 |
+| "Interview me and probe the whole idea"; discussion only | Use `$sugar-grill-me` for round-based interviewing. Ask all questions with settled prerequisites together, give recommendations, and expand only after answers. If only `$sugar-grilling` is installed, run the same interview directly. |
+| Reuse round-based questioning rules when designing another skill | Reuse `sugar-grilling` directly. It is the shared questioning method for both interview entry points and requires only one start. |
+| "Interview and record as we go" to preserve project consensus for collaborators | Use `$sugar-grill-with-docs`, which requires `sugar-grilling` and `$sugar-domain-modeling`. Update the glossary as terms settle; offer an ADR only for a hard-to-reverse decision that is surprising without context and reflects a real trade-off. |
+| Verify existing terminology, concept boundaries, or maintain ADRs | Use `$sugar-domain-modeling` to clarify definitions against code and concrete counterexamples. Use `$sugar-reframe` to learn external technical terms only. |
+| Compare concrete options and make one trade-off | Use `$sugar-decide`. When business rules are unsettled, ask questions that could change the design even if a long prompt already exists. |
+| Verify claims, trace sources, survey a field, assess feasibility, or compare evidence for options | Use `$sugar-research` for sources, counter-evidence, applicability boundaries, and confidence. Use `$sugar-reframe` to learn terms, `$sugar-sharpen` to edit prompts, `$sugar-codebase` to inspect a repository, and `$sugar-decide` to trade off existing evidence and record an ADR. |
+| “Tell me in your own words what I want to achieve” | Use `$sugar-in-your-own-words` when the user wants to check your understanding of their goal and the problem they want to solve. Stop after the restatement. Use `$sugar-sharpen` for a rewritten prompt or `$sugar-reframe` for technical terms. |
+| A prompt ready to send to an agent | Use `$sugar-sharpen`. The goal is known; raw material, scope, or verification is missing. |
+| Technical meanings, sources, or a precise restatement of the problem | Use `$sugar-reframe`. If the user wants vocabulary only, stop at definitions and restatement. |
+| Hand an agreed design to an implementer | Use `$sugar-spec` to consolidate behavior, scope, and acceptance examples. Explicitly retain open items when the user requests a draft. |
+| Split a confirmed spec into tickets with dependencies and independent acceptance | Use `$sugar-to-tickets` to verify coverage, prerequisites, write scope, and readiness; if implementation is authorized, continue directly to `sugar-implement-spec`. |
+| Complete one behavior or ticket | Use `$sugar-implement`. For focused practice or a test-first loop on one public behavior, use `$sugar-tdd` directly. |
+| Deliver a full spec and coordinate multiple dependent tickets | Use `$sugar-implement-spec`. If the user takes only one ticket now, recommend `$sugar-implement`. Both modes include test-first practice. |
+| Judge whether a change meets requirements and project standards | Use `$sugar-review` with a comparison baseline and the matching spec. |
+| Audit existing project-wide quality and standards coverage | Use `$sugar-audit` to report evidence and unchecked areas by module; no change baseline is required. |
+| Investigate module responsibilities, interfaces, and testability | Use `$sugar-codebase`, starting from concrete structural friction or frequently modified modules. |
+| Draw hardware module and port interconnection diagrams for SoC, GPU, or IP | Use `$sugar-architecture-ic` to generate editable HTML and SVG. |
+| Write or format declarations, instantiations, and indentation in Verilog RTL and self-checking testbenches | Use `$sugar-verilog-style` for consistent formatting and read-only checks. For microarchitecture, functional verification, or coverage, use `$sugar-digital-ic`. |
+| Design, verify, or review digital IC RTL, SystemVerilog, SVA, or UVM | Use `$sugar-digital-ic` with the local spec, interface contract, coding rules, waivers, and tool evidence. |
+| Create, revise, or migrate a skill across scopes | Use `$sugar-create-skill`. Start directly when asked to turn a conversation into a skill; run a retrospective first when only finding why rework happened. |
+| Account for local DSH token usage, Orca tasks or idle MCP tools | Explicitly invoke `$sugar-where-is-my-token` for read-only usage tables within the selected scope. Exclude API keys, account billing and changes to agent configuration. |
+| Improve the way of working after rework or an omission | Use `$sugar-refine` with the timeline, actual loss, and existing evidence. |
+| Learn where records live, how temporary files are isolated, or how to clean up after delivery | Use `$sugar-assets` to determine applicable conventions. Delegate actual inventory, migration, or cleanup to `$sugar-check`. |
+| Determine whether a project uses TODO, ISSUE, or ADR records, or ask about migrating directories | Use `$sugar-check` to inventory actual entries, confirm reuse or migration, and record project choices. |
 
-## 怎样给建议
+## How to recommend
 
-先说“建议先用 `$sugar-…`”，用一句话把理由落在用户已有的材料或待解的问题上。单个技能能交付时，推荐到这里即可。需要组合时，对每一步说明“它交出什么、下一步为什么需要这个结果”。尚取决于用户选择的步骤用“如果……”表达。末尾给一条贴合当前任务、可直接发送的首步提示词，并链接推荐依据。咨询的交付到建议为止。
+Lead with "Suggested next step: `$sugar-…`" and justify it in one sentence tied to the user's existing material or open problem. When one skill delivers the result, stop there. For a sequence, explain for each step what it hands off and why the next step needs that result. Express steps that depend on user choice as "If…". End with one ready-to-send first prompt tailored to the current task and link the recommendation basis. Consultation ends at the recommendation.
 
-例如“把升级方案问透，先别写文件”用 sugar-grill-me；“边问边把升级与迁移的区别记下来”用 sugar-grill-with-docs；“核对词表里升级与迁移的定义”用 sugar-domain-modeling；“升级时备份还是拒绝覆盖”用 sugar-decide。用户要求整理规格时，再将确认的行为和待决项交给 sugar-spec。
+For example, "probe the upgrade plan without writing files" uses `$sugar-grill-me`; "probe while recording the distinction between upgrade and migration" uses `$sugar-grill-with-docs`; "verify glossary definitions of upgrade and migration" uses `$sugar-domain-modeling`; "back up or refuse overwrite during upgrade" uses `$sugar-decide`. When the user asks for a spec, pass confirmed behavior and open items to `$sugar-spec`.
 
-讨论可以往返。例如用户说“‘重复’可能有几种专业叫法，弄懂后我想和业务方定规则”，先用 sugar-reframe 分辨概念，再把区分实例交给 sugar-decide。若规则已经定了，用户只是要把它写成请求，直接用 sugar-sharpen。已有规格要求实现并审查时，从相应实施技能开始，拿到实际差异后再用 sugar-review；只有用户还要看模块结构时才接 sugar-codebase。
+Conversation can move back and forth. For example, if the user says "'repetition' may have several technical names, and after learning them I want to define rules with the business side", use `$sugar-reframe` first to separate concepts, then `$sugar-decide` with distinguishing examples. If the rule is already settled and only needs a request, use `$sugar-sharpen` directly. When implementation and review of an existing spec are requested, start with the matching implementation skill, then use `$sugar-review` on the actual diff; continue to `$sugar-codebase` only if the user also wants module structure reviewed.
 
-用户要登记、追踪或查询需求时，推荐 sugar-assets 的 Spec 生命周期约定；需要形成可实施的规格时推荐 sugar-spec。
+For recording, tracking, or querying requirements, recommend the Spec lifecycle guidance in sugar-assets. To prepare an implementation-ready specification, recommend sugar-spec.

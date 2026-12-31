@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "数据通路  /  选择、乘加与寄存",
+  "title": "Datapath  /  Selection, MAC, and Registers",
   "columns": 4,
   "modules": [
     {

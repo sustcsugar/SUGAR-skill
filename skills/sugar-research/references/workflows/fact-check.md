@@ -1,13 +1,13 @@
-# 事实核查
+# Fact Check
 
-保留原句中对象、量词、时间与地域。单项低风险事实直接核对原始记录及例外，给出处和准确措辞。
+Preserve subject, quantifier, time, and geography from the original sentence. For a single low-risk fact, verify the original record and exceptions directly; give source and precise wording.
 
-快速路径只定位一条直接证据。先看标题、机构、版本和正文是否支持量词。字符串直接查找，结构化结果先取正文，摘要只能定位。优先复用已返回内容。目录页换精确词定位原文，访问失败换来源，不能升级为已证实。遇到口径冲突或缺证再局部加查。
+On the fast path, locate one direct piece of evidence. First check whether title, body, version, and text support the quantifier. Search strings directly; for structured results, read the main text first and use abstracts only to locate. Reuse returned content when possible. Replace index pages with exact-term lookup of primary text, and replace failed access with another source; failure to access does not become confirmation. Escalate locally when definitions conflict or evidence is missing.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [多项或需正式判定](../methods/fact-verification.md)
-- [引用链不清](../methods/source-tracing.md)
-- [数值比较](../methods/quantitative.md)
+- [Multiple items or formal verdict](../methods/fact-verification.md)
+- [Unclear citation chain](../methods/source-tracing.md)
+- [Numerical comparison](../methods/quantitative.md)
 
-完成条件：逐项给出核查结果、依据与修正。无法确认的部分说明缺什么。
+Completion: give a verdict, basis, and correction for each item. For claims that cannot be confirmed, state what is missing. Use [fact status](../standards/fact-status.md) when a formal verdict is required, including "Temporarily unverifiable".

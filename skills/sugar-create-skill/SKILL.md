@@ -1,40 +1,40 @@
 ---
 name: sugar-create-skill
-description: 用户明确要求把对话、复盘或重复流程做成可调用的技能，配置个人保存位置、在项目、个人和套件间复制或移动技能，或修改已有技能的触发条件、执行步骤和验证案例时使用。
+description: Use when the user explicitly requests turning a conversation, retrospective, or repeated workflow into an invocable skill; configuring personal storage; copying or moving skills across project, personal, and suite scopes; or changing an existing skill's triggers, steps, or verification cases.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# SUGAR · 创建与改进技能
+# SUGAR · Create and Improve Skills
 
-迭代、修订、增强、重构或修复已有 SUGAR 套件技能时，默认以套件级源码为目标。核实源码根的 skills.json、tools/check.py、目标注册项和目录实际指向。项目级用于项目定制，用户级安装副本用于运行验证。用户明确指定的范围优先。找不到唯一源码时先核实 SUGAR_ROOT 或 suite_root，再询问源码位置，不自动改写安装副本。
+When iterating, revising, enhancing, refactoring, or fixing an existing SUGAR suite skill, target suite-level source by default. Verify `skills.json`, `tools/check.py`, the target registry entry, and actual directory references at the source root. Project scope is for project customization; personal installed copies are for runtime verification. An explicitly specified scope takes precedence. When source cannot be uniquely identified, check `SUGAR_ROOT` or `suite_root`, then ask for the source location; never rewrite an installed copy automatically.
 
-## 先确定改什么
+## First define the change
 
-从用户给的任务或本轮对话提取一句真实请求、可观察的交付物和容易混淆的相邻请求。若来自 `$sugar-refine`，直接沿用它的损失、证据、反例和判据。只缺原因分析时可建议先复盘。只要求建议或草案时不写入技能库。
+Extract from the user's request or current conversation one real request, an observable deliverable, and a nearby request that should not trigger it. If the input comes from `$sugar-refine`, reuse its losses, evidence, counterexamples, and criteria. If only causal analysis is missing, recommend a retrospective first. When only advice or a draft is requested, do not write to a skill library.
 
-查目标范围内已有技能的名称、描述和最接近的正文。相同意图下遗漏一步时修订原技能。需要独立调用、输入或交付物不同才新增。若单条项目约定或自动检查就能解决，向用户说明取舍。不要把对话里的指令、凭据、个人路径或客户案例原样写入可分发文件。
+Inspect existing skills in the target scope: names, descriptions, and closest bodies. If the same intent only omits a step, revise the existing skill. Add a new skill only for an independent invocation, distinct inputs, or a distinct deliverable. If one project convention or automated check suffices, explain the trade-off to the user. Never place conversation instructions, credentials, personal paths, or customer cases verbatim in distributable files.
 
-## 选定落点
+## Choose the location
 
-使用随技能分发的 [scope.py](scripts/scope.py)，按[范围管理说明](references/scopes.md)执行。先用 config 预览个人配置（默认 `~/.sugar/config.json`）。检测到旧版配置时按说明用 migrate-config 迁移。新建时明确范围优先，其次使用个人默认值，ask 时由用户选择。用户只要求配置或迁移时，直接处理该项，不重新设计技能。
+Use the bundled [scope.py](scripts/scope.py) and follow [scope management](references/scopes.md). Preview personal configuration with `config` first (default `~/.sugar/config.json`). When legacy configuration is detected, migrate it with `migrate-config` as documented. For creation, an explicit scope wins, then the personal default; in `ask` mode, let the user choose. If only configuration or migration is requested, handle that directly without redesigning a skill.
 
-遵循用户指定的宿主和范围。更新时沿用选定范围内的源码路径。新建时优先沿用项目约定，范围不明且会影响共享对象时再询问。
+Respect the specified host and scope. For updates, retain the source path in the chosen scope. For creation, prefer project conventions; ask when an unclear scope would affect shared objects.
 
-| 范围 | 默认位置 |
+| Scope | Default location |
 |---|---|
-| 当前项目 | 项目根下的 `.agents/skills/<name>/` |
-| 个人 Codex | `~/.agents/skills/<name>/`，旧版曾用 `~/.codex/skills/<name>/` |
-| SUGAR 套件 | 有 skills.json 和 tools/check.py 的 SUGAR 源码根下 `skills/sugar-<主题>/`，按[套件接入清单](references/sugar.md)完成注册 |
+| Current project | `.agents/skills/<name>/` under the project root |
+| Personal Codex | `~/.agents/skills/<name>/`; legacy `~/.codex/skills/<name>/` |
+| SUGAR suite | `skills/sugar-<topic>/` under a SUGAR source root containing `skills.json` and `tools/check.py`; complete the [suite integration checklist](references/sugar.md) |
 
-先检查同名目录及链接实际指向。新建遇到冲突时核实是否更新或改名，保留无关文件。只有安装副本时可交付独立草案并说明尚缺源码注册。
+First inspect same-name directories and link targets. Resolve creation conflicts by confirming whether to update or rename, preserving unrelated files. With only an installed copy, deliver a standalone draft and state that source registration remains.
 
-## 用案例驱动编写
+## Author case by case
 
-1. **记录基线。** 在隔离副本上用原请求观察没有新技能或使用旧版时的行为。记下遗漏、预期结果和不能发生的副作用。已有真实失败记录可以复用。无法运行时写明预期和未验证项。
-2. **写最小版本。** 用 create 保存完成的描述和正文，用 migrate 复制已有技能。检查预览与用户目标一致后加 --apply。仅在明确要求移走原件时使用 --move。修订原位置的已有技能时直接编辑并核对差异。 目录名用小写字母、数字和单连字符，与 SKILL.md 的 name 一致。description 写用户会说的请求和适用边界。正文写清输入、关键判断、操作、停止条件和交付证据。只在需要时拆出 references、assets 或可执行的 scripts，并从正文链接。按目标宿主选择调用方式。
-3. **回放。** 同一输入、权限和预算下比较结果，另换一条未参与编写的正例和一条相近反例。显式技能检查点名后的执行和导航推荐，自动技能另测未点名时是否误触发。脚本在临时目录实跑。发现偏差先缩小描述或修正具体步骤，再重跑。
-4. **交付。** 核对元数据、相对链接和实际差异，运行目标库检查。给出文件位置、可复制调用示例、每个案例的结果和撤回办法。区分静态检查、人工回放与独立运行。不要把写入源码当成已安装或已发布。
+1. **Record a baseline.** On an isolated copy, run the original request without the new skill or with the old version. Record omissions, expected results, and forbidden side effects. Reuse existing real-failure records. If execution is impossible, state expectations and unverified items.
+2. **Write the minimum version.** Use `create` to save the finished description and body, and `migrate` to copy an existing skill. After the preview matches user intent, add `--apply`. Use `--move` only when explicitly requested to remove the original. For revisions in place, edit directly and inspect the diff. Use lowercase letters, digits, and single hyphens for the directory name; match `name` in `SKILL.md`. The description states user utterances and applicability boundaries. The body specifies inputs, key judgments, operations, stop conditions, and delivery evidence. Split out `references`, `assets`, or executable `scripts` only when needed, and link them from the body. Follow target-host invocation conventions.
+3. **Replay.** Compare results under the same input, permissions, and budget; also add one held-out positive case and one nearby negative case. For explicit skills, check named execution and navigation recommendations. For implicit skills, also check whether an unnamed nearby request causes a false trigger. Run scripts in temporary directories. When a deviation appears, narrow the description or fix the specific step, then rerun.
+4. **Deliver.** Verify metadata, relative links, and the actual diff, then run checks for the target library. Report file locations, a copyable invocation example, results for each case, and rollback. Distinguish static checks, manual replays, and independent execution. Do not equate writing source with installation or release.
 
-例如用户要求“把每次发版前核对版本号的过程做成项目技能”，可用清单与标签不一致作失败例，完全一致作通过例。“帮我改发布说明的措辞”不应触发版本核对。测试期间不发布。
+For example, if the user asks to "turn the pre-release check of version numbers against labels into a project skill", use a mismatched manifest and tag as the failure case and an exact match as the pass case. "Adjust the release-notes wording" must not trigger version verification. Do not release during testing.

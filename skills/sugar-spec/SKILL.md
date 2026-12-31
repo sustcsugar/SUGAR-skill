@@ -1,15 +1,15 @@
 ---
 name: sugar-spec
-description: 将已讨论的需求、决定和验收例子整理为可交接的规格。
+description: Consolidate discussed requirements, decisions, and acceptance examples into a handoff-ready spec.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 
-# 形成 spec
+# Form a Spec
 
-收集当前讨论、项目术语表和相关 ADR，保留用户确认的行为与非目标。从[规格模板](../sugar-assets/assets/spec.md)起草，给可回指的需求取稳定编号，用一个具体例子说明从哪个公开接口能观察到怎样的结果。
+Collect the current discussion, project glossary, and relevant ADRs, preserving user-confirmed behavior and non-goals. Draft from the [spec template](../sugar-assets/assets/spec.md). Give referenceable requirements stable IDs and use a concrete example to show which public interface yields which observable outcome.
 
-区分已确定的约定、仍可选的实现细节和会阻塞实施的未知。用户明确要草案时可以留待决项。将规格写入项目既有目录，缺省为 `docs/specs/`；把相关 ADR 链回受影响条款。交付 spec 和待确认项。
+Separate settled agreements, optional implementation details, and unknowns that block implementation. When the user explicitly requests a draft, open items may remain. Write the spec into the project's existing directory, defaulting to `docs/specs/`, and link relevant ADRs back to affected clauses. Deliver the spec and open items.
 
-从登记草稿渐进扩展时，按 [Spec 生命周期](../sugar-assets/references/spec-lifecycle.md)复用编号、保留原始诉求与关键变更，并逐项交付去向。
+Expand an intake draft using the [Spec lifecycle](../sugar-assets/references/spec-lifecycle.md). Keep the ID, original request, and key changes, and report the disposition of each item.

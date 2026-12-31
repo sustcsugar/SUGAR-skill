@@ -1,9 +1,9 @@
-# 决策与领域
+# Decisions and Domains
 
-先从触发场景→事件→对象和身份→状态转换→禁止状态→对外承诺画一条路径。用两个边界案例校对同名词，查代码与文档冲突。项目唯一 GLOSSARY.md 只收稳定定义、别名、范围、易混点和来源。计划归 TODO。
+First trace one path: triggering scenario → event → object and identity → state transition → forbidden state → external promise. Check same-name terms with two boundary cases and compare code against documentation for conflicts. The single project `GLOSSARY.md` contains only stable definitions, aliases, scope, confusables, and sources. Plans belong in TODOs.
 
-把待决项连为依赖树。先自查事实。前提已定的独立取舍可以合并问。后一个依赖前一个时先问上游。给建议、代价、替代和不回答时能继续的范围。不要让无回复代替许可。保留“已确认、假设、风险、下一问”。
+Arrange pending items as a dependency tree. Verify facts yourself first. Ask independent trade-offs with settled prerequisites together; when one depends on another, ask the upstream item first. State a recommendation, cost, alternative, and the scope that can proceed without an answer. Never treat silence as consent. Track "confirmed, assumptions, risks, next question".
 
-比较现状与最小可行变化。先检查必须满足的约束，未知单列。只比较同口径的剩余方案。说明最可能让排序反转的事实。证据不足时，改为可撤销的试验、等待有明确来源的输入或停止。
+Compare the status quo with the smallest viable change. Check mandatory constraints first and list unknowns separately. Compare only remaining options on the same basis. State the fact most likely to reverse the ranking. With insufficient evidence, switch to a reversible experiment, wait for input with a clear source, or stop.
 
-记录选择、理由、依据、决定者、状态和重开条件。改变代价高、存在真实备选且未来难理解的决定用 [ADR](../../sugar-assets/assets/decision.md)。其他取舍在相关 TODO 或 SPEC 条目中记录。提案不当作已同意。新决策替代旧决策时保留旧记录和指向，检查受影响的规格条款、待办和验收证据。
+Record the choice, rationale, evidence, decision owner, status, and reopen conditions. Use an [ADR](../../sugar-assets/assets/decision.md) for costly-to-reverse decisions with real alternatives that would otherwise be hard to understand. Record other trade-offs in the relevant TODO or SPEC item. Treat proposals as unapproved. When a new decision supersedes an old one, retain the old record and link, then check affected spec clauses, TODOs, and acceptance evidence.

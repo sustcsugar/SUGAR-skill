@@ -1,7 +1,7 @@
-# 主张拆解
+# Claim Decomposition
 
-多个断言、预测和建议混在一起时使用。已有足够依据时复用原结果。
+Use when assertions, forecasts, and recommendations are mixed together. Reuse existing results when support is sufficient.
 
-按能独立判真假的粒度编号。分开客观记录、测量数据、解释、推论、因果、未证假设、预测、价值判断、行动建议和隐含条件。保留量词与否定，区分作者和转述者。开放问题改列子问题，避免凭空构造立场。
+Number claims at the finest granularity that can be judged true or false independently. Separate observations, measurements, interpretations, inferences, causal claims, unproven assumptions, forecasts, value judgments, recommendations, and implicit conditions. Preserve quantifiers and negation; distinguish author claims from relayed claims. Convert open questions into subquestions; do not invent positions.
 
-按推翻后影响排序，标出依赖和验证方式。需留档用[主张表](../../assets/claim-table.md)。
+Rank by impact if overturned and mark dependencies and verification methods. For records, use the [claim table](../../assets/claim-table.md).

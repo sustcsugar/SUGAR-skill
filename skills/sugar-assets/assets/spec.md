@@ -1,33 +1,33 @@
-# 规格 ·〈要交付的能力〉
+# Spec · <Capability to deliver>
 
-按 [Spec 生命周期](../references/spec-lifecycle.md)查询和复用编号。登记初稿保留工具生成的元数据和原始诉求摘要即可，以下章节按需扩展。
+Use the [Spec lifecycle](../references/spec-lifecycle.md) to look up and reuse IDs. An intake draft needs the generated metadata and a summary of the original request. Add the remaining sections as needed.
 
-## 原始诉求摘要
+## Original request summary
 
-## 关键变更
+## Key changes
 
-记录日期、确认的变化、原因及受影响条款。
+Record the date, confirmed change, reason, and affected clauses.
 
-## 问题与目标
+## Problem and goal
 
-谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。
+Who encounters what problem in which context? What becomes possible after delivery? List in-scope and explicitly excluded items.
 
-## 约定的行为
+## Agreed behavior
 
-| 编号 | 情境、动作与期望结果 | 决策依据 |
+| ID | Context, action, and expected outcome | Decision basis |
 |---|---|---|
 | REQ-01 | | |
 
-## 验收与测试
+## Acceptance and testing
 
-| 编号 | 关联条款 | 从哪个公开入口验证 | 可观察的通过条件 |
+| ID | Related clause | Public entry for verification | Observable pass condition |
 |---|---|---|---|
 | AC-01 | REQ-01 | | |
 
-## 实施交接
+## Implementation handoff
 
-链接所用的术语、ADR、已知问题及已有工作票。记录尚待确认的选择、受影响条款与依赖。新发现改变预期行为时，回到讨论确认后更新这份 spec。
+Link relevant terms, ADRs, known issues, and existing work tickets. Record open choices, affected clauses, and dependencies. When new findings change expected behavior, return to discussion, confirm, and update this spec.
 
-## 验收结果
+## Acceptance results
 
-按 AC 编号记录验收结论和证据位置，关闭时填入元数据 acceptance。
+Record results and evidence locations by AC ID. Fill in the acceptance metadata field when closing the Spec.

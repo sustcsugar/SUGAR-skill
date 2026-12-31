@@ -155,7 +155,7 @@ export function resolveDesign(s){
       function insert(siblings){
         if(g.members.every(id=>siblings.some(n=>n.id===id))){
           const children=g.members.map(id=>siblings.find(n=>n.id===id))
-          return {found:true,items:[...siblings.filter(n=>!g.members.includes(n.id)),{id:g.id,label:g.label+' · 展示',type:'group',modules:children}]}
+          return {found:true,items:[...siblings.filter(n=>!g.members.includes(n.id)),{id:g.id,label:g.label+' · Display',type:'group',modules:children}]}
         }
         for(const parent of siblings.filter(n=>n.modules)){
           const nested=insert(parent.modules)
@@ -164,7 +164,7 @@ export function resolveDesign(s){
         return {found:false,items:siblings}
       }
       const outcome=insert(result)
-      if(!outcome.found)throw Error('展示分组必须属于同一父区域 '+g.id)
+      if(!outcome.found)throw Error('Display group must belong to the same parent area '+g.id)
       result=outcome.items
     }
     return result

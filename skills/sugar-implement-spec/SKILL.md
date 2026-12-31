@@ -1,18 +1,18 @@
 ---
 name: sugar-implement-spec
-description: 按依赖次序实施整份 spec，把各张工作票集成并逐项验收。
+description: Implement an entire spec in dependency order, integrating work tickets and verifying each acceptance item.
 disable-model-invocation: true
 ---
 
 Call the Skill tool for "sugar-assets".
 Call the Skill tool for "sugar-to-tickets".
 
-# 实施整份 spec
+# Implement a Full Spec
 
-从已确认的 spec 和项目待办入口开始。先用 sugar-to-tickets 补齐、核对、排列工作票并取得就绪集合。按项目设置更新工作票；采用默认布局时，用共享的 [TODO 模板](../sugar-assets/assets/todo.md) 更新索引和同号详情。把需求对应到可验收的工作票，记录前置票、写入范围和完成条件。缺票时先补齐最薄的一条端到端行为。遇到依赖环，回到尚未确定的接口或决定。
+Start from the confirmed spec and the project's TODO entry. Use `sugar-to-tickets` first to complete, verify, and order work tickets and obtain the ready set. Update tickets per project settings; with the default layout, update the index and same-number detail using the shared [TODO template](../sugar-assets/assets/todo.md). Map requirements to independently acceptable tickets, recording prerequisites, write scope, and completion criteria. When a ticket is missing, first add the thinnest end-to-end behavior. On a dependency cycle, return to the unsettled interface or decision.
 
-按依赖选择就绪票，逐票交给 `$sugar-implement`，每票按 `$sugar-tdd` 测试先行。写入范围独立且宿主支持时可并行，否则顺序推进。在同一集成结果上重跑测试，逐条核对 spec 并更新票的状态，将整份变更交给 `$sugar-review`。
+Select ready tickets by dependency and delegate each to `$sugar-implement`, with `$sugar-tdd` test-first practice. Run in parallel only when write scopes are independent and the host supports it; otherwise proceed sequentially. Rerun tests on the same integrated result, verify the spec item by item, update ticket status, and send the full change to `$sugar-review`.
 
-用户已授权实施时，准备和拆票完成后立即实施首个就绪票，持续到集成验收及审查完成。只有实际阻塞、用户暂停或必要决策时才停下，报告具体原因和已完成证据。若一票阻塞，继续独立就绪票。
+When implementation is authorized, begin the first ready ticket immediately after preparation and ticket splitting, continuing through integrated acceptance and review. Stop only for a real blocker, user pause, or necessary decision; report the specific reason and completed evidence. If one ticket is blocked, continue with independent ready tickets.
 
-移交和交付时按 sugar-assets 逐项列 Spec、Task 和未写项；规格关闭以验收证据为准。
+At handoff and delivery, follow sugar-assets to account for each Spec, Task, and unrecorded item. Close a Spec when acceptance evidence is available.

@@ -1,7 +1,7 @@
-# 因果识别
+# Causal Identification
 
-声称某因素导致结果时使用。已有足够依据时复用原结果。
+Use when claiming that a factor causes an outcome. Reuse existing results when support is sufficient.
 
-定义暴露、结果、时间顺序、对照和反事实。必要时画 X←Z→Y 与 X→M→Y，区分混杂、中介、选择和测量误差。检查反向因果、共同趋势、基础概率与替代因素。看实验随机化和失访，或自然实验的识别假设、对照可比性及稳健性。机制合理本身不能确认因果。
+Define exposure, outcome, temporal order, comparison, and counterfactual. When needed, draw X <- Z -> Y and X -> M -> Y to distinguish confounding, mediation, selection, and measurement error. Check reverse causality, common trends, base rates, and alternatives. Examine randomization and attrition in experiments, or identification assumptions, comparability, and robustness in natural experiments. A plausible mechanism alone does not establish causation.
 
-区分共同变化、统计相关、合理机制、初步因果证据、较强因果证据、限定条件下可靠因果。分别说明必要、充分、促进或背景作用及无法排除的解释。
+Distinguish co-movement, statistical correlation, plausible mechanism, preliminary causal evidence, stronger causal evidence, and reliable causation under specified conditions. State necessary, sufficient, enabling, or contextual roles separately, and note explanations that cannot be ruled out.

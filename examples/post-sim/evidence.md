@@ -1,74 +1,74 @@
-# 排期自审记录
+# Schedule Self-Review Record
 
 Python 3.15.2 · SUGAR 1.0.0 · Asia/Shanghai · 2026-12-15
 
-原始样例 SHA-256 `59e7f613a724af689382c9f6e262ecc3b62cd4c97f41c6832cc4f332efa687b3`。各 JSON 为静态情景输入，均未执行表内任务。工作单是唯一进度记录。
+Source sample SHA-256 `ad6fc5266d095eead2ba50732c1def07798ac135b6aeb54a370638b234e0ed04`. Each JSON is a static scenario input; no task in the tables was executed. This worksheet is the sole progress record.
 
-# 现状，原任务及依赖保持不变
+# Current State; Original Tasks and Dependencies Unchanged
 
-在本目录运行 `python3 -B ../../skills/sugar-implement/scripts/plan.py blocked.json`，预期与实测退出码均为 1。
+Run `python3 -B ../../skills/sugar-implement/scripts/plan.py blocked.json` in this directory. Expected and actual exit code: 1.
 
-## 2026-12-16 单日排期（当地时间）
+## 2026-12-16 Single-Day Schedule (local time)
 
-- 截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。
-- 剩余依赖链下界 205 分钟（T-1 → T-2 → T-5 → T-6）。忽略资源冲突、休息和外部等待。
-- 状态为需调整（未排入）。排入部分预计结束 11:35，未排入 3 项。
+- Deadline 15:45; 285 working minutes before deadline; buffer 30 minutes; latest planned finish 15:15.
+- Remaining dependency-chain lower bound: 205 minutes (T-1 -> T-2 -> T-5 -> T-6). Ignores resource contention, breaks, and external waits.
+- Status: needs adjustment (unscheduled). Scheduled work ends 11:35; 3 unscheduled.
 
-| 编号 | 工作 | 资源 | 估时（分） | 计划时段 | 判断 |
+| ID | Work | Resources | Estimate (min) | Planned Window | Assessment |
 |---|---|---|---:|---|---|
-| T-1 | 固定版本、角点、种子和复现命令 | 工程师 | 20 | 09:30–09:50 | 已排入 |
-| T-3 | 只读核对约束与延迟标注报告 | 分析代理 | 55 | 09:50–10:45 | 已排入 |
-| T-4 | 只读比对历史通过和失败日志 | 分析代理 | 50 | 10:45–11:35 | 已排入 |
-| T-2 | 单种子重放并保留日志与波形 | 仿真器 | 95 | — | 外部阻塞 尚未取得仿真器许可，12 月 16 日 11:00 用户复查，时间不等于获准 |
-| T-5 | 对齐首处分歧，记录反证和缺口 | 工程师、分析代理 | 50 | — | 等待 T-2 |
-| T-6 | 复核证据并交接下一项实验 | 工程师 | 40 | — | 等待 T-5 |
+| T-1 | Pin version, corners, seed, and reproduction command | Engineer | 20 | 09:30-09:50 | Scheduled |
+| T-3 | Read-only check of constraints and annotated delay report | Analysis Agent | 55 | 09:50-10:45 | Scheduled |
+| T-4 | Read-only diff of historical pass/fail logs | Analysis Agent | 50 | 10:45-11:35 | Scheduled |
+| T-2 | Replay one seed and retain logs and waveforms | Simulator | 95 | - | External block: Simulator access not yet granted; user rechecks on December 16 at 11:00; a recheck time is not authorization |
+| T-5 | Align first divergence and record counterevidence and gaps | Engineer, Analysis Agent | 50 | - | Waiting for T-2 |
+| T-6 | Review evidence and hand off next experiment | Engineer | 40 | - | Waiting for T-5 |
 
-按约束估排，未创建日历或任务。标为已完成的工作未在此核验。
+Estimate only; no calendar or task was created. Completed work was not verified.
 
-# 假设 11:00 取得许可，T-0 仅模拟此前不可用
+# Counterfactual: Access Granted at 11:00; T-0 Represents Prior Unavailability
 
-在本目录运行 `python3 -B ../../skills/sugar-implement/scripts/plan.py at-1100.json`，预期与实测退出码均为 1。
+Run `python3 -B ../../skills/sugar-implement/scripts/plan.py at-1100.json` in this directory. Expected and actual exit code: 1.
 
-## 2026-12-16 单日排期（当地时间）
+## 2026-12-16 Single-Day Schedule (local time)
 
-- 截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。
-- 剩余依赖链下界 275 分钟（T-0 → T-2 → T-5 → T-6）。忽略资源冲突、休息和外部等待。
-- 状态为需调整（未排入）。排入部分预计结束 15:05，未排入 2 项。
+- Deadline 15:45; 285 working minutes before deadline; buffer 30 minutes; latest planned finish 15:15.
+- Remaining dependency-chain lower bound: 275 minutes (T-0 -> T-2 -> T-5 -> T-6). Ignores resource contention, breaks, and external waits.
+- Status: needs adjustment (unscheduled). Scheduled work ends 15:05; 2 unscheduled.
 
-| 编号 | 工作 | 资源 | 估时（分） | 计划时段 | 判断 |
+| ID | Work | Resources | Estimate (min) | Planned Window | Assessment |
 |---|---|---|---:|---|---|
-| T-0 | 许可待查时段占位（非实际作业） | 仿真器 | 90 | 09:30–11:00 | 已排入 |
-| T-1 | 固定版本、角点、种子和复现命令 | 工程师 | 20 | 09:30–09:50 | 已排入 |
-| T-3 | 只读核对约束与延迟标注报告 | 分析代理 | 55 | 09:50–10:45 | 已排入 |
-| T-4 | 只读比对历史通过和失败日志 | 分析代理 | 50 | 10:45–11:35 | 已排入 |
-| T-2 | 单种子重放并保留日志与波形 | 仿真器 | 95 | 13:30–15:05 | 已排入 |
-| T-5 | 对齐首处分歧，记录反证和缺口 | 工程师、分析代理 | 50 | — | 窗口容量不足 |
-| T-6 | 复核证据并交接下一项实验 | 工程师 | 40 | — | 等待 T-5 |
+| T-0 | License-check placeholder \(not actual work\) | Simulator | 90 | 09:30-11:00 | Scheduled |
+| T-1 | Pin version, corners, seed, and reproduction command | Engineer | 20 | 09:30-09:50 | Scheduled |
+| T-3 | Read-only check of constraints and annotated delay report | Analysis Agent | 55 | 09:50-10:45 | Scheduled |
+| T-4 | Read-only diff of historical pass/fail logs | Analysis Agent | 50 | 10:45-11:35 | Scheduled |
+| T-2 | Replay one seed and retain logs and waveforms | Simulator | 95 | 13:30-15:05 | Scheduled |
+| T-5 | Align first divergence and record counterevidence and gaps | Engineer, Analysis Agent | 50 | - | Insufficient window capacity |
+| T-6 | Review evidence and hand off next experiment | Engineer | 40 | - | Waiting for T-5 |
 
-按约束估排，未创建日历或任务。标为已完成的工作未在此核验。
+Estimate only; no calendar or task was created. Completed work was not verified.
 
-# 建议采用的离线分支，未替代原验收
+# Recommended Offline Branch; Does Not Replace Original Acceptance
 
-在本目录运行 `python3 -B ../../skills/sugar-implement/scripts/plan.py offline.json`，预期与实测退出码均为 0。
+Run `python3 -B ../../skills/sugar-implement/scripts/plan.py offline.json` in this directory. Expected and actual exit code: 0.
 
-## 2026-12-16 单日排期（当地时间）
+## 2026-12-16 Single-Day Schedule (local time)
 
-- 截止 15:45，截止前 285 个工作分钟，预留 30 分钟，计划最晚收工 15:15。
-- 剩余依赖链下界 165 分钟（T-1 → T-3 → T-7 → T-8）。忽略资源冲突、休息和外部等待。
-- 状态为可排。排入部分预计结束 14:35，未排入 0 项。
+- Deadline 15:45; 285 working minutes before deadline; buffer 30 minutes; latest planned finish 15:15.
+- Remaining dependency-chain lower bound: 165 minutes (T-1 -> T-3 -> T-7 -> T-8). Ignores resource contention, breaks, and external waits.
+- Status: schedulable. Scheduled work ends 14:35; 0 unscheduled.
 
-| 编号 | 工作 | 资源 | 估时（分） | 计划时段 | 判断 |
+| ID | Work | Resources | Estimate (min) | Planned Window | Assessment |
 |---|---|---|---:|---|---|
-| T-1 | 固定版本、角点、种子和复现命令 | 工程师 | 20 | 09:30–09:50 | 已排入 |
-| T-3 | 只读核对约束与延迟标注报告 | 分析代理 | 55 | 09:50–10:45 | 已排入 |
-| T-4 | 只读比对历史通过和失败日志 | 分析代理 | 50 | 10:45–11:35 | 已排入 |
-| T-7 | 离线比对并记录证据上限、反证和缺口 | 工程师、分析代理 | 50 | 11:35–12:00、13:30–13:55 | 已排入 |
-| T-8 | 复核离线简报和重放请求，交用户 | 工程师 | 40 | 13:55–14:35 | 已排入 |
+| T-1 | Pin version, corners, seed, and reproduction command | Engineer | 20 | 09:30-09:50 | Scheduled |
+| T-3 | Read-only check of constraints and annotated delay report | Analysis Agent | 55 | 09:50-10:45 | Scheduled |
+| T-4 | Read-only diff of historical pass/fail logs | Analysis Agent | 50 | 10:45-11:35 | Scheduled |
+| T-7 | Offline comparison: record evidence ceiling, counterevidence, and gaps | Engineer, Analysis Agent | 50 | 11:35-12:00, 13:30-13:55 | Scheduled |
+| T-8 | Review offline brief and replay request for user handoff | Engineer | 40 | 13:55-14:35 | Scheduled |
 
-按约束估排，未创建日历或任务。标为已完成的工作未在此核验。
+Estimate only; no calendar or task was created. Completed work was not verified.
 
-# 人工复核
+# Manual Review
 
-T-2 需一个连续 95 分钟窗口，上午最晚 10:25 开机。若 11:00 取得许可，上午只剩 60 分钟，故最早 13:30 开始，15:05 结束。T-5、T-6 还需 50 + 40 = 90 分钟。距计划收工剩 10 分钟，缺 80 分钟。距硬截止剩 40 分钟，仍缺 50 分钟。补齐须另开可用窗口。
+T-2 requires a contiguous 95-minute window; the latest morning start is 10:25. With access at 11:00, only 60 morning minutes remain, so the earliest run is 13:30-15:05. T-5 and T-6 require another 50 + 40 = 90 minutes. Only 10 minutes remain before the planned 15:15 closeout, a shortfall of 80 minutes; 40 minutes remain before the hard deadline, still a shortfall of 50 minutes. Additional available windows are required.
 
-离线分支下分析代理独占 T-3、T-4，再与工程师同步做 T-7。20 + 55 + 50 + 50 + 40 = 215 分钟。上午 150 分钟、下午 65 分钟，故 14:35 收口。另有 40 分钟余量，再保留末尾 30 分钟。许可复查由用户负责，不占用分析代理。
+In the offline branch, the Analysis Agent owns T-3 and T-4 exclusively, then joins the engineer for T-7. 20 + 55 + 50 + 50 + 40 = 215 minutes. Morning provides 150 minutes and afternoon 65 minutes, so closeout is 14:35. A further 40 minutes remain, with the final 30 minutes reserved. The user owns the access recheck and does not consume Analysis Agent time.

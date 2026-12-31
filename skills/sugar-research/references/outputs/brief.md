@@ -1,3 +1,3 @@
-# 简明结论
+# Brief Conclusion
 
-第一句回答，接最有力证据及定位、可信程度、最大不确定性和必要行动。限制必须随结论出现。即使只给一句，也避免绝对化。
+Answer in the first sentence, followed by the strongest evidence and locator, confidence, largest uncertainty, and required action. State limitations alongside the conclusion. Even in one sentence, avoid absolutes.

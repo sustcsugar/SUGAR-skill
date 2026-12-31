@@ -1,9 +1,9 @@
-# 项目环境与外部操作
+# Project Environment and External Actions
 
-先读取项目说明、.sugar/project.md 与当前宿主可用技能，确认记录系统、权限、目录和工具入口。平台专属命令由对应技能或项目配置提供。
+Read project instructions, `.sugar/project.md`, and available host skills first. Confirm the record system, authority, directories, and tool entry points. Platform-specific commands come from the relevant skill or project configuration.
 
-外部写入须在用户授权范围内，核对账户、对象、稳定标识和预期变化。先查重，再执行最小变更，保存返回标识并回读结果。请求超时先检查实际状态，部分成功只补未完成步骤。
+Keep external writes within user authorization. Verify account, target, stable identifier, and expected change. Deduplicate first, apply the minimum change, save returned identifiers, and read back the result. On timeout, check actual state first; after partial success, complete only missing steps.
 
-项目状态由 SPEC、TODO、ISSUE、ADR 和唯一 GLOSSARY.md 或项目已确认的等效系统维护。知识材料与文献引用遵循项目约定，原始日志按任务保存。跨工具传递使用可追溯的原件定位与验证结果。
+Project state uses SPEC, TODO, ISSUE, ADR, and one `GLOSSARY.md`, or a confirmed project equivalent. Knowledge material and citations follow project conventions; retain raw logs per task. Cross-tool handoffs use traceable original locations and verification results.
 
-缺少所需集成时报告可执行范围与受阻步骤。跨会话恢复前重新核对环境、版本、权限与正在运行的任务。
+If a required integration is unavailable, report executable scope and blocked steps. Before resuming across sessions, recheck environment, version, authority, and active jobs.

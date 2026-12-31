@@ -1,7 +1,7 @@
-# 工程与芯片
+# Engineering and Semiconductors
 
-锁定规范版本、器件型号、工艺、工作负载及测试环境，查规格、协议、勘误和独立实测。
+Pin specification version, device model, process, workload, and test environment. Check specifications, protocols, errata, and independent measurements.
 
-分理论上限与实测。总线每拍一次传输的字节率上限为位宽÷8×频率，另查有效拍占比、突发长度、并发、仲裁、背压和下游瓶颈。比较功耗、性能、面积、时序、延迟、成本与可靠性。
+Separate theoretical limits from measurements. For one transfer per beat on a bus, the byte-rate ceiling is bus width / 8 x frequency; also check effective beat utilization, burst length, concurrency, arbitration, backpressure, and downstream bottlenecks. Compare power, performance, area, timing, latency, cost, and reliability.
 
-列典型及最坏工况、可复现刺激、计数器与验收阈值。分开仿真、原型和量产证据。
+List typical and worst-case conditions, reproducible stimuli, counters, and acceptance thresholds. Separate simulation, prototype, and production evidence.

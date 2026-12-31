@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "时钟通路  /  门控与分频",
+  "title": "Clock Path  /  Gating and Division",
   "columns": 5,
   "modules": [
     {

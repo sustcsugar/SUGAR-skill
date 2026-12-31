@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>芯片架构图</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip Architecture Diagram</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:14px "Segoe UI","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;height:100dvh;color:var(--ink);background:var(--bg)}
@@ -9,6 +9,10 @@ header,aside,footer{padding:14px 22px;border-bottom:1px solid var(--rule)}
 strong{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:.4px}
 .logo{display:grid;place-items:center;width:30px;height:30px;background:#2461dc;color:white;border-radius:7px}
 nav{margin-left:auto}
+@media(min-width:741px){
+  header nav{min-width:0;flex:1;justify-content:flex-end;gap:6px}
+  header nav :is(button,select){padding-inline:7px}
+}
 button,input,select{font:inherit;color:inherit;background:var(--bg);padding:7px 11px;border-radius:6px;border:1px solid var(--rule)}
 button,select{cursor:pointer}
 button:hover,select:hover{border-color:#5386eb}
@@ -73,7 +77,6 @@ body.preview #stage [data-id]>rect{pointer-events:none}
   #proof{padding:6px 8px;font-size:12px}
   #shelf{width:min(48vw,205px)}
   #instancePanel{min-width:0}
-  nav details[open]>div{position:fixed!important;right:8px!important;top:55px!important}
 }
 
 #exportButton::after,#viewMenuButton::after{content:"";display:inline-block;margin:0 1px 3px 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:2.5px;transform:rotate(45deg)}
@@ -89,58 +92,58 @@ body.preview #stage [data-id]>rect{pointer-events:none}
 #expandArea{color:#a14419;border-color:#d5a68c}
 @media print{#exportMenu,#viewMenu{display:none!important}}
 </style><style id="pageSize"></style>
-<header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>芯片架构图 <small id="access"></small></strong>
-<nav><label><input id="allowHierarchy" type="checkbox" checked>层级交互</label><label><input id="allowInstances" type="checkbox" checked>实例切换</label><span id="saveState" aria-live="polite" hidden>已保存</span><button id="viewMenuButton" popovertarget="viewMenu" aria-controls="viewMenu">视图 · Overview</button><div id="viewMenu" popover role="group" aria-label="视图管理"><label for="viewSelect">当前视图</label><select id="viewSelect" aria-label="视图"><option>Overview</option></select><button id="newView">新建视图</button><button id="copyView">复制视图</button><button id="deleteView">删除视图</button><button id="importLegacy">导入旧图</button><input id="legacyFile" type="file" accept=".json,.html" hidden></div><select id="layoutSelect" aria-label="布局"><option value="">当前布局</option><option value="grid">网格</option><option value="pipeline">流水线</option><option value="hierarchy">层次</option><option value="array">阵列</option><option value="bus">总线</option><option value="panel">Panel 分区</option></select><select id="theme" aria-label="主题"><option value="paper">浅色</option><option value="night">深色</option><option value="mono">单色主题</option><option value="academic">学术</option><option value="manual">芯片手册</option><option value="custom" hidden>自定义</option></select>
-<select id="colorMode" aria-label="颜色输出"><option value="color">彩色</option><option value="grayscale">灰度</option><option value="bw">纯黑白</option></select>
-<button id="branches" hidden popovertarget="branchPanel">层级</button><button id="groups" hidden>实例</button><button id="proofToggle">印刷预览</button><button id="quality">质量检查</button>
-<button id="edit">编辑布局</button><button class="primary" id="exportButton" popovertarget="exportMenu" aria-controls="exportMenu">导出</button>
-<div id="exportMenu" popover role="group" aria-label="导出选项"><button id="vector">SVG</button><button id="pdf" title="在打印对话框中选择另存为 PDF">PDF</button><button id="raster">PNG×2</button><button id="json">保存 IR</button><button id="snapshot">导出只读页</button><button id="save">另存 HTML</button></div></nav></header>
+<header><strong><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4H16V16H4Z M8 8H12V12H8Z M7 1V4 M13 1V4 M7 16V19 M13 16V19 M1 7H4 M1 13H4 M16 7H19 M16 13H19"/></svg></span>IC Diagram <small id="access"></small></strong>
+<nav><label title="Allow hierarchy interaction"><input id="allowHierarchy" type="checkbox" checked>Drill down</label><label title="Allow instance switching"><input id="allowInstances" type="checkbox" checked>Switch instances</label><span id="saveState" aria-live="polite" hidden>Saved</span><button id="viewMenuButton" popovertarget="viewMenu" aria-controls="viewMenu">View · Overview</button><div id="viewMenu" popover role="group" aria-label="View Management"><label for="viewSelect">Current View</label><select id="viewSelect" aria-label="View"><option>Overview</option></select><button id="newView">New View</button><button id="copyView">Copy View</button><button id="deleteView">Delete View</button><button id="importLegacy">Import Legacy Drawing</button><input id="legacyFile" type="file" accept=".json,.html" hidden></div><select id="layoutSelect" aria-label="Layout"><option value="">As drawn</option><option value="grid">Grid</option><option value="pipeline">Pipeline</option><option value="hierarchy">Hierarchy</option><option value="array">Array</option><option value="bus">Bus</option><option value="panel">Panel Layout</option></select><select id="theme" aria-label="Theme"><option value="paper">Light</option><option value="night">Dark</option><option value="mono">Monochrome</option><option value="academic">Academic</option><option value="manual">Datasheet</option><option value="custom" hidden>Custom</option></select>
+<select id="colorMode" aria-label="Color Output"><option value="color">Color</option><option value="grayscale">Grayscale</option><option value="bw" title="Black and white">B&amp;W</option></select>
+<button id="branches" hidden popovertarget="branchPanel">Hierarchy</button><button id="groups" hidden>Instances</button><button id="proofToggle" title="Print preview">Preview</button><button id="quality" title="Quality check">Check</button>
+<button id="edit" title="Edit layout">Edit</button><button class="primary" id="exportButton" popovertarget="exportMenu" aria-controls="exportMenu">Export</button>
+<div id="exportMenu" popover role="group" aria-label="Export Options"><button id="vector">SVG</button><button id="pdf" title="Choose Save as PDF in the print dialog">PDF</button><button id="raster">PNG×2</button><button id="json">Save IR</button><button id="snapshot">Export Read-Only Page</button><button id="save">Save HTML As</button></div></nav></header>
 <section popover id="branchPanel" style="margin:85px 18px auto auto;max-height:65vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:14px">
-<input id="branchSearch" type="search" placeholder="搜索子系统或 ID">
-<select id="depth" aria-label="显示层级"></select>
-<button id="branchReset">默认</button>
+<input id="branchSearch" type="search" placeholder="Search subsystem or ID">
+<select id="depth" aria-label="Display Depth"></select>
+<button id="branchReset">Default</button>
 <div id="branchTree"></div></section>
 <div id="proof" hidden>
-<label>版宽 <select id="paperPreset"><option value="0">图稿设定</option><option value="85">单栏 85 mm</option><option value="180">双栏 180 mm</option><option value="-1">自定义</option></select></label>
+<label>Page Width <select id="paperPreset"><option value="0">Drawing Setting</option><option value="85">Single Column 85 mm</option><option value="180">Double Column 180 mm</option><option value="-1">Custom</option></select></label>
 <label><input id="paperWidth" type="number" min="10" max="1000" step="0.1"> mm</label>
-<span id="proofInfo"></span><button id="print">打印 / PDF</button>
+<span id="proofInfo"></span><button id="print">Print / PDF</button>
 </div>
-<dialog id="qualityDialog"><h3>印刷与灰度检查</h3><div id="checks"></div><form method="dialog"><button class="primary">关闭</button></form></dialog>
-<dialog id="sourceDialog"><label>Hardware Architecture IR<br><textarea id="sourceIR" spellcheck="false" style="width:72vw;height:60vh"></textarea></label><p id="irError"></p><button id="applyIR">校验并应用</button><button id="closeIR">取消</button></dialog>
-<aside hidden id="tools"><button id="organizeRegion">整理区域</button><button id="organizeLayout">整理布局</button><button id="resetLayout">重置布局</button><button id="openIR">编辑 IR</button><button id="moveRegion" hidden>移动到分区</button><button id="defineGroup" hidden>设置展示分组</button><button id="resizeBlock" hidden>调整尺寸</button><button id="routePath" hidden>编辑连线路径</button><button id="connect">手动连线</button>
-<select id="kind" aria-label="线型"><option value="data">数据 →</option><option value="interface">接口 ↔</option><option value="control">控制 ⇢</option></select>
-<button id="automatic" disabled>自动布线</button><button id="remove" disabled>删除</button>
-<span id="selection">拖动模块或选中后用方向键微调</span>
-<select id="rotation" aria-label="顺时针旋转" title="顺时针旋转"><option value="0">旋转 0°</option><option value="90">旋转 90°</option><option value="180">旋转 180°</option><option value="270">旋转 270°</option><option value="360">旋转 360°</option></select>
-<select id="mirror" aria-label="镜像" title="旋转后镜像"><option value="none">无镜像</option><option value="horizontal">水平镜像</option><option value="vertical">垂直镜像</option></select>
-<input id="span" hidden type="number" min="120" max="10000" style="width:90px" title="总线宽度" aria-label="总线宽度"><input id="name" maxlength="120" aria-label="模块名称" placeholder="模块名称">
-<select id="tint" aria-label="模块配色"><option value="compute">蓝</option><option value="memory">绿</option><option value="bus">紫</option><option value="interface">青</option><option value="control">橙</option><option value="external">灰</option><option value="group">底色</option></select>
-<button id="apply">应用</button><button id="undo">撤销</button><button id="redo">重做</button><button id="reset">恢复初始</button></aside>
+<dialog id="qualityDialog"><h3>Print and Grayscale Check</h3><div id="checks"></div><form method="dialog"><button class="primary">Close</button></form></dialog>
+<dialog id="sourceDialog"><label>Hardware Architecture IR<br><textarea id="sourceIR" spellcheck="false" style="width:72vw;height:60vh"></textarea></label><p id="irError"></p><button id="applyIR">Validate and Apply</button><button id="closeIR">Cancel</button></dialog>
+<aside hidden id="tools"><button id="organizeRegion">Arrange Area</button><button id="organizeLayout">Arrange Layout</button><button id="resetLayout">Reset Layout</button><button id="openIR">Edit IR</button><button id="moveRegion" hidden>Move to Panel</button><button id="defineGroup" hidden>Set Display Group</button><button id="resizeBlock" hidden>Resize</button><button id="routePath" hidden>Edit Route</button><button id="connect">Connect Manually</button>
+<select id="kind" aria-label="Line Type"><option value="data">Data →</option><option value="interface">Interface ↔</option><option value="control">Control ⇢</option></select>
+<button id="automatic" disabled>Auto Route</button><button id="remove" disabled>Delete</button>
+<span id="selection">Drag modules or use arrow keys after selection</span>
+<select id="rotation" aria-label="Rotate Clockwise" title="Rotate Clockwise"><option value="0">Rotate 0°</option><option value="90">Rotate 90°</option><option value="180">Rotate 180°</option><option value="270">Rotate 270°</option><option value="360">Rotate 360°</option></select>
+<select id="mirror" aria-label="Mirror" title="Mirror after rotation"><option value="none">No Mirror</option><option value="horizontal">Horizontal Mirror</option><option value="vertical">Vertical Mirror</option></select>
+<input id="span" hidden type="number" min="120" max="10000" style="width:90px" title="Bus Width" aria-label="Bus Width"><input id="name" maxlength="120" aria-label="Module Name" placeholder="Module Name">
+<select id="tint" aria-label="Module Color"><option value="compute">Blue</option><option value="memory">Green</option><option value="bus">Purple</option><option value="interface">Cyan</option><option value="control">Orange</option><option value="external">Gray</option><option value="group">Background</option></select>
+<button id="apply">Apply</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset to Initial</button></aside>
 <div id="workspace"><section id="shelf" hidden>
 <section id="instancePanel" hidden style="border-bottom:1px solid var(--rule);margin-bottom:14px">
-<strong style="margin-bottom:8px">重复实例</strong>
-<select aria-label="选择实例组" id="instanceList"></select>
-<select aria-label="实例表达方式" id="instanceMode">
-<option value="expanded">全部展开</option><option value="stack">堆叠实例</option>
-<option value="ellipsis">首尾实例与省略号</option><option value="array">阵列</option>
-<option value="collapsed">单块聚合</option><option value="array-detail">阵列加局部放大</option></select>
-<select aria-label="放大实例" id="instanceTarget" hidden></select>
-<button id="toggleGroup" class="primary" style="width:100%;margin-bottom:8px">折叠</button>
+<strong style="margin-bottom:8px">Repeated Instances</strong>
+<select aria-label="Select instance group" id="instanceList"></select>
+<select aria-label="Instance representation" id="instanceMode">
+<option value="expanded">Fully Expanded</option><option value="stack">Stacked Instances</option>
+<option value="ellipsis">First/Last with Ellipsis</option><option value="array">Array</option>
+<option value="collapsed">Collapsed Block</option><option value="array-detail">Array with Detail</option></select>
+<select aria-label="Magnified Instance" id="instanceTarget" hidden></select>
+<button id="toggleGroup" class="primary" style="width:100%;margin-bottom:8px">Collapse</button>
 <p id="instanceInfo"></p>
-<button id="ungroup" style="margin-bottom:10px">解除显示分组</button></section>
-<details id="groupMaker" style="margin:10px 0 16px"><summary style="cursor:pointer">选择已有实例分组</summary>
-<p>选择同一父模块下的同类实例，顺序沿用图稿。分组只改变显示。</p>
-<input id="groupLabel" placeholder="组名，例如 PE" aria-label="组名" maxlength="50">
+<button id="ungroup" style="margin-bottom:10px">Ungroup Display</button></section>
+<details id="groupMaker" style="margin:10px 0 16px"><summary style="cursor:pointer">Select Existing Instance Group</summary>
+<p>Select homogeneous instances under the same parent module; order follows the drawing. Grouping changes display only.</p>
+<input id="groupLabel" placeholder="Group name, e.g. PE" aria-label="Group name" maxlength="50">
 <div id="groupChoices" style="max-height:170px;overflow:auto"></div>
-<button id="makeGroup">堆叠所选实例</button></details>
-<input id="search" type="search" placeholder="搜索名称或符号">
-<select aria-label="组件类别" id="category"><option value="">全部组件</option></select>
-<p>拖入空白处，或点击追加到下方。选线后拖动圆点调整路径。</p>
-<button id="extend">扩展画布 ＋</button><button id="blank">新建空图</button>
+<button id="makeGroup">Stack Selected Instances</button></details>
+<input id="search" type="search" placeholder="Search name or symbol">
+<select aria-label="Component category" id="category"><option value="">All Components</option></select>
+<p>Drag onto blank canvas or click to append. Select a wire and drag round points to adjust its path.</p>
+<button id="extend">Extend Canvas +</button><button id="blank">New Blank Drawing</button>
 <div id="tiles" style="margin-top:10px"></div></section>
 <main><div id="stage"></div></main></div>
 <div id="printSheet"></div>
-<footer><span id="status" role="status"></span><button id="expandArea" hidden>扩大区域</button><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="fit">适应窗口</button></footer>
+<footer><span id="status" role="status"></span><button id="expandArea" hidden>Expand Area</button><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="fit">Fit Window</button></footer>
 <script type="application/json" id="payload">__PAYLOAD__</script>
 <script>
 __ENGINE__

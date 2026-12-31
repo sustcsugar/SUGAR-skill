@@ -1,11 +1,11 @@
-# 领域综述
+# Field Survey
 
-先界定要解释的现象、时间和读者，按概念、流派、里程碑、应用及开放问题组织资料。用高质量综述定位核心研究，再检查后续修正。
+First define the phenomenon, period, and audience to be explained. Organize material by concepts, schools, milestones, applications, and open problems. Use high-quality reviews to locate core studies, then check later corrections.
 
-按需选读，已解决的步骤跳过。
+Read selectively; skip resolved steps.
 
-- [覆盖多个学科](../methods/interdisciplinary.md)
-- [需查研究全貌](../methods/search.md)
-- [争议结论](../methods/falsification.md)
+- [Multiple disciplines](../methods/interdisciplinary.md)
+- [Full research landscape](../methods/search.md)
+- [Disputed conclusions](../methods/falsification.md)
 
-完成条件：分清稳定认识、前沿假说与证据空白，说明材料覆盖范围。
+Completion: distinguish settled knowledge, frontier hypotheses, and evidence gaps; state material coverage.
