@@ -116,12 +116,15 @@ def tasks(root, config):
         body = path.read_text(encoding="utf-8-sig")
         metadata(body, path)
         title = re.search(r"^#\s+(.+)$", body, re.M)
-        status = re.search(r"^状态[：:]\s*([^\n]+)", body, re.M)
-        kind = re.search(r"^类型[：:]\s*(bug|optimization)\s*$", body, re.M | re.I)
-        link_field = re.search(r"^对应 (?:ISSUE 或 )?spec 条款[：:]([^\n]*)", body, re.M)
+        status = re.search(r"^(?:状态|Status)[ \t]*[：:][ \t]*([^\n]*)", body, re.M | re.I)
+        kind = re.search(r"^(?:类型|Type)[ \t]*[：:][ \t]*(bug|optimization)[ \t]*$", body, re.M | re.I)
+        link_field = re.search(
+            r"^(?:对应 (?:ISSUE 或 )?spec 条款|Related (?:ISSUE or )?spec clause)[ \t]*[：:]([^\n]*)",
+            body, re.M | re.I,
+        )
         links = sorted(set(re.findall(SPEC + r"(?!\d)", link_field[1]))) if link_field else []
         yield {"id": number, "path": path.relative_to(root).as_posix(),
-               "title": title[1] if title else number, "status": status[1].strip() if status else None,
+               "title": title[1] if title else number, "status": (status[1].strip() or None) if status else None,
                "kind": kind[1].lower() if kind else None, "specs": links}
 
 

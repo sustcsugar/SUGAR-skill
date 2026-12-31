@@ -1,5 +1,5 @@
 export function textLayer(value,fallback='description'){
-  if(/\bT[1-9]\d*\b|\bcycles?\b|时钟周期/.test(String(value)))return 'clock'
+  if(/\bT[1-9]\d*\b|\bcycles?\b|时钟周期/i.test(String(value)))return 'clock'
   if(fallback==='note'&&/^\([a-z]\)\s/i.test(value))return 'heading'
   return fallback
 }

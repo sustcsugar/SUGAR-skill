@@ -96,6 +96,44 @@ class SpecLifecycleTest(unittest.TestCase):
         self.assertNotIn(f"[{number}]", (self.specs / "SPEC-index.md").read_text(encoding="utf-8"))
         self.assertTrue((self.specs / f"{number}.md").exists())
 
+    def test_bilingual_task_fields_and_spec_links(self):
+        self.configure()
+        number = self.create("compatibility")["id"]
+        self.write("docs/todos/TODO-001.md",
+                   f"# 旧任务\n状态：进行中\n类型：bug\n对应 ISSUE 或 spec 条款：{number}#REQ-01\n")
+        self.write("docs/todos/TASK-002.md",
+                   f"# English task\nStatus: In progress\nType: Optimization\n"
+                   f"Related ISSUE or spec clause: {number}#REQ-02, {number}#REQ-03\n")
+        self.write("docs/todos/TODO-003.md",
+                   f"# Mixed\nstatus：待办\n类型: BUG\nRelated spec clause：{number}\n")
+        self.write("docs/todos/TODO-004.md",
+                   f"# 简短字段\n状态: 已完成\nType: bug\n对应 spec 条款: {number}\n")
+        self.write("docs/todos/TASK-005.md", "# Independent\nStatus: Done\nType: optimization\n")
+        self.run_cli("sync", "--write")
+        snapshot = self.run_cli("query")
+        linked = {row["id"]: (row["status"], row["kind"], row["specs"])
+                  for row in snapshot["linked_tasks"]}
+        self.assertEqual(linked, {
+            "TODO-001": ("进行中", "bug", [number]),
+            "TASK-002": ("In progress", "optimization", [number]),
+            "TODO-003": ("待办", "bug", [number]),
+            "TODO-004": ("已完成", "bug", [number]),
+        })
+        self.assertEqual(set(snapshot["specs"][0]["tasks"]), set(linked))
+        self.assertEqual([row["id"] for row in snapshot["independent_tasks"]], ["TASK-005"])
+
+    def test_blank_task_fields_stop_at_the_line_end(self):
+        self.write("docs/todos/TODO-006.md",
+                   "# Draft\n状态：  \n类型：bug\n对应 spec 条款：\nSee SPEC-123 in the body.\n")
+        self.write("docs/todos/TASK-007.md",
+                   "# Empty\nStatus:\nType:\noptimization\nRelated spec clause:\nSPEC-999\n")
+        data = self.run_cli("query")
+        self.assertEqual(data["linked_tasks"], [])
+        self.assertEqual([row["id"] for row in data["independent_tasks"]], ["TODO-006"])
+        self.assertIsNone(data["independent_tasks"][0]["status"])
+        self.write("docs/todos/TASK-008.md", "# Broken\nRelated ISSUE or spec clause: SPEC-999\n")
+        self.assertIn("missing specs", self.run_cli("validate", ok=False))
+
     def test_concurrency_and_collision(self):
         self.configure()
         self.write("docs/specs/archive/SPEC-005-old.md", "# Retained legacy record\n")
