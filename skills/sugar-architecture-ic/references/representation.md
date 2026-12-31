@@ -19,7 +19,7 @@ The [four-PE example](../examples/cells/instances.json) uses a top-level `instan
 {"id":"pe","type":"compute","label":"PE","repeat":4,"representation":{"mode":"stack"}}
 ```
 
-Enter “Edit Layout.” Select an instance group in the left pane or check existing modules to group them. Double-click to toggle expansion and collapse. With array-plus-detail selected, specify a real member; its magnified view appears below the canvas. IR uses `target` to specify the initial magnified member. After expansion, edit physical ports and waypoints or delete individual instances. Dragging a collapsed group moves its real members together; internal connections are only hidden, and independent external connections reroute. If space is insufficient, adjust the layout or increase spacing.
+Choose **Edit**. Select an instance group in the left pane or check existing modules to group them. Double-click to toggle expansion and collapse. With array-plus-detail selected, specify a real member; its magnified view appears below the canvas. IR uses `target` to specify the initial magnified member. After expansion, edit physical ports and waypoints or delete individual instances. Dragging a collapsed group moves its real members together; internal connections are only hidden, and independent external connections reroute. If space is insufficient, adjust the layout or increase spacing.
 
 Saving IR and Save HTML As both preserve the current display selection in `display`; the base `representation` still reflects the confirmed topology. Structural edits materialize `repeat` and wildcard connections into explicit IDs and endpoints. After adding or removing real members, reconfirm the changed topology before delivery. Display options must not replace hardware facts.
 

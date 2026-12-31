@@ -18,11 +18,11 @@ edits is keyed by expanded module ID. dx and dy are integer offsets from the aut
 
 ## Offline Editing
 
-Open newly compiled HTML and click Edit layout. Empty diagrams enter editing mode by default. Search components and drag into empty canvas space or click to append below the diagram. Expand the canvas to add space to the right and bottom. Dropped modules are placed at top level; AMBA trunks span the view by default and can be resized after selection.
+Open newly compiled HTML and choose **Edit**. Empty diagrams enter editing mode by default. Search by symbol ID, English name, or the original Chinese name. Drag a component into empty canvas space or click to append below the diagram. Expand the canvas to add space to the right and bottom. Dropped modules are placed at top level; AMBA trunks span the view by default and can be resized after selection.
 
 To connect manually, first choose data, control, or bidirectional interface, then select two circular ports in sequence. Green dots are inputs; blue dots are outputs or bidirectional. Only unconnected ports are shown. Macro modules offer a new bidirectional port on edges without free ports. Press Esc to exit. After clicking an existing connection, drag the blue dot to adjust one orthogonal waypoint; click Auto-route to clear. Conflicting or frame-crossing paths are rejected; increase spacing first.
 
-Select a component or line and click Delete or press the Delete key. Deleting a component also removes its subtree and associated edges; Undo restores them. New empty drawings also support undo. "Save IR" in the Export menu prepares for recompilation; Save HTML downloads a complete offline copy without overwriting the original.
+Select a component or line and click Delete or press the Delete key. Deleting a component also removes its subtree and associated edges; Undo restores them. New empty drawings also support undo. "Save IR" in the Export menu prepares for recompilation; “Save HTML As” downloads a complete offline copy without overwriting the original.
 
 After the first add/delete, connection, rewiring, or bus-width change, IR expands repeat and wildcards. canvas stores width and height; each module box stores x, y, w, h relative to its parent frame; connections may include absolute-coordinate via objects (x and y). Layout is then fixed: moving nodes does not automatically move waypoints. To return to fully automatic layout, remove canvas, all boxes, via, and unneeded edits together.
 

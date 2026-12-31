@@ -6,7 +6,7 @@ Double-click a partition or click the top-right icon to toggle it; child-branch 
 
 Automatic layout recomputes the complete diagram from the visible tree; a fixed canvas preserves existing boxes. Internal connections are hidden, cross-boundary ports project to collapsed partitions, and every connection is retained without bus merging. On conflict, keep the last valid view. When partitions are collapsed, edit IR to change topology; avoid freezing hidden nodes into an incomplete canvas. Panel functional groups may also participate in hierarchy interaction. Use layout.groups for display groups; real hardware groups still come from nested modules. Panel regions reference real leaf nodes. Collapse preserves net endpoints and internal positions; if a complex network fails due to space or routing conflicts, keep the previous valid diagram.
 
-Choose "Save IR" or "Save HTML" from the Export menu to retain hierarchy state. HTML contains hidden design data. Before external sharing, inspect labels and metadata in static SVG, PNG, or printed PDF.
+Choose "Save IR" or "Save HTML As" from the Export menu to retain hierarchy state. HTML contains hidden design data. Before external sharing, inspect labels and metadata in static SVG, PNG, or printed PDF.
 
 ## Multi-Layout Workspace
 

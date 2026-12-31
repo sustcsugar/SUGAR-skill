@@ -26,7 +26,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 
 尚未安装时，直接在仓库里请代理读取 `skills/sugar-decide/SKILL.md`，再告诉它你的想法。需要在其他项目中调用时，参见[安装说明](docs/package-readme.md#安装)。
 
-用 [`$sugar-where-is-my-token`](skills/sugar-where-is-my-token/SKILL.md) 按模型或 Orca 任务统计 DSH 的 Token、缓存和 MCP 占用。
+用 [`$sugar-where-is-my-token`](skills/sugar-where-is-my-token/SKILL.md) 按模型或 Orca 任务统计 DSH 的 Token、缓存和 MCP 占用。只读取明确选择的范围，默认用临时代号表示会话、任务、模型和工具。脚本和压缩依赖见[使用说明](skills/sugar-where-is-my-token/SKILL.md)。
 
 要把重复流程做成技能，可直接调用 `$sugar-create-skill`，也可带上 `$sugar-refine` 的复盘结果。例如：
 
@@ -36,6 +36,10 @@ $sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项
 
 [范围管理说明](skills/sugar-create-skill/references/scopes.md)包含创建与迁移命令。各平台统一使用 `~/.sugar/config.json`。旧版用户运行 `python skills/sugar-create-skill/scripts/scope.py migrate-config` 预览，追加 `--apply` 迁移。首次使用可在仓库根运行 `python skills/sugar-create-skill/scripts/scope.py config --apply`，默认每次未指定范围时询问。
 
+## 语言与已有项目
+
+技能入口、模板和绘图控件以英文为主，可继续用中文提问、命名模块和填写待办。已有项目沿用原记录位置与编号。绘图时，Edit 打开布局编辑，Preview 检查印刷版面，Check 查看质量报告。组件库和编辑器仍可用中文名称搜索。
+
 ## 项目记录
 
 [项目术语表](GLOSSARY.md) 统一记录项目约定、专业词义、来源和适用范围。本项目的词表、规格和三类记录作为公开示例随发布包分发。讨论产生的取舍、待解决的问题和具体行动分别记入[决策索引](docs/adr/ADR-index.md)、[问题索引](docs/issues/ISSUE-index.md)和[待办索引](docs/todos/TODO-index.md)。沿索引可以读到每条详情以及它影响的 [spec](docs/specs/workflow.md)。
@@ -44,7 +48,7 @@ $sugar-create-skill 把刚才核对发版清单和版本标签的步骤做成项
 
 [`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。**统一硬件语义模型，统一绘图编译过程，统一视觉表达能力，按需配置交付形式。**
 
-绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。[层级浏览](skills/sugar-architecture-ic/references/hierarchy.md)支持逐层展开子系统。点击“导出”选择 SVG、PDF、PNG×2、保存 IR、导出只读页或另存 HTML，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。[层级浏览](skills/sugar-architecture-ic/references/hierarchy.md)支持逐层展开子系统。点击 Export 选择 SVG、PDF、PNG×2、Save IR、Export Read-Only Page 或 Save HTML As，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
 
 ## 开发与验证
 
@@ -64,6 +68,8 @@ python3 tools/check.py --release
 构建会同步更新网站首页与离线手册。打包会校验每个文件，运行解压后套件的测试和安装预览，在 `dist/` 生成版本化整包、网站部署包、独立包、组合包和校验清单。网站改版须遵循[视觉与交互规范](docs/site-design.md)。
 
 ## 数字 IC 设计与验证
+
+绘图使用 `$sugar-architecture-ic`。设计验证与排版技能可单独选择，原有 `hardware-design` 组合包的范围保持不变。
 
 [`$sugar-verilog-style`](skills/sugar-verilog-style/SKILL.md) 提供 Verilog RTL 与自检 testbench 排版规范、示例及只读检查器。
 

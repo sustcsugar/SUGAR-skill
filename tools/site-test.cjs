@@ -62,7 +62,10 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args
 try{
 const registered=Object.keys(JSON.parse(fs.readFileSync('skills.json','utf8')).skills).sort()
 const version=fs.readFileSync('VERSION','utf8').trim()
-assert.ok(fs.readFileSync('outputs/SUGAR.html').equals(fs.readFileSync('SUGAR-site/index.html')))
+const handbook=fs.readFileSync('outputs/SUGAR.html')
+assert.ok(handbook.equals(fs.readFileSync('SUGAR-site/index.html')))
+assert.ok(!/(?:\b[A-Za-z]:[\\/](?![\\/])|\/(?:home|Users)\/[^/\s<>]+\/)/i.test(handbook.toString('utf8')),
+  'Replace absolute workstation paths in the source documents before rebuilding the handbook')
 fs.mkdirSync('outputs/site',{recursive:true})
 for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  const page=await browser.newPage({viewport:{width,height},offline:true,reducedMotion:width===1440?'no-preference':'reduce'})

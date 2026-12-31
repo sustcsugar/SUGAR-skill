@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f1">
-<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 23 个技能，查看调用示例、依赖与验收案例。">
+<meta name="description" content="SUGAR 工作手册。按六类已有材料选择 26 个技能，查看调用示例、依赖与验收案例。">
 <title>SUGAR — 从手头的材料开始</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 1H32L24 9H1ZM1 12H24L31 20H8ZM8 23H31L23 31H0Z' fill='%23ee3510'/%3E%3C/svg%3E">
 <style>
@@ -759,7 +759,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </div>
 </section>
 <section class="skillMap">
-<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　23 个技能</span></div>
+<div class="mapHead"><h2>技能图谱</h2><span class="cap">05 组　/　26 个技能</span></div>
 <div id="directory"></div>
 </section>
 <dialog id="passport" aria-labelledby="archId"><div class="pick">
@@ -1170,6 +1170,14 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <td><code>$sugar-architecture-ic</code>（Node.js 18+）</td>
 </tr>
 <tr>
+<td>整理 Verilog RTL 和 testbench 的端口、例化与缩进</td>
+<td><code>$sugar-verilog-style</code></td>
+</tr>
+<tr>
+<td>设计、验证或审查数字 IC RTL/SystemVerilog/UVM</td>
+<td><code>$sugar-digital-ic</code></td>
+</tr>
+<tr>
 <td>只在对话中把计划问透</td>
 <td><code>$sugar-grill-me</code></td>
 </tr>
@@ -1190,15 +1198,25 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <td><code>$sugar-create-skill</code></td>
 </tr>
 <tr>
+<td>查 DSH 的 Token、缓存、Orca 任务和 MCP 占比</td>
+<td><code>$sugar-where-is-my-token</code></td>
+</tr>
+<tr>
 <td>从真实损失复盘，提出可检验的流程改进</td>
 <td><code>$sugar-refine</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>项目可选择用 Spec 登记需求。先确认 .sugar/project.md 已启用且当前有写入授权；简单 Bug 和小改沿用项目 Task。见 <a href="#spec-lifecycle">登记、索引与验收</a>。</p>
-<h3 id="c04-_1">怎样读技能图谱</h3>
+<h3 id="c04-_1">新增技能的使用边界</h3>
+<ul>
+<li>整理手写 Verilog 时，用 <code>$sugar-verilog-style</code> 先核对项目语言、接口和现有编译命令。格式检查通过后仍要按项目要求编译和仿真。</li>
+<li>需要微架构、验证计划、RTL/UVM 评审或失败分诊时，用 <code>$sugar-digital-ic</code> 区分静态观察、已复现结果和待验证项。仅绘制模块互联图时用 <code>$sugar-architecture-ic</code>。</li>
+<li>用 <code>$sugar-where-is-my-token</code> 统计指定工作区内的 DSH 用量。只在明确要求合并全部工作区时使用 <code>--all-workspaces</code>。JSON 与 Markdown 默认将标识符替换为本次运行的代号。不要把个人日志、工具参数或对应关系放入项目记录。</li>
+</ul>
+<h3 id="c04-_2">怎样读技能图谱</h3>
 <p>同一个技能可以在不同环节使用。比如审查发现记录身份不清，可以退回理解环节重新建模。图谱中每个技能只列一次，分组便于查找。详情里的“必需”表示安装时应带上的技能，“可选”表示按需要增加的能力，“推荐下一步”表示当前结果可以交给谁。</p>
-<h3 id="c04-_2">容易混淆的选择</h3>
+<h3 id="c04-_3">容易混淆的选择</h3>
 <ul>
 <li>
 <p><strong>项目记录放哪里</strong>。只确认这次的存放与清理边界，用 <code>$sugar-assets</code>。要检查已有目录、处理冲突或确认迁移方案，用 <code>$sugar-check</code>。</p>
@@ -1206,7 +1224,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 <li>
 <p><strong>想把计划问透</strong>。只在对话里追问用 <code>$sugar-grill-me</code>，设计其他访谈技能时可复用 <code>$sugar-grilling</code> 的分轮追问规则，边访谈边记录术语和取舍用 <code>$sugar-grill-with-docs</code>。已有两个方案要做选择，用 <code>$sugar-decide</code>。</p>
 </li>
-<li><strong>想检查工程质量</strong>。全量审计用 <code>$sugar-audit</code>，审查一次变更用 <code>$sugar-review</code>，研究模块边界和可测试性用 <code>$sugar-codebase</code>，绘制芯片互联图用 <code>$sugar-architecture-ic</code>。</li>
+<li><strong>想检查工程质量</strong>。全量审计用 <code>$sugar-audit</code>，审查一次变更用 <code>$sugar-review</code>，研究模块边界和可测试性用 <code>$sugar-codebase</code>，绘制芯片互联图用 <code>$sugar-architecture-ic</code>。数字 IC 的设计、验证与 RTL/SystemVerilog/UVM 审查用 <code>$sugar-digital-ic</code>，按项目规范、接口契约和工具证据给出结论。</li>
 <li><strong>想减少下次返工</strong>。先用 <code>$sugar-refine</code> 从一次真实损失中验证改进办法。已经明确要固化的步骤和验收案例时，直接用 <code>$sugar-create-skill</code>。</li>
 </ul>
 <p><a href="#glossary">项目术语表</a>随讨论更新。需要了解一项要求如何形成时，从 <a href="#specs-workflow">spec</a> 找到 ADR 的编号，再读详情中的事实与理由。</p>
@@ -1387,7 +1405,7 @@ body:not(.exhibit) .hero figcaption{justify-content:flex-end;bottom:1%}
 </tbody>
 </table></div>
 <h3 id="c07-_3">硬件设计</h3>
-<p>使用 <code>$sugar-architecture-ic</code> 时，先确认模块清单，再核对拓扑、布局与实例表达。再分别设置主题、颜色输出、质量约束、编辑权限和导出列表。学术主题可以保留彩色，印刷预览支持调整版宽和检查灰度辨识度。双击子系统可展开或折叠，点击“层级”可批量切换。点击“导出”选择 SVG、PDF、PNG×2、保存 IR、导出只读页或另存 HTML。只读页仍含设计源数据。可在同一张图中使用 76 个组件、动态切换实例表达并检查印刷版宽。默认只交付一份可编辑 HTML。用户微调确认后可按需导出只读页、SVG、PDF、PNG 或 IR。批量导出使用最新保存的 IR。</p>
+<p>使用 <code>$sugar-architecture-ic</code> 时，先确认模块清单，再核对拓扑、布局与实例表达。再分别设置主题、颜色输出、质量约束、编辑权限和导出列表。学术主题可以保留彩色，印刷预览支持调整版宽和检查灰度辨识度。双击子系统可展开或折叠，点击 Hierarchy 可批量切换。用 Edit 编辑布局，用 Preview 预览印刷版面，用 Check 核对检查结果。点击 Export 选择 SVG、PDF、PNG×2、Save IR、Export Read-Only Page 或 Save HTML As。只读页仍含设计源数据。可在同一张图中使用 76 个组件、动态切换实例表达并检查印刷版宽。默认只交付一份可编辑 HTML。用户微调确认后可按需导出只读页、SVG、PDF、PNG 或 IR。批量导出使用最新保存的 IR。</p>
 <h3 id="c07-_4">讨论、访谈与记录</h3>
 <p>只想访谈时，用 <code>$sugar-grill-me</code> 调用分轮追问方法 <code>$sugar-grilling</code>。希望同步留档时，用 <code>$sugar-grill-with-docs</code> 澄清术语和取舍。</p></section><section class="chapter" id="c08"><div class="cap">08</div><h2 id="c08-_1">排期与子代理 · 谁在什么时候做什么</h2>
 <blockquote>
@@ -1585,7 +1603,7 @@ python3 tests/test_plan.py
 </tr>
 <tr>
 <td><code>resources</code></td>
-<td>必填，所有可用资源的名称数组，非空、唯一。每个名字代表容量为 1 的独占资源，如「工程师」「仿真器」「分析代理」</td>
+<td>必填。每个非空且唯一的名称表示容量为 1 的独占资源。随附样例使用 Engineer、Simulator、Analysis Agent。原有中文名称仍可使用，任务引用需与资源表一致。</td>
 </tr>
 <tr>
 <td><code>tasks</code></td>
@@ -2378,56 +2396,55 @@ python3 tools/install.py --bundle design-interview
 <pre><code class="language-sh">python3 tools/install.py
 python3 -B -m unittest discover -s tests
 </code></pre>
-<p>文件指纹位于包根的 <code>CHECKSUMS.sha256</code>。外部动作的授权、资料可见范围和交付证据仍取自各项目约定。发布新的教学实例时，应确认内容适合随包公开。</p></section><section class="chapter" id="c17"><div class="cap">17</div><h2>项目记录与术语</h2><div id="records"><h2 id="records-_1">讨论中怎样留档</h2>
-<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>在当前项目里，沿用已有文档目录和命名。首次有内容时再建相应文件。每轮结束只记这轮新增或改变的内容。短暂的猜想留在对话里，确定会影响方案的分歧才进入记录。</p>
-<h3 id="records-_2">项目术语表</h3>
-<p>全项目共用一份 <code>GLOSSARY.md</code>，默认位于项目根目录。先查已有条目，按项目唯一 GLOSSARY.md维护术语、定义、项目约定或实例、出处。核实专业词义后补充原文与来源，项目内确认的特殊含义记在同一行。遇到同名异义时注明适用领域。</p>
-<h3 id="records-adrissuetodo">ADR、ISSUE、TODO</h3>
-<p>默认布局下，每种记录占一个目录。一条记录占一行索引和一份同号 Markdown 详情。首次使用从 001 起编，同类编号一直递增。索引中把编号做成指向同目录详情文件的相对链接。回到已有议题时更新原条目，状态变化时同步索引。</p>
+<p>文件指纹位于包根的 <code>CHECKSUMS.sha256</code>。外部动作的授权、资料可见范围和交付证据仍取自各项目约定。发布新的教学实例时，应确认内容适合随包公开。</p></section><section class="chapter" id="c17"><div class="cap">17</div><h2>项目记录与术语</h2><div id="records"><h2 id="records-how-to-record-discussions">How to Record Discussions</h2>
+<p>First locate records via <a href="#project-settings">project settings</a>. The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.</p>
+<p>Within the current project, reuse existing documentation directories and naming. Create files only when first needed. At the end of each round, record only what that round added or changed. Keep transient conjectures in chat; only disagreements that affect the design enter records.</p>
+<h3 id="records-project-glossary">Project glossary</h3>
+<p>Use one project-wide <code>GLOSSARY.md</code>, at the project root by default. Check existing entries first, and maintain terms, definitions, project conventions or examples, and sources in that single glossary. After verifying a technical definition, add the original term and source; record a project-specific meaning confirmed by the team in the same row. When the same term has different meanings, state the applicable domain.</p>
+<h3 id="records-adr-issue-todo">ADR, ISSUE, TODO</h3>
+<p>In the default layout, each record type occupies one directory. Each item has one index row and one same-number Markdown detail file. Start at 001 for each type and increment monotonically. In the index, link the ID to the same-directory detail as a relative link. When revisiting an existing topic, update the original entry and synchronize the index when status changes.</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>要留下的内容</th>
-<th>使用模板</th>
-<th>项目索引</th>
+<th>Content to preserve</th>
+<th>Template</th>
+<th>Project index</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>已形成且值得追溯的取舍</td>
-<td><a href="#adr-template">ADR 模板</a></td>
+<td>Formed, traceable trade-offs</td>
+<td><a href="#adr-template">ADR template</a></td>
 <td><code>docs/adr/ADR-index.md</code></td>
 </tr>
 <tr>
-<td>需要跟踪的问题、需求或缺陷</td>
-<td><a href="#issue-template">ISSUE 模板</a></td>
+<td>Problems, requirements, or defects to track</td>
+<td><a href="#issue-template">ISSUE template</a></td>
 <td><code>docs/issues/ISSUE-index.md</code></td>
 </tr>
 <tr>
-<td>已明确动作和完成条件的工作票</td>
-<td><a href="#todo-template">TODO 模板</a></td>
+<td>Work tickets with concrete actions and completion criteria</td>
+<td><a href="#todo-template">TODO template</a></td>
 <td><code>docs/todos/TODO-index.md</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>每个模板都包含可复制的索引行和详情正文。讨论、审查或实施中都可以直接使用对应模板。</p>
-<p>例如讨论同步工具时，“同名记录是否代表同一对象”可以作为 ISSUE。“取两个同名对象查源系统标识”可以作为 TODO。有了证据并决定用哪个标识后，再记 ADR，并写明 spec 中身份判定条款的变化。三种条目可以单独出现。</p>
-<h3 id="records-_3">从记录到规格</h3>
-<p>讨论收敛后，把已确认行为和验收条件写进一份 <a href="#spec-template">spec</a>。给需要回指的条款稳定编号，如 <code>REQ-1</code>、<code>验收条件 1</code>。spec 链回相关 ADR；实施者从 ISSUE 或 TODO 链到对应条款。讨论重开时，更新受影响的条款并记下依据。项目已有权威工单时，详情文件链接该工单，索引继续作为本地查阅入口。</p></div><div id="spec-template"><h2 id="spec-template-_1">规格 ·〈要交付的能力〉</h2>
-<p>按 <a href="#spec-lifecycle">Spec 生命周期</a>查询和复用编号。登记初稿保留工具生成的元数据和原始诉求摘要即可，以下章节按需扩展。</p>
-<h3 id="spec-template-_2">原始诉求摘要</h3>
-<h3 id="spec-template-_3">关键变更</h3>
-<p>记录日期、确认的变化、原因及受影响条款。</p>
-<h3 id="spec-template-_4">问题与目标</h3>
-<p>谁在什么情境下遇到什么问题？交付后能做什么？列出本次范围与明确排除的事项。</p>
-<h3 id="spec-template-_5">约定的行为</h3>
+<p>Each template includes a copyable index row and detail body. Use the matching template during discussion, review, or implementation. For example, while discussing a sync tool, "whether identical names identify the same object" can be an ISSUE, and "inspect the source-system ID of two same-name objects" can be a TODO. Once evidence supports choosing an identity key, record an ADR describing the resulting change to the spec's identity clause. The three entry types may appear independently.</p>
+<h3 id="records-from-records-to-spec">From records to spec</h3>
+<p>When discussion converges, write agreed behavior and acceptance criteria into a <a href="#spec-template">spec</a>. Give referenced clauses stable IDs such as <code>REQ-1</code> and <code>Acceptance 1</code>. Link the spec to relevant ADRs; implementers link ISSUEs or TODOs to the clauses. When discussion reopens, update affected clauses and record the basis. If the project already has a canonical tracker, link the detail file to that ticket while retaining the local index as a reading entry.</p></div><div id="spec-template"><h2 id="spec-template-spec">Spec · <capability deliver="" to=""></capability></h2>
+<p>Use the <a href="#spec-lifecycle">Spec lifecycle</a> to look up and reuse IDs. An intake draft needs the generated metadata and a summary of the original request. Add the remaining sections as needed.</p>
+<h3 id="spec-template-original-request-summary">Original request summary</h3>
+<h3 id="spec-template-key-changes">Key changes</h3>
+<p>Record the date, confirmed change, reason, and affected clauses.</p>
+<h3 id="spec-template-problem-and-goal">Problem and goal</h3>
+<p>Who encounters what problem in which context? What becomes possible after delivery? List in-scope and explicitly excluded items.</p>
+<h3 id="spec-template-agreed-behavior">Agreed behavior</h3>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>编号</th>
-<th>情境、动作与期望结果</th>
-<th>决策依据</th>
+<th>ID</th>
+<th>Context, action, and expected outcome</th>
+<th>Decision basis</th>
 </tr>
 </thead>
 <tbody>
@@ -2438,14 +2455,14 @@ python3 -B -m unittest discover -s tests
 </tr>
 </tbody>
 </table></div>
-<h3 id="spec-template-_6">验收与测试</h3>
+<h3 id="spec-template-acceptance-and-testing">Acceptance and testing</h3>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>编号</th>
-<th>关联条款</th>
-<th>从哪个公开入口验证</th>
-<th>可观察的通过条件</th>
+<th>ID</th>
+<th>Related clause</th>
+<th>Public entry for verification</th>
+<th>Observable pass condition</th>
 </tr>
 </thead>
 <tbody>
@@ -2457,10 +2474,10 @@ python3 -B -m unittest discover -s tests
 </tr>
 </tbody>
 </table></div>
-<h3 id="spec-template-_7">实施交接</h3>
-<p>链接所用的术语、ADR、已知问题及已有工作票。记录尚待确认的选择、受影响条款与依赖。新发现改变预期行为时，回到讨论确认后更新这份 spec。</p>
-<h3 id="spec-template-_8">验收结果</h3>
-<p>按 AC 编号记录验收结论和证据位置，关闭时填入元数据 acceptance。</p></div><div id="glossary"><h2 id="glossary-_1">项目术语表</h2>
+<h3 id="spec-template-implementation-handoff">Implementation handoff</h3>
+<p>Link relevant terms, ADRs, known issues, and existing work tickets. Record open choices, affected clauses, and dependencies. When new findings change expected behavior, return to discussion, confirm, and update this spec.</p>
+<h3 id="spec-template-acceptance-results">Acceptance results</h3>
+<p>Record results and evidence locations by AC ID. Fill in the acceptance metadata field when closing the Spec.</p></div><div id="glossary"><h2 id="glossary-_1">项目术语表</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2514,242 +2531,242 @@ python3 -B -m unittest discover -s tests
 <td><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 §9.2.2</a></td>
 </tr>
 </tbody>
-</table></div></div><div id="spec-lifecycle"><p>﻿# Spec 登记与生命周期</p>
-<h3 id="spec-lifecycle-_1">登记与写入授权</h3>
-<p>在项目根查阅 <a href="#project-settings">项目设置</a>。仅当项目明确启用登记且当前有项目记录写入授权时，用户明确提出改进即登记。纯问题、仅讨论、只读请求和不确定建议留在对话。登记授权独立于开发、提交和推送授权。普通聊天需项目主动将下方示例加入其已有入口指令，工具按需调用。</p>
+</table></div></div><div id="spec-lifecycle"><h2 id="spec-lifecycle-specification-intake-and-lifecycle">Specification intake and lifecycle</h2>
+<h3 id="spec-lifecycle-permission-to-record-requests">Permission to record requests</h3>
+<p>Read <a href="#project-settings">project settings</a> from the project root. Record explicit requests for improvements only when the project has enabled intake and the current request allows project record updates. Keep questions, discussion, read-only requests and uncertain suggestions in the conversation. Permission to update records is separate from permission to implement, commit or push. For ordinary conversations, the project can add the following to its own entry instructions.</p>
 <blockquote>
-<p>处理本项目的用户反馈时，先看 .sugar/project.md。已启用且本次有项目记录写入授权时，按 sugar-assets 的 Spec 登记规则逐项处理明确改进。仅讨论、只读、提问或仍不确定时，在对话中记录去向。登记后按用户授权的范围继续。</p>
+<p>When handling feedback, check <code>.sugar/project.md</code> first. If intake is enabled and record updates are authorized, route each explicit improvement using the sugar-assets lifecycle. For questions, discussion, read-only work or uncertain suggestions, explain the proposed destination in the conversation. Continue within the user's authorized scope.</p>
 </blockquote>
-<h3 id="spec-lifecycle-_2">逐项分流</h3>
-<p>先查权威索引，含活跃、归档和已有 Task。用能力、场景和预期结果检索，仅打开候选记录及相关条款；旧索引缺失时才读各候选标题与元数据。先按可独立验收的功能拆分，再逐项决定：</p>
+<h3 id="spec-lifecycle-route-each-item">Route each item</h3>
+<p>Search the authoritative index, including current and archived specs and existing tasks. Search by capability, scenario and outcome. Open only likely matches and relevant clauses. Where an old index is missing, consult candidate headings and metadata. Separate capabilities that can be accepted independently before choosing a destination.</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>事项</th>
-<th>去向</th>
+<th>Request</th>
+<th>Destination</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>新能力或需独立验收的升级</td>
-<td>创建或复用 Spec，初稿只需元数据和原始诉求摘要</td>
+<td>New capability or independently accepted upgrade</td>
+<td>Create or reuse a spec. Start with metadata and a summary of the original request.</td>
 </tr>
 <tr>
-<td>简单明确的 Bug 或小改</td>
-<td>复用项目 Task，独立记录可标 Bug 或优化</td>
+<td>Small, clear fix or optimization</td>
+<td>Reuse the project's task system. Mark an independent task as <code>bug</code> or <code>optimization</code>.</td>
 </tr>
 <tr>
-<td>已有规格的行为偏差</td>
-<td>找到原 Spec 和受影响条款，链接已有 Task 或写入该项目的 Task</td>
+<td>Behavior that differs from a spec</td>
+<td>Find the affected spec and clause. Link a task or record the work in the existing task system.</td>
 </tr>
 <tr>
-<td>同一诉求</td>
-<td>复用已有 Spec 或 Task，包括已归档候选</td>
+<td>Duplicate</td>
+<td>Reuse the existing spec or task, including archived matches.</td>
 </tr>
 <tr>
-<td>对原能力的补充</td>
-<td>更新原 Spec，保留原始诉求与关键变更，补条件与验收</td>
+<td>Additional conditions for an existing capability</td>
+<td>Extend the existing spec with conditions and acceptance cases. Preserve the original request and key changes.</td>
 </tr>
 <tr>
-<td>与现有约定冲突</td>
-<td>标出冲突条款和决定点，待确认；保留现行约定</td>
+<td>Conflict with an existing agreement</td>
+<td>Identify the conflicting clause and decision required. Retain the current agreement pending confirmation.</td>
 </tr>
 <tr>
-<td>暂缓或未授权写入</td>
-<td>在清单列去向和原因；经授权登记的暂缓 Spec 可用 deferred</td>
+<td>Deferred or unauthorized write</td>
+<td>List the destination and reason in the handoff. An authorized deferred spec can use <code>deferred</code>.</td>
 </tr>
 </tbody>
 </table></div>
-<p>已有 Issue 可作证据链接。同一诉求、偏差或行动在 Spec 或 Task 记录后，避免再开 Issue。合并保留各原号并记录去向；拆分的新 Spec 引用来源编号和所继承的条款，原记录保留拆分去向；独立升级另建 Spec。使用本地 REQ-01、AC-01 编号，跨文件带上 SPEC 编号。关键变更记日期、原约定、新约定、原因和受影响条款。</p>
-<p>梳理、移交和交付都逐项列原诉求、去向、编号或未写原因、下一步。暂缓、冲突与未写同样列出。登记完成后只执行当前明确授权的工作。</p>
-<h3 id="spec-lifecycle-_3">状态与归档</h3>
-<p>从 draft、discussing、ready 到 implementing、verifying、done，按证据更新状态；deferred 和 cancelled 分别记录暂缓和取消的原因。ready 表示行为和验收条件已确认，implementing 表示有实施证据，verifying 表示进入验收。索引展示 Task 的原始状态；仅在项目定义足以可靠确定 Spec 状态时才推导，Task 全部完成只提供实施进度。done 需要显式验收结论和证据位置，例如 AC-01 对应的验收记录或测试报告。保留未验证的条款和理由。</p>
-<p>归档时在原文件标记 archived，保留编号、正文、状态和链接。已取消或已交付的记录原地保留。重新激活时清除标记并按事实更新状态。项目内编号由主协调者统一分配，保留原文件来保留号段；禁止删除旧记录或复用号码。分支各自创建前先从协调者领取编号，通过协调者串行登记，或让协调者先登记草稿再从包含草稿的提交开分支。</p>
-<h3 id="spec-lifecycle-_4">随套件分发的工具</h3>
-<p>Python 3.10+。在项目根调用下列脚本，命令中的路径指向实际套件或已安装的 sugar-assets。可通过命令前的全局参数 --project 指定项目根。</p>
-<pre><code class="language-text">python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py query 登录
-python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py create --write --key login-timeout --title 登录超时提示 --summary "超时后提示重试，保留输入"
+<p>Link existing issues as evidence. Avoid opening another issue for a request, deviation or action already tracked in a spec or task. For a merge, keep the original IDs with the new destination. For a split, cite inherited clauses in the new specs and record destinations in the original. Give independent upgrades separate specs. Use local IDs such as REQ-01 and AC-01, with the SPEC ID in cross-file links. Key changes record the date, prior agreement, new agreement, reason and affected clauses.</p>
+<p>For each request, report the original intent, destination, identifier or reason for no write, and next step. Include conflicts, deferred work and unauthorized writes. Continue with only the work currently authorized.</p>
+<h3 id="spec-lifecycle-status-and-archival">Status and archival</h3>
+<p>Advance from <code>draft</code> through <code>discussing</code>, <code>ready</code>, <code>implementing</code>, <code>verifying</code> and <code>done</code> as evidence permits. Document the reasons for <code>deferred</code> and <code>cancelled</code>. Use <code>ready</code> after behavior and acceptance conditions are confirmed, <code>implementing</code> when there is implementation evidence and <code>verifying</code> during acceptance. Show original task statuses in indexes. Infer a spec state only when the project's rules establish it reliably. Completed tasks show progress. A <code>done</code> spec requires an explicit acceptance conclusion with locations for the supporting evidence, such as an AC-01 test report. Record unverified clauses and reasons.</p>
+<p>Set <code>archived</code> in the original record. Keep IDs, text, status and links in place for delivered and cancelled work. Clear the flag and update the status from evidence on reactivation. The project coordinator assigns numbers. Preserve existing records and never reuse numbers. Before parallel work, reserve numbers with the coordinator, serialize intake through the coordinator or branch from a commit containing the draft.</p>
+<h3 id="spec-lifecycle-bundled-tool">Bundled tool</h3>
+<p>Use Python 3.10+ from the project root. Replace <code>&lt;sugar-assets&gt;</code> with the actual skill directory. To select a different project root, pass the global <code>--project</code> option before the command.</p>
+<pre><code class="language-text">python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py query login
+python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py create --write --key login-timeout --title "Login timeout" --summary "Offer retry and preserve the entered values"
 python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py sync --write
 python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py validate
-python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py validate --baseline 左分支 --baseline 右分支
+python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py validate --baseline branch-a --baseline branch-b
 </code></pre>
 <ul>
-<li>query 优先使用精简 JSON 索引，同时查询活跃、归档和任务。索引未生成时读取本地记录。索引可能滞后，写入前核对候选原文或经授权同步。key 由主协调者按同一功能选稳定值；create 对完全相同 key 返回原记录，语义重复与冲突由调用者先查证。</li>
-<li>create 只负责新 Spec 草稿。Task 写回项目已有入口。create 和 sync 要求启用及 --write，确认当前请求允许写这些记录后传入。新 Spec 文件通过同目录暂存和独占硬链接发布，所用本地文件系统需支持硬链接。重跑同一 key 可恢复中断的登记。留存的 .tmp 是可清理暂存文件，确认没有正在执行的写入后处理。</li>
-<li>sync 从原地 Spec 元数据和既有 Task 原记录重建 SPEC-index.md、SPEC-archive.md 和 SPEC-index.json。每文件原子发布；中断或合并后重新运行 sync 使三份视图一致。发现用户自有同名索引时停下，确认并配置独立的生成索引路径，保留原索引。多人合并时以两侧真源为准，解决冲突后执行 validate 并重建视图。</li>
-<li>validate 检查编号、身份、关键元数据、继承引用、验收证据字段、Task 引用和未解合并冲突。两个 --baseline 参数分别指向合并前的分支，检查同一编号在任一侧被删除或换身份。需要消除分支撞号时，由协调者确认保留哪个编号，对尚未合入主线的另一记录分配新号并修正引用。create 可带 --baseline 检查已提交的已知号段。生成索引能重建，保留原文件和 Git 历史。</li>
-<li>旧 SPEC-编号文件或同号一级标题参与查询和编号保留，未知状态保持未知。工具读取现有单文件一票的 TODO-编号或 TASK-编号，支持模板中的状态和关联行；自定义单文件清单、外部跟踪器、仅索引留存的编号及其他格式，按实际入口人工核对与汇报。配置目录须覆盖整个活跃和归档范围。启用前先核对路径、编号及索引，另获授权才迁移或补结构化元数据。</li>
+<li><code>query</code> searches active specs, archives and tasks through the compact JSON index, falling back to local records when no index exists. The index can lag. Check the source or run an authorized sync before writing. The coordinator assigns a stable key to a capability. Repeating the exact key returns the existing record. The caller checks semantic duplicates and conflicts.</li>
+<li><code>create</code> drafts a new spec. Keep tasks in the project's task system. Both <code>create</code> and <code>sync</code> require enabled configuration and explicit <code>--write</code> authorization. New specs use a temporary file in the destination directory and an exclusive hard link. The local filesystem must support hard links. Retry the same key to recover interrupted intake. Check for active writers before handling leftover temporary files.</li>
+<li><code>sync</code> rebuilds SPEC-index.md, SPEC-archive.md and SPEC-index.json from in-place metadata and task files. Each output update is atomic. Rerun sync after an interruption or merge to reconcile all three. If an existing index belongs to the user, keep it and confirm a separate destination for generated views. Resolve merge conflicts against the source records from both branches, validate and then rebuild.</li>
+<li><code>validate</code> checks numbering, identities, required metadata, inheritance, acceptance evidence, task links and unresolved conflicts. Pass both pre-merge branches as baselines to detect deletions or identity changes. The coordinator decides which record keeps a disputed number. Reassign the other record before merging it to main and update its links. <code>create</code> also accepts baselines to reserve known numbers. Keep the original files and Git history so indexes can be rebuilt.</li>
+<li>Legacy SPEC-number filenames and level-one headings participate in queries and reserve their numbers. Preserve unknown states. The reader accepts one TODO-number or TASK-number file per record. It recognizes <code>Status</code>, <code>Type</code> and <code>Related ISSUE or spec clause</code> as well as <code>状态</code>, <code>类型</code> and <code>对应 ISSUE 或 spec 条款</code>. The shorter <code>Related spec clause</code> and <code>对应 spec 条款</code> also work. Keep references on the same line. Preserve original titles and status values. Check custom lists, external trackers and index-only history at their actual sources. Configured paths must cover active and archived records. Confirm paths, numbers and indexes before enabling intake. Migration and metadata backfills require separate authorization.</li>
 </ul>
-<h3 id="spec-lifecycle-_5">元数据</h3>
-<p>create 生成标题、单行 JSON 注释和原始诉求摘要。按项目已有格式扩展正文。保留 id、uid、key，title 用于索引。修改 state 或 archived 后同步；done 必填 acceptance，人工确认其覆盖实际验收条款。合并、拆分后的继承方可补 inherits 数组，如 ["SPEC-001#REQ-01"]，来源正文也记录去向。完整格式参见<a href="#spec-template">规格模板</a>。</p></div><div id="project-settings"><h2 id="project-settings-sugar">SUGAR 项目记录位置</h2>
-<p>约定文件为工作项目根目录的 <code>.sugar/project.md</code>。在具体项目中填写，所有路径相对该项目根目录。下表是格式示例。</p>
+<h3 id="spec-lifecycle-metadata">Metadata</h3>
+<p>A new draft contains a title, a single-line JSON comment and the request summary. Extend the body according to existing project conventions. Preserve <code>id</code>, <code>uid</code> and <code>key</code>. The index uses <code>title</code>. Sync after changing <code>state</code> or <code>archived</code>. Supply <code>acceptance</code> for <code>done</code> and check the evidence against the actual acceptance clauses. Successor records may use an <code>inherits</code> array such as <code>["SPEC-001#REQ-01"]</code>. Record the destination in the source as well. See the <a href="#spec-template">spec template</a>.</p></div><div id="project-settings"><h2 id="project-settings-sugar-project-record-locations">SUGAR Project Record Locations</h2>
+<p>The convention file is <code>.sugar/project.md</code> at the working project root. Fill it in within each project; all paths are relative to that root. The table below is a format example.</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>机制</th>
-<th>用户选择</th>
-<th>权威入口</th>
-<th>详情位置或写法</th>
+<th>Mechanism</th>
+<th>User choice</th>
+<th>Canonical entry</th>
+<th>Detail location or convention</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>TODO</td>
-<td>沿用</td>
+<td>Reuse</td>
 <td>planning/tasks.md</td>
-<td>在同一文件的“进行中”和“完成”小节更新</td>
+<td>Update the "In Progress" and "Done" sections in the same file</td>
 </tr>
 <tr>
 <td>ISSUE</td>
-<td>沿用</td>
+<td>Reuse</td>
 <td>engineering/issues/README.md</td>
-<td>engineering/issues/ 下每个问题一份 Markdown</td>
+<td>One Markdown file per issue under engineering/issues/</td>
 </tr>
 <tr>
 <td>ADR</td>
-<td>迁移完成</td>
+<td>Migration complete</td>
 <td>docs/adr/ADR-index.md</td>
-<td>docs/adr/ADR-编号.md，保留原编号</td>
+<td>docs/adr/ADR-<number>.md; preserve original IDs</number></td>
 </tr>
 </tbody>
 </table></div>
-<p>每行只记录实际确认的选择。可用“沿用”“采用默认”“迁移完成”“暂缓”。默认位置可在首次写入记录时创建。暂缓时写明当前可读入口和待确认事项。外部跟踪器填稳定地址或项目标识，并说明如何定位条目。仅记录位置与使用约定。</p>
-<h3 id="project-settings-_1">其他技能如何使用</h3>
-<p>读写项目记录前，先查工作项目根目录的 <code>.sugar/project.md</code>，取对应机制的一行，按其权威入口、详情位置和原有格式操作。单文件清单就在原文件更新，索引与详情分开时两处同步。模板提供字段建议，以该项目确认的存储方式为准。</p>
-<p>若文件或对应行缺失，先看项目说明和实际记录；发现自定义位置或多个候选时，交给 <code>$sugar-check</code> 确认。只有项目确实尚无对应机制时，才建议默认目录。遇到暂缓、路径失效、设置与现场冲突时，报告具体差异，确认后再写。外部系统沿用本次任务已有的授权。</p>
-<h3 id="project-settings-_2">其他资产</h3>
-<p>同一张表可选填 SPEC、GLOSSARY、架构归档，以及 work、outputs、reports、cache、tmp。每类独立沿用实际位置，省略的行按技能入口检查现有项目再决定。运行目录填分类根，技能名去掉 sugar- 前缀，再追加任务名。示例：</p>
+<p>Record only confirmed choices. Use "Reuse", "Use default", "Migration complete", or "Deferred". Default locations may be created on first record write. For deferred items, state the currently readable entry and open questions. For external trackers, record a stable URL or project identifier and explain how to locate items. Record locations and usage conventions only.</p>
+<h3 id="project-settings-how-other-skills-use-this-file">How other skills use this file</h3>
+<p>Before reading or writing project records, inspect <code>.sugar/project.md</code> at the working project root, select the row for the mechanism, and follow its canonical entry, detail location, and existing format. For a single-file register, update the original file. When an index and details are separate, update both. Templates suggest fields; the project's confirmed storage convention governs.</p>
+<p>If the file or row is missing, inspect project documentation and actual records first. When custom locations or multiple candidates appear, delegate confirmation to <code>$sugar-check</code>. Suggest default directories only when the project truly has no corresponding mechanism. For deferrals, broken paths, or configuration-evidence conflicts, report the specific discrepancy and write only after confirmation. Reuse the existing authorization for external systems within the current task.</p>
+<h3 id="project-settings-other-assets">Other assets</h3>
+<p>The same table may optionally include SPEC, GLOSSARY, architecture archives, and work, outputs, reports, cache, and tmp. Reuse each actual location independently; for omitted rows, inspect the existing project through the skill entry point before deciding. For run directories, record the category root, strip the <code>sugar-</code> prefix from the skill name, and append the task name. Example:</p>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>机制</th>
-<th>用户选择</th>
-<th>权威入口</th>
-<th>详情位置或写法</th>
+<th>Mechanism</th>
+<th>User choice</th>
+<th>Canonical entry</th>
+<th>Detail location or convention</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>SPEC</td>
-<td>沿用</td>
+<td>Reuse</td>
 <td>design/specs/</td>
-<td>每个功能一个文件</td>
+<td>One file per feature</td>
 </tr>
 <tr>
 <td>GLOSSARY</td>
-<td>沿用</td>
+<td>Reuse</td>
 <td>GLOSSARY.md</td>
-<td>更新现有词条</td>
+<td>Update existing entries</td>
 </tr>
 <tr>
 <td>outputs</td>
-<td>沿用</td>
+<td>Reuse</td>
 <td>build/figures/</td>
-<td>绘图传 --outputs build/figures</td>
+<td>Pass --outputs build/figures to diagram commands</td>
 </tr>
 </tbody>
 </table></div>
-<p>共享设置不写入个人绝对路径、答复或密钥。默认按需建议以下 Git 规则，已有项目按实际目录调整。已跟踪文件需另行核实，忽略规则对它们无效。</p>
+<p>Do not store personal absolute paths, replies, or secrets in shared settings. By default, suggest the following Git rules as needed; adapt them to actual directories in existing projects. Verify tracked files separately, because ignore rules do not affect them.</p>
 <pre><code class="language-gitignore">/.sugar/work/
 /.sugar/outputs/
 /.sugar/reports/
 /.sugar/cache/
 /.sugar/tmp/
 </code></pre>
-<h3 id="project-settings-spec">启用 Spec 登记工具</h3>
-<p>先核对现有 Spec、归档、Task 和索引布局。经项目确认后，在 .sugar/project.md 加一个配置块。enabled 设为 true 表示选择该流程；每次写入仍需当前授权。省略路径时用项目默认位置，沿用实际位置时显式填写。</p>
+<h3 id="project-settings-enable-specification-intake">Enable specification intake</h3>
+<p>Check the current spec, archive, task and index layout first. Once the project confirms its choice, add one block to <code>.sugar/project.md</code>. Set <code>enabled</code> to true to opt in. Each write still needs current authorization. Omit paths to use project defaults or specify the actual locations.</p>
 <pre><code class="language-sugar-spec">{"enabled": true, "specs": "docs/specs", "tasks": "docs/todos", "indexes": "docs/specs"}
 </code></pre>
-<p>specs 指向包含活跃和归档文件的共同目录，tasks 指向既有本地镜像的一票一文件目录，indexes 可指向单独的生成视图目录。已存在的表格与配置块应一致。非默认编号、索引独有历史或自定义记录结构先从原入口核对；参见 <a href="#spec-lifecycle">Spec 登记与生命周期</a>。</p></div><div id="adr-template"><h2 id="adr-template-_1">决策记录模板</h2>
-<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>先查项目的 <code>docs/adr/ADR-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ADR-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
-<h3 id="adr-template-_2">索引</h3>
-<p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
-<pre><code class="language-markdown">| 编号 | 摘要 | 状态 |
+<p>Use a common parent of active and archived specs for <code>specs</code>. Set <code>tasks</code> to the existing local directory with one file per task. Use <code>indexes</code> to select a separate location for generated views. Keep any existing settings table consistent with this block. Check nonstandard numbering, history retained only in indexes, and custom record formats at their original sources before proceeding. See <a href="#spec-lifecycle">specification intake and lifecycle</a>.</p></div><div id="adr-template"><h2 id="adr-template-decision-record-template">Decision Record Template</h2>
+<p>First locate records via <a href="#project-settings">project settings</a>. The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.</p>
+<p>Check <code>docs/adr/ADR-index.md</code> first. Update the existing ID for the same topic; for a new record, take the next number, such as <code>ADR-001</code>. Reuse the project's record directory. Put the two blocks below into the index and the same-number detail file, and update both when status changes.</p>
+<h3 id="adr-template-index">Index</h3>
+<p>For a new table, copy the header; for an existing index, append one row only. Replace the example ID and summary with this record.</p>
+<pre><code class="language-markdown">| ID | Summary | Status |
 |---|---|---|
-| [ADR-001](ADR-001.md) | 决定摘要 | 当前状态 |
+| [ADR-001](ADR-001.md) | Decision summary | Current status |
 </code></pre>
-<h3 id="adr-template-_3">详情</h3>
-<p>将下段保存为同目录的 <code>ADR-001.md</code>，替换标题和字段。</p>
-<pre><code class="language-markdown"># ADR-编号 · 决定标题
+<h3 id="adr-template-detail">Detail</h3>
+<p>Save the block below as <code>ADR-001.md</code> in the same directory, replacing the title and fields.</p>
+<pre><code class="language-markdown"># ADR-&lt;number&gt; · &lt;decision title&gt;
 
-状态：已采纳 / 被替代
+Status: Accepted / Superseded
 
-决定者与日期：
+Decision owner and date:
 
-适用范围：
+Scope:
 
-## 要决定什么
-触发情境、硬约束，以及推迟决定的代价。
+## What must be decided
+Triggering context, hard constraints, and the cost of deferring the decision.
 
-## 事实与判断
-列出原始证据和观察结果。分别写明从中作出的判断，以及尚未验证的假设。
+## Facts and judgments
+List raw evidence and observations. Separately state judgments drawn from them and unverified assumptions.
 
-## 选择与理由
-比较可行选项，记录选择理由、代价和重开条件。
+## Options and rationale
+Compare viable options and record the chosen rationale, costs, and reopen conditions.
 
-## 影响的 spec 条款
-| 条款编号与链接 | 原先的约定 | 本次改变 |
+## Affected spec clauses
+| Clause ID and link | Previous agreement | Change |
 |---|---|---|
 | | | |
 
-讨论早于 spec 时，先记录预期影响，形成 spec 后补链接。
-</code></pre></div><div id="issue-template"><h2 id="issue-template-_1">问题记录模板</h2>
-<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>先查项目的 <code>docs/issues/ISSUE-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>ISSUE-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
-<h3 id="issue-template-_2">索引</h3>
-<p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
-<pre><code class="language-markdown">| 编号 | 摘要 | 状态 |
+When discussion precedes the spec, record expected impact first and add links once the spec exists.
+</code></pre></div><div id="issue-template"><h2 id="issue-template-issue-record-template">Issue Record Template</h2>
+<p>First locate records via <a href="#project-settings">project settings</a>. The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.</p>
+<p>Check <code>docs/issues/ISSUE-index.md</code> first. Update the existing ID for the same topic; for a new record, take the next number, such as <code>ISSUE-001</code>. Reuse the project's record directory. Put the two blocks below into the index and the same-number detail file, and update both when status changes.</p>
+<h3 id="issue-template-index">Index</h3>
+<p>For a new table, copy the header; for an existing index, append one row only. Replace the example ID and summary with this record.</p>
+<pre><code class="language-markdown">| ID | Summary | Status |
 |---|---|---|
-| [ISSUE-001](ISSUE-001.md) | 问题摘要 | 当前状态 |
+| [ISSUE-001](ISSUE-001.md) | Issue summary | Current status |
 </code></pre>
-<h3 id="issue-template-_3">详情</h3>
-<p>将下段保存为同目录的 <code>ISSUE-001.md</code>，替换标题和字段。</p>
-<pre><code class="language-markdown"># ISSUE-编号 · 问题标题
+<h3 id="issue-template-detail">Detail</h3>
+<p>Save the block below as <code>ISSUE-001.md</code> in the same directory, replacing the title and fields.</p>
+<pre><code class="language-markdown"># ISSUE-&lt;number&gt; · &lt;issue title&gt;
 
-状态：待核实 / 处理中 / 已解决
+Status: Open / In progress / Resolved
 
-## 现象与证据
-触发条件、预期、实际结果和原始材料位置。明确改进按 [Spec 生命周期](../references/spec-lifecycle.md)分流到 Spec 或 Task，已有 Issue 可作证据。
+## Symptoms and evidence
+Trigger conditions, expectations, actual results, and raw material locations. Route explicit improvements to a Spec or Task using the [Spec lifecycle](../references/spec-lifecycle.md). Link existing issues as evidence.
 
-## 影响与解决条件
-谁受到影响？从哪个入口观察到什么变化，就可以关闭该问题？
+## Impact and closure criteria
+Who is affected? What observable change at which entry point permits closing this issue?
 
-## 关联与结果
-相关 spec 条款、ADR 或 TODO：
+## Relations and outcome
+Related spec clauses, ADRs, or TODOs:
 
-解决后补验证结果和证据位置：
-</code></pre></div><div id="todo-template"><h2 id="todo-template-_1">待办记录模板</h2>
-<p>先按<a href="#project-settings">项目设置</a>定位记录。以下目录和索引行示例适用于默认布局；沿用现址时使用项目已确认的文件和格式。</p>
-<p>先查项目的 <code>docs/todos/TODO-index.md</code>。同一事项更新原编号；首次记录取下一个编号，如 <code>TODO-001</code>。沿用项目已有的记录目录。将下面两段分别填入索引和同号详情，状态变化时一并更新。</p>
-<h3 id="todo-template-_2">索引</h3>
-<p>首次建表时复制表头，已有索引只追加一行。把示例编号和摘要换成本次内容。</p>
-<pre><code class="language-markdown">| 编号 | 摘要 | 状态 |
+After resolution, add verification results and evidence locations:
+</code></pre></div><div id="todo-template"><h2 id="todo-template-todo-record-template">TODO Record Template</h2>
+<p>First locate records via <a href="#project-settings">project settings</a>. The directory and index-row examples below assume the default layout; when reusing an existing location, follow the project's confirmed file and format.</p>
+<p>Check <code>docs/todos/TODO-index.md</code> first. Update the existing ID for the same topic; for a new record, take the next number, such as <code>TODO-001</code>. Reuse the project's record directory. Put the two blocks below into the index and the same-number detail file, and update both when status changes.</p>
+<h3 id="todo-template-index">Index</h3>
+<p>For a new table, copy the header; for an existing index, append one row only. Replace the example ID and summary with this record.</p>
+<pre><code class="language-markdown">| ID | Summary | Status |
 |---|---|---|
-| [TODO-001](TODO-001.md) | 具体动作 | 当前状态 |
+| [TODO-001](TODO-001.md) | Concrete action | Current status |
 </code></pre>
-<h3 id="todo-template-_3">详情</h3>
-<p>将下段保存为同目录的 <code>TODO-001.md</code>，替换标题和字段。</p>
-<pre><code class="language-markdown"># TODO-编号 · 用动词描述一项可完成的动作
+<h3 id="todo-template-detail">Detail</h3>
+<p>Save the block below as <code>TODO-001.md</code> in the same directory, replacing the title and fields.</p>
+<pre><code class="language-markdown"># TODO-&lt;number&gt; · &lt;a completable action stated with a verb&gt;
 
-状态：待办 / 进行中 / 已完成
+Status: To do / In progress / Done
 
-类型：
+Type:
 
-对应 ISSUE 或 spec 条款：
+Related ISSUE or spec clause:
 
-前置或阻塞（如有）：
+Prerequisites or blockers (if any):
 
-## 要交付什么
-说明这张票要产生的结果。涉及并行实施时注明写入范围。
+## Deliverable
+State the outcome this ticket must produce. For parallel work, specify the write scope.
 
-## 怎样算完成
-给出一个可观察的完成条件和核对方法。
+## Definition of done
+Provide one observable completion condition and how to verify it.
 
-## 完成结果
-实际交付物、验证结论和证据位置：
+## Outcome
+Actual deliverables, verification conclusions, and evidence locations:
 </code></pre>
-<p>使用 <a href="#spec-lifecycle">Spec 生命周期</a>工具时，已有 Task 的类型可填 bug 或 optimization，同一行的关联字段填 SPEC-编号及适用条款。</p></div><div id="adr-adr-001"><h2 id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</h2>
+<p>For <a href="#spec-lifecycle">Spec lifecycle</a> indexing, use bug or optimization for the type and list SPEC IDs with applicable clauses on the same relation line.</p></div><div id="adr-adr-001"><h2 id="adr-adr-001-adr-001-sugar">ADR-001　以讨论循环作为 SUGAR 默认入口</h2>
 <p>状态：已采纳。决策依据为项目维护者在本轮对工作习惯和首版范围的明确要求。</p>
 <h3 id="adr-adr-001-_1">事实与判断</h3>
 <p>在提交 <code>f7f9186</code> 中，<code>skills/sugar/SKILL.md</code> 按交付类型组织六条路线，每条路线再按 S、U、G、A、R 展开。用户反馈这增加了两层选择，并说明自己通常从 grilling 开始，在追问、优化提示词和学习词汇之间往返，形成 spec 后才实施。</p>
@@ -2884,15 +2901,15 @@ python &lt;sugar-assets&gt;/scripts/spec_lifecycle.py validate --baseline 左分
 <h3 id="issues-issue-003-_2">影响与解决条件</h3>
 <p>新增 sugar-assets 依赖后，普通复制也会触发迁出限制。预览应列出所需依赖或给出可执行的安装替代命令。验收覆盖空目标、依赖已安装、依赖冲突以及移动时保护源目录。</p>
 <h3 id="issues-issue-003-_3">关联与结果</h3>
-<p>关联 <a href="#issues-issue-003-source-bfcebff80445">范围管理说明</a>。安装与迁移共用依赖解析。20 个技能分别复制到空目录，结果与按需安装一致。回归测试覆盖依赖复用、冲突、重命名冲突和保护被引用的源技能。</p><details id="issues-issue-003-source-bfcebff80445"><summary>skills/sugar-create-skill/references/scopes.md</summary><pre># 保存与迁移技能
+<p>关联 <a href="#issues-issue-003-source-bfcebff80445">范围管理说明</a>。安装与迁移共用依赖解析。20 个技能分别复制到空目录，结果与按需安装一致。回归测试覆盖依赖复用、冲突、重命名冲突和保护被引用的源技能。</p><details id="issues-issue-003-source-bfcebff80445"><summary>skills/sugar-create-skill/references/scopes.md</summary><pre># Save and Migrate Skills
 
-脚本只依赖 Python 3.10+ 标准库。下列命令从 SUGAR 源码根执行。独立安装后从工作项目根执行，将脚本名换成相对当前工作目录的实际路径。默认只预览，确认参数后给同一命令追加 `--apply`。配置不存在时使用内置默认值，只有配置命令会保存个人设置。
+The script depends only on the Python 3.10+ standard library. Run the commands below from the SUGAR source root. After standalone installation, run them from the working project root with the actual path to the script relative to that root. The default is preview only; after verifying arguments, append `--apply` to the same command. Missing configuration uses built-in defaults; only configuration commands persist personal settings.
 
-## 个人配置
+## Personal configuration
 
-Windows、macOS 和 Linux 统一使用 `~/.sugar/` 作为个人数据根目录，配置文件为 `~/.sugar/config.json`。`~` 由 Python 的 Path.home() 解析。设置 `SUGAR_CONFIG_HOME` 可覆盖个人数据根目录。项目内的 `./.sugar/project.md` 和个人技能目录保持原位。
+Windows, macOS, and Linux uniformly use `~/.sugar/` as the personal data root, with `~/.sugar/config.json` as the configuration file. Python's `Path.home()` resolves `~`. Set `SUGAR_CONFIG_HOME` to override the personal data root. Project-local `./.sugar/project.md` and personal skill directories remain in place.
 
-旧版用户可先运行 `python skills/sugar-create-skill/scripts/scope.py migrate-config` 预览，再追加 `--apply`。脚本从当前系统的旧配置目录读取文件，逐字节校验新副本后才删除旧文件。两份配置同时存在时不会覆盖。使用自定义根目录时不迁移。新用户直接运行下方配置命令。
+Legacy users can preview with `python skills/sugar-create-skill/scripts/scope.py migrate-config`, then add `--apply`. The script reads the file from the current platform's legacy configuration directory, verifies the new copy byte for byte, and only then deletes the old file. If both copies exist, it does not overwrite. Custom roots are not migrated. New users run the configuration commands below.
 
 ```sh
 python skills/sugar-create-skill/scripts/scope.py config
@@ -2900,31 +2917,31 @@ python skills/sugar-create-skill/scripts/scope.py config --default ask --apply
 python skills/sugar-create-skill/scripts/scope.py config --default project --project-path .agents/skills --personal-path .agents/skills
 ```
 
-- default_scope 可选 ask、project、personal、suite。ask 时先向用户确认，脚本不交互，缺少范围会退出。显式 --scope 优先。
-- project_path 相对工作项目根，默认为 .agents/skills。工作项目根默认为当前目录，可通过 --project 传相对目录。personal_path 固定为 .agents/skills，相对用户主目录。CODEX_HOME 不改变个人技能位置。旧配置中的 skills 自动解释为 .agents/skills，config --apply 可保存规范值。其他自定义个人路径需改为 .agents/skills。
-- suite_root 默认 auto，依次从工作目录及其祖先、脚本所在目录及其祖先查找源码。可在源码根用 `config --suite-root . --apply` 绑定，输入相对当前目录，保存为相对用户主目录的位置。跨盘符时保持 auto，在启动环境设置 SUGAR_ROOT 指向源码根。SUGAR_ROOT 优先于绑定。可用 `config --suite-root auto --apply` 取消绑定。
-- 设置路径使用正斜杠。保留未修改字段。配置不控制 tools/install.py 的安装参数。
+- `default_scope` accepts `ask`, `project`, `personal`, or `suite`. In `ask` mode, confirm with the user first; the script is non-interactive and exits when scope is missing. Explicit `--scope` takes precedence.
+- `project_path` is relative to the working project root and defaults to `.agents/skills`. The working project root defaults to the current directory; pass a relative directory with `--project`. `personal_path` is fixed to `.agents/skills` relative to the user home. `CODEX_HOME` does not change the personal skill location. Legacy `skills` is interpreted as `.agents/skills`; `config --apply` can persist the canonical value. Change other custom personal paths to `.agents/skills`.
+- `suite_root` defaults to `auto`, searching the working directory and ancestors, then the script directory and ancestors. Bind it at the source root with `config --suite-root . --apply`; input is relative to the current directory and saved relative to the user home. Across drive letters, keep `auto` and set `SUGAR_ROOT` in the launch environment to the source root. `SUGAR_ROOT` takes precedence over a binding. Clear the binding with `config --suite-root auto --apply`.
+- Use forward slashes in configured paths. Preserve untouched fields. Configuration does not control `tools/install.py` installation arguments.
 
-## 创建、复制与移动
+## Create, copy, and move
 
 ```sh
-python skills/sugar-create-skill/scripts/scope.py create check-version --scope project --description "发版前核对清单和标签时使用" --body "读取清单和标签，逐项报告版本差异。不要发布。"
+python skills/sugar-create-skill/scripts/scope.py create check-version --scope project --description "Use before release to verify manifest and tag versions" --body "Read the manifest and tag, report every version difference, and do not release."
 python skills/sugar-create-skill/scripts/scope.py migrate check-version --from project --to personal
 python skills/sugar-create-skill/scripts/scope.py migrate check-version --from personal --to suite
 python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --from suite --to project --rename local-version --move
 ```
 
-逐条核对预览并按需追加 --apply。create 生成显式调用的 SKILL.md。需要多行正文时可先保存最小可用版本，再编辑正文并添加资源。migrate 默认复制整个目录，--rename 指定新名，进入套件自动补 sugar- 前缀。重命名会更新 SKILL.md 的 name 和正文中的同名调用。检查脚本、界面元数据、其他文件的引用和外部依赖。禁止覆盖、合并或经链接迁移。
+Verify each preview and add `--apply` as needed. `create` generates an explicitly invoked `SKILL.md`. For multi-line bodies, save a minimal version first, then edit the body and add resources. `migrate` copies the whole directory by default; `--rename` sets a new name, and moving into the suite adds the `sugar-` prefix automatically. Renaming updates the `SKILL.md` name and same-name invocations in the body. Check scripts, interface metadata, references from other files, and external dependencies. Overwriting, merging, and migrating through links are forbidden.
 
-**移动会移除源目录。** 优先复制，再验证实际调用。明确要求移动时使用 --move，核实源端没有未保存的工作。移动跨文件系统时先复制和校验，最后删除源目录；如删除中断，以完整目标为准，检查源端剩余文件。撤回时先核对两端差异，必要时反向复制并恢复原名。
+**Moving removes the source directory.** Prefer copying and verifying actual invocation. When moving is explicitly requested, use `--move` and confirm unsaved work is absent at the source. Across file systems, copy and verify first, then remove the source directory; if deletion is interrupted, treat the complete target as authoritative and inspect remaining source files. To roll back, compare both sides and, if needed, copy in reverse and restore the original name.
 
-进入套件前先审查整个目录，排除私有材料、缓存和凭据。脚本同步 skills.json。从套件复制或移动时自动补齐必需依赖，复用内容相同的目录，遇到不同内容时停止。移动只移除选定技能，依赖保留在源套件。上游技能和仍被注册表引用的技能不能直接移走。按[套件接入清单](sugar.md)同步导航、手册和测试，迁出时清理对应条目。脚本不改用户项目以外的导航，也不发布。
+Before moving into the suite, review the entire directory and exclude private material, caches, and credentials. The script synchronizes `skills.json`. Copying or moving from the suite automatically includes required dependencies, reuses identical directories, and stops on differing content. Moving removes only the selected skill; dependencies remain in the source suite. Upstream-managed skills and skills still referenced by the registry cannot be moved directly. Synchronize navigation, handbook, and tests per the [suite integration checklist](sugar.md), and remove corresponding entries when migrating out. The script does not modify navigation outside the user project or release anything.
 
-## 个人技能安装与更新
+## Personal skill installation and updates
 
-统一使用 ~/.agents/skills。先运行 python tools/install.py 预览，再加 --apply。已有内容不同，用 --update 预览备份替换计划，核对后加 --apply。旧版保存在目标技能父目录旁的 sugar-backups，不进入技能发现目录。CODEX_HOME 不影响默认位置。显式传入旧 ~/.codex/skills 或 CODEX_HOME/skills 时也转到统一目录。
+Use `~/.agents/skills` uniformly. Preview with `python tools/install.py`, then add `--apply`. For differing content, preview backup-and-replace with `--update`, verify, then add `--apply`. Old versions go to `sugar-backups` beside the target skill parent, outside skill discovery. `CODEX_HOME` does not change the default. Explicitly passing legacy `~/.codex/skills` or `CODEX_HOME/skills` also redirects to the unified directory.
 
-检测到旧目录中的同名副本或联接时，报告路径并停止，先移出技能目录备份。安装不创建目录联接。更新逐技能暂存并校验，旧版备份后整目录替换，失败恢复。不合并已删除文件，拒绝符号链接和目录联接。
+When a same-name copy or link is detected in the legacy directory, report the path and stop; move it out of the skill directory as a backup. Installation never creates directory links. Updates stage and verify each skill, back up the old version, replace the entire directory, and restore on failure. Deleted files are not merged; symbolic links and directory junctions are rejected.
 </pre></details></div><div id="issues-issue-004"><h2 id="issues-issue-004-issue-004">ISSUE-004 重复项目记录模板</h2>
 <p>实施技能保留 case、handoff、lesson 等模板及工作单脚本，与 SPEC、TODO、ISSUE、ADR 和唯一术语表重叠。复现为实施正文要求创建额外工作单，refine 要求额外评估及版本表。</p>
 <p>移除重复模板及 case.py，统一已有记录，保留排期计算与原始证据。仓库历史示例保留为回归资料。验证由 TODO-002 跟踪。</p>
@@ -2963,7 +2980,95 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <h3 id="issues-issue-008-_3">对应规格</h3>
 <p><a href="#specs-spec-arch-views-001">REQ-004、REQ-010、REQ-015</a>。</p>
 <h3 id="issues-issue-008-_4">核对方式</h3>
-<p>以不含专有工程数据的稠密双向网络和多重聚合通用夹具，比较布局成功率、交叉数及等价拓扑。保留失败回退，不能通过删除边、隐藏失败或更改真实拓扑使检查通过。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
+<p>以不含专有工程数据的稠密双向网络和多重聚合通用夹具，比较布局成功率、交叉数及等价拓扑。保留失败回退，不能通过删除边、隐藏失败或更改真实拓扑使检查通过。</p></div><div id="issues-issue-009"><h2 id="issues-issue-009-issue-009-ic-verilogsystemverilog-uvm">ISSUE-009 · 缺少数字 IC 的 Verilog、SystemVerilog 与 UVM 设计验证及审查技能</h2>
+<p>状态：已解决</p>
+<h3 id="issues-issue-009-_1">现象与证据</h3>
+<p>数字 IC 设计与验证的日常材料是规格、接口契约、RTL、SystemVerilog、SVA、UVM 环境、编码规范、waiver 和 EDA 日志。现有 SUGAR 套件只有通用的 <code>$sugar-review</code>、<code>$sugar-audit</code>、<code>$sugar-codebase</code> 以及硬件架构绘图技能 <code>$sugar-architecture-ic</code>，没有技能负责数字 IC 的设计收敛、验证闭环和签核边界。</p>
+<p>这会让同一类判断取决于临时提示词：编码规则与项目规则容易混在一起，lint、仿真、形式验证和签核结论容易混为一谈，waiver 和回归证据也缺少固定格式。公开基线可参考 IEEE 1364、IEEE 1800、IEEE 1800.2，以及 lowRISC Verilog/SystemVerilog DV 编码风格和可选的 Verible、Verilator 诊断，但项目规范和已批准 waiver 始终优先。</p>
+<h3 id="issues-issue-009-_2">影响与解决条件</h3>
+<p>设计或验证人员需要在一个入口中完成设计简报、验证计划、RTL/SystemVerilog/UVM 代码审查、失败分诊和签核复盘，并能区分静态观察、已复现结果、未验证假设和受阻项。</p>
+<p>具备以下能力后即可关闭：</p>
+<ul>
+<li><code>$sugar-digital-ic</code> 覆盖 Verilog、SystemVerilog、SVA 和 UVM，并提供 Design、Verify、Review、Close 四条路径。</li>
+<li>先读取项目规范、接口契约、waiver 和工具证据，再使用公共审查基线；结论标明 Reproduced、Static、Unverified 或 Blocked。</li>
+<li>提供设计简报、验证计划和审查报告模板，以及 RTL/SystemVerilog、UVM 和工具证据参考。</li>
+<li>技能完成注册，进入 <code>$sugar-go</code> 导航、用户文档、站点入口和自动化测试。</li>
+</ul>
+<h3 id="issues-issue-009-_3">关联与结果</h3>
+<p>实施记录见 <a href="#todos-todo-019">TODO-019</a>，技能入口见 <a href="#issues-issue-009-source-907fd317b9a3"><code>sugar-digital-ic</code></a>。</p>
+<p>已完成：<code>skills/sugar-digital-ic</code>、注册表、导航、README 与手册、站点交互和 <code>test_digital_ic_skill</code> 均通过快速检查和完整检查；完整检查包含浏览器、打印和 PDF 验证。</p><details id="issues-issue-009-source-907fd317b9a3"><summary>skills/sugar-digital-ic/SKILL.md</summary><pre>---
+name: sugar-digital-ic
+description: "Assist digital IC design and verification for Verilog, SystemVerilog, and UVM: derive microarchitecture and verification plans, draft or review RTL and testbench code, triage failures and coverage gaps, and report evidence-backed closure risks."
+disable-model-invocation: true
+---
+
+Call the Skill tool for "sugar-assets".
+
+# Digital IC Design and Verification
+
+Use this skill for digital IC work involving Verilog, SystemVerilog, assertions, and UVM testbenches: turning requirements into a design or verification plan, drafting or reviewing RTL and testbench code, triaging failures or coverage gaps, and assembling evidence for review or closure. Keep project-specific rules, interfaces, and waivers ahead of public defaults. Do not use it for architecture drawing alone, generic software review, or vendor-specific physical design.
+
+For handwritten Verilog RTL and testbench layout, follow `$sugar-verilog-style` when installed and compatible with project rules. Otherwise use local conventions.
+
+## Route the request
+
+| User intent | Mode | Deliverable |
+|---|---|---|
+| Turn a requirement into microarchitecture, interface behavior, RTL structure, or a design brief | Design | Design brief, interface and invariants, RTL guidance or patch, open risks |
+| Build a verification plan, UVM environment, sequence, scoreboard, assertion, coverage model, or regression strategy | Verify | Verification plan and verification code or tests, with runnable checks where the project supports them |
+| Review RTL, SystemVerilog, UVM, SVA, coverage reports, or a change against a baseline | Review | Findings grouped by spec compliance and implementation standards, plus evidence and gaps |
+| Triage a failure, close coverage, or prepare a signoff summary | Close | Reproduced evidence, root-cause classification, remaining holes, signoff boundary |
+
+If the task is only an architecture or interconnect diagram, use `$sugar-architecture-ic`. If it is only generic software change review, use `$sugar-review`. For a confirmed requirement document, use `$sugar-spec`; for standard or vendor-source research, use `$sugar-research`.
+
+## Establish the rules and evidence boundary
+
+1. Read `.sugar/project.md` and the project's actual specs, ADRs, README, lint or formatter configuration, simulation scripts, CI, and waivers. Use the asset locations returned by `sugar-assets`; do not invent paths or overwrite unrelated files.
+2. Apply rules in this order: confirmed project requirements and waivers, signed-off interface or architecture contracts, the project's declared coding standard, then the public baseline in [RTL and SystemVerilog review](references/rtl-sv-review.md) and [UVM and verification review](references/uvm-verification.md). General heuristics are recommendations, not hard requirements.
+3. Label each conclusion with one or more evidence states: **Reproduced** (observed by an executed command, test, or log), **Static** (source or document evidence only), **Unverified** (hypothesis needing a check), or **Blocked** (missing data, tool, license, or access).
+4. Ask only questions that change the result. Never invent clock domains, reset polarity, widths, protocols, latency, tool flows, signoff thresholds, or waivers. State assumptions explicitly and keep them out of confirmed requirements.
+
+## Design mode
+
+1. Read [the design brief template](assets/design-brief.md). Reuse it when the task needs a durable design packet; for a small question, answer directly.
+2. Define the contract before the implementation: ports, widths and signedness, valid/ready or protocol rules, clock and reset behavior, ordering, latency, throughput, error and recovery behavior, CDC boundaries, and relevant DFT, power, or timing constraints.
+3. State the microarchitecture and its invariants: state ownership, pipeline boundaries, arbitration, backpressure, buffer semantics, FSM transitions, illegal-state handling, and what is observable in verification. Do not claim timing, area, or power closure without synthesis or STA evidence.
+4. When producing RTL, stay within the synthesizable subset unless the target is explicitly simulation-only. Follow [RTL and SystemVerilog review](references/rtl-sv-review.md): explicit widths and types, one clocked driver per variable, nonblocking assignments in sequential logic, complete combinational assignment, deliberate reset, and synthesizable FSMs. Keep assertions, testbench code, and vendor primitives separate and intentional.
+5. Preserve existing module names, port order, parameter conventions, and coding style unless a change is requested. Never fabricate a protocol or vendor IP interface; if the source is AXI, APB, AHB, a PHY, or a RAM macro, read its local specification or wrapper first.
+6. Return the design packet, the exact files changed or proposed, checks run, unresolved questions, and the verification hooks needed to prove the behavior. Use `$sugar-architecture-ic` when a structural diagram is part of the deliverable.
+
+## Verify mode
+
+1. Start from [the verification plan template](assets/verification-plan.md). Map every requirement and material risk to stimulus, a checker or reference model, assertions, coverage, regression tests, and a pass/fail criterion. Include negative cases, reset during activity, backpressure, boundary values, error injection, concurrency, and stress where relevant.
+2. Inspect the project's UVM version, base classes, interface binding, clocking blocks, agents, sequences, scoreboards, and regression entry points before writing code. Reuse the existing environment instead of creating a parallel one. Follow [UVM and verification review](references/uvm-verification.md).
+3. Keep functional coverage separate from code coverage. For each hole, decide whether it needs missing stimulus, a checker or cover-model fix, a justified and reviewed exclusion, an unreachable case, or a design fix. Do not waive holes merely to reach a percentage.
+4. When a simulation or regression fails, capture the exact command, tool and version, seed, plusargs, log location, and failing test. Reproduce, minimize, classify the cause as specification, DUT, testbench, environment, or tool/flow, then keep a regression that would catch recurrence.
+5. Use [tool and evidence guidance](references/tool-evidence.md) before running project scripts or EDA tools. Without an executed simulation, formal run, lint run, or coverage database, describe verification code as static and do not claim it passes or gives signoff.
+
+## Review mode
+
+1. Pin the baseline: a commit, branch, merge base, or snapshot, plus the reviewed file list and relevant untracked files. If there is no diff, review the named modules and state that it is a file review, not a change review.
+2. Compare two concerns separately: compliance with the spec or interface contract, and compliance with RTL/SystemVerilog/UVM standards. Use the project's standard first, then the public baseline.
+3. Read [RTL and SystemVerilog review](references/rtl-sv-review.md) for RTL, assertions, and synthesizable SystemVerilog. Read [UVM and verification review](references/uvm-verification.md) for UVM structure, phases, configuration, checking, assertions, and coverage.
+4. Inspect available tool output only as evidence of what was actually run. Treat lint warnings and simulation results as clues, not proof of correctness. Check whether included paths, waivers, and rule sets match the claim.
+5. Report findings in [the review report template](assets/review-report.md). Highest impact first; for each finding give severity, location as file and line where available, expectation, actual behavior, rule source, evidence state, minimal fix, and acceptance check. Group by root cause only when the evidence supports it.
+6. End with coverage of the review: files or modules inspected versus in scope, checks executed and skipped, unresolved blockers, and risks that require simulation, formal, CDC, lint, synthesis, STA, or tool-specific verification. Do not claim those gates passed from code inspection alone.
+
+## Output, records, and stop conditions
+
+- Default to read-only delivery in chat. Use the templates only when a durable artifact is useful or requested. When recording an ISSUE or TODO, follow the confirmed `sugar-assets` location and existing format.
+- A small task can end with a short answer: conclusion, evidence, unresolved items, next check. A large task should deliver a packet with scope, assumptions, findings or plan, commands and results, and residual risk.
+- Stop and ask when a missing fact changes the implementation or verdict: clock or reset definition, interface or protocol, width or signedness, reset value, latency or ordering, verification threshold, or a conflict between project rules and the spec.
+- Before running a script or EDA command, inspect what it does and whether it mutates shared data, needs a license, or reaches the network. Never install tools or bypass a waiver silently. If a tool or license is unavailable, continue static work and mark the blocked gate.
+- If the user asks for a fix after a review, make the smallest scoped change, rerun the relevant checks, and re-review the diff. If the task needs a formal spec, ticket split, or generic software implementation loop, hand off to `$sugar-spec`, `$sugar-to-tickets`, or `$sugar-implement` rather than stretching this skill.
+</pre></details></div><div id="issues-issue-010"><h2 id="issues-issue-010-issue-010-token">ISSUE-010 · Token 报表数值缺少行内单位</h2>
+<p>状态：已解决</p>
+<h3 id="issues-issue-010-_1">现象和证据</h3>
+<p>原表只在表外注明百万量级，单独复制响应次数或用量会丢失单位。旧版 table 只给整数加千分位。</p>
+<h3 id="issues-issue-010-_2">影响与验收</h3>
+<p>汇总、对照、工具和异常表的数量都要带单位，零值也要带。单位格式化只作用于数量，机器读取的数值保持不变。涉及隐私的标识符在输出前另行替换为代号。</p>
+<h3 id="issues-issue-010-_3">关联与结果</h3>
+<p><a href="#todos-todo-020">TODO-020</a> 已完成。公开回放使用本地合成样本，无模型调用。相同输入下，旧版新增检查有两项失败、一项报错，修复后九项全部通过。</p></div><div id="issues-issue-index"><h2 id="issues-issue-index-_1">问题索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -2994,7 +3099,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>| <a href="#issues-issue-005">ISSUE-005</a> | 平台工作流与旧阶段残留 | 已完成 |</p>
 <p>| <a href="#issues-issue-006">ISSUE-006</a> | 调研路由、快速检索和同会话计量偏差 | 已完成 |</p>
 <p>| <a href="#issues-issue-007">ISSUE-007</a> | 个人安装路径导致重复技能入口 | 已完成 |</p>
-<p>| <a href="#issues-issue-008">ISSUE-008</a> | 复杂聚合网络的自动布局与布线成功率 | 待优化 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
+<p>| <a href="#issues-issue-008">ISSUE-008</a> | 复杂聚合网络的自动布局与布线成功率 | 待优化 |
+| <a href="#issues-issue-009">ISSUE-009</a> | 缺少数字 IC 的 Verilog、SystemVerilog 与 UVM 设计验证及审查技能 | 已解决 |
+| <a href="#issues-issue-010">ISSUE-010</a> | Token 报表数值缺少行内单位 | 已解决 |</p></div><div id="todos-todo-001"><h2 id="todos-todo-001-todo-001">TODO-001　走读一次完整交接</h2>
 <p>状态：已核对。关联 <a href="#issues-issue-001">ISSUE-001</a> 和<a href="#specs-workflow">工作流规格</a>。</p>
 <p><strong>动作</strong>　以“同步一次，远端出现两条记录”为输入，从日常入口开始。核对能否先追问需要作出的取舍，能否用 sharpen 和 reframe 把预期行为说清，能否把决定写进 spec 并交到实现和审查。复盘时确认改进项有可追踪的位置。</p>
 <p><strong>完成条件</strong>　逐项核对 验收条件 1 至 验收条件 3，写下检查过的文件、发现的缺口及结论。文档走读与真实用户试用分别标明。</p>
@@ -3226,7 +3333,269 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <h3 id="todos-todo-018-_4">完成结果</h3>
 <p>本票实施结果见下方本轮验收。</p>
 <h4 id="todos-todo-018-2026-12-18">本轮验收（2026-12-18）</h4>
-<p>AC-01 至 AC-13 集成复验通过，完整套件检查通过；源码审查修复只读控件、真实父组校验和实例别名映射问题。安装校验通过，实际项目图经浏览器核验六个分组、六种布局及保存重开。复杂聚合网络的原生自动路由仍有适用边界，已记录 ISSUE-008。</p></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
+<p>AC-01 至 AC-13 集成复验通过，完整套件检查通过；源码审查修复只读控件、真实父组校验和实例别名映射问题。安装校验通过，实际项目图经浏览器核验六个分组、六种布局及保存重开。复杂聚合网络的原生自动路由仍有适用边界，已记录 ISSUE-008。</p></div><div id="todos-todo-019"><h2 id="todos-todo-019-todo-019-sugar-digital-ic">TODO-019 · 创建并注册 sugar-digital-ic 设计验证技能</h2>
+<p>状态：已完成</p>
+<p>对应问题：<a href="#issues-issue-009">ISSUE-009</a></p>
+<h3 id="todos-todo-019-_1">要交付什么</h3>
+<p>创建一个数字 IC 设计与验证的统一入口技能，覆盖 Verilog、SystemVerilog、SVA 和 UVM 的设计、验证、代码审查与签核复盘，并把技能接入注册表、导航、文档、站点和测试。</p>
+<h3 id="todos-todo-019-_2">写入范围</h3>
+<p><code>skills/sugar-digital-ic</code>、<code>skills.json</code>、<code>skills/sugar-go</code>、<code>README.md</code>、<code>docs/package-readme.md</code>、<code>docs/guide/04.md</code>、<code>tools/ui.js</code>、<code>tools/art/flow.js</code>、<code>tools/site-test.cjs</code>、<code>tests/test_kit.py</code>、<code>docs/issues</code>、<code>docs/todos</code>，以及 <code>tools/build.py</code> 正常生成的发布与站点文件。</p>
+<h3 id="todos-todo-019-_3">怎样算完成</h3>
+<ul>
+<li>技能入口、<code>agents/openai.yaml</code>、3 个 references 和 3 个 assets 完整可读，且与 <code>sugar-assets</code> 依赖一致。</li>
+<li>注册表、<code>$sugar-go</code>、用户文档、站点意图与目录入口均能找到 <code>$sugar-digital-ic</code>。</li>
+<li>静态测试覆盖技能文件、规则编号、依赖和导航；浏览器测试覆盖数字 IC 选择、目录详情和搜索。</li>
+<li><code>python tools/check.py --quick</code> 与适用的完整检查通过，生成物保持可复现。</li>
+</ul>
+<h3 id="todos-todo-019-_4">完成结果</h3>
+<ul>
+<li>新建 <code>skills/sugar-digital-ic/SKILL.md</code>、<code>agents/openai.yaml</code>、<code>references/rtl-sv-review.md</code>、<code>references/uvm-verification.md</code>、<code>references/tool-evidence.md</code> 和 3 个 assets 模板。</li>
+<li>注册了 <code>sugar-digital-ic</code> 及 <code>sugar-assets</code> 必需依赖，接入 <code>$sugar-go</code>、README、手册、站点意图、流程分组、站点测试和 <code>test_digital_ic_skill</code>。</li>
+<li>2026-12-21 验证：<code>python tools/check.py --quick</code> 通过（55 项 Python 测试，1 项因本机符号链接权限跳过；架构图 Node 测试全部通过）；<code>python tools/build.py</code> 生成 303 个包文件；使用本机 Playwright 1.62.0 与 PyMuPDF 1.28.2 运行完整 <code>tools/check.py --full</code> 通过；<code>node tools/site-test.cjs</code> 在 1440、390、1024、340 四种宽度通过。</li>
+</ul></div><div id="todos-todo-020"><h2 id="todos-todo-020-todo-020-token">TODO-020 · 为 Token 报表逐个数值补单位</h2>
+<p>状态：已完成</p>
+<p>关联 <a href="#issues-issue-010">ISSUE-010</a></p>
+<h3 id="todos-todo-020-_1">交付</h3>
+<p>统一格式化 Markdown 数量单元格，按指标选择单位。对照表按行选择单位。</p>
+<h3 id="todos-todo-020-_2">验收与结果</h3>
+<p>运行 <a href="#todos-todo-020-source-3ec6354e719e">离线测试</a>，九项通过。已覆盖响应次数、工具数、字符数、异常记录、零值、单位进位、数字编号及原始值不变。</p>
+<h3 id="todos-todo-020-_3">套件接入验证</h3>
+<p>沿用原有九项回放。扩展用例覆盖输出代号、筛选范围、跨工作区重名、异常事件、压缩依赖与链接边界。所有输入使用临时生成的合成记录，不依赖个人会话。只有明确选择范围后才读取日志。JSON 不显示真实标识符。</p><details id="todos-todo-020-source-3ec6354e719e"><summary>skills/sugar-where-is-my-token/scripts/test_report.py</summary><pre>import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import report
+from report import zstd
+
+class Replay(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.log_root = Path(temp.name)
+        self.path = self.log_root/'demo'/('session.v4.jsonl.zstd' if zstd else 'session.v4.jsonl')
+        self.path.parent.mkdir()
+        self.events=[{'type':'session'}]
+
+    def add(self,kind,**data):
+        self.events.append(dict(type=kind,data=data,time=len(self.events),seq=len(self.events)))
+
+    def usage(self,key,total=110):
+        self.add('assistant/message',message={'id':key,'content':'NEVER_OUTPUT_THIS'},
+                 usage=dict(inputTokens=20,cacheReadTokens=80,outputTokens=10,totalTokens=total))
+
+    def run_log(self,start=0,end=100,group='model'):
+        frames = [(json.dumps(e) + '\n').encode() for e in self.events]
+        if self.path.suffix in {'.zstd', '.zst'}:
+            frames = [zstd.compress(raw) for raw in frames]
+        self.path.write_bytes(b''.join(frames))
+        return report.ledger([self.path],start,end,group)
+
+    def tools(self):
+        defs=[{'name':'mcp__demo__x'+str(i)} for i in range(170)]
+        defs+=[{'name':'cli'+str(i)} for i in range(27)]
+        self.add('request/header',header=dict(config=dict(provider='test',model='A'),tools=defs))
+
+    def test_idle(self):
+        self.tools()
+        self.usage('a')
+        r=self.run_log()
+        self.assertEqual(r['first']['session[1]']['mcp'],{'service[1]':170})
+        self.assertEqual(r['first']['session[1]']['tools'],197)
+        self.assertEqual(r['total']['first_input'],100)
+        self.assertNotIn('NEVER_OUTPUT_THIS',json.dumps(r))
+        self.assertFalse(r['issues'])
+
+    def test_active(self):
+        self.tools()
+        self.usage('a')
+        self.add('tool/call',name='mcp__demo__x0',callId='1')
+        r=self.run_log()
+        buf=io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            report.render(dict(r,window='x',dimension='y'),'audit',6)
+        self.assertIn('已使用',buf.getvalue())
+        self.assertNotIn('核对是否需要',buf.getvalue())
+
+    def test_window(self):
+        self.usage('a')
+        self.usage('b')
+        self.usage('c')
+        r=self.run_log(2,3)
+        self.assertEqual(r['total']['total'],110)
+        self.assertFalse(r['first'])
+
+    def test_duplicate_corrupt(self):
+        self.usage('a')
+        self.usage('a')
+        self.usage('b',999)
+        r=self.run_log()
+        self.assertEqual(r['total']['total'],110)
+        self.assertEqual(sum(r['issues'].values()),2)
+
+    def test_tasks(self):
+        self.usage('a')
+        for key in ('aaaaaaaa','bbbbbbbb'):
+            self.add('user/message',source={'kind':'user'},content=[{'text':'task_'+key+' ctx_'+key}])
+            self.usage(key)
+        self.assertEqual(len(self.run_log(group='task')['groups']),3)
+
+    def test_format(self):
+        self.assertEqual(report.count_usage(dict(inputTokens=50611,outputTokens=742,
+                            totalTokens=149657,cacheReadTokens=98304)),[50611,98304,742,149657])
+        self.assertIsNone(report.count_usage(dict(inputTokens=100,outputTokens=10,totalTokens=110,cacheReadTokens=80)))
+
+    def test_inline_units(self):
+        self.tools()
+        self.usage('a')
+        self.add('tool/call',name='read',callId='1')
+        self.add('tool/result',message=dict(toolCallId='1',content='ok'))
+        r=dict(self.run_log(),window='today',dimension='模型',issues={'缺用量':1})
+        buf=io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            report.render(r,'audit',6)
+        text=buf.getvalue()
+        for part in ('1个 | 1次 | 20Token','80Token','110Token','197个','170个','0次','4字符','1条'):
+            self.assertIn(part,text)
+        self.assertNotRegex(text,r'\|\s*[\d,]+(?:\.\d+)?\s*\|')
+        self.assertEqual(r['total']['total'],110)
+
+    def test_token_units(self):
+        for n,s in [(0,'0Token'),(999,'999Token'),(1000,'1K'),(999999,'1M'),
+                    (723851923,'723.85M'),(1234567890,'1.23B')]:
+            self.assertEqual(report.quantity('总计',n),s)
+        self.assertEqual(report.quantity('响应',2363),'2,363次')
+        self.assertEqual(report.quantity('会话','12345678'),'12345678')
+
+    def test_compare(self):
+        self.usage('a')
+        r=self.run_log()
+        a=dict(r,first={'x':dict(model='before',input=156714,cache=0,tools=197,mcp={'service[1]':170})})
+        b=dict(r,first={'y':dict(model='after',input=19247,cache=0,tools=24,mcp={})})
+        buf=io.StringIO()
+        with contextlib.redirect_stdout(buf): report.compare(a,b)
+        self.assertIn('-87.7%',buf.getvalue())
+        self.assertIn('156.71K | 19.25K',buf.getvalue())
+        self.assertIn('197个 | 24个',buf.getvalue())
+
+    def test_private_fields_are_not_emitted(self):
+        self.path = self.path.parent / 'session.v4.jsonl'
+        opaque = 'ab' * 7
+        task, dispatch = 'task_' + opaque, 'ctx_' + opaque
+        self.add('user/message', source={'kind': 'user'}, content=[{'text': task + ' ' + dispatch}])
+        self.add('request/header', header={'config': {'provider': 'privateProvider', 'model': 'privateModel'},
+                                          'tools': [{'name': 'mcp__privateService__privateAction'}]})
+        self.usage('sensitiveMessage')
+        self.add('tool/call', name='mcp__privateService__privateAction', callId='secretCall')
+        self.add('tool/result', message={'toolCallId': 'secretCall', 'content': 'sensitiveResult'})
+        self.run_log()
+        for group in ('task', 'dispatch', 'model', 'session', 'day'):
+            for fmt in ([], ['--json']):
+                code, output = self.cli('--mode', 'audit', '--group', group, *fmt)
+                self.assertEqual(code, 0, output)
+                for value in ('demo', task, dispatch, 'privateProvider', 'privateModel', 'privateService',
+                              'privateAction', 'sensitiveMessage', 'NEVER_OUTPUT_THIS', 'sensitiveResult', 'secretCall'):
+                    self.assertNotIn(value, output)
+                if fmt:
+                    data = json.loads(output)
+                    self.assertEqual(data['total']['total'], 110)
+                    self.assertEqual(data['calls'], {'mcp__service[1]__tool[1]': 1})
+                    self.assertEqual(list(data['first']), ['session[1]'])
+        code, output = self.cli('--mode', 'audit', '--task', task, '--local-names')
+        self.assertEqual(code, 0)
+        self.assertIn('privateModel', output)
+        self.assertIn('privateAction', output)
+        self.assertNotIn(task, output)
+        self.assertNotIn('sensitiveResult', output)
+        self.assertEqual(self.cli('--json', '--local-names')[0], 2)
+
+    def cli(self, *args):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stdout):
+            try:
+                code = report.main(['--root', str(self.log_root),
+                                    '--start', '1970-01-01T00:00:00Z', '--end', '1970-01-02T00:00:00Z', *args])
+            except SystemExit as e:
+                code = e.code
+        return code, stdout.getvalue()
+
+    def test_duplicate_session_names_do_not_merge_workspaces(self):
+        root = self.path.parent.parent
+        self.path = root / 'alpha' / 'same' / 'session.v4.jsonl'
+        self.path.parent.mkdir(parents=True)
+        self.usage('shared')
+        self.run_log()
+        other = root / 'beta' / 'same' / self.path.name
+        other.parent.mkdir(parents=True)
+        other.write_bytes(self.path.read_bytes())
+        code, output = self.cli('--json', '--group', 'session')
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output)['sessions'], 2)
+        self.assertEqual(json.loads(output)['total']['total'], 220)
+        self.assertEqual(self.cli('--session', 'same')[0], 2)
+        code, output = self.cli('--workspace', 'beta', '--json')
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output)['total']['total'], 110)
+
+    def test_scope_and_argument_errors_hide_inputs(self):
+        with contextlib.redirect_stderr(io.StringIO()) as stream, self.assertRaises(SystemExit):
+            report.main([])
+        self.assertIn('--workspace', stream.getvalue())
+        for option, value in [('--start', 'sensitiveInput'), ('--top', 'sensitiveInput'),
+                              ('--task', 'sensitiveInput'), ('--session', 'sensitiveInput')]:
+            code, output = self.cli(option, value)
+            self.assertEqual(code, 2)
+            self.assertNotIn(value, output)
+
+    def test_malformed_nested_events_are_counted(self):
+        self.path = self.path.parent / 'session.v4.jsonl'
+        self.add('request/header', header=[])
+        self.add('assistant/message', message={'id': []})
+        self.add('tool/call', name={}, callId='bad')
+        self.add('assistant/message', message={'id': 'a'}, usage=['wrong-type'])
+        self.usage('a')
+        result = self.run_log()
+        self.assertEqual(result['issues'], {'坏行': 3, '字段不符已排除': 1})
+        self.assertEqual(result['total']['total'], 110)
+        self.assertEqual(self.cli('--json')[0], 2)
+
+    def test_plain_input_without_optional_zstd(self):
+        self.path = self.path.parent / 'session.v4.jsonl'
+        self.usage('a')
+        self.run_log()
+        with patch.object(report, 'zstd', None):
+            self.assertEqual(self.cli('--json')[0], 0)
+            self.path.with_suffix('.jsonl.zst').write_bytes(b'unavailable')
+            code, output = self.cli('--json')
+            self.assertEqual(code, 2)
+            self.assertIn('Zstandard', output)
+            self.assertEqual(json.loads(output)['total']['total'], 110)
+
+    @unittest.skipUnless(zstd, 'compressed fixtures require Zstandard')
+    def test_truncated_or_invalid_zstd_is_reported(self):
+        self.path.write_bytes(b'not a frame')
+        code, output = self.cli('--json')
+        self.assertEqual(code, 2)
+        self.assertTrue(json.loads(output)['issues'])
+
+    def test_symlinked_log_and_directories_are_excluded(self):
+        self.path = self.path.parent / 'session.v4.jsonl'
+        self.usage('a')
+        self.run_log()
+        root = self.path.parent.parent
+        alias = root / 'other'
+        alias.mkdir()
+        # Simulate reparse points even when Windows forbids creating symlinks.
+        with patch.object(report, 'safe_entry', side_effect=lambda p: p != self.path.parent):
+            self.assertEqual(report.log_paths(root), [])
+        with patch.object(report, 'safe_entry', side_effect=lambda p: p != self.path):
+            self.assertEqual(report.log_paths(root), [])
+
+
+if __name__=='__main__': unittest.main()
+</pre></details></div><div id="todos-todo-index"><h2 id="todos-todo-index-_1">待办索引</h2>
 <div class="tableWrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -3259,7 +3628,9 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 <p>| <a href="#todos-todo-015">TODO-015</a> | 保存完整工作区及重开恢复 | 已完成 |</p>
 <p>| <a href="#todos-todo-016">TODO-016</a> | 旧版图迁移与原画面保持 | 已完成 |</p>
 <p>| <a href="#todos-todo-017">TODO-017</a> | 当前画面导出与完整 HTML 保留 | 已完成 |</p>
-<p>| <a href="#todos-todo-018">TODO-018</a> | 集成验收、审查与安装后 OSD 实图 | 已完成 |</p></div><div id="specs-spec-arch-views-001"><h2 id="specs-spec-arch-views-001-spec-arch-views-001">SPEC-ARCH-VIEWS-001 · 统一拓扑与多布局交互</h2>
+<p>| <a href="#todos-todo-018">TODO-018</a> | 集成验收、审查与安装后 OSD 实图 | 已完成 |
+| <a href="#todos-todo-019">TODO-019</a> | 创建并注册 sugar-digital-ic 设计验证技能 | 已完成 |
+| <a href="#todos-todo-020">TODO-020</a> | 为 Token 报表逐个数值补单位 | 已完成 |</p></div><div id="specs-spec-arch-views-001"><h2 id="specs-spec-arch-views-001-spec-arch-views-001">SPEC-ARCH-VIEWS-001 · 统一拓扑与多布局交互</h2>
 <p>状态：行为设计已由用户逐轮确认；2026-12-18 编制。本文为实施交接规格。
 归属：SUGAR 套件 sugar-architecture-ic。源码根已核实为 SUGAR-skill，本文归档于套件 docs/specs。
 来源：本次会话 D1–D20 及最终设计汇总确认。未修改工具代码。</p>
@@ -3522,11 +3893,11 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 新发现若改变公开行为，回到设计讨论确认，再更新本规格。</p>
 <h3 id="specs-spec-arch-views-001-_6">源码定位证据</h3>
 <ul>
-<li>C:/Users/admin/.codex/skills/sugar-architecture-ic 为 Junction，目标 C:/Users/admin/.agents/skills/sugar-architecture-ic。</li>
+<li>当时检查的个人技能入口为目录联接（Junction），目标是已安装的 sugar-architecture-ic。这里保留检查结果，省略个人目录。</li>
 <li>该目标包含 engine、bin、schemas、tests，属于当前运行安装目录，未据此认定为套件源码根。</li>
 <li>SUGAR_ROOT 与 suite_root 环境变量未发现有效值。</li>
-<li>C:/Users/admin/.sugar/config.json 中 skill_creation.suite_root 为 auto。</li>
-<li>已定位 D:/shigang-personal/proj/SUGAR-skill，Git 根目录、skills.json 注册项、tools/check.py 及 skills/sugar-architecture-ic 均已核实。</li>
+<li>用户级 SUGAR 配置中的 skill_creation.suite_root 为 auto。</li>
+<li>已定位 SUGAR 套件源码根目录，核实了 skills.json 注册项、tools/check.py 以及 skills/sugar-architecture-ic。</li>
 </ul>
 <h3 id="specs-spec-arch-views-001-_7">现有实现核对（实施前）</h3>
 <p>基线采用套件源码，2026-12-18 静态核对。以下差异是实施需求或需协调的既有契约，不代表已经实现。</p>
@@ -3743,24 +4114,24 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 </table></div>
 <p>测试位于 硬件绘图技能测试目录（skills/sugar-architecture-ic/tests/multi-layout.test.mjs）。</p>
 <p>规格审查：发现并修复分区嵌套父组未纳入拓扑核验、临时聚合别名被当作实例、复杂布局备选排布不应未经用户确认等问题。各项公开验收场景通过。保留的适用边界为 <a href="#issues-issue-008">ISSUE-008</a>，不能把经过确认的备选排布表述为目标算法原生自动成功。</p>
-<p>项目标准审查：修复新增控件在旧只读页面的空值初始化错误，保留单图编辑器兼容行为。快速与完整检查通过，新增浏览器用例已纳入完整检查。技能已安装并校验；实际项目设计及私有证据单独保存在对应项目工作区，遵守 ADR-008。</p><details id="specs-spec-arch-views-001-source-ab76a04baa4c"><summary>skills/sugar-architecture-ic/references/hierarchy.md</summary><pre># 子系统浏览
+<p>项目标准审查：修复新增控件在旧只读页面的空值初始化错误，保留单图编辑器兼容行为。快速与完整检查通过，新增浏览器用例已纳入完整检查。技能已安装并校验；实际项目设计及私有证据单独保存在对应项目工作区，遵守 ADR-008。</p><details id="specs-spec-arch-views-001-source-ab76a04baa4c"><summary>skills/sugar-architecture-ic/references/hierarchy.md</summary><pre># Subsystem Browsing
 
-见[可编译示例](../examples/soc/hierarchy.json)。在 IR v3 自动布局的端口图上添加 `"hierarchy":{"initialDepth":1,"expanded":{"front":true}}`。根为 L0，L1 显示一级分区。expanded 按稳定 group ID 覆盖深度。省略 hierarchy 保留原行为。嵌套 group.modules 可以容纳不同类型和重复实例。按功能编组时保留原始叶节点 ID 和 RTL 映射，连接仍指向真实端口。每个实例只归属一次。
+See the [compilable example](../examples/soc/hierarchy.json). Add `"hierarchy":{"initialDepth":1,"expanded":{"front":true}}` to an IR v3 automatically laid-out port diagram. The root is L0; L1 shows first-level partitions. expanded overrides depth by stable group ID. Omitting hierarchy preserves existing behavior. Nested group.modules may contain different types and repeated instances. Functional grouping preserves original leaf IDs and RTL mappings; connections still point to real ports. Each instance belongs to exactly one group.
 
-双击分区或点右上角图标切换，子分支状态保留。工具栏「层级」可搜索分区、定位、切换深度或恢复打开时状态。批量切换深度会清除分支覆盖。重复实例沿用「实例」控件。编辑模式提供撤销和重做。只读页允许切换视图。
+Double-click a partition or click the top-right icon to toggle it; child-branch state is retained. The toolbar "Hierarchy" control can search partitions, locate them, switch depth, or restore the initial open state. Batch depth changes clear per-branch overrides. Repeated instances use the existing "Instances" control. Edit mode provides undo and redo. Read-only pages allow view switching.
 
-自动布局根据可见树重新计算全图，固定画布保留原框。隐藏内部连接，跨界端口投影至折叠分区，保留每条连接，不合并总线。冲突时保留上次有效视图。存在折叠分区时通过编辑 IR 修改拓扑，避免把隐藏节点冻结为不完整画布。Panel 的功能分组也可参与层级交互。使用 layout.groups 表达展示分组，真实硬件组仍来自 modules 的嵌套；Panel 区域引用真实叶节点。折叠时保留网络端点和内部位置，复杂网络若因空间或路由冲突失败，保留上一有效图。
+Automatic layout recomputes the complete diagram from the visible tree; a fixed canvas preserves existing boxes. Internal connections are hidden, cross-boundary ports project to collapsed partitions, and every connection is retained without bus merging. On conflict, keep the last valid view. When partitions are collapsed, edit IR to change topology; avoid freezing hidden nodes into an incomplete canvas. Panel functional groups may also participate in hierarchy interaction. Use layout.groups for display groups; real hardware groups still come from nested modules. Panel regions reference real leaf nodes. Collapse preserves net endpoints and internal positions; if a complex network fails due to space or routing conflicts, keep the previous valid diagram.
 
-在“导出”菜单中选择“保存 IR”或“另存 HTML” 保留层级状态。HTML 包含隐藏设计数据。对外分享前核查静态 SVG、PNG 或打印 PDF 中的标签和元数据。
+Choose "Save IR" or "Save HTML As" from the Export menu to retain hierarchy state. HTML contains hidden design data. Before external sharing, inspect labels and metadata in static SVG, PNG, or printed PDF.
 
-## 多布局工作区
+## Multi-Layout Workspace
 
-新绘制的共享设计图在 IR 顶层设置 workspace: true。导航提供视图管理下拉菜单、布局选择、层级与实例交互独立开关。整理区域、整理布局和重置布局位于编辑工具栏，扩大区域仅在当前布局空间不足时显示。每个布局独立保存位置、路径、折叠、实例表达以及展示分组，切换或撤销都不修改真实网络。Panel 的跨界网络重新布线，完整 HTML 保存可见和隐藏设计；SVG/PNG/PDF 反映导出时所见画面。
-</pre></details><details id="specs-spec-arch-views-001-source-b04ff2e432d3"><summary>skills/sugar-architecture-ic/references/unified.md</summary><pre># Hardware Architecture IR · version 3
+Set workspace: true at the top level of newly drawn shared-design diagrams. Navigation provides a view-management dropdown, layout selector, and independent hierarchy and instance controls. Tidy regions, Tidy layout, and Reset layout live in the edit toolbar; Expand region appears only when the current layout lacks space. Each layout independently stores positions, routes, collapse state, instance representation, and display groups; switching or undoing never modifies real networks. Panel cross-boundary networks reroute; full HTML preserves visible and hidden design, while SVG/PNG/PDF reflects the visible view at export.
+</pre></details><details id="specs-spec-arch-views-001-source-b04ff2e432d3"><summary>skills/sugar-architecture-ic/references/unified.md</summary><pre># Hardware Architecture IR · Version 3
 
-结构事实来自已确认的 modules.json 和 topology.json。每份 [IR](../schemas/architecture.schema.json) 对应一个 viewId。title、modules 和 connections 必填。模块放在 modules 中，连接使用真实端点，分区和泳道按 ID 引用模块。布局、显示与输出配置不得覆盖已确认的连接。
+Structural facts derive from the confirmed `modules.json` and `topology.json`. Each [IR](../schemas/architecture.schema.json) corresponds to one `viewId`. `title`, `modules`, and `connections` are required. Place modules in `modules`; connections use real endpoints; panels and lanes reference modules by ID. Layout, display, and output settings must not override confirmed connections.
 
-## 最小示例
+## Minimal Example
 
 ```json
 {
@@ -3780,26 +4151,26 @@ python skills/sugar-create-skill/scripts/scope.py migrate sugar-check-version --
 }
 ```
 
-## 配置规则
+## Configuration Rules
 
-1. drawing.type 记录视图意图。可选 architecture、system、soc、ip、microarchitecture、datapath、pipeline、timing、memory、bus、interconnect、array、gpu、clock-reset、reduction。图种不隐式选择布局。
-2. layout.type 选 grid、hierarchy、array、bus、pipeline、reduction、panel、timing 或 free。自动布局共用网格计算，hierarchy 由嵌套 modules 建立层次，array 根据实例数选列，bus 为总线独占一行，pipeline 默认单行。layout.columns 可明确列数。free 需要 canvas 和模块 box。分区用 width、height 及 layout.panels，每个分区用 layout 指定算法，blocks 或 lanes[].cells 引用模块 ID。单分区也可直接在 layout 放 blocks、stages、lanes、inputs 或 rows。[分区与时序参数](publication.md)
-3. representation 用组 ID 映射到显示配置，如 `{"cluster":{"mode":"stack"}}`。在 modules 的 repeat、members 或 instanceGroups 中保留数量与成员。按需选择 expanded、stack、ellipsis、array、collapsed、array-detail。自动放大指定 target，分区详图提供 detail 节点与连接。display 保存编辑器的临时显示选择。[实例映射](representation.md)
-4. [视觉与交付规范](appearance.md) 中的 colorMode 可取 color、grayscale、bw。theme 选 paper、night、mono、academic、manual 或自定义对象。例如 `{"bg":"#ffffff","compute":["#daeefa","#195080"]}`，未指定的颜色继承 paper。
-5. quality 始终执行结构、语义和几何校验。publication 启用印刷默认值和浏览器测量，可分别覆盖 printWidthPt、minFontPt、minStrokePt、maxHeightPt、maxCrossings、maxMainPathCrossings。browser 可单独要求浏览器测量。grayscale 生成灰度预览供人工检查，保留文件需在 export 选 gray。validate 仅执行静态检查，finalize 执行所需的浏览器步骤。
-6. export 默认为 ["html"]，仅在需要批量输出时显式填写非空列表。html 使用 permission 指定的 editable 或 readonly 权限，readonly 强制生成只读副本，同时选择时只读页后缀为 .readonly.html。svg、pdf、png、gray 导出图像，json、scene、visual、coordinates、report 分别导出 .ir.json、.scene.json、.visual.json、.layout.json、.report.json。命令行 --export svg,pdf 临时覆盖列表。输出参数 out/name.html 只指定目录与文件名前缀。
+1. `drawing.type` records view intent. Values: `architecture`, `system`, `soc`, `ip`, `microarchitecture`, `datapath`, `pipeline`, `timing`, `memory`, `bus`, `interconnect`, `array`, `gpu`, `clock-reset`, `reduction`. Drawing type does not implicitly select layout.
+2. `layout.type` selects `grid`, `hierarchy`, `array`, `bus`, `pipeline`, `reduction`, `panel`, `timing`, or `free`. Automatic layouts share grid computation; `hierarchy` derives levels from nested `modules`; `array` chooses columns from instance count; `bus` reserves one row for the bus; `pipeline` defaults to one row. `layout.columns` sets an explicit column count. `free` requires `canvas` and module boxes. For panels, use `width`, `height`, and `layout.panels`; each panel picks an algorithm through `layout`, and `blocks` or `lanes[].cells` reference module IDs. A single panel may place `blocks`, `stages`, `lanes`, `inputs`, or `rows` directly in `layout`. See [panel and timing parameters](publication.md).
+3. `representation` maps group IDs to display settings, for example `{"cluster":{"mode":"stack"}}`. Preserve counts and members in module `repeat`, `members`, or `instanceGroups`. Select `expanded`, `stack`, `ellipsis`, `array`, `collapsed`, or `array-detail` as needed. Automatic magnification uses `target`; panel detail supplies `detail` nodes and connections. `display` stores transient editor display choices. See [instance mapping](representation.md).
+4. Under [visual and delivery specifications](appearance.md), `colorMode` accepts `color`, `grayscale`, or `bw`. `theme` selects `paper`, `night`, `mono`, `academic`, `manual`, or a custom object, for example `{"bg":"#ffffff","compute":["#daeefa","#195080"]}`; unspecified colors inherit from `paper`.
+5. `quality` always enforces structural, semantic, and geometric checks. `publication` enables print defaults and browser measurement; override `printWidthPt`, `minFontPt`, `minStrokePt`, `maxHeightPt`, `maxCrossings`, and `maxMainPathCrossings` individually. `browser` can request browser measurement separately. `grayscale` generates a grayscale preview for manual review; select `gray` in `export` to keep the file. `validate` runs static checks only; `finalize` runs required browser steps.
+6. `export` defaults to `["html"]`; provide a non-empty list only for batch output. `html` uses the `editable` or `readonly` permission selected by `permission`; `readonly` forces a read-only copy, and selecting both uses the `.readonly.html` suffix. `svg`, `pdf`, `png`, and `gray` export images; `json`, `scene`, `visual`, `coordinates`, and `report` export `.ir.json`, `.scene.json`, `.visual.json`, `.layout.json`, and `.report.json`, respectively. CLI `--export svg,pdf` temporarily overrides the list. The output argument `out/name.html` specifies only directory and filename prefix.
 
-## 编辑与兼容性
+## Editing and Compatibility
 
-用“编辑布局 → 编辑 IR”调整全部维度。修改失败时保留上一份有效图。自由画布和自动端口布局支持拖入、删除和逐路布线。存在分区、时序或专用网络时，结构修改使用 IR 编辑器，防止自由画布转换丢失泳道和广播信息。编辑后保存 IR，重新 finalize 验证实际版宽、字形与文件。
+Use “Edit → Edit IR” to adjust every dimension. On failed changes, retain the last valid drawing. Free canvas and automatic port layout support drag-in, deletion, and per-route wiring. With panels, timing, or specialized networks, make structural edits in the IR editor to prevent free-canvas conversion from losing lanes and broadcast information. After editing, save IR and rerun `finalize` to verify actual width, glyphs, and files.
 
-V1、V2 输入由读取器迁移，未指定导出列表时也只生成可编辑 HTML。visibility 记录八个图层的布尔开关，隐藏图层不会删掉模块或连线。浏览器保存 IR 时重置为单页交付，避免继承上一次 CLI 批量导出清单。新图与导出的 IR 均使用 version 3。旧图的独立只读页可用 --export html,readonly,svg 改成交互与只读并存。参考[完整示例](../examples/cells/unified.json)。
+The reader migrates V1 and V2 input; without an explicit export list, it also produces only editable HTML. `visibility` records Boolean switches for eight layers; hiding a layer never deletes modules or connections. Saving IR from the browser resets delivery to a single page to avoid inheriting a prior CLI batch export list. New drawings and exported IR use version 3. For an independent read-only page from a legacy drawing, use `--export html,readonly,svg` to produce interactive and read-only copies together. See the [complete example](../examples/cells/unified.json).
 
-## 多布局工作区
+## Multi-Layout Workspace
 
-顶层 workspace: true 启用布局工作区，在原 IR v3 模型之上保存独立命名视图和每个布局的状态。现有 IR 不含该字段时仍可按旧编辑器兼容打开，用户选用新布局后进入工作区。共享模型保留模块、硬件父子关系、真实端口和连接；坐标、途经点、布局分区、展示分组、折叠与实例表达归展示状态。在顶部视图下拉菜单中管理命名视图；整理区域、整理布局和重置布局仅在编辑模式显示。空间不足且当前布局可扩容时，状态栏提供扩大区域。用页面控件编辑布局，不通过网页改变硬件模型。另存 HTML 包含所有视图、布局状态和当前指针；图片保留当前画面。导入可解析的旧 JSON 或 HTML 可将原布局作为初始视图。
+Top-level `workspace: true` enables a layout workspace that stores independent named views and per-layout state on the original IR v3 model. Existing IR without this field remains compatible with the legacy editor; selecting a new layout enters the workspace. The shared model retains modules, hardware parent-child relationships, real ports, and connections; coordinates, waypoints, layout panels, display groups, collapse state, and instance representation belong to display state. Manage named views from the top view menu. Arrange Area, Arrange Layout, and Reset Layout appear only in edit mode. When space is insufficient and the current layout can expand, the status bar offers Expand Area. Edit layout through page controls, never hardware models. Save HTML As includes all views, layout states, and the current pointer; images retain the current frame. Importing parseable legacy JSON or HTML can use the original layout as the initial view.
 
-复杂聚合网络若自动排列或重新布线失败，可以在用户确认后采用已验证 Panel 路径的坐标变换备选排布；此时网页明确标识备选排布。此能力用于可读和可追溯的展示，不能视为任意布局算法都已成功自动布线。
+If automatic placement or rerouting fails for a complex aggregate network, a user-confirmed coordinate transform validated through the Panel path may serve as an alternate arrangement; the page must clearly label it as an alternate. This supports readable, traceable presentation only and does not imply that arbitrary layout algorithms have been automatically routed.
 </pre></details></div><div id="specs-workflow"><h2 id="specs-workflow-sugar">SUGAR 讨论驱动工作流</h2>
 <h3 id="specs-workflow-_1">问题与范围</h3>
 <p>使用者带着尚未定型的想法开始工作。入口直接接受想法，支持把多轮讨论沉淀为 spec，再交给实现与审查。此次交付为工作流说明和可直接使用的 Markdown 记录格式。外部技能的分发、代码托管系统的自动写入、自动排期另行决定。</p>
@@ -4174,7 +4545,7 @@ window.addEventListener('hashchange',()=>{if(immersive)exhibit(false)});
 refresh(0)
 </script>
 <script>
-const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review", "sugar-to-tickets"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}, "sugar-research": {"required": ["sugar-assets"]}, "sugar-to-tickets": {"required": ["sugar-assets"]}, "sugar-in-your-own-words": {}}
+const registry={"sugar-codebase": {"required": ["sugar-assets"]}, "sugar-architecture-ic": {"optional": ["sugar-grill-with-docs"], "required": ["sugar-assets"]}, "sugar-check": {"required": ["sugar-assets"]}, "sugar-create-skill": {"required": ["sugar-assets"]}, "sugar-decide": {"required": ["sugar-assets"]}, "sugar-domain-modeling": {"required": ["sugar-assets"]}, "sugar-refine": {"optional": ["sugar-create-skill"], "required": ["sugar-assets"]}, "sugar-go": {"optional": ["sugar-create-skill"]}, "sugar-grill-me": {"required": ["sugar-grilling"]}, "sugar-grill-with-docs": {"required": ["sugar-grilling", "sugar-domain-modeling"]}, "sugar-grilling": {}, "sugar-implement": {"required": ["sugar-assets", "sugar-tdd", "sugar-review"], "optional": ["sugar-decide"]}, "sugar-implement-spec": {"required": ["sugar-assets", "sugar-implement", "sugar-tdd", "sugar-review", "sugar-to-tickets"]}, "sugar-reframe": {"required": ["sugar-assets"]}, "sugar-review": {"required": ["sugar-assets"]}, "sugar-sharpen": {}, "sugar-spec": {"required": ["sugar-assets"]}, "sugar-tdd": {"required": ["sugar-assets"]}, "sugar-assets": {}, "sugar-audit": {"required": ["sugar-assets"]}, "sugar-research": {"required": ["sugar-assets"]}, "sugar-to-tickets": {"required": ["sugar-assets"]}, "sugar-digital-ic": {"required": ["sugar-assets"]}, "sugar-verilog-style": {"required": ["sugar-assets"]}, "sugar-where-is-my-token": {"required": ["sugar-assets"]}, "sugar-in-your-own-words": {}}
 const skills={
  go:['选择下一步','目标与已有进展','我需要比较两个方案，已有测试记录。请推荐下一步技能，说明原因并给出一条可用指令。',1,['decide','check']],
  assets:['确定资产约定','任务范围、项目约定和预期成果','说明这次任务的源稿、报告和交付物分别放在哪里，先只说明规则。',11,['check']],
@@ -4197,6 +4568,9 @@ const skills={
  audit:['全量项目质量审计','当前代码库、项目标准和检查配置','审计整个项目的存量质量，逐模块报告风险、覆盖缺口和复验方法。',4,['codebase','review']],
  codebase:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
  'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据 RTL 绘制可折叠的子系统架构图。先确认模块清单，再建拓扑。交付带“导出”菜单的离线 HTML。',7,['grill-with-docs','review']],
+ 'verilog-style':['Verilog 编码规范','手写 RTL 或自检 testbench','整理 Verilog 端口、例化、缩进和分区，保持逻辑与时序，运行检查和仿真。',7,['digital-ic','review']],
+ 'digital-ic':['数字 IC 设计与验证','规格、RTL、SystemVerilog 或 UVM 环境','审查这个 RTL/UVM 变更，按规格和编码规范列出证据、风险和复验方法。',7,['review','architecture-ic']],
+ 'where-is-my-token':['查看 Token 消耗','DSH 本地日志和时间范围','只统计当前工作区今天的 DSH 用量，按模型汇总 Token，列出首请求和闲置 MCP。',4,['refine','go']],
  refine:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
  'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['refine','go']]
 }
@@ -4205,8 +4579,8 @@ const groups=[
  ['已有项目','Project','check assets codebase domain-modeling go','M2 7h8l2-3h9v15H2zM2 10h19'],
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','to-tickets implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
- ['代码与变更','Code','review audit codebase tdd refine create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
- ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
+ ['代码与变更','Code','review audit codebase tdd refine create-skill where-is-my-token','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
+ ['硬件设计','Hardware','architecture-ic digital-ic verilog-style grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
 const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k
 let selected,active
@@ -4237,8 +4611,8 @@ const families=[
  ['定位与准备','go check assets'],
  ['理解与追问','research in-your-own-words sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
  ['决策与规格','decide spec'],
- ['实施与绘图','to-tickets implement implement-spec tdd architecture-ic'],
- ['审查与精进','review audit codebase refine create-skill']
+ ['设计与实施','to-tickets implement implement-spec tdd architecture-ic digital-ic verilog-style'],
+ ['审查与精进','review audit codebase refine create-skill where-is-my-token']
 ]
 const walks=[
  ['从想法到交付',[

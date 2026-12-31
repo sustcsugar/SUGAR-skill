@@ -33,7 +33,7 @@ Structural facts derive from the confirmed `modules.json` and `topology.json`. E
 
 ## Editing and Compatibility
 
-Use “Edit Layout → Edit IR” to adjust every dimension. On failed changes, retain the last valid drawing. Free canvas and automatic port layout support drag-in, deletion, and per-route wiring. With panels, timing, or specialized networks, make structural edits in the IR editor to prevent free-canvas conversion from losing lanes and broadcast information. After editing, save IR and rerun `finalize` to verify actual width, glyphs, and files.
+Use “Edit → Edit IR” to adjust every dimension. On failed changes, retain the last valid drawing. Free canvas and automatic port layout support drag-in, deletion, and per-route wiring. With panels, timing, or specialized networks, make structural edits in the IR editor to prevent free-canvas conversion from losing lanes and broadcast information. After editing, save IR and rerun `finalize` to verify actual width, glyphs, and files.
 
 The reader migrates V1 and V2 input; without an explicit export list, it also produces only editable HTML. `visibility` records Boolean switches for eight layers; hiding a layer never deletes modules or connections. Saving IR from the browser resets delivery to a single page to avoid inheriting a prior CLI batch export list. New drawings and exported IR use version 3. For an independent read-only page from a legacy drawing, use `--export html,readonly,svg` to produce interactive and read-only copies together. See the [complete example](../examples/cells/unified.json).
 

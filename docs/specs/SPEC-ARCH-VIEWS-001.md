@@ -101,11 +101,11 @@
 
 ## 源码定位证据
 
-- C:/Users/admin/.codex/skills/sugar-architecture-ic 为 Junction，目标 C:/Users/admin/.agents/skills/sugar-architecture-ic。
+- 当时检查的个人技能入口为目录联接（Junction），目标是已安装的 sugar-architecture-ic。这里保留检查结果，省略个人目录。
 - 该目标包含 engine、bin、schemas、tests，属于当前运行安装目录，未据此认定为套件源码根。
 - SUGAR_ROOT 与 suite_root 环境变量未发现有效值。
-- C:/Users/admin/.sugar/config.json 中 skill_creation.suite_root 为 auto。
-- 已定位 D:/shigang-personal/proj/SUGAR-skill，Git 根目录、skills.json 注册项、tools/check.py 及 skills/sugar-architecture-ic 均已核实。
+- 用户级 SUGAR 配置中的 skill_creation.suite_root 为 auto。
+- 已定位 SUGAR 套件源码根目录，核实了 skills.json 注册项、tools/check.py 以及 skills/sugar-architecture-ic。
 
 ## 现有实现核对（实施前）
 

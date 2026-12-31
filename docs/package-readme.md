@@ -43,6 +43,10 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 
 [工作流 spec](docs/specs/workflow.md) 记录这套流程自身的要求。全项目共用一份[项目术语表](GLOSSARY.md)。用[决策索引](docs/adr/ADR-index.md)、[问题索引](docs/issues/ISSUE-index.md)和[待办索引](docs/todos/TODO-index.md)进入每条记录的详情。
 
+## 使用范围
+
+技能说明和绘图控件以英文为主，可使用中文项目数据。按原位置维护现有规格和待办。Token 报表仅在显式请求后读取选定的本机日志，默认用临时代号表示会话、任务、模型和工具。运行要求见[报表说明](skills/sugar-where-is-my-token/SKILL.md)。
+
 ## 安装
 
 在解压后的套件目录运行。第一条命令预览安装位置，第二条复制套件的技能目录，包含项目约定检查技能。Windows 可用 `py -3` 代替 `python3`。
@@ -60,9 +64,11 @@ python3 tools/install.py --apply
 
 [`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。**统一硬件语义模型，统一绘图编译过程，统一视觉表达能力，按需配置交付形式。**
 
-绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。[层级浏览](skills/sugar-architecture-ic/references/hierarchy.md)支持逐层展开子系统。点击“导出”选择 SVG、PDF、PNG×2、保存 IR、导出只读页或另存 HTML，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。[层级浏览](skills/sugar-architecture-ic/references/hierarchy.md)支持逐层展开子系统。点击 Export 选择 SVG、PDF、PNG×2、Save IR、Export Read-Only Page 或 Save HTML As，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
 
 ## 数字 IC 设计与验证
+
+绘图使用 `$sugar-architecture-ic`。设计验证与排版技能可单独选择，原有 `hardware-design` 组合包的范围保持不变。
 
 [`$sugar-digital-ic`](skills/sugar-digital-ic/SKILL.md) 面向 Verilog、SystemVerilog、SVA 与 UVM 的设计、验证和代码审查，含 [RTL/SystemVerilog 审查基线](skills/sugar-digital-ic/references/rtl-sv-review.md)、[UVM 验证审查基线](skills/sugar-digital-ic/references/uvm-verification.md) 和[工具证据指南](skills/sugar-digital-ic/references/tool-evidence.md)，不绑定特定 EDA 工具。
 

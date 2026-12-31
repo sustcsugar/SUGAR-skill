@@ -2,7 +2,7 @@
 
 **Visual theme determines how graphics are designed; color mode determines how color is rendered; quality constraints determine acceptance; edit permission determines available operations; output format determines final delivery.**
 
-All configurations share one hardware semantics, one scene model, and one interactive interface. Every theme supports editing, every architecture diagram supports print preview, and no delivery format may alter hardware design facts.
+All configurations use the same hardware semantics, scene model and interactive interface. Every theme supports editing, every architecture diagram supports print preview, and no delivery format may alter hardware design facts.
 
 ## Default diagrams
 
@@ -35,7 +35,7 @@ Generate only one editable HTML by default. The example below explicitly enables
 - Visual design comprises theme and colorMode. color preserves theme colors; grayscale converts vector fills and strokes to gray; bw thresholds at 128 and inverts dark backgrounds. bw may merge categories, so inspect symbols, line styles, and text. mono is a theme and can still use any output mode.
 - Delivery configuration comprises permission and export. HTML pages default to editable; permission: readonly restricts them to viewing. readonly in export always generates a read-only copy. Both permissions support pan, zoom, instance-representation switching, layer filtering, theme/color selection, preview, printing, and SVG/PNG download.
 - "Export read-only page" in an editable page's Export menu preserves the current view. Saving a copy from a read-only page keeps it read-only. **Offline HTML embeds IR to switch views. Read-only restricts UI operations but does not protect confidential design data.** Review content before external sharing; when necessary, send only a reviewed static image.
-- Print preview checks the design width, 85 mm, 180 mm, or a custom width. Screens use 96 CSS pixels per inch; physical size depends on display and system scaling. During preview, all exports share the current width, and HTML and IR quality.printWidthPt store that value. Exiting preview restores the drawing width. If the current width violates enforced quality constraints, adjust and re-export. Disable headers and footers and use actual size when printing.
+- Choose **Preview** to check the design width, 85 mm, 180 mm, or a custom width. Screens use 96 CSS pixels per inch; physical size depends on display and system scaling. During preview, all exports share the current width, and HTML and IR quality.printWidthPt store that value. Exiting preview restores the drawing width. If the current width violates enforced quality constraints, adjust and re-export. Disable headers and footers and use actual size when printing.
 
 ## Academic Specification
 
