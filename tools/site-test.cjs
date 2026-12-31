@@ -149,6 +149,10 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.equal(await page.innerText('#archId'),'$sugar-grill-me')
  assert.equal(await page.locator('#deps button').count(),1)
  await close()
+ await page.locator('#directory button').filter({hasText:'查看 Token 消耗'}).click()
+ assert.equal(await page.innerText('#archId'),'$sugar-where-is-my-token')
+ assert.match(await page.innerText('#archPrompt'),/^\$sugar-where-is-my-token /)
+ await close()
  await page.locator('#directory button').filter({hasText:'复盘与改进方法'}).click()
  await page.locator('#links button').filter({hasText:'创建与改进技能'}).click()
  assert.equal(await page.innerText('#archId'),'$sugar-create-skill')
@@ -177,7 +181,7 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.equal(await page.locator('.chapter:visible').count(),1)
  await page.fill('#query','no-match-70617')
  assert.ok(await page.locator('#none').isVisible())
- for(const term of ['sugar-audit','sugar-codebase','sugar-digital-ic','sugar-verilog-style','spec_lifecycle.py']){
+ for(const term of ['sugar-audit','sugar-codebase','sugar-digital-ic','sugar-verilog-style','sugar-where-is-my-token','spec_lifecycle.py']){
   await page.fill('#query',term)
   assert.ok(await page.locator('#chapters mark').count())
  }

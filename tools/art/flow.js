@@ -4,7 +4,7 @@ const families=[
  ['理解与追问','research in-your-own-words sharpen reframe grill-me grilling grill-with-docs domain-modeling'],
  ['决策与规格','decide spec'],
  ['设计与实施','to-tickets implement implement-spec tdd architecture-ic digital-ic verilog-style'],
- ['审查与精进','review audit codebase refine create-skill']
+ ['审查与精进','review audit codebase refine create-skill where-is-my-token']
 ]
 const walks=[
  ['从想法到交付',[

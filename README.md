@@ -6,7 +6,7 @@
 
 [sugar-assets](skills/sugar-assets/SKILL.md) 统一管理项目资产约定。安装器、单技能包和组合包都会带上必需依赖。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-assets/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
 
-本版恢复交互式纸雕首页，提供 25 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、数字 IC 设计与验证、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
+本版恢复交互式纸雕首页，提供 26 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、数字 IC 设计与验证、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
 
@@ -25,6 +25,8 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 [使用手册](SUGAR-site/index.html) · [技能目录与用法](docs/guide/04.md) · [版本](VERSION)
 
 尚未安装时，直接在仓库里请代理读取 `skills/sugar-decide/SKILL.md`，再告诉它你的想法。需要在其他项目中调用时，参见[安装说明](docs/package-readme.md#安装)。
+
+用 [`$sugar-where-is-my-token`](skills/sugar-where-is-my-token/SKILL.md) 按模型或 Orca 任务统计 DSH 的 Token、缓存和 MCP 占用。
 
 要把重复流程做成技能，可直接调用 `$sugar-create-skill`，也可带上 `$sugar-refine` 的复盘结果。例如：
 

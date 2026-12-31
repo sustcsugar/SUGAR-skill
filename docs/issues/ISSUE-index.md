@@ -16,3 +16,4 @@
 
 | [ISSUE-008](ISSUE-008.md) | 复杂聚合网络的自动布局与布线成功率 | 待优化 |
 | [ISSUE-009](ISSUE-009.md) | 缺少数字 IC 的 Verilog、SystemVerilog 与 UVM 设计验证及审查技能 | 已解决 |
+| [ISSUE-010](ISSUE-010.md) | Token 报表数值缺少行内单位 | 已解决 |

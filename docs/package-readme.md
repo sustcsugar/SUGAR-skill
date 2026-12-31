@@ -1,6 +1,6 @@
 # SUGAR　{{VERSION}}
 
-本版包含 25 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
+本版包含 26 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
 
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：
 
@@ -36,6 +36,7 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 维护领域术语和决策记录 | `$sugar-domain-modeling` |
 | 访谈过程中同步记录领域决定 | `$sugar-grill-with-docs` |
 | 把重复流程做成技能，或修订并验证已有技能 | `$sugar-create-skill` |
+| 查 DSH 的 Token、缓存、Orca 任务和 MCP 占比 | `$sugar-where-is-my-token` |
 | 从真实损失复盘，提出可检验的流程改进 | `$sugar-refine` |
 
 项目可选择用 Spec 登记需求。先确认 .sugar/project.md 已启用且当前有写入授权；简单 Bug 和小改沿用项目 Task。见 [登记、索引与验收](skills/sugar-assets/references/spec-lifecycle.md)。

@@ -64,7 +64,7 @@ class Kit(unittest.TestCase):
             'sugar-in-your-own-words',
             'sugar-decide', 'sugar-research', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd', 'sugar-to-tickets',
-            'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine',
+            'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine', 'sugar-where-is-my-token',
             'sugar-create-skill', 'sugar-go', 'sugar-assets', 'sugar-check', 'sugar-architecture-ic', 'sugar-digital-ic', 'sugar-verilog-style', 'sugar-grill-me', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
         })
         for name in names:
@@ -219,6 +219,13 @@ class Kit(unittest.TestCase):
         self.assertIn('sugar-assets', registry['skills']['sugar-digital-ic'].get('required', []))
         guide = (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8')
         self.assertIn('$sugar-digital-ic', guide)
+
+    def test_token_report_synthetic_logs(self):
+        skill = SKILLS/'sugar-where-is-my-token'
+        registry = json.loads((BASE/'skills.json').read_text(encoding='utf8'))
+        self.assertIn('sugar-assets', registry['skills'][skill.name]['required'])
+        self.assertIn('$' + skill.name, (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8'))
+        run(skill/'scripts/test_report.py')
 
     def test_skill_creation_handoff(self):
         target = SKILLS/'sugar-create-skill'/'SKILL.md'

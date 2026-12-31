@@ -37,3 +37,4 @@
 
 | [TODO-018](TODO-018.md) | 集成验收、审查与安装后 OSD 实图 | 已完成 |
 | [TODO-019](TODO-019.md) | 创建并注册 sugar-digital-ic 设计验证技能 | 已完成 |
+| [TODO-020](TODO-020.md) | 为 Token 报表逐个数值补单位 | 已完成 |

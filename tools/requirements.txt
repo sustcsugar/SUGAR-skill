@@ -1,3 +1,5 @@
 Markdown==3.11.4
 beautifulsoup4==4.15.0
 PyMuPDF>=1.24,<2
+# Exercise compressed DSH fixtures on Python versions without compression.zstd.
+zstandard>=0.22,<1; python_version < "3.14"

@@ -124,6 +124,11 @@
         "sugar-assets"
       ]
     },
+    "sugar-where-is-my-token": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
     "sugar-in-your-own-words": {}
   },
   "bundles": {
