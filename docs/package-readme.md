@@ -1,6 +1,6 @@
 # SUGAR　{{VERSION}}
 
-本版包含 23 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
+本版包含 25 个技能。用 `python tools/install.py --bundle hardware-design` 预览硬件绘图及访谈技能，用 `--bundle design-interview` 预览访谈组合。确认后添加 `--apply` 安装。
 
 从一次讨论开始，保留能写入 spec 的决定和证据。在已安装 SUGAR 的会话中输入：
 
@@ -29,6 +29,8 @@ $sugar-decide 和我讨论这个需求。我会给一个真实例子，先问会
 | 全量审计项目质量、规范执行与覆盖缺口 | `$sugar-audit` |
 | 找出值得改进的模块结构与测试接口 | `$sugar-codebase` |
 | 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | `$sugar-architecture-ic`（Node.js 18+） |
+| 整理 Verilog RTL 和 testbench 的端口、例化与缩进 | `$sugar-verilog-style` |
+| 设计、验证或审查数字 IC RTL/SystemVerilog/UVM | `$sugar-digital-ic` |
 | 只在对话中把计划问透 | `$sugar-grill-me` |
 | 按决策依赖分轮提问 | `$sugar-grilling` |
 | 维护领域术语和决策记录 | `$sugar-domain-modeling` |
@@ -58,6 +60,10 @@ python3 tools/install.py --apply
 [`$sugar-architecture-ic`](skills/sugar-architecture-ic/README.md) 提供 76 个硬件组件。**统一硬件语义模型，统一绘图编译过程，统一视觉表达能力，按需配置交付形式。**
 
 绘图类型、布局、实例表达、视觉设计、质量约束与交付配置相互独立。[统一查看器](skills/sugar-architecture-ic/references/appearance.md)支持独立选择主题、颜色方式与编辑权限，并提供印刷预览和灰度自动检查。[四路计算单元示例](skills/sugar-architecture-ic/examples/cells/unified.json)默认只生成一份可编辑 HTML。[层级浏览](skills/sugar-architecture-ic/references/hierarchy.md)支持逐层展开子系统。点击“导出”选择 SVG、PDF、PNG×2、保存 IR、导出只读页或另存 HTML，CLI 支持显式批量导出。[组件库](skills/sugar-architecture-ic/references/components.md)中的 `symbol=stack` 表示 LIFO 存储器。
+
+## 数字 IC 设计与验证
+
+[`$sugar-digital-ic`](skills/sugar-digital-ic/SKILL.md) 面向 Verilog、SystemVerilog、SVA 与 UVM 的设计、验证和代码审查，含 [RTL/SystemVerilog 审查基线](skills/sugar-digital-ic/references/rtl-sv-review.md)、[UVM 验证审查基线](skills/sugar-digital-ic/references/uvm-verification.md) 和[工具证据指南](skills/sugar-digital-ic/references/tool-evidence.md)，不绑定特定 EDA 工具。
 
 ## 带文档的设计访谈
 

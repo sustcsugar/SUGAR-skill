@@ -61,6 +61,8 @@ const skills={
  audit:['全量项目质量审计','当前代码库、项目标准和检查配置','审计整个项目的存量质量，逐模块报告风险、覆盖缺口和复验方法。',4,['codebase','review']],
  codebase:['分析软件架构','代码库、模块边界和变更场景','分析同步模块与存储层的耦合，指出值得拆分的边界及验证方式。',4,['spec','review']],
  'architecture-ic':['绘制硬件架构图','RTL、模块清单或硬件设计说明','根据 RTL 绘制可折叠的子系统架构图。先确认模块清单，再建拓扑。交付带“导出”菜单的离线 HTML。',7,['grill-with-docs','review']],
+ 'verilog-style':['Verilog 编码规范','手写 RTL 或自检 testbench','整理 Verilog 端口、例化、缩进和分区，保持逻辑与时序，运行检查和仿真。',7,['digital-ic','review']],
+ 'digital-ic':['数字 IC 设计与验证','规格、RTL、SystemVerilog 或 UVM 环境','审查这个 RTL/UVM 变更，按规格和编码规范列出证据、风险和复验方法。',7,['review','architecture-ic']],
  refine:['复盘与改进方法','可重放的失败和对照案例','复盘一次漏验收问题，用对照案例判断哪些改进值得长期保留。',14,['create-skill','spec']],
  'create-skill':['创建与改进技能','重复流程、目标范围与验收案例','把刚才核对版本号的流程做成项目技能，检查已有技能并回放正例和反例。',14,['refine','go']]
 }
@@ -70,7 +72,7 @@ const groups=[
  ['讨论记录','Notes','spec grill-with-docs grilling domain-modeling','M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6'],
  ['规格与工单','Build','to-tickets implement implement-spec tdd spec','M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'],
  ['代码与变更','Code','review audit codebase tdd refine create-skill','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
- ['硬件设计','Hardware','architecture-ic grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
+ ['硬件设计','Hardware','architecture-ic digital-ic verilog-style grill-with-docs decide','M5 5h14v14H5zM9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4']
 ]
 const ids=Object.keys(skills),nameOf=k=>'$sugar-'+k
 let selected,active

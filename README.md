@@ -6,7 +6,7 @@
 
 [sugar-assets](skills/sugar-assets/SKILL.md) 统一管理项目资产约定。安装器、单技能包和组合包都会带上必需依赖。已有目录优先，项目设置、忽略规则和自定义目录见[位置示例](skills/sugar-assets/references/project-settings.md)。只读盘点可从使用项目根运行 `python <sugar-check安装目录>/scripts/assets.py`。
 
-本版恢复交互式纸雕首页，提供 23 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
+本版恢复交互式纸雕首页，提供 25 个技能。用 [`$sugar-audit`](skills/sugar-audit/SKILL.md) 审计存量质量，用 [`$sugar-codebase`](skills/sugar-codebase/SKILL.md) 研究模块边界。新增硬件架构绘图、数字 IC 设计与验证、分轮访谈和领域建模工作流。可按技能或组合包安装，发布流程统一检查依赖、上游文件、浏览器渲染和 PDF。
 
 在新项目或已有项目中使用 `$sugar-check` 可盘点 TODO、ISSUE、ADR。确认的位置和选择保存在工作项目的 `.sugar/project.md`，供其他技能读写记录时使用。
 
@@ -60,6 +60,12 @@ python3 tools/check.py --release
 ```
 
 构建会同步更新网站首页与离线手册。打包会校验每个文件，运行解压后套件的测试和安装预览，在 `dist/` 生成版本化整包、网站部署包、独立包、组合包和校验清单。网站改版须遵循[视觉与交互规范](docs/site-design.md)。
+
+## 数字 IC 设计与验证
+
+[`$sugar-verilog-style`](skills/sugar-verilog-style/SKILL.md) 提供 Verilog RTL 与自检 testbench 排版规范、示例及只读检查器。
+
+[`$sugar-digital-ic`](skills/sugar-digital-ic/SKILL.md) 面向 Verilog、SystemVerilog、SVA 和 UVM 的数字 IC 设计与验证：从需求得到微架构与验证计划，起草或评审 RTL 与测试平台代码，排查失败和覆盖率缺口。内置 [RTL/SystemVerilog 审查基线](skills/sugar-digital-ic/references/rtl-sv-review.md)、[UVM 验证审查基线](skills/sugar-digital-ic/references/uvm-verification.md) 和[工具证据指南](skills/sugar-digital-ic/references/tool-evidence.md)，不绑定特定仿真或形式验证工具。只画架构图仍用 `$sugar-architecture-ic`。
 
 ## 带文档的设计访谈
 

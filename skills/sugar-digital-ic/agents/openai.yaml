@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-digital-ic"
+  short_description: "Plan, implement, review, and close digital IC RTL, SystemVerilog, and UVM work with traceable evidence"

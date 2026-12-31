@@ -31,6 +31,8 @@ disable-model-invocation: true
 | 全量审计项目存量代码质量和规范覆盖 | 用 `$sugar-audit`。按模块列证据和未查项，无需变更基线。 |
 | 调查模块职责、接口和可测试性 | 用 `$sugar-codebase`。从具体结构摩擦或频繁修改的模块切入。 |
 | 绘制 SoC、GPU 或 IP 的硬件模块与端口互联图 | 用 `$sugar-architecture-ic` 生成可编辑 HTML 和 SVG。 |
+| 编写或整理 Verilog RTL 和自检 testbench 的声明、例化和缩进 | 用 `$sugar-verilog-style` 提供排版规范和只读检查。涉及微架构、功能验证或覆盖率时用 `$sugar-digital-ic`。 |
+| 设计、验证或审查数字 IC RTL、SystemVerilog、SVA 或 UVM | 用 `$sugar-digital-ic` 结合项目规格、接口契约、编码规则、豁免与工具证据进行判断。 |
 | 创建、修订或跨范围迁移技能 | 用 `$sugar-create-skill`。明确要求把对话做成技能时可直接开始；只想找出返工原因时先复盘。 |
 | 从一次返工或遗漏中改进工作方式 | 用 `$sugar-refine`。带上本次经过、实际损失和已有证据。 |
 | 了解记录放哪里、临时文件如何隔离或交付后如何清理 | 用 `$sugar-assets` 确定适用约定。实际盘点、迁移或清理交给 sugar-check。 |

@@ -114,6 +114,16 @@
         "sugar-assets"
       ]
     },
+    "sugar-digital-ic": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
+    "sugar-verilog-style": {
+      "required": [
+        "sugar-assets"
+      ]
+    },
     "sugar-in-your-own-words": {}
   },
   "bundles": {

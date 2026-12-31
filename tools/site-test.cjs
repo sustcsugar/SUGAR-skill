@@ -106,6 +106,10 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  await page.locator('#forms button').nth(2).click()
  assert.equal(await page.inputValue('#brief'),'测试保留草稿')
  assert.equal(await page.innerText('#pickName'),'$sugar-architecture-ic')
+ await page.click('#intents [data-skill=verilog-style]')
+ assert.equal(await page.innerText('#pickName'),'$sugar-verilog-style')
+ await page.click('#intents [data-skill=digital-ic]')
+ assert.equal(await page.innerText('#pickName'),'$sugar-digital-ic')
 
  if(width===1440){await page.reload();await page.locator('#work').evaluate(e=>e.scrollIntoView());await page.click('#stages button:last-child');await page.waitForTimeout(1000);await page.screenshot({path:'outputs/site/finder.png'})}
  await page.click('#inspect')
@@ -132,6 +136,14 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  await page.locator('#directory button').filter({hasText:'绘制硬件架构图'}).click()
  await page.locator('#deps button').filter({hasText:'sugar-grill-with-docs'}).click()
  assert.equal(await page.locator('#deps button').count(),2)
+ await close()
+ await page.locator('#directory button').filter({hasText:'Verilog 编码规范'}).click()
+ assert.equal(await page.innerText('#archId'),'$sugar-verilog-style')
+ assert.match(await page.innerText('#archPrompt'),/^\$sugar-verilog-style /)
+ await close()
+ await page.locator('#directory button').filter({hasText:'数字 IC 设计与验证'}).click()
+ assert.equal(await page.innerText('#archId'),'$sugar-digital-ic')
+ assert.match(await page.innerText('#archPrompt'),/^\$sugar-digital-ic /)
  await close()
  await page.locator('#directory button').filter({hasText:'只在对话中追问'}).click()
  assert.equal(await page.innerText('#archId'),'$sugar-grill-me')
@@ -165,7 +177,7 @@ for(const [width,height] of [[1440,900],[390,844],[1024,800],[340,780]]){
  assert.equal(await page.locator('.chapter:visible').count(),1)
  await page.fill('#query','no-match-70617')
  assert.ok(await page.locator('#none').isVisible())
- for(const term of ['sugar-audit','sugar-codebase','spec_lifecycle.py']){
+ for(const term of ['sugar-audit','sugar-codebase','sugar-digital-ic','sugar-verilog-style','spec_lifecycle.py']){
   await page.fill('#query',term)
   assert.ok(await page.locator('#chapters mark').count())
  }

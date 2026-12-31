@@ -1,0 +1,6 @@
+interface:
+  display_name: "sugar-verilog-style"
+  short_description: "Consistent RTL and testbench formatting and verification across projects"
+  default_prompt: "Use $sugar-verilog-style to write or format RTL and self-checking testbenches, and verify port mappings and simulation results."
+policy:
+  allow_implicit_invocation: false

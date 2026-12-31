@@ -65,7 +65,7 @@ class Kit(unittest.TestCase):
             'sugar-decide', 'sugar-research', 'sugar-sharpen', 'sugar-reframe', 'sugar-spec',
             'sugar-implement', 'sugar-implement-spec', 'sugar-tdd', 'sugar-to-tickets',
             'sugar-review', 'sugar-audit', 'sugar-codebase', 'sugar-refine',
-            'sugar-create-skill', 'sugar-go', 'sugar-assets', 'sugar-check', 'sugar-architecture-ic', 'sugar-grill-me', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
+            'sugar-create-skill', 'sugar-go', 'sugar-assets', 'sugar-check', 'sugar-architecture-ic', 'sugar-digital-ic', 'sugar-verilog-style', 'sugar-grill-me', 'sugar-grill-with-docs', 'sugar-grilling', 'sugar-domain-modeling',
         })
         for name in names:
             folder = SKILLS / name
@@ -178,6 +178,47 @@ class Kit(unittest.TestCase):
         for skill in SKILLS.glob('*/SKILL.md'):
             if skill.parent.name != 'sugar-go':
                 self.assertIn(f'${skill.parent.name}', guide)
+
+    def test_verilog_style(self):
+        folder = SKILLS/'sugar-verilog-style'
+        registry = json.loads((BASE/'skills.json').read_text(encoding='utf8'))
+        self.assertIn('sugar-assets', registry['skills']['sugar-verilog-style']['required'])
+        self.assertIn('$sugar-verilog-style', (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8'))
+        cmd = [sys.executable, str(folder/'scripts/check_style.py')]
+        subprocess.run(cmd+[str(folder/'assets')], check=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/'sample.v'
+            source = (folder/'assets/data_stage.v').read_text().replace('data_stage.v', p.name)
+            p.write_text(source+'/* ignored; ignored; */\n')
+            subprocess.run(cmd+[str(p)], check=True)
+            p.write_text(source+'data_stage u(a, b);\n')
+            result = subprocess.run(cmd+[str(p)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('named parameter', result.stdout)
+
+    def test_digital_ic_skill(self):
+        folder = SKILLS/'sugar-digital-ic'
+        self.assertTrue((folder/'SKILL.md').is_file())
+        self.assertTrue((folder/'agents/openai.yaml').is_file())
+        entry = (folder/'SKILL.md').read_text(encoding='utf8')
+        self.assertIn('Call the Skill tool for "sugar-assets".', entry)
+        for term in ('Verilog', 'SystemVerilog', 'SVA', 'UVM', 'Reproduced', 'Static', 'Unverified', 'Blocked'):
+            self.assertIn(term, entry)
+        for name in ('rtl-sv-review.md', 'uvm-verification.md', 'tool-evidence.md'):
+            self.assertTrue((folder/'references'/name).is_file())
+        for name in ('design-brief.md', 'verification-plan.md', 'review-report.md'):
+            self.assertTrue((folder/'assets'/name).is_file())
+        rtl = (folder/'references/rtl-sv-review.md').read_text(encoding='utf8')
+        for rule in ('RTL-IF-001', 'RTL-CLK-001', 'RTL-SVA-001', 'RTL-WAI-001'):
+            self.assertIn(rule, rtl)
+        uvm = (folder/'references/uvm-verification.md').read_text(encoding='utf8')
+        for rule in ('UVM-ARCH-001', 'UVM-SEQ-001', 'UVM-SB-001', 'UVM-REG-001'):
+            self.assertIn(rule, uvm)
+        registry = json.loads((BASE/'skills.json').read_text(encoding='utf8'))
+        self.assertIn('sugar-digital-ic', registry['skills'])
+        self.assertIn('sugar-assets', registry['skills']['sugar-digital-ic'].get('required', []))
+        guide = (SKILLS/'sugar-go/SKILL.md').read_text(encoding='utf8')
+        self.assertIn('$sugar-digital-ic', guide)
 
     def test_skill_creation_handoff(self):
         target = SKILLS/'sugar-create-skill'/'SKILL.md'
