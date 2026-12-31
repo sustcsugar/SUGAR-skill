@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-to-tickets"
+  short_description: "将已确认的规格拆成有依赖关系、可独立验收的工作票，并标明就绪与阻塞状态。"

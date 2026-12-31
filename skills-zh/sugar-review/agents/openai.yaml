@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-review"
+  short_description: "按固定基线审查变更，分别报告规格符合性和项目标准问题。"

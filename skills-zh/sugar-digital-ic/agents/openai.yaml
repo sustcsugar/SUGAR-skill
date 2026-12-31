@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-digital-ic"
+  short_description: "依据可追溯证据，完成数字 IC 的 RTL 设计、SystemVerilog 和 UVM 验证、评审与收敛"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-domain-modeling"
+  short_description: "厘清概念和边界，在项目术语表与决策记录中维护领域模型"

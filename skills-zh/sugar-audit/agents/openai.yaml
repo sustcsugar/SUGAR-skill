@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-audit"
+  short_description: "逐模块审计项目质量，报告风险、覆盖缺口和复验依据。"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-create-skill"
+  short_description: "从对话或工作流程创建技能，修改已有技能或迁移安装位置"

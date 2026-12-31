@@ -1,0 +1,5 @@
+interface:
+  display_name: "sugar-grill-me"
+  short_description: "通过多轮追问澄清方案与设计取舍"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-refine"
+  short_description: "从一次工作复盘找出值得改进的地方，用具体案例验证流程改动。"

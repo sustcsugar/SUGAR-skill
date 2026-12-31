@@ -1,4 +1,5 @@
 skills/** text=auto eol=lf
+skills-zh/** text=auto eol=lf
 examples/** text=auto eol=lf
 tests/** text=auto eol=lf
 tools/** text=auto eol=lf

@@ -1,0 +1,5 @@
+interface:
+  display_name: "sugar-grill-with-docs"
+  short_description: "分轮追问设计，在达成共识时更新术语表和决策记录"
+policy:
+  allow_implicit_invocation: false

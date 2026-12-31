@@ -1,0 +1,6 @@
+interface:
+  display_name: "sugar-research"
+  short_description: "按问题选择证据和方法，核查观点、调研领域并说明结论边界。"
+  default_prompt: "$sugar-research 核查这个说法，给出原始出处、反证和可信程度。"
+policy:
+  allow_implicit_invocation: false

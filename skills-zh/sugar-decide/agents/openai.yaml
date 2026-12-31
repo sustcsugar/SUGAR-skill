@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-decide"
+  short_description: "围绕一项取舍分轮追问，查事实、比较选项，把已确认的决定和依据写入 ADR。"

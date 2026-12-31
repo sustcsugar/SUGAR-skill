@@ -1,0 +1,3 @@
+interface:
+  display_name: "sugar-tdd"
+  short_description: "通过公开接口逐个实施行为，每次先观察测试因预期原因失败，再做最小实现。"

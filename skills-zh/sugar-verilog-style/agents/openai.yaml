@@ -1,0 +1,6 @@
+interface:
+  display_name: "sugar-verilog-style"
+  short_description: "统一手写 RTL 与自检测试台的排版，复核接口映射并验证仿真结果"
+  default_prompt: "请用 $sugar-verilog-style 编写或整理 RTL 与自检测试台，核对端口映射和仿真结果。"
+policy:
+  allow_implicit_invocation: false
